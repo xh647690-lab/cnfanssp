@@ -10,7 +10,17 @@ const { title = 'LitBuy Spreadsheet', description } = Astro.props;
   <meta name="referrer" content="no-referrer">
   {description && <meta name="description" content={description}>}
   <link rel="icon" href="/favicon.ico" type="image/png">
+  <meta name="msvalidate.01" content="A966D427AFCEEEC4068828D9F541400A">
   <title>{title}</title>
+  <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-3200Q0ZE6N"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    if (location.hostname === 'litbuyqcpicks.beauty') {
+      gtag('js', new Date());
+      gtag('config', 'G-3200Q0ZE6N', {page_location: location.origin + location.pathname});
+    }
+  </script>
 </head>
 <body>
 <header>
