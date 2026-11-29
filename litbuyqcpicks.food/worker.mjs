@@ -73,7 +73,7 @@ export default {
     const headers = {'content-type':'text/html; charset=utf-8'};
     if (url.origin !== site) headers['x-robots-tag'] = 'noindex, follow';
     if (request.method === 'HEAD') return new Response(null, {headers});
-    const id = env?.GA4_MEASUREMENT_ID;
+    const id = env?.GA4_MEASUREMENT_ID ?? 'G-TC769DYLCF';
     const analytics = url.origin === site && /^G-[A-Z0-9]{6,20}$/.test(id ?? '')
       ? '<script async src="https://www.googletagmanager.com/gtag/js?id=' + id + '"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config",' + JSON.stringify(id) + ');</script>'
       : '';
