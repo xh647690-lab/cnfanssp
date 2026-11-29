@@ -1,0 +1,8 @@
+---
+import Site from '../Site.astro';
+import { routes } from '../routes.js';
+export function getStaticPaths() {
+  return routes.map(({lang, path, url}) => ({params: {route: url === '/' ? undefined : url.slice(1, -1)}, props: {lang, path}}));
+}
+---
+<Site {...Astro.props} />
