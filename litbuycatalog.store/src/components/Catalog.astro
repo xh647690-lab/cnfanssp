@@ -19,6 +19,18 @@ const [language, catalog, category, faq, register, title, intro, placeholder, se
 <!doctype html>
 <html lang={lang}>
 <head>
+<script is:inline>
+  if (location.hostname === 'litbuycatalog.store') {
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-VPGTMQQDZG');
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-VPGTMQQDZG';
+    document.head.append(tag);
+  }
+</script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content={intro} />
