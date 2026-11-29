@@ -233,6 +233,8 @@ function render(url, lang, path, products, categories, purchase) {
     `<link rel="alternate" hreflang="${code === 'zh' ? 'zh-Hans' : code}" href="${esc(new URL(local(code, path), url))}">`
   ).join('');
   return new Response(`<!doctype html><html lang="${lang === 'zh' ? 'zh-Hans' : lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  ${url.hostname === new URL(site).hostname ? `<script async src="https://www.googletagmanager.com/gtag/js?id=G-QHFBB170F0"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-QHFBB170F0');</script>` : ''}
   <link rel="canonical" href="${esc(new URL(url.pathname + url.search, site))}"><meta name="description" content="${esc(pageDescription)}"><title>${esc(pageTitle)} | Kakobuy Catalogue</title>
   <link rel="icon" href="/favicon.ico"><link rel="alternate" hreflang="x-default" href="${esc(new URL(local('en', path), url))}">${alternates}<style>${css}</style></head>
   <body><header><nav class="wrap nav"><a class="brand" href="${local(lang)}"><img src="/kakobuy-logo.png" width="642" height="162" alt="Kakobuy"></a>
