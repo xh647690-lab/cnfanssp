@@ -184,6 +184,7 @@ function render(url, lang, path, products, categories, purchase, measurementId) 
     ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${measurementId}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${measurementId}');</script>`
     : '';
   return new Response(`<!doctype html><html lang="${lang === 'zh' ? 'zh-Hans' : lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  ${production ? '<meta name="msvalidate.01" content="A966D427AFCEEEC4068828D9F541400A">' : ''}
   <meta name="robots" content="${production ? 'index,follow' : 'noindex'}"><link rel="canonical" href="${esc(productionOrigin + local(lang, path))}">${analytics}<meta name="description" content="${esc(pageDescription)}"><title>${esc(pageTitle)} | Kakobuy Catalogue</title>
   <link rel="icon" href="/favicon.ico"><link rel="alternate" hreflang="x-default" href="${esc(new URL(local('en', path), url))}">${alternates}<style>${css}</style></head>
   <body><header><nav class="wrap nav"><a class="brand" href="${local(lang)}"><img src="/kakobuy-logo.png" width="642" height="162" alt="Kakobuy"></a>
