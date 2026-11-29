@@ -1,0 +1,19 @@
+---
+import { featured, buy, origin } from '../catalog.mjs'
+import { copy } from '../locale.mjs'
+const {locale} = Astro.props
+const t = index => copy[locale][index]
+---
+<section class="hero">
+<div class="intro">
+<h1 data-t="4">{t(4)}</h1><p data-t="5">{t(5)}</p>
+<form method="get" action={origin + '/search.html'} role="search">
+<label for="q" data-t="6">{t(6)}</label>
+<div class="search"><input type="hidden" name="channelid" value="2" /><input id="q" name="keywords" placeholder={t(7)} required maxlength="100" /><button data-t="8">{t(8)}</button></div>
+</form>
+</div>
+<article class="featured">
+<a class="feature-image" href={featured.url}><img src={featured.image} alt={featured.name} referrerpolicy="no-referrer" /></a>
+<div class="feature-copy"><span data-t="9">{t(9)}</span><h2>{featured.name}</h2><p>¥{featured.price} · 7632511460</p><div class="feature-actions"><a href={featured.url} data-t="10">{t(10)}</a><a class="button" href={buy} data-t="11">{t(11)}</a></div></div>
+</article>
+</section>

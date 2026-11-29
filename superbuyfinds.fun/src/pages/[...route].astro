@@ -1,0 +1,79 @@
+---
+import Layout from '../components/Layout.astro'
+import Home from '../components/Home.astro'
+import { categories, products, register, origin } from '../catalog.mjs'
+import { articles, faqs, help } from '../editorial.mjs'
+import { copy, extra, urlFor } from '../locale.mjs'
+
+import { routes } from '../routes.mjs'
+
+export function getStaticPaths() {
+  return routes.map(({locale,path,url}) => ({
+    params: {route:url.slice(1,-1) || undefined}, props: {locale,path}
+  }))
+}
+const {locale,path} = Astro.props
+const [section,subpage,number] = path.split('/')
+const pageNumber = Number(number || 1)
+const labels = copy[locale]
+const words = extra[locale]
+const article = articles.find(item => item.slug === subpage)
+const titles = {catalog:labels[0],categories:labels[1],guide:labels[14],faq:words[0],articles:words[1]}
+const title = article?.title || titles[section] || labels[4]
+const local = route => urlFor(locale,route)
+const listPath = page => section + (page === 1 ? '' : '/page/' + page)
+const pageCount = section === 'faq' ? Math.ceil(faqs.length / 6) : 2
+const faqAnchor = index => local('faq' + (index < 6 ? '' : '/page/' + (Math.floor(index / 6) + 1))) + '#question-' + (index + 1)
+const latestArticles = [...articles].reverse()
+---
+<Layout {locale} {path} {title}>
+{!path && <Home {locale} />}
+{path && <h1 lang={article ? 'en' : undefined}>{title}</h1>}
+
+{(!path || section === 'categories') && <section class:list={[!path && 'section']}>
+{!path && <h2>{labels[1]}</h2>}
+<div class="chips">{categories.map(category => <a href={category.url}>{category.name}</a>)}</div>
+</section>}
+
+{(!path || section === 'catalog') && <section class:list={[!path && 'section']}>
+<div class="section-head"><h2>{labels[12]}</h2><a href={origin + '/AllProducts/'}>{labels[13]}</a></div>
+{path && <form class="search" action={origin + '/search.html'} method="get" role="search"><input type="hidden" name="channelid" value="2" /><input name="keywords" aria-label={labels[6]} placeholder={labels[7]} required maxlength="100" /><button>{labels[8]}</button></form>}
+<div class:list={['grid', !path ? 'home-grid' : 'document']}>{products.map(product => <a class="card" href={product.url}><img src={product.image} alt={product.name} loading="lazy" referrerpolicy="no-referrer" /><div><h3>{product.name}</h3><strong>¥{product.price}</strong></div></a>)}</div>
+</section>}
+
+{section === 'guide' && <div class="document"><p>{labels[15]}</p><p><a href={register}>{labels[3]}</a></p><p><a href={help}>{words[2]}</a></p></div>}
+
+{!path && <div class="home-editorial section">
+<section><h2><a href={local('faq')}>{words[0]}</a></h2><ul class="briefs" lang="en">{faqs.slice(-3).reverse().map(([question], offset) => <li><a href={faqAnchor(faqs.length - 1 - offset)}>{question}</a></li>)}</ul></section>
+<section><h2><a href={local('articles')}>{words[1]}</a></h2><ul class="briefs" lang="en">{latestArticles.slice(0,3).map(item => <li><a href={local('articles/' + item.slug)}>{item.title}</a></li>)}</ul></section>
+</div>}
+
+{section === 'faq' && <>
+{locale !== 'en' && <p>{words[4]}</p>}
+<div class="faq-list" lang="en">{faqs.slice((pageNumber - 1) * 6,pageNumber * 6).map(([question,answer],i) => <details id={'question-' + ((pageNumber - 1) * 6 + i + 1)}><summary>{question}</summary><p>{answer}</p></details>)}</div>
+<script>
+function openLinkedAnswer() {
+  const target = document.getElementById(location.hash.slice(1))
+  if (target instanceof HTMLDetailsElement) target.open = true
+}
+openLinkedAnswer()
+window.addEventListener('hashchange', openLinkedAnswer)
+</script>
+<p><a href={help}>{words[2]}</a></p>
+</>}
+
+{section === 'articles' && !article && <>
+{locale !== 'en' && <p>{words[4]}</p>}
+<ul class="briefs" lang="en">{latestArticles.slice((pageNumber - 1) * 5,pageNumber * 5).map(item => <li><a href={local('articles/' + item.slug)}>{item.title}</a><p>{item.summary}</p></li>)}</ul>
+</>}
+{article && <>
+{locale !== 'en' && <p>{words[4]}</p>}
+<article lang="en"><p>{article.summary}</p><time datetime={article.date}>{article.date}</time>
+<div class="document">{article.sections.map(([heading,body]) => <section><h2>{heading}</h2><p>{body}</p></section>)}</div></article>
+<p><a href={help}>{words[2]}</a></p>
+<p><a href={local('articles')}>{words[1]}</a></p>
+</>}
+{(section === 'faq' || (section === 'articles' && !article)) && <nav class="pagination" aria-label={words[3]}>
+{Array.from({length:pageCount},(_,i) => <a href={local(listPath(i+1))} aria-current={pageNumber === i+1 ? 'page' : undefined}>{words[3]} {i+1}</a>)}
+</nav>}
+</Layout>

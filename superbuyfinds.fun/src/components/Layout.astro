@@ -1,0 +1,59 @@
+---
+import '../styles.css'
+import { register, featured } from '../catalog.mjs'
+import { copy, extra, languages, urlFor } from '../locale.mjs'
+const sampleName = featured.name
+const { locale, path, title } = Astro.props
+const canonical = new URL(urlFor(locale, path), Astro.site)
+const measurementId = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID
+const analytics = /^G-[A-Z0-9]+$/.test(measurementId ?? '') && measurementId
+const labels = copy[locale]
+const labelsExtra = extra[locale]
+---
+<!doctype html>
+<html lang={locale === 'zh' ? 'zh-Hans' : locale}>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="canonical" href={canonical.href} />
+{analytics && <><script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${analytics}`}></script>
+<script is:inline define:vars={{analytics}}>
+window.dataLayer = window.dataLayer || []
+function gtag(){ window.dataLayer.push(arguments) }
+gtag('js', new Date())
+gtag('config', analytics)
+</script></>}
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg" />
+<title>{title} | Superbuy Sheet</title>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href={urlFor(locale)}><img src="/brand/superbuy.svg" width="112" height="24" alt="Superbuy" /> Sheet</a>
+<nav aria-label="Navigation">
+{[['catalog', labels[0]],['categories',labels[1]],['guide',labels[2]],['faq',labelsExtra[0]],['articles',labelsExtra[1]]].map(([key,label]) => <a href={urlFor(locale,key)} aria-current={path === key ? 'page' : undefined}>{label}</a>)}
+</nav>
+<div class="actions">
+<select id="language" aria-label="Language">
+{Object.entries(languages).map(([code,label]) => <option value={urlFor(code,path)} selected={code === locale}>{label} {code.toUpperCase()}</option>)}
+</select><a class="button signup" href={register}>{labels[3]}</a>
+</div>
+</div></header>
+<main data-sample-name={sampleName} class:list={['wrap', path && 'page']}><slot /></main>
+<footer class="wrap"><p>{labels[16]}</p></footer>
+<script>
+document.querySelectorAll<HTMLFormElement>('form[role="search"]').forEach(form => {
+  form.addEventListener('submit', () => {
+    const input = form.elements.namedItem('keywords')
+    const sampleName = document.querySelector('main')?.dataset.sampleName
+    if (input instanceof HTMLInputElement && input.value.trim() === '7632511460' && sampleName) {
+      input.value = sampleName
+    }
+  })
+})
+document.querySelector('#language')?.addEventListener('change', (event) => {
+  const select = event.currentTarget as HTMLSelectElement
+  location.assign(select.value + location.hash)
+})
+</script>
+</body>
+</html>
