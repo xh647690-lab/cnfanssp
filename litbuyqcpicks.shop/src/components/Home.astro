@@ -1,0 +1,83 @@
+---
+import Layout from './Layout.astro';
+import { newestArticles, newestFaq } from '../editorial.js';
+import { catalog, origin, latest } from '../catalog.js';
+const {lang} = Astro.props;
+const base = lang === 'en' ? '/' : '/' + lang + '/';
+const guides = {en:'Shopping guides',zh:'购物指南',de:'Ratgeber',es:'Guías de compra',fr:'Guides d’achat'}[lang];
+const copy = {
+ en:['Browse','Categories','Sign up','Find your next pick','Browse the CNFansSP catalog and open the featured item on LitBuy.','Search products','Search','All products','Featured listing','View details','Open in LitBuy','Latest products','Shoes','Hoodies & sweaters','T-shirts','Jackets','Accessories','Jerseys','Independent catalog using product data from CNFansSP.','Language'],
+ zh:['浏览商品','分类','注册','找找你的下一件好物','浏览 CNFansSP 商品目录，或在 LitBuy 打开精选商品。','搜索商品','搜索','全部商品','精选商品','查看详情','去 LitBuy 看商品','最新商品','鞋类','卫衣与毛衣','T 恤','夹克','配饰','球衣','独立商品目录，商品数据来自 CNFansSP。','语言'],
+ de:['Produkte','Kategorien','Registrieren','Entdecke deinen nächsten Fund','Durchstöbere den CNFansSP-Katalog und öffne den vorgestellten Artikel bei LitBuy.','Produkte suchen','Suchen','Alle Produkte','Vorgestellter Artikel','Details ansehen','In LitBuy öffnen','Neueste Produkte','Schuhe','Hoodies & Pullover','T-Shirts','Jacken','Accessoires','Trikots','Unabhängiger Katalog mit Produktdaten von CNFansSP.','Sprache'],
+ es:['Productos','Categorías','Registrarse','Encuentra tu próximo favorito','Explora el catálogo de CNFansSP y abre el artículo destacado en LitBuy.','Buscar productos','Buscar','Todos los productos','Artículo destacado','Ver detalles','Abrir en LitBuy','Últimos productos','Calzado','Sudaderas y jerséis','Camisetas','Chaquetas','Accesorios','Camisetas deportivas','Catálogo independiente con datos de CNFansSP.','Idioma'],
+ fr:['Produits','Catégories','S’inscrire','Trouvez votre prochain favori','Explorez le catalogue CNFansSP et ouvrez l’article en vedette sur LitBuy.','Rechercher des produits','Rechercher','Tous les produits','Article en vedette','Voir les détails','Ouvrir dans LitBuy','Derniers produits','Chaussures','Sweats et pulls','T-shirts','Vestes','Accessoires','Maillots','Catalogue indépendant utilisant les données de CNFansSP.','Langue'],
+};
+const [browse,categories,register,headline,intro,searchLabel,search,all,featuredLabel,details,order,recent,...rest] = copy[lang];
+const allEntries = {en:'View all',zh:'查看全部',de:'Alle ansehen',es:'Ver todo',fr:'Tout afficher'}[lang];
+const categoryPaths = ['shoes','hoodies-sweaters','t-shirts','jackets','accessories','jersey'];
+const {featured,products,buy} = await catalog;
+const catalogUrl = origin + latest;
+---
+<Layout lang={lang} title="LitBuy Spreadsheet">
+  <main class="shell">
+    <section class="hero">
+      <div class="lead">
+        <h1>{headline}</h1><p>{intro}</p>
+        <form action={origin + '/search.html'} method="get" role="search">
+          <input name="keywords" aria-label={searchLabel} placeholder={searchLabel} required />
+          <button type="submit">{search}</button>
+        </form>
+        <a class="underlined" href={catalogUrl}>{all}</a>
+      </div>
+      <article class="featured">
+        <a href={featured.url} class="picture"><img src={featured.image} alt={featured.name} fetchpriority="high" referrerpolicy="no-referrer" /></a>
+        <div class="feature-text"><span class="caption">{featuredLabel}</span><h2>{featured.name}</h2><span class="price">{featured.price}</span>
+          <div class="feature-links"><a class="button" href={buy}>{order}</a><a class="underlined" href={featured.url}>{details}</a></div>
+        </div>
+      </article>
+    </section>
+    <section id="categories" class="section"><h2>{categories}</h2>
+      <div class="chips">{categoryPaths.map((path,index) => <a href={origin + '/' + path + '/'}>{rest[index]}</a>)}</div>
+    </section>
+    <section id="products" class="section"><div class="section-heading"><h2>{recent}</h2><a class="underlined" href={catalogUrl}>{all}</a></div>
+      <div class="grid">{products.map(product => <a class="card" href={product.url}><img src={product.image} alt="" loading="lazy" referrerpolicy="no-referrer" /><div><h3>{product.name}</h3><span class="price">{product.price}</span></div></a>)}</div>
+    </section>
+    <div class="editorial section">
+      <section>
+        <div class="section-heading"><h2>FAQ</h2><a class="underlined" href={base + 'faq/'}>{allEntries}</a></div>
+        <div class="editorial-cards">{newestFaq.map(({entry,index}) => <a lang="en" href={base + 'faq/4/#q-' + index}>{entry[0]}</a>)}</div>
+      </section>
+      <section>
+        <div class="section-heading"><h2>{guides}</h2><a class="underlined" href={base + 'guides/'}>{allEntries}</a></div>
+        <div class="editorial-cards">{newestArticles.map(article => <a lang="en" href={base + 'guides/' + article.slug + '/'}>{article.title}</a>)}</div>
+      </section>
+    </div>
+  </main>
+</Layout>
+<style>
+  .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;background:linear-gradient(120deg,#fff1d2,#ffdd9d);color:#2b1b0b;margin-top:22px;padding:36px;border-radius:19px}
+  h1{font-size:clamp(2rem,4.7vw,4rem);letter-spacing:-.045em;max-width:14ch}
+  .lead p{margin:12px 0;color:#62451e;max-width:42ch}
+  form{display:flex;gap:7px;background:#fff;padding:5px;border-radius:12px;max-width:510px;margin:16px 0 11px}
+  input{min-width:0;flex:1;border:0;background:transparent;padding:9px;font:inherit;color:#211c17}
+  .featured,.card,.editorial-cards a{background:#fff;border:1px solid #e9e2d9;border-radius:12px;overflow:hidden}
+  .picture{display:block;background:#f7f3ec}.picture img{height:210px;object-fit:contain}
+  img{width:100%;display:block}
+  .feature-text{padding:11px 15px}.caption{font-size:.875rem;color:#655747}.feature-text h2{margin:2px 0}
+  .feature-links{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:8px;font-size:.875rem}
+  .section{margin-top:24px}.section h2{font-size:1.5rem}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chips a{padding:6px 11px;background:#fff;border:1px solid #e9e2d9;border-radius:22px;font-weight:650}
+  .section-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+  .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+  .card img{aspect-ratio:4/3;object-fit:contain;background:#f7f3ec}.card div{padding:8px}.card h3{font-size:.95rem}.price{color:#854300;font-weight:750}
+  .editorial{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .editorial-cards{display:grid;gap:6px}.editorial-cards a{padding:8px 10px;font-weight:650}
+  @media(max-width:650px){
+    .hero{grid-template-columns:1fr;padding:17px;gap:12px;margin-top:13px}
+    .picture img{height:135px}
+    .grid{grid-template-columns:none;grid-auto-columns:43%;grid-auto-flow:column;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:5px}
+    .card{scroll-snap-align:start}
+    .editorial{grid-template-columns:1fr;gap:18px}
+  }
+</style>

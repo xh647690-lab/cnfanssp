@@ -1,0 +1,71 @@
+---
+const {lang = 'en', title, route = '', description} = Astro.props;
+const languages = {en:'English',zh:'简体中文',de:'Deutsch',es:'Español',fr:'Français'};
+const labels = {
+  en:['Home','Categories','Guides','Sign up'],
+  zh:['首页','商品分类','购物指南','注册'],
+  de:['Startseite','Kategorien','Ratgeber','Registrieren'],
+  es:['Inicio','Categorías','Guías','Registrarse'],
+  fr:['Accueil','Catégories','Guides','S’inscrire'],
+};
+const [home,categories,guides,register] = labels[lang];
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const measurementId = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID;
+const ga4 = /^G-[A-Z0-9]+$/.test(measurementId ?? '') ? measurementId : '';
+const base = lang === 'en' ? '/' : `/${lang}/`;
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href={canonical.href} />
+  {Object.keys(languages).map(code => <link rel="alternate" hreflang={code} href={new URL((code === 'en' ? '/' : '/' + code + '/') + route, Astro.site).href} />)}
+  {ga4 && <script is:inline define:vars={{ga4}}>
+    if (location.hostname === 'litbuyqcpicks.shop') {
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4;
+      document.head.append(tag);
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', ga4);
+    }
+  </script>}
+  <meta name="description" content={description ?? 'Browse CNFansSP product listings and read LitBuy shopping guides.'} />
+  <title>{title}</title>
+  <link rel="icon" href="/litbuy-icon.png" type="image/png" />
+</head>
+<body>
+  <header class="site-head"><div class="shell top">
+    <a class="brand" href={base}><img src="/litbuy-logo.png" alt="" width="38" height="38" /><span>LitBuy <small>Spreadsheet</small></span></a>
+    <div class="actions">
+      <details class="language"><summary>{languages[lang]} <span>{lang.toUpperCase()}</span></summary><ul>{Object.entries(languages).map(([code,label]) => <li><a lang={code} hreflang={code} aria-current={code === lang ? 'page' : undefined} href={(code === 'en' ? '/' : '/' + code + '/') + route}>{label} <span>{code.toUpperCase()}</span></a></li>)}</ul></details>
+      <a class="button signup" href="https://litbuy.com/register">{register}</a>
+    </div>
+    <nav aria-label="Navigation"><a href={base}>{home}</a><a href={base + 'categories/'}>{categories}</a><a href={base + 'faq/'}>FAQ</a><a href={base + 'guides/'}>{guides}</a></nav>
+  </div></header>
+  <slot />
+  <footer class="shell site-foot"><span>{lang === 'zh' ? '独立购物目录' : 'Independent shopping directory'}</span><a href="https://www.cnfanssp.com/">CNFansSP</a></footer>
+</body>
+</html>
+<style is:global>
+  *{box-sizing:border-box} body{margin:0;background:#faf9f7;color:#211c17;font:16px/1.55 system-ui,sans-serif}
+  a{color:inherit;text-decoration:none} a:hover{text-decoration:underline} button,summary{cursor:pointer}
+  h1,h2,h3,p{margin:0} h1,h2,h3{line-height:1.15}
+  .shell{width:min(1184px,calc(100% - 48px));margin:auto}
+  .site-head{background:white;border-bottom:1px solid #e9e2d9}
+  .top,.actions,.brand,.top nav{display:flex;align-items:center;gap:18px}
+  .top{min-height:70px;justify-content:space-between}.top nav{order:-1;font-weight:650}
+  .brand{order:-2;gap:8px;font-size:19px;font-weight:850;white-space:nowrap}.brand img{border-radius:8px}
+  .brand small{font-weight:550;color:#655747}
+  .language{position:relative;font-size:.875rem;white-space:nowrap}
+  .language span{font-size:.75rem;color:#62574b}
+  .language ul{position:absolute;right:0;z-index:2;background:white;margin:8px 0;padding:7px;list-style:none;min-width:145px;border:1px solid #e9e2d9;border-radius:10px;box-shadow:0 10px 30px #24170c1a}
+  .language li a{display:flex;justify-content:space-between;gap:12px;padding:7px 9px}.language [aria-current]{font-weight:800}
+  .button,button{display:inline-flex;align-items:center;justify-content:center;background:#ffca51;color:#2a1a06;border:0;border-radius:9px;font:inherit;font-weight:750;padding:9px 14px}
+  .underlined{text-decoration:underline;text-underline-offset:4px;font-weight:650}
+  .site-foot{border-top:1px solid #e9e2d9;margin-top:28px;padding:17px 0;display:flex;justify-content:space-between;gap:10px;color:#655747}
+  @media(max-width:760px){.shell{width:calc(100% - 28px)}.top{flex-wrap:wrap;gap:0;padding-top:9px}.top nav{order:1;width:100%;gap:16px;min-height:40px;font-size:.875rem;flex-wrap:wrap}.actions{gap:8px}.brand{font-size:16px}.brand small{display:none}.signup{font-size:.875rem;padding:6px 9px}}
+</style>

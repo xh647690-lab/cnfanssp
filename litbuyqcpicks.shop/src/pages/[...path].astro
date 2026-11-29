@@ -1,0 +1,82 @@
+---
+import Home from '../components/Home.astro';
+import Layout from '../components/Layout.astro';
+import { articles, faq } from '../editorial.js';
+import { locales, sections, sitePath } from '../routes.js';
+export function getStaticPaths() {
+  return locales.flatMap(lang => sections.map(section => ({
+    params:{path:sitePath(lang, section) || undefined},
+    props:{lang,section},
+  })));
+}
+const {lang,section} = Astro.props;
+const [kind,part] = section.split('/');
+const base = lang === 'en' ? '/' : '/' + lang + '/';
+const page = Number(part) || 1;
+const article = kind === 'guides' ? articles.find(item => item.slug === part) : undefined;
+const labels = {
+  en:['Categories','Shopping guides','English content','Sources','Back to guides'],
+  zh:['商品分类','购物指南','正文为英文','资料来源','返回指南'],
+  de:['Kategorien','Ratgeber','Inhalte auf Englisch','Quellen','Zurück zu den Ratgebern'],
+  es:['Categorías','Guías de compra','Contenido en inglés','Fuentes','Volver a las guías'],
+  fr:['Catégories','Guides d’achat','Contenu en anglais','Sources','Retour aux guides'],
+};
+const [categories,guides,languageNote,sources,back] = labels[lang];
+const title = article?.title ?? ({categories,faq:'LitBuy FAQ',guides}[kind]);
+const categoryRows = [
+  ['shoes','Shoes','鞋类','Schuhe','Calzado','Chaussures'],
+  ['hoodies-sweaters','Sweatshirts','卫衣与毛衣','Pullover','Sudaderas','Sweats'],
+  ['t-shirts','T-shirts','T 恤','T-Shirts','Camisetas','T-shirts'],
+  ['jackets','Jackets','夹克','Jacken','Chaquetas','Vestes'],
+  ['pants-shorts','Pants & shorts','裤装','Hosen','Pantalones','Pantalons'],
+  ['headwear','Headwear','帽饰','Kopfbedeckungen','Gorros','Chapeaux'],
+  ['accessories','Accessories','配饰','Accessoires','Accesorios','Accessoires'],
+  ['short-sets','Short sets','短款套装','Kurze Sets','Conjuntos','Ensembles'],
+  ['electronics','Electronics','电子产品','Elektronik','Electrónica','Électronique'],
+  ['other-stuff','Other','其他','Sonstiges','Otros','Autres'],
+  ['jersey','Jerseys','球衣','Trikots','Camisetas deportivas','Maillots'],
+];
+const languageColumn = ['en','zh','de','es','fr'].indexOf(lang) + 1;
+const pages = kind === 'faq' ? 4 : 2;
+---
+{!section ? <Home lang={lang} /> : (
+  <Layout lang={lang} title={title} route={section + '/'} description={article?.summary}>
+    <main class="shell inner">
+      <h1 lang={article ? 'en' : undefined}>{title}</h1>
+      {lang !== 'en' && kind !== 'categories' && <p class="note">{languageNote}</p>}
+      {kind === 'categories' && <ul class="category-grid">{categoryRows.map(row => <li><a href={'https://www.cnfanssp.com/' + row[0] + '/'}>{row[languageColumn]}</a></li>)}</ul>}
+      {kind === 'faq' && <div class="entries" lang="en">{faq.slice((page - 1) * 6,page * 6).map(([question,answer],index) => {
+        const id = 'q-' + ((page - 1) * 6 + index + 1);
+        return <details id={id}><summary>{question}</summary><p>{answer}</p></details>;
+      })}</div>}
+      {kind === 'faq' && <p class="note"><a class="underlined" href="https://litbuy.com/help">LitBuy Help Center</a></p>}
+      {kind === 'guides' && !article && <div class="entries" lang="en">{articles.slice((page - 1) * 5,page * 5).map(item => <a class="guide-card" href={base + 'guides/' + item.slug + '/'}><h2>{item.title}</h2><p>{item.summary}</p></a>)}</div>}
+      {article && <article lang="en">
+        <p class="summary">{article.summary}</p>
+        {article.sections.map(([heading,paragraph]) => <section><h2>{heading}</h2><p>{paragraph}</p></section>)}
+        <h2>{sources}</h2>
+        <ul class="sources">{article.sources.map(([label,url]) => <li><a class="underlined" href={url}>{label}</a></li>)}</ul>
+        <a class="underlined" href={base + 'guides/'}>{back}</a>
+      </article>}
+      {kind !== 'categories' && !article && <nav class="pagination" aria-label={title}>{Array.from({length:pages},(_,index) => index + 1).map(number => <a aria-current={number === page ? 'page' : undefined} href={base + kind + '/' + (number === 1 ? '' : number + '/')}>{number}</a>)}</nav>}
+    </main>
+  </Layout>
+)}
+<script>
+  const target = document.getElementById(location.hash.slice(1));
+  if (target instanceof HTMLDetailsElement) target.open = true;
+</script>
+<style>
+  .inner{max-width:820px;padding:34px 0 10px}
+  h1{font-size:clamp(1.85rem,5vw,3rem);letter-spacing:-.035em;margin-bottom:14px}
+  h2{font-size:1.2rem;margin-bottom:6px}
+  .note,.summary{margin:10px 0 15px;color:#6b5034}
+  .entries{display:grid;gap:8px}
+  .entries details,.guide-card,.category-grid a{display:block;background:#fff;border:1px solid #e9e2d9;border-radius:9px;padding:11px 13px}
+  summary{font-weight:700} details p{padding-top:7px}
+  article section{margin:18px 0}
+  .sources{padding-left:20px}
+  .pagination{display:flex;gap:9px;margin-top:14px}.pagination a{padding:6px 12px;border:1px solid #e9e2d9;border-radius:7px}.pagination [aria-current]{background:#ffca51;font-weight:800}
+  .category-grid{padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  @media(max-width:650px){.inner{padding-top:20px}}
+</style>
