@@ -1,0 +1,181 @@
+---
+import { editorialLabels, locales } from '../locales.mjs';
+import { articles, faq, sources } from '../editorial.mjs';
+
+export function getStaticPaths() {
+  const routes = ['', 'catalogue', 'categories', 'faq', 'guides', ...articles.map(([slug]) => 'guides/' + slug)];
+  return Object.keys(locales).flatMap(lang => routes.map(page => ({
+    params: { lang: [lang === 'en' ? '' : lang, page].filter(Boolean).join('/') || undefined },
+    props: { lang, page }
+  })));
+}
+
+const { lang, page } = Astro.props;
+const [homeLabel, catalogueLabel, categoriesLabel, faqLabel, guidesLabel, newQuestions, newGuides, allQuestions, allGuides, sourcesLabel, readGuide, languageNote] = editorialLabels[lang];
+const href = (route = '', language = lang) => '/' + [language === 'en' ? '' : language, route].filter(Boolean).map(part => part + '/').join('');
+const article = page.startsWith('guides/') ? articles.find(([slug]) => page === 'guides/' + slug) : undefined;
+const navigation = [['', homeLabel], ['catalogue', catalogueLabel], ['categories', categoriesLabel], ['faq', faqLabel], ['guides', guidesLabel]];
+const title = article?.[1] ?? (page ? navigation.find(([route]) => route === page)?.[1] : 'LitBuy Spreadsheet');
+const articleHref = slug => href('guides/' + slug);
+const editorialPage = page === 'faq' || page === 'guides' || article;
+const [, , description, placeholder, search, browse, register, categoryTitle, latest, , , , , ...labels] = locales[lang];
+const main = 'https://www.cnfanssp.com';
+const categories = ['shoes', 'hoodies-sweaters', 't-shirts', 'jackets', 'accessories', 'jersey'];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="canonical" href={'https://litbuypicks.food' + href(page)} />
+    {Object.keys(locales).map(code => <link rel="alternate" hreflang={code} href={'https://litbuypicks.food' + href(page, code)} />)}
+    <meta name="description" content={article?.[2] ?? description} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <title>{page ? title + ' | LitBuy Spreadsheet' : title}</title>
+  </head>
+  <body>
+    <header>
+      <div class="shell top">
+        <a class="brand" href={href()}><img src="/litbuy-logo.png" alt="LitBuy" width="132" height="34" /></a>
+        <details class="language-picker">
+          <summary>{locales[lang][0]} <span>{lang.toUpperCase()}</span></summary>
+          <div class="languages">
+            {Object.entries(locales).map(([code, [name]]) => <a href={href(page, code)} lang={code} aria-current={code === lang ? 'page' : undefined}>{name} <span>{code.toUpperCase()}</span></a>)}
+          </div>
+        </details>
+        <nav>{navigation.map(([route, label]) => <a href={href(route)} aria-current={page === route ? 'page' : undefined}>{label}</a>)}</nav>
+      </div>
+    </header>
+    <main class="shell">
+      {!page && <section class="hero">
+        <h1>LitBuy Spreadsheet</h1>
+        <p>{description}</p>
+        <form action={main + '/search.html'} method="get" role="search">
+          <input type="hidden" name="channelid" value="2" />
+          <input type="search" name="keywords" aria-label={placeholder} placeholder={placeholder} required maxlength="100" />
+          <button>{search}</button>
+        </form>
+        <a class="register" href="https://litbuy.com/register">{register}</a>
+      </section>}
+      {page === 'categories' && <h1 class="page-title">{categoriesLabel}</h1>}
+      {(!page || page === 'categories') && <section class="categories">
+        {!page && <h2>{categoryTitle}</h2>}
+        <div class="pills">
+          {categories.map((category, index) => <a href={main + '/' + category + '/'}>{labels[index]}</a>)}
+        </div>
+      </section>}
+      {page === 'catalogue' && <h1 class="page-title">{catalogueLabel}</h1>}
+      {(!page || page === 'catalogue') && <section id="catalogue">
+        <div class="section-heading">{!page && <h2>{latest}</h2>}<a href={main + '/AllProducts/'}>{browse}</a></div>
+        <Fragment set:html={'<!--CATALOGUE-->'} />
+      </section>}
+      {!page && <>
+        <section class="highlights">
+          <div class="section-heading"><h2>{newQuestions}</h2><a href={href('faq')}>{allQuestions}</a></div>
+          <div class="teasers">{faq.slice(0, 3).map(([slug, question]) => <a lang="en" href={href('faq') + '#' + slug}>{question}</a>)}</div>
+        </section>
+        <section class="highlights">
+          <div class="section-heading"><h2>{newGuides}</h2><a href={href('guides')}>{allGuides}</a></div>
+          <div class="teasers">{articles.slice(0, 3).map(([slug, title, description]) => <a lang="en" href={articleHref(slug)}><strong>{title}</strong><small>{description}</small></a>)}</div>
+        </section>
+      </>}
+      {editorialPage && <div class="editorial">
+        <h1 class="page-title" lang={article ? 'en' : lang}>{title}</h1>
+        {languageNote && <p class="language-note">{languageNote}</p>}
+        {page === 'faq' && <div class="faq" lang="en">
+          {faq.map(([slug, question, answer, source]) => <details id={slug}>
+            <summary>{question}</summary>
+            <p>{answer} <a href={sources[source][1]}>{sources[source][0]}</a></p>
+          </details>)}
+        </div>}
+        {page === 'guides' && <div class="guide-list" lang="en">
+          {articles.map(([slug, title, description]) => <a href={articleHref(slug)}><strong>{title}</strong><small>{description}</small></a>)}
+        </div>}
+        {article && <div class="article-body" lang="en">
+          <p class="intro">{article[2]}</p>
+          {article[4].map(([heading, content]) => <section><h2>{heading}</h2><p>{content}</p></section>)}
+          <aside><h2 lang={lang}>{sourcesLabel}</h2><ul>{article[3].map(source => <li><a href={sources[source][1]}>{sources[source][0]}</a></li>)}</ul></aside>
+        </div>}
+      </div>}
+    </main>
+    {page === 'faq' && <script is:inline>
+      const openQuestion = () => {
+        const id = location.hash.slice(1);
+        const question = document.getElementById(id);
+        if (question instanceof HTMLDetailsElement) {
+          question.open = true;
+          question.scrollIntoView();
+        }
+      };
+      openQuestion();
+      window.addEventListener('hashchange', openQuestion);
+    </script>}
+    <footer class="shell">LitBuy Spreadsheet <span>·</span> <a href={main}>CNFansSP</a></footer>
+  </body>
+</html>
+
+<style is:global>
+  :root { color-scheme:light; font-family:system-ui,sans-serif; color:#21212d; background:#f7f7fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { text-decoration:underline; text-underline-offset:4px; }
+  .shell { width:min(1180px, calc(100% - 56px)); margin-inline:auto; }
+  header { background:#fff; border-bottom:1px solid #e3e0ea; }
+  .top,.top nav { display:flex; align-items:center; gap:18px; }
+  .top nav { margin-left:auto; order:1; flex-wrap:wrap; }
+  .top nav a[aria-current] { color:#6539ae; font-weight:750; }
+  .language-picker { order:2; }
+  .language-picker span { color:#50674e; font-size:.8em; }
+  .top { min-height:70px; }
+  .brand { display:inline-flex; flex:none; align-items:center;  }
+  .brand img { display:block; object-fit:contain; }
+  details { position:relative; }
+  summary { cursor:pointer; padding:8px 12px; border:1px solid #e2dfe9; border-radius:8px; white-space:nowrap; }
+  .languages { position:absolute; inset:calc(100% + 8px) 0 auto auto; min-width:145px; padding:5px; border:1px solid #e2dfe9; border-radius:8px; background:#fff; z-index:1; box-shadow:0 8px 24px #00331115; }
+  .languages a { display:block; padding:9px 12px; }
+  .languages a[aria-current] { background:#eee6fe; }
+  .hero { margin-top:28px; border-radius:24px; padding:clamp(28px,6vw,80px); background:radial-gradient(ellipse at 95% 0%,#5c417e,transparent 64%),#272146; color:#fff; }
+  h1 { margin:0; max-width:880px; font-size:clamp(2.6rem,6vw,5.6rem); line-height:.99; letter-spacing:-.065em; }
+  .hero p { margin:20px 0 28px; color:#efebff; font-size:clamp(1rem,1.5vw,1.15rem); }
+  form { width:min(620px,100%); display:flex; gap:8px; padding:6px; background:#fff; border-radius:12px; }
+  input[type=search] { width:100%; min-width:0; border:0; background:#fff; font:inherit; padding:10px; color:#21212d; }
+  button { border:0; border-radius:8px; padding:10px 19px; font:inherit; font-weight:700; background:#e7d6ff; color:#251a3c; cursor:pointer; }
+  .register { display:inline-block; margin-top:20px; color:#f5eaff; text-decoration:underline; text-underline-offset:4px; }
+  section { margin-bottom:32px; }
+  h2 { margin:0 0 14px; font-size:clamp(1.35rem,2.5vw,2rem); letter-spacing:-.035em; }
+  .pills,.section-heading { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; }
+  .section-heading { justify-content:space-between; margin-bottom:12px; }
+  .section-heading h2 { margin:0; }
+  .section-heading a { color:#5a35a1; text-decoration:underline; text-underline-offset:3px; }
+  .pills a { padding:8px 15px; border-radius:100px; background:white; border:1px solid #e2dfe9; }
+  .products { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+  article { border:1px solid #e2dfe9; border-radius:14px; overflow:hidden; background:white; }
+  article img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; background:#eeedf4; }
+  .info { padding:14px; }
+  .info h3 { margin:0 0 5px; font-size:1.05rem; overflow-wrap:anywhere; }
+  .info p { margin:0 0 10px; color:#5a35a1; font-weight:650; }
+  .info a { display:block; margin-top:7px; text-decoration:underline; text-underline-offset:3px; }
+  footer { border-top:1px solid #e2dfe9; padding-block:20px; color:#4b5949; }
+  footer span { padding-inline:5px; }
+  @media(max-width:720px) { .shell { width:calc(100% - 28px); } .products { grid-template-columns:repeat(2,minmax(0,1fr)); } .top { flex-wrap:wrap; justify-content:space-between; gap:8px; padding-block:10px; } .top nav { margin:0; flex-basis:100%; order:3; gap:8px 13px; font-size:.91rem; } .hero { margin-top:14px; } }
+  .page-title { font-size:clamp(2rem,5vw,3.6rem); margin:30px 0 22px; line-height:1.08; }
+  .teasers { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .teasers a,.guide-list a { display:block; background:#fff; border:1px solid #e2dfe9; border-radius:9px; padding:10px 12px; font-weight:650; }
+  .teasers small,.guide-list small { display:block; font-size:.9rem; font-weight:400; margin-top:4px; }
+  .editorial { max-width:720px; margin:0 auto 28px; }
+  .guide-list { display:grid; gap:8px; }
+  .faq details { border-bottom:1px solid #e2dfe9; }
+  .faq details:target { background:#efe6fd; }
+  .faq summary { border:0; padding:10px 6px; white-space:normal; font-weight:600; min-height:44px; }
+  .faq p { margin:0; padding:0 7px 12px; }
+  .article-body { line-height:1.55; }
+  .article-body section { margin-bottom:18px; }
+  .article-body h2 { font-size:1.24rem; margin-bottom:4px; }
+  .article-body p { margin:0 0 15px; }
+  .article-body a,.faq p a { text-decoration:underline; text-underline-offset:3px; }
+  .article-body ul { margin:4px 0 0; padding-left:20px; }
+  .intro,.language-note { color:#4b5949; }
+  @media(max-width:720px) { .hero { padding:24px; } .hero p { margin:14px 0 16px; } .teasers { grid-template-columns:1fr; } .teasers small { display:none; } body:has(.hero) .products article:nth-child(n+5) { display:none; } section { margin-bottom:24px; } }
+
+</style>
