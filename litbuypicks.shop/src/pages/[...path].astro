@@ -1,0 +1,128 @@
+---
+import { languages } from '../copy.mjs';
+import { articles, faq } from '../editorial.mjs';
+
+export function getStaticPaths() {
+  const sections = ['', 'spreadsheet', 'categories', 'faq', 'guides', ...articles.map(article => 'guides/' + article[0])];
+  return Object.keys(languages).flatMap(lang => sections.map(section => ({
+    params: {path: [lang === 'en' ? '' : lang, section].filter(Boolean).join('/') || undefined},
+    props: {lang, section}
+  })));
+}
+
+const {lang, section} = Astro.props;
+const copy = languages[lang];
+const labels = {
+  en: ['Home','FAQ','Guides','Latest questions','Latest guides','Sources','More products'],
+  zh: ['首页','常见问题','选购指南','最新问答','最新文章','资料来源','更多商品'],
+  de: ['Startseite','FAQ','Leitfäden','Neue Fragen','Neue Leitfäden','Quellen','Weitere Produkte'],
+  es: ['Inicio','Preguntas','Guías','Últimas preguntas','Últimas guías','Fuentes','Más productos'],
+  fr: ['Accueil','FAQ','Guides','Dernières questions','Derniers guides','Sources','Plus de produits'],
+  it: ['Home','FAQ','Guide','Ultime domande','Ultime guide','Fonti','Altri prodotti'],
+  pt: ['Início','FAQ','Guias','Perguntas recentes','Guias recentes','Fontes','Mais produtos'],
+  pl: ['Start','FAQ','Poradniki','Najnowsze pytania','Najnowsze poradniki','Źródła','Więcej produktów'],
+  nl: ['Home','FAQ','Gidsen','Recente vragen','Recente gidsen','Bronnen','Meer producten']
+}[lang];
+const url = (page = '', language = lang) => '/' + [language === 'en' ? '' : language, page].filter(Boolean).join('/') + (page || language !== 'en' ? '/' : '');
+const article = articles.find(item => section === 'guides/' + item[0]);
+const title = article?.[1] ?? ({spreadsheet:copy[0],categories:copy[1],faq:labels[1],guides:labels[2]}[section] || 'LitBuy Spreadsheet');
+const isEditorial = section === 'faq' || section.startsWith('guides');
+const languageNames = {en:'English',zh:'简体中文',de:'Deutsch',es:'Español',fr:'Français',it:'Italiano',pt:'Português',pl:'Polski',nl:'Nederlands'};
+const source = 'https://www.cnfanssp.com/';
+const latestFaq = faq.slice(-3).map((entry, index) => ({entry, index: faq.length - 3 + index})).reverse();
+const latestGuides = articles.slice(-3).reverse();
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link rel="canonical" href={'https://litbuypicks.shop' + url(section)}/>
+  <meta name="description" content={article?.[2] ?? 'Browse CNFansSP listings and read practical LitBuy shopping guides.'}/>
+  <link rel="icon" type="image/png" href="/favicon.png"/>
+  {Object.keys(languages).map(language => <link rel="alternate" hreflang={language} href={'https://litbuypicks.shop' + url(section,language)}/>)}
+  <title>{title === 'LitBuy Spreadsheet' ? title : title + ' | LitBuy Spreadsheet'}</title>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href={url()} aria-label="LitBuy Spreadsheet"><img src="/brand.png" alt="LitBuy" width="132" height="35"/></a>
+  <nav aria-label="Main"><a href={url()}>{labels[0]}</a><a href={url('spreadsheet')}>{copy[0]}</a><a href={url('categories')}>{copy[1]}</a><a href={url('faq')}>{labels[1]}</a><a href={url('guides')}>{labels[2]}</a></nav>
+  <details class="languages"><summary aria-label={copy[10]}>{languageNames[lang]} <span>{lang.toUpperCase()}</span></summary><div>
+      {Object.entries(languageNames).map(([language,name]) => <a href={url(section,language)} lang={language} aria-current={lang === language ? 'page' : undefined}>{name} {language.toUpperCase()}</a>)}
+  </div></details>
+  <a class="button" href="https://litbuy.com/register">{copy[2]}</a>
+</div></header>
+<main class="wrap">
+  {section === '' && <section class="hero"><div><h1>LitBuy Spreadsheet</h1><p>{copy[4]}</p>
+    <form action={source + 'search.html'}><input name="keywords" required aria-label={copy[3]} placeholder={copy[3]}/><input type="hidden" name="channelid" value="2"/><button>{copy[5]}</button></form>
+    <a class="browse-hero" href={url('spreadsheet')}>{copy[0]}</a>
+  </div><div class="hero-art" aria-hidden="true"></div></section>}
+  {section !== '' && <h1 class="page-title" lang={article ? 'en' : undefined}>{title}</h1>}
+
+  {(section === '' || section === 'categories') && <section>
+    {section === '' && <div class="row"><h2>{copy[1]}</h2><a href={url('categories')}>{copy[1]}</a></div>}
+    <div id="category-links" class="chips"><a href={source}>{copy[7]}</a></div>
+  </section>}
+  {(section === '' || section === 'spreadsheet') && <section>
+    {section === 'spreadsheet' && <form class="inline-search" action={source + 'search.html'}><input required name="keywords" aria-label={copy[3]} placeholder={copy[3]}/><input type="hidden" name="channelid" value="2"/><button>{copy[5]}</button></form>}
+    <div class="row"><h2>{copy[6]}</h2><a href={section === '' ? url('spreadsheet') : source + "AllProducts/"}>{labels[6]}</a></div>
+    <div class="grid" id="product-list"><p>{copy[8]}</p></div>
+  </section>}
+
+  {section === '' && <>
+    <section><div class="row"><h2>{labels[3]}</h2><a href={url('faq')}>{labels[1]}</a></div><div class="editorial-grid" lang="en">
+      {latestFaq.map(({entry,index}) => <a class="tile" href={url('faq') + '#question-' + (index + 1)}><strong>{entry[0]}</strong><p>{entry[1]}</p></a>)}
+    </div></section>
+    <section><div class="row"><h2>{labels[4]}</h2><a href={url('guides')}>{labels[2]}</a></div><div class="editorial-grid" lang="en">
+      {latestGuides.map(item => <a class="tile" href={url('guides/' + item[0])}><strong>{item[1]}</strong><p>{item[2]}</p></a>)}
+    </div></section>
+  </>}
+
+  {section === 'faq' && <div class="faq" lang="en">
+    {faq.map(([question,answer],index) => <details name="faq" id={'question-' + (index + 1)}><summary>{question}</summary><p>{answer}</p></details>)}
+    <p class="sources"><a href="https://litbuy.com/help">LitBuy Help Center</a> · <a href="https://litbuysheetlinks.com/tools/litbuy-link-converter">LitBuy link format</a></p>
+  </div>}
+  {section === 'guides' && <div class="editorial-grid" lang="en">
+    {articles.map(item => <a class="tile" href={url('guides/' + item[0])}><strong>{item[1]}</strong><p>{item[2]}</p></a>)}
+  </div>}
+  {article && <article class="reading" lang="en"><p class="intro">{article[2]}</p>
+    {article[4].map(([heading,paragraph]) => <section><h2>{heading}</h2><p>{paragraph}</p></section>)}
+    <aside class="sources">{labels[5]} · {article[3].map(link => <a href={link}>{new URL(link).hostname}</a>)}</aside>
+  </article>}
+</main>
+<footer class="wrap"><a href={source}>CNFansSP</a> <span>·</span> <a href={url('faq')}>{labels[1]}</a> <span>·</span> <a href={url('guides')}>{labels[2]}</a></footer>
+<script is:inline>
+const question = /^#question-[0-9]+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+if (question instanceof HTMLDetailsElement) question.open = true;
+</script>
+</body></html>
+<style is:global>
+  *{box-sizing:border-box}body{margin:0;background:#f7f7f7;color:#21212d;font:16px/1.5 system-ui,sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(1190px,calc(100% - 36px));margin:auto}header{background:white;border-bottom:1px solid #e7e2d8}.bar,.row{display:flex;align-items:center;justify-content:space-between;gap:16px}.bar{min-height:70px}.brand{flex:none;display:flex;align-items:center}.brand img{width:132px;height:35px;object-fit:contain;object-position:left center}nav{margin-left:auto;display:flex;gap:24px;font-weight:650;font-size:15px}.button,button{font:inherit;font-weight:700;border:0;border-radius:9px;padding:10px 15px;background:#26221b;color:white;cursor:pointer;white-space:nowrap}.languages{position:relative}.languages summary{cursor:pointer;padding:7px;white-space:nowrap}.languages div{position:absolute;right:0;top:100%;z-index:2;width:160px;background:white;box-shadow:0 8px 24px #1e154540;border-radius:10px;padding:6px}.languages a{display:block;padding:7px}.hero{position:relative;isolation:isolate;overflow:hidden;margin-top:24px;padding:clamp(25px,5vw,64px);background:#ffc800;color:#211c12;border-radius:22px}.hero h1,.page-title{letter-spacing:-.05em;line-height:1.04;margin:0;font-size:clamp(36px,6vw,74px)}.page-title{margin:34px 0 22px;font-size:clamp(31px,5vw,52px)}.hero p{color:#382d0d;margin:12px 0 20px}.hero-art{position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 91% 18%,#ffe47e 0,transparent 51%),linear-gradient(114deg,transparent 65%,#ffdb4e 65% 78%,transparent 78%);opacity:.9}.hero form,.inline-search{max-width:625px;display:flex;gap:7px;background:white;border-radius:12px;padding:6px}.inline-search{border:1px solid #e7e2d8}.hero input,.inline-search input{width:100%;min-width:0;border:0;font:inherit;padding:8px;color:#21212d}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips a{background:#fff;border:1px solid #e7e2d8;border-radius:10px;padding:8px 13px}.grid,.editorial-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.editorial-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid article,.tile,.faq details{background:white;border:1px solid #e7e2d8;border-radius:12px;overflow:hidden}.grid img{width:100%;aspect-ratio:1.3;object-fit:contain;display:block;background:#f3f0e8}.info,.tile{padding:12px}.info h3,.info p,.tile p{margin:0 0 4px}.tile p{font-size:14px;color:#5d5547;margin-top:4px}.buy,.row>a,.sources a{color:#654700;font-weight:650}.grid article:has(.buy)>.info{padding-top:0}section{margin:24px 0}h2{margin:0 0 10px;font-size:clamp(21px,3vw,28px);line-height:1.2}.row>a{margin-bottom:10px}.faq,.reading{max-width:760px}.faq details{margin-bottom:5px}.faq summary{cursor:pointer;padding:8px 12px;font-weight:650}.faq details p{margin:0;padding:0 12px 12px}.reading p{margin:0}.reading .intro{font-size:19px;color:#5d5547}.sources{font-size:14px;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer{margin-top:26px!important;padding:16px 0;border-top:1px solid #e7e2d8;color:#5d5547}
+  @media(max-width:700px){.wrap{width:calc(100% - 28px)}.bar{display:grid;grid-template-columns:1fr auto auto;min-height:58px;padding-top:7px;gap:7px}.bar nav{grid-row:2;grid-column:1/-1;margin:0;padding:7px 0 9px;gap:13px;overflow:auto;white-space:nowrap;font-size:14px}.brand img{width:94px;height:31px}.hero{margin-top:14px;border-radius:15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.editorial-grid{grid-template-columns:1fr;gap:6px}.tile{padding:8px 11px}.editorial-grid .tile p{margin-bottom:0}.info h3,.info p,.row>a{font-size:14px}.row>a{text-align:right}.page-title{margin:23px 0 15px}.faq summary{font-size:15px}.faq details p{font-size:15px}section{margin:18px 0}}
+  body{background:#f6f7f9;color:#1d2228}
+  header{border-color:#e1e6eb}
+  .hero{background:#ffd127;color:#1d2228;border-radius:16px}
+  .hero p{color:#3d3420}
+  .hero-art{background:radial-gradient(ellipse at 90% 10%,#fff3a6 0,transparent 55%),repeating-linear-gradient(135deg,transparent 0 65px,#f3b917 65px 105px,transparent 105px 155px);mask-image:linear-gradient(90deg,transparent 52%,black)}
+  .button,button{background:#ffcc29;color:#161c23}
+  .hero button{background:#1d2228;color:white}
+  .browse-hero{display:inline-block;margin-top:12px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .languages summary{font-size:14px}
+  .languages summary span{color:#5e6670}
+  .languages div{max-height:60vh;overflow:auto;width:185px}
+  .chips a:hover{background:#fff4bf}
+  .editorial-grid .tile:hover{border-color:#ad8830}
+  .faq details:target{border-color:#ad8830}
+  .chips a,.grid article,.tile,.faq details{border-color:#dce3eb}
+  .grid img{background:#eef1f5}
+  .row>a,.sources a{color:#284b72}
+  :focus-visible{outline:3px solid #537fad;outline-offset:3px}
+  @media(max-width:700px){
+    .hero h1{font-size:clamp(34px,9vw,50px)}
+    .hero p{margin:10px 0 14px}
+    .languages summary span{display:none}
+    .grid img{max-height:155px}
+    .editorial-grid .tile p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .faq summary{line-height:1.3;padding:9px 11px}
+    .faq details p{line-height:1.45}
+  }
+</style>
