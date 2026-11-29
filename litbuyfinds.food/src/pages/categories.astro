@@ -1,0 +1,11 @@
+---
+import Layout from '../components/Layout.astro';
+import { categoriesFrom, readCatalog } from '../lib/catalog';
+const categories = categoriesFrom(await readCatalog());
+---
+<Layout title="Product Categories · LitBuy Spreadsheet" page="categories">
+  <section class="reading">
+    <h1 data-t="categories">Categories</h1>
+    <div class="categories">{categories.map(category => <a href={category.href}>{category.name}</a>)}</div>
+  </section>
+</Layout>

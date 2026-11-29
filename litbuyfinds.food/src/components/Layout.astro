@@ -1,0 +1,71 @@
+---
+const { title, description = 'Find products on cnfanssp and learn how to order through LitBuy.', page = 'home' } = Astro.props;
+const nav = [['home', '/', 'Home'], ['categories', '/categories/', 'Categories'], ['faq', '/faq/', 'FAQ'], ['guides', '/guides/', 'Guides']];
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+<meta name="description" content={description} />
+<link rel="icon" type="image/png" href="/brand/favicon.png" />
+<title>{title}</title>
+</head>
+<body>
+<header><div class="nav">
+  <a href="/" class="wordmark"><img src="/brand/litbuy.png" alt="LitBuy" width="32" height="32" /><span>Spreadsheet</span></a>
+  <nav aria-label="Main navigation">{nav.map(([key, href, label]) => <a href={href} aria-current={key === page ? 'page' : undefined} data-t={key}>{label}</a>)}</nav>
+  <select aria-label="Language" id="language"><option value="en">English</option><option value="zh">简体中文</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option></select>
+  <a class="register" href="https://www.litbuy.com/register" data-t="register">Register on LitBuy</a>
+</div></header>
+<main><slot /></main>
+<footer><span data-t="independent">Independent LitBuy shopping guide</span><a href="https://www.cnfanssp.com">cnfanssp.com</a></footer>
+<script>
+  const words = {
+    zh: ['首页','分类','常见问题','攻略','注册 LitBuy','独立 LitBuy 代购指南','浏览全部商品','搜索','在 LitBuy 查看','cnfanssp 最新商品','搜索 cnfanssp 商品','浏览 cnfanssp 商品目录，通过 LitBuy 代购。','最新攻略','阅读所有问题','查看全部攻略'],
+    de: ['Start','Kategorien','FAQ','Ratgeber','Bei LitBuy registrieren','Unabhängiger LitBuy-Ratgeber','Alle Produkte ansehen','Suchen','In LitBuy öffnen','Neu bei cnfanssp','Produkte auf cnfanssp suchen','Finde Artikel auf cnfanssp für deine LitBuy-Bestellung.','Neue Ratgeber','Alle Fragen lesen','Alle Ratgeber ansehen'],
+    es: ['Inicio','Categorías','Preguntas','Guías','Registrarse en LitBuy','Guía independiente de LitBuy','Ver todos los productos','Buscar','Abrir en LitBuy','Novedades de cnfanssp','Buscar productos en cnfanssp','Encuentra productos en cnfanssp para tu pedido en LitBuy.','Guías recientes','Ver todas las preguntas','Ver todas las guías'],
+    fr: ['Accueil','Catégories','FAQ','Guides','Créer un compte LitBuy','Guide indépendant de LitBuy','Voir tous les produits','Rechercher','Ouvrir dans LitBuy','Nouveautés de cnfanssp','Rechercher sur cnfanssp','Trouvez des produits sur cnfanssp pour votre commande LitBuy.','Guides récents','Voir toutes les questions','Voir tous les guides']
+  };
+  const keys = ['home','categories','faq','guides','register','independent','browse','search','buy','latest','placeholder','intro','latestGuides','allFaq','allGuides'];
+  const select = document.querySelector<HTMLSelectElement>('#language')!;
+  const requested = new URL(location.href).searchParams.get('lang') ?? 'en';
+  const language = Object.hasOwn(words, requested) ? requested as keyof typeof words : 'en';
+  select.value = language;
+  if (language !== 'en') {
+    document.documentElement.lang = language === 'zh' ? 'zh-Hans' : language;
+    const labels = words[language];
+    keys.forEach((key, index) => document.querySelectorAll(`[data-t="${key}"]`).forEach(element => {
+      element.textContent = labels[index];
+    }));
+    const search = document.querySelector<HTMLInputElement>('input[type=search]');
+    if (search) {
+      search.placeholder = labels[keys.indexOf('placeholder')];
+      search.setAttribute('aria-label', search.placeholder);
+    }
+    document.querySelectorAll<HTMLAnchorElement>('a[href^="/"]').forEach(link => {
+      const href = new URL(link.href);
+      href.searchParams.set('lang', language);
+      link.href = href.href;
+    });
+  }
+  select.addEventListener('change', () => {
+    const url = new URL(location.href);
+    if (select.value === 'en') url.searchParams.delete('lang');
+    else url.searchParams.set('lang', select.value);
+    location.assign(url);
+  });
+</script>
+</body>
+</html>
+<style is:global>
+:root{font-family:Inter,system-ui,sans-serif;color:#151b19;background:#f6f7f4;scroll-behavior:smooth}
+*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button,input,select{font:inherit}
+header{background:#fff;border-bottom:1px solid #dfe5de}.nav,main,footer{width:min(1180px,calc(100% - 48px));margin:auto}.nav{min-height:72px;display:flex;gap:22px;align-items:center}.wordmark{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;white-space:nowrap;letter-spacing:-.045em}.wordmark img{border-radius:7px}.nav nav{display:flex;gap:22px;margin-left:auto}.nav nav [aria-current]{font-weight:750;text-decoration:underline;text-underline-offset:4px}.nav select{background:white;border:1px solid #cfd9d0;border-radius:8px;padding:8px}.register,button{display:inline-block;background:#d6fa8b;color:#142719;font-weight:750;padding:11px 15px;border-radius:8px;border:0;cursor:pointer}.hero{margin-top:28px;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:34px;background:#122d24;color:white;border-radius:24px;padding:52px}.hero h1{font-size:clamp(2.75rem,7vw,6rem);line-height:.96;letter-spacing:-.075em;margin:0}.hero h1 em{font-style:normal;color:#d6fa8b}.intro p{line-height:1.6;color:#d7e6dc;max-width:42ch;margin:22px 0}.browse{display:inline-block;margin-top:17px;text-decoration:underline;text-underline-offset:4px}
+form{display:flex;gap:6px;max-width:465px;padding:5px;border-radius:10px;background:white}form input{flex:1;min-width:0;border:0;padding:8px 10px;border-radius:5px}
+.featured{max-width:430px;width:100%;justify-self:end;background:#204438;border-radius:15px;overflow:hidden}.featured img{display:block;width:100%;height:295px;object-fit:contain;background:#e8ebe5}.caption{padding:14px 16px;display:flex;gap:10px;justify-content:space-between;align-items:center}.caption small{display:block;margin-top:3px;color:#d2e3d7}
+main>section+section{margin-top:30px}h2{font-size:clamp(1.4rem,3vw,2rem);letter-spacing:-.04em;margin:0 0 12px}.categories{display:flex;flex-wrap:wrap;gap:8px}.categories a{background:white;border:1px solid #dfe5de;border-radius:20px;padding:8px 14px}.sectiontitle{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.sectiontitle a,article a{color:#285138;text-decoration:underline}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.product{overflow:hidden;border:1px solid #dfe5de;border-radius:12px;background:white}.product img{display:block;width:100%;aspect-ratio:1.4;object-fit:contain;background:#ebeee8}.product div{display:flex;gap:8px;justify-content:space-between;padding:10px}.product span{color:#315b3d;font-weight:750}footer{display:flex;gap:12px;justify-content:space-between;border-top:1px solid #dfe5de;margin-top:30px;padding:20px 0;color:#46544d;font-size:.875rem}
+.reading{max-width:740px;margin:30px auto}.reading h1{font-size:clamp(2rem,5vw,3.8rem);letter-spacing:-.055em;line-height:1.06;margin:12px 0}.reading p,.reading li,.faq p{line-height:1.55}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.card,details{display:block;border:1px solid #dfe5de;background:white;border-radius:10px;padding:12px 14px}.card p,details p{margin:.5rem 0 0;color:#47544c}.faq-group{margin:18px 0}.faq-group details{margin:5px 0;padding:8px 10px}.faq-group summary{font-weight:650;cursor:pointer}.guide-list{display:grid;gap:7px}.article-section{margin:21px 0}.article-section h2{font-size:1.25rem}.article-section p{margin:.5rem 0}.evidence{font-size:.9rem}.evidence a{display:inline-block;margin-right:12px}
+@media(max-width:750px){.nav,main,footer{width:calc(100% - 28px)}.nav{flex-wrap:wrap;gap:8px;padding:9px 0}.nav nav{order:4;width:100%;margin:4px 0 0;gap:16px;flex-wrap:wrap}.nav select{margin-left:auto}.nav .register{padding:7px 9px;font-size:.875rem}.hero{grid-template-columns:minmax(0,1fr);padding:21px;gap:15px;margin-top:12px}.intro{min-width:0}.hero h1{font-size:clamp(1.8rem,10vw,2.75rem)}.caption{flex-wrap:wrap}.featured{max-width:none}.featured img{height:155px}.grid{grid-template-columns:repeat(2,1fr);gap:7px}.categories{gap:5px}.categories a{padding:5px 9px;font-size:.875rem}.product div{padding:8px}.product:nth-child(n+5){display:none}.cards{grid-template-columns:1fr;gap:5px}.card{padding:8px 11px}.card p{font-size:.9rem}.sectiontitle a{font-size:.875rem}.reading{margin-top:20px}}
+</style>

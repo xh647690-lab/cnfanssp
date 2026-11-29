@@ -1,0 +1,65 @@
+---
+import Layout from '../components/Layout.astro';
+import { origin, catalog, read, readCatalog, categoriesFrom } from '../lib/catalog';
+import { faq, guides } from '../lib/editorial';
+const detailUrl = origin + '/AllProducts/6667.html';
+const [$, detail] = await Promise.all([readCatalog(), read(detailUrl)]);
+const categories = categoriesFrom($);
+const products = $('.product-grid .product-card').toArray().flatMap(card => {
+  const item = $(card);
+  const path = item.find('.product-image').attr('href');
+  const image = item.find('.product-image img').attr('data-src');
+  const name = item.find('.product-name').text().trim();
+  const price = item.find('.product-price').text().trim();
+  return path?.startsWith('/AllProducts/') && image?.startsWith('/uploads/') && name
+    ? [{ name, price, href: origin + path, image: origin + image }]
+    : [];
+}).slice(0, 8);
+const featured = products.find(product => product.href === detailUrl);
+const original = detail('a[href*="weidian.com/item.html"]').attr('href');
+const itemID = original && new URL(original).searchParams.get('itemID');
+if (!featured || !itemID || !categories.length) throw new Error('The expected cnfanssp catalog data is missing.');
+const purchase = `https://www.litbuy.com/product/2/${itemID}`;
+---
+<Layout title="LitBuy Spreadsheet · cnfanssp Catalog">
+<section class="hero">
+  <div class="intro">
+    <h1>LitBuy<br /><em>Spreadsheet</em></h1>
+    <p data-t="intro">Browse the cnfanssp catalog and open original product listings for your LitBuy order.</p>
+    <form action={origin + '/search.html'} method="get" role="search">
+      <input type="hidden" name="channelid" value="2" />
+      <input type="search" name="keywords" required placeholder="Search cnfanssp products" aria-label="Search cnfanssp products" />
+      <button data-t="search">Search</button>
+    </form>
+    <a class="browse" href={catalog} data-t="browse">Browse all products</a>
+  </div>
+  <div class="featured">
+    <a href={featured.href}><img src={featured.image} alt={featured.name} fetchpriority="high" /></a>
+    <div class="caption"><div><strong>{featured.name}</strong><small>Weidian · {itemID}</small></div><a class="register" href={purchase} data-t="buy">Open in LitBuy</a></div>
+  </div>
+</section>
+
+<section id="categories">
+  <h2 data-t="categories">Categories</h2>
+  <div class="categories">{categories.map(category => <a href={category.href}>{category.name}</a>)}</div>
+</section>
+
+<section id="products">
+  <div class="sectiontitle"><h2 data-t="latest">Latest from cnfanssp</h2><a href={catalog} data-t="browse">Browse all products</a></div>
+  <div class="grid">{products.map(product => (
+    <a class="product" href={product.href}>
+      <img src={product.image} alt={product.name} loading="lazy" />
+      <div><strong>{product.name}</strong><span>¥{product.price}</span></div>
+    </a>
+  ))}</div>
+</section>
+
+<section>
+  <div class="sectiontitle"><h2 data-t="faq">FAQ</h2><a href="/faq/" data-t="allFaq">Read all questions</a></div>
+  <div class="cards">{faq.slice(0, 3).map(item => <a class="card" href={`/faq/#${item.id}`} lang="en">{item.question}</a>)}</div>
+</section>
+<section>
+  <div class="sectiontitle"><h2 data-t="latestGuides">Latest guides</h2><a href="/guides/" data-t="allGuides">View all guides</a></div>
+  <div class="cards">{guides.slice(0, 3).map(guide => <a class="card" href={`/guides/${guide.slug}/`} lang="en">{guide.title}</a>)}</div>
+</section>
+</Layout>

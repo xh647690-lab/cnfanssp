@@ -1,0 +1,21 @@
+---
+import Layout from '../../components/Layout.astro';
+import { guides } from '../../lib/editorial';
+export function getStaticPaths() {
+  return guides.map(guide => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+const { guide } = Astro.props;
+---
+<Layout title={`${guide.title} · LitBuy Spreadsheet`} description={guide.description} page="guides">
+  <article class="reading" lang="en">
+    <a href="/guides/">All guides</a>
+    <h1>{guide.title}</h1>
+    <p>{guide.description}</p>
+    {guide.sections.map(([heading, body]) => <section class="article-section"><h2>{heading}</h2><p>{body}</p></section>)}
+    <section class="article-section evidence">
+      <h2>Sources and tools</h2>
+      {guide.sources.map(([label, url]) => <a href={url}>{label}</a>)}
+    </section>
+    <a href="/faq/">Browse the FAQ</a>
+  </article>
+</Layout>

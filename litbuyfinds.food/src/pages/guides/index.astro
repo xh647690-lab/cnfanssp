@@ -1,0 +1,12 @@
+---
+import Layout from '../../components/Layout.astro';
+import { guides } from '../../lib/editorial';
+---
+<Layout title="LitBuy Guides · Buying, QC and Shipping" page="guides">
+  <section class="reading">
+    <h1 data-t="guides">LitBuy guides</h1>
+    <div class="guide-list" lang="en">{guides.map(guide => (
+      <a class="card" href={`/guides/${guide.slug}/`}><strong>{guide.title}</strong><p>{guide.description}</p></a>
+    ))}</div>
+  </section>
+</Layout>

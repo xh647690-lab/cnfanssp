@@ -1,0 +1,28 @@
+---
+import Layout from '../components/Layout.astro';
+import { faq, groups } from '../lib/editorial';
+---
+<Layout title="LitBuy Spreadsheet FAQ · Links, QC and Shipping" page="faq">
+  <article class="reading">
+    <h1 data-t="faq">Frequently asked questions</h1>
+    <div lang="en">{groups.map(group => (
+      <section class="faq-group" aria-label={group}>
+        <h2>{group}</h2>
+        {faq.filter(item => item.group === group).map(item => (
+          <details id={item.id}><summary>{item.question}</summary><p>{item.answer}</p><p><a href={`/guides/${item.guide}/`}>Read the guide</a></p></details>
+        ))}
+      </section>
+    ))}</div>
+  </article>
+  <script>
+    function showQuestion() {
+      const question = document.getElementById(location.hash.slice(1));
+      if (question instanceof HTMLDetailsElement) {
+        question.open = true;
+        question.scrollIntoView();
+      }
+    }
+    showQuestion();
+    addEventListener('hashchange', showQuestion);
+  </script>
+</Layout>
