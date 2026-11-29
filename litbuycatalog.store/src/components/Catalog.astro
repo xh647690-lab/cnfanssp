@@ -1,0 +1,133 @@
+---
+import { articles, questions, help } from '../lib/editorial.mjs';
+const { lang, products, categories, languages, origin, section = '' } = Astro.props;
+const localized = {
+ en: ['Articles', 'Recent questions', 'Recent articles', 'Official reference', 'Page'],
+ de: ['Artikel', 'Aktuelle Fragen', 'Neueste Artikel', 'Offizielle Quelle', 'Seite'],
+ es: ['Artículos', 'Preguntas recientes', 'Artículos recientes', 'Fuente oficial', 'Página'],
+ fr: ['Articles', 'Questions récentes', 'Articles récents', 'Source officielle', 'Page'],
+ 'zh-cn': ['文章', '最新问答', '最新文章', '官方参考', '第'],
+};
+const [guides, recentQuestions, recentArticles, reference, pageLabel] = localized[lang];
+const route = (path = '', code = lang) => '/' + [code === 'en' ? '' : code, path].filter(Boolean).join('/') + (code === 'en' && !path ? '' : '/');
+const [area, subpage] = section.split('/');
+const page = Number(subpage || 1);
+const newest = [...articles].reverse();
+const article = area === 'articles' ? articles.find(([slug]) => slug === subpage) : null;
+const [language, catalog, category, faq, register, title, intro, placeholder, search, browse, latest, viewAll, details, question, answer, registrationQuestion, registrationAnswer] = languages[lang];
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content={intro} />
+{lang !== 'en' && <meta name="robots" content="noindex, follow" />}
+<link rel="canonical" href={new URL(route(section), Astro.site)} />
+<link rel="icon" href="/brand/favicon.ico" type="image/png" />
+{Object.keys(languages).map((code) => <link rel="alternate" hreflang={code} href={new URL(route(section, code), Astro.site)} />)}
+<title>{article ? article[1] + ' | ' + title : area === 'faq' ? faq + ' | ' + title : area === 'articles' ? guides + ' | ' + title : title}</title>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href={route()}><img src="/brand/litbuy.png" alt="LitBuy" width="128" height="34" /><span>Spreadsheet</span></a>
+<nav><a href={route('catalog')}>{catalog}</a><a href={route('categories')}>{category}</a><a href={route('faq')}>{faq}</a><a href={route('articles')}>{guides}</a></nav>
+<div class="actions">
+<details class="language"><summary aria-label={language}>{language} <small>{lang.toUpperCase()}</small></summary><div>{Object.entries(languages).map(([code, labels]) => <a href={route(section, code)} hreflang={code} aria-current={code === lang ? 'page' : undefined}>{labels[0]} <small>{code.toUpperCase()}</small></a>)}</div></details>
+<a class="button register" href="https://www.litbuy.com/register">{register}</a>
+</div></div></header>
+<main class="wrap">
+{!area && <section class="hero">
+<h1>{title}</h1><p>{intro}</p>
+<form action={origin + '/search.html'} method="get">
+<input type="hidden" name="channelid" value="2" />
+<input type="search" name="keywords" aria-label={placeholder} placeholder={placeholder} required />
+<button class="button">{search}</button>
+</form>
+<a class="secondary" href={origin + '/AllProducts/'}>{viewAll}</a>
+</section>}
+{(!area || area === "categories") && <section id="categories">
+<h2>{browse}</h2>
+<div class="categories">{categories.map((item) => <a href={item.url}>{item.name}</a>)}</div>
+</section>}
+{(!area || area === "catalog") && <section id="catalog">
+<div class="heading"><h2>{latest}</h2><a href={origin + '/AllProducts/'}>{viewAll}</a></div>
+<div class:list={["grid", { "home-grid": !area }]}>{products.map((item, index) => <a class="product" href={item.url}>
+<img src={item.image} alt={item.name} loading={index < 4 ? 'eager' : 'lazy'} width="360" height="280" />
+<div class="info"><h3>{item.name}</h3><div><strong>¥{item.price}</strong><span>{details}</span></div></div>
+</a>)}</div>
+</section>}
+{!area && <section class="editorial">
+  <div>
+    <div class="heading"><h2>{recentQuestions}</h2><a href={route('faq')}>{faq}</a></div>
+    <div class="cards" lang="en">{questions.slice(-3).reverse().map(([name], index) =>
+      <a href={route('faq/3') + '#question-' + (24 - index)}>{name}</a>)}</div>
+  </div>
+  <div>
+    <div class="heading"><h2>{recentArticles}</h2><a href={route('articles')}>{guides}</a></div>
+    <div class="cards" lang="en">{newest.slice(0, 3).map(([slug, name]) =>
+      <a href={route('articles/' + slug)}>{name}</a>)}</div>
+  </div>
+</section>}
+{area === 'faq' && <section id="faq" class="reading">
+  <h1>{faq}</h1>
+  <div lang="en">
+    {questions.slice((page - 1) * 8, page * 8).map(([name, response], index) =>
+      <details id={'question-' + ((page - 1) * 8 + index + 1)}><summary>{name}</summary><p>{response}</p></details>)}
+  </div>
+  <nav class="pagination" aria-label={pageLabel}>{[1, 2, 3].map((number) =>
+    <a aria-current={number === page ? 'page' : undefined} href={route(number === 1 ? 'faq' : 'faq/' + number)}>{number}</a>)}</nav>
+  <a class="secondary" href={help}>{reference}</a>
+</section>}
+{area === 'articles' && !article && <section class="reading">
+  <h1>{guides}</h1>
+  <div class="cards" lang="en">{newest.slice((page - 1) * 5, page * 5).map(([slug, name, topic, paragraphs]) =>
+    <a href={route('articles/' + slug)}><small>{topic}</small><strong>{name}</strong><span>{paragraphs[0].split('. ')[0]}.</span></a>)}</div>
+  <nav class="pagination" aria-label={pageLabel}>{[1, 2].map((number) =>
+    <a aria-current={number === page ? 'page' : undefined} href={route(number === 1 ? 'articles' : 'articles/' + number)}>{number}</a>)}</nav>
+</section>}
+{article && <article class="reading" lang="en">
+  <a class="secondary" href={route('articles')}>{guides}</a>
+  <h1>{article[1]}</h1>
+  {article[3].map((paragraph) => <p>{paragraph}</p>)}
+  <a class="secondary" href={article[4]}>{reference}</a>
+</article>}
+</main>
+<footer><div class="wrap"><strong>{title}</strong><a href={origin}>CNFansSP</a></div></footer>
+<script>
+  const selectedQuestion = document.getElementById(location.hash.slice(1));
+  if (selectedQuestion instanceof HTMLDetailsElement) selectedQuestion.open = true;
+</script>
+</body>
+</html>
+<style>
+:global(*){box-sizing:border-box}
+:global(body){margin:0;background:#fffaf7;color:#261b17;font-family:system-ui,sans-serif;line-height:1.5}
+:global(a){color:inherit;text-decoration:none}
+:global(a:focus-visible),:global(summary:focus-visible),:global(input:focus-visible),:global(button:focus-visible){outline:3px solid #ba471e;outline-offset:3px}
+.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header{border-bottom:1px solid #efddd4;background:#fff}
+.top,.actions,nav,.heading,footer .wrap{display:flex;align-items:center;gap:20px;justify-content:space-between}
+.top{min-height:72px}.brand{font-size:24px;font-weight:850;white-space:nowrap;color:#9f3210}.brand span{font-size:13px;color:#69524a;margin-left:8px}
+nav a,.heading a{font-weight:650}.button{border:0;background:#9f3210;color:white;padding:11px 18px;border-radius:9px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.language{position:relative}.language summary{cursor:pointer;font-weight:700}.language div{position:absolute;right:0;top:32px;background:white;border:1px solid #efddd4;border-radius:8px;padding:6px;z-index:2;min-width:135px;box-shadow:0 8px 24px #21120818}.language a{display:block;padding:6px 9px}.language a[aria-current]{font-weight:800;color:#9f3210}
+.hero{margin-top:28px;background:linear-gradient(125deg,#fce0d1,#ffece2 62%,#f8d4bd);border:1px solid #f2cbb6;border-radius:24px;padding:clamp(25px,5.5vw,70px);text-align:center}
+h1{font-size:clamp(38px,7vw,74px);letter-spacing:-.045em;line-height:1.05;margin:0 0 16px}p{margin:0 0 20px;color:#655047}
+form{display:flex;gap:8px;max-width:600px;margin:24px auto 14px;padding:6px;background:white;border:1px solid #e9cabb;border-radius:14px}
+input[type=search]{font:inherit;min-width:0;flex:1;border:0;padding:8px 12px;border-radius:6px}
+.secondary,.heading a{color:#8d2f13;text-decoration:underline;text-underline-offset:3px}
+section{margin:28px 0 36px}h2{font-size:clamp(22px,4vw,31px);margin:0 0 14px}.heading{align-items:baseline}
+.categories{display:flex;flex-wrap:wrap;gap:8px}.categories a{padding:8px 14px;border:1px solid #e9d4c9;background:white;border-radius:999px;font-weight:600;font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.product{overflow:hidden;border:1px solid #eeddd4;border-radius:14px;background:white}.product:hover,.categories a:hover{border-color:#a44424}
+.product img{width:100%;height:auto;aspect-ratio:5/4;object-fit:contain;display:block;background:#f7efea}
+.info{padding:12px}.info h3{margin:0 0 5px;font-size:16px}.info div{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.info span{font-size:14px;color:#8d2f13}
+#faq details{background:white;border:1px solid #eeddd4;border-radius:10px;padding:12px 16px;margin:8px 0}#faq summary{cursor:pointer;font-weight:680}#faq p{margin:8px 0 0}
+footer{background:#261b17;color:#fff5ed;padding:20px 0}
+@media(max-width:680px){.top{flex-wrap:wrap;gap:9px;padding:12px 0}.actions{margin-left:auto;gap:10px}nav{order:3;width:100%;justify-content:flex-start;gap:18px}.brand span{display:none}.register{padding:7px 11px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.info div{flex-wrap:wrap}.hero{margin-top:16px}.heading{gap:8px}.heading a{font-size:.9rem}}
+.brand{display:inline-flex;align-items:center}.brand img{object-fit:contain;width:128px;height:auto}.language small{font-size:.75em;color:#69524a}.language a{display:flex;justify-content:space-between;gap:8px}
+.editorial{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cards{display:grid;gap:9px}.cards a{display:grid;gap:3px;background:#fff;border:1px solid #eeddd4;border-radius:10px;padding:10px 14px;font-weight:650}.cards a:hover{border-color:#a44424}.cards small,.cards span{font-weight:400;color:#655047}.cards strong{font-size:1.06rem}
+.reading{max-width:740px;margin:32px auto 44px}.reading h1{font-size:clamp(34px,6vw,56px);margin:12px 0 22px}.reading p{line-height:1.55}.pagination{justify-content:flex-start;gap:10px;margin:18px 0}.pagination a{padding:5px 12px;border:1px solid #eeddd4;border-radius:7px}.pagination [aria-current]{background:#9f3210;color:white}
+@media(max-width:680px){.brand img{width:94px}nav{gap:12px;flex-wrap:wrap}nav a{font-size:.9rem}.language summary{font-size:.85rem}.editorial{grid-template-columns:1fr}.home-grid .product:nth-child(n+5){display:none}.reading{margin-top:22px}}
+</style>

@@ -1,0 +1,21 @@
+---
+import { loadCatalog, origin } from '../lib/catalog.mjs';
+import { languages } from '../lib/languages.mjs';
+import { articles } from '../lib/editorial.mjs';
+import Catalog from '../components/Catalog.astro';
+
+export function getStaticPaths() {
+  const data = loadCatalog();
+  const sections = ['catalog', 'categories', 'faq', 'faq/2', 'faq/3', 'articles', 'articles/2',
+    ...articles.map(([slug]) => 'articles/' + slug)];
+  return Object.keys(languages).flatMap((lang) => {
+    const base = lang === 'en' ? '' : lang;
+    const paths = lang === 'en' ? sections : ['', ...sections];
+    return paths.map((section) => ({
+      params: { page: [base, section].filter(Boolean).join('/') },
+      props: { lang, section, ...data },
+    }));
+  });
+}
+---
+<Catalog {...Astro.props} languages={languages} origin={origin} />

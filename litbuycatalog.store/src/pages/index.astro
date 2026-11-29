@@ -1,0 +1,7 @@
+---
+import { loadCatalog, origin } from '../lib/catalog.mjs';
+import { languages } from '../lib/languages.mjs';
+import Catalog from '../components/Catalog.astro';
+const { categories, products } = loadCatalog();
+---
+<Catalog lang="en" categories={categories} products={products} languages={languages} origin={origin} />

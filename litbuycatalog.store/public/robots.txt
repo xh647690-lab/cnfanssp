@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://litbuycatalog.store/sitemap.xml
