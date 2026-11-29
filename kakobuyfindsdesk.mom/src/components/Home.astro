@@ -1,0 +1,57 @@
+---
+import { locales, navigation, pagePath } from '../lib/locales.mjs';
+import { articles, faqs } from '../lib/editorial.mjs';
+import Layout from './Layout.astro';
+import { getCatalog, origin, catalog } from '../lib/catalog.mjs';
+
+const { lang } = Astro.props;
+const [, , categoriesLabel, latest, , headline, intro, placeholder, search, all, details, , unavailable] = locales[lang];
+const { categories, products } = await getCatalog();
+const links = navigation[lang];
+---
+<Layout lang={lang}>
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-content">
+      <p class="source">KAKOBUY SPREADSHEET</p>
+      <h1>{headline}</h1>
+      <p class="intro">{intro}</p>
+      <form action={origin + '/search.html'} method="get" role="search">
+        <input type="hidden" name="channelid" value="2" />
+        <input type="search" name="keywords" aria-label={placeholder} placeholder={placeholder} required />
+        <button>{search}</button>
+      </form>
+      <a class="browse" href={catalog}>{all}</a>
+    </div>
+  </section>
+  <section id="categories">
+    <h2>{categoriesLabel}</h2>
+    <div class="categories">{categories.map(category => <a href={category.href}>{category.title}</a>)}</div>
+    {!categories.length && <p>{unavailable} <a href={catalog}>{all}</a></p>}
+  </section>
+  <section id="latest">
+    <div class="section-head"><h2>{latest}</h2><a href={catalog}>{all}</a></div>
+    <div class="products">{products.map(product => (
+      <a class="product" href={product.href}>
+        {product.image && <img src={product.image} alt={product.title} loading="lazy" />}
+        <div class="product-body"><h3>{product.title}</h3><div><strong>{product.price && '¥' + product.price}</strong><span>{details}</span></div></div>
+      </a>
+    ))}</div>
+    {!products.length && <p>{unavailable} <a href={catalog}>{all}</a></p>}
+  </section>
+  <div class="editorial-preview">
+    <section>
+      <div class="section-head"><h2>{links.latestFaq}</h2><a href={pagePath(lang, 'faq')}>{links.allFaq}</a></div>
+      <div class="story-list" lang="en">
+        {faqs.slice(-3).reverse().map(item => <a href={pagePath(lang, 'faq') + '#' + item.id}>{item.question}</a>)}
+      </div>
+    </section>
+    <section>
+      <div class="section-head"><h2>{links.latestArticles}</h2><a href={pagePath(lang, 'guides')}>{links.allArticles}</a></div>
+      <div class="story-list" lang="en">
+        {articles.slice(-3).reverse().map(article => <a href={pagePath(lang, 'guides/' + article.slug)}>{article.title}</a>)}
+      </div>
+    </section>
+  </div>
+</main>
+</Layout>

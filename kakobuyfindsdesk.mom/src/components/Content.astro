@@ -1,0 +1,50 @@
+---
+import Layout from './Layout.astro';
+import { locales, navigation, pagePath } from '../lib/locales.mjs';
+import { articles, faqs, faqSources } from '../lib/editorial.mjs';
+import { catalog, getCatalog } from '../lib/catalog.mjs';
+
+const { lang, section, article } = Astro.props;
+const labels = navigation[lang];
+const [, , categoryLabel, , , , , , , all, , , unavailable] = locales[lang];
+const categories = section === 'categories' ? (await getCatalog()).categories : [];
+const title = article?.title ?? ({ faq: labels.faq, guides: labels.articles, categories: categoryLabel })[section];
+const sources = article?.sources ?? (section === 'faq' ? faqSources : []);
+---
+<Layout lang={lang} title={title} description={article?.description} section={article ? 'guides/' + article.slug : section}>
+  <main class="wrap reading">
+    {article && <a class="back" href={pagePath(lang, 'guides')}>{labels.allArticles}</a>}
+    {lang !== 'en' && section !== 'categories' && <p class="locale-note">{labels.english}</p>}
+    <h1 lang={article && 'en'}>{title}</h1>
+    {section === 'categories' && <>
+      <div class="categories">{categories.map(category => <a href={category.href}>{category.title}</a>)}</div>
+      <p><a href={catalog}>{categories.length ? all : unavailable}</a></p>
+    </>}
+    {section === 'faq' && <div class="faq-list" lang="en">
+      {faqs.map(item => <details id={item.id} name="faq"><summary>{item.question}</summary><p>{item.answer}</p></details>)}
+    </div>}
+    {section === 'guides' && !article && <div class="guide-list" lang="en">
+      {[...articles].reverse().map(guide => <a href={pagePath(lang, 'guides/' + guide.slug)}><h2>{guide.title}</h2><p>{guide.description}</p></a>)}
+    </div>}
+    {article && <article lang="en">
+      <p class="deck">{article.description}</p>
+      {article.sections.map(([heading, body]) => <section><h2>{heading}</h2><p>{body}</p></section>)}
+    </article>}
+    {sources.length > 0 && <aside class="sources">
+      <h2>{labels.sources}</h2>
+      <ul lang="en">{sources.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
+    </aside>}
+  </main>
+</Layout>
+{section === 'faq' && <script>
+  const openQuestion = () => {
+    if (!location.hash) return;
+    const question = document.getElementById(location.hash.slice(1));
+    if (question instanceof HTMLDetailsElement) {
+      question.open = true;
+      question.scrollIntoView({ block: 'nearest' });
+    }
+  };
+  openQuestion();
+  window.addEventListener('hashchange', openQuestion);
+</script>}

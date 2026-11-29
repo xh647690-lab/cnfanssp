@@ -1,0 +1,39 @@
+---
+import { locales, navigation, pagePath } from '../lib/locales.mjs';
+import { origin, register } from '../lib/catalog.mjs';
+import '../styles/site.css';
+
+const { lang, title = 'Kakobuy Spreadsheet', description, section = '' } = Astro.props;
+const [language, home, category, , signup, , , , , , , attribution] = locales[lang];
+const labels = navigation[lang];
+const nav = [['', home], ['categories', category], ['faq', labels.faq], ['guides', labels.articles]];
+const active = section.split('/')[0];
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href={new URL(pagePath(lang !== "en" && ["faq", "guides"].includes(active) ? "en" : lang, section), Astro.site)} />
+  {description && <meta name="description" content={description} />}
+  <link rel="icon" href="/favicon.ico" sizes="64x64" />
+  <title>{title} · CNFansSP</title>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href={pagePath(lang)}><img src="/kakobuy-logo.png" alt="Kakobuy" width="132" height="33" /><span class="brand-sub">Spreadsheet</span></a>
+    <nav aria-label={home}>{nav.map(([key, label]) => <a href={pagePath(lang, key)} aria-current={key === active ? 'page' : undefined}>{label}</a>)}</nav>
+    <div class="actions">
+      <details class="languages">
+        <summary aria-label={labels.language}>{language} <span aria-hidden="true">⌄</span></summary>
+        <div>{Object.entries(locales).map(([code, [label]]) => <a href={pagePath(code, section)} lang={code} aria-current={code === lang ? 'page' : undefined}>{label} <small>{code.toUpperCase()}</small></a>)}</div>
+      </details>
+      <a class="signup" href={register}>{signup}</a>
+    </div>
+  </div>
+</header>
+<slot />
+<footer class="wrap"><p>{attribution}</p><a href={origin}>CNFansSP</a></footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+---
+import Content from '../components/Content.astro';
+import { locales, pagePath } from '../lib/locales.mjs';
+import { articles } from '../lib/editorial.mjs';
+
+export function getStaticPaths() {
+  return Object.keys(locales).flatMap(lang => [
+    ...['categories', 'faq', 'guides'].map(section => ({
+      params: {content: pagePath(lang, section).slice(1, -1)}, props: {lang, section},
+    })),
+    ...articles.map(article => ({
+      params: {content: pagePath(lang, 'guides/' + article.slug).slice(1, -1)},
+      props: {lang, section: 'guides', article},
+    })),
+  ]);
+}
+---
+<Content {...Astro.props} />
