@@ -279,6 +279,6 @@ export default {
       categories = listing.categories.length ? listing.categories : homepage.categories;
       if (detail.status === 'fulfilled' && detail.value) purchase = readPurchase(detail.value);
     }
-    return render(url, lang, path, products, categories, purchase, env.GA_MEASUREMENT_ID);
+    return render(url, lang, path, products, categories, purchase, env.GA_MEASUREMENT_ID || 'G-BJ7W8ZCY6D');
   }
 };
