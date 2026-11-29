@@ -1,0 +1,57 @@
+---
+import Layout from './Layout.astro';
+import Categories from './Categories.astro';
+import {origin, catalog, products, featured, buy} from '../lib/catalog.mjs';
+import {copy, navigation, localized} from '../lib/locales.mjs';
+import {articles, faq, shipping} from '../lib/editorial.mjs';
+const {lang} = Astro.props;
+const [,,,,title, intro, placeholder, search, all, browse, latest, details, purchase, featuredLabel] = copy[lang];
+const [faqLabel, articlesLabel, calculator, headline, ...steps] = navigation[lang];
+---
+<Layout lang={lang} title={title} description={intro}>
+  <main class="wrap">
+    <section class="hero official-inspired">
+      <h1>{headline}</h1>
+      <p>{intro}</p>
+      <form action={origin + '/search.html'} method="get" role="search">
+        <input type="hidden" name="channelid" value="2" />
+        <input aria-label={placeholder} name="keywords" type="search" placeholder={placeholder} required />
+        <button class="button blue">{search}</button>
+      </form>
+      <div class="hero-links">
+        <a href={catalog}>{all}</a>
+        <a href={shipping}>{calculator}</a>
+        <a href={localized(lang,'articles/superbuy-spreadsheet/')}>{articlesLabel}</a>
+      </div>
+      <ol class="steps">{steps.slice(0,3).map((step,i) => <li><span>{i + 1}</span>{step}</li>)}</ol>
+    </section>
+    <section id="categories" class="section">
+      <h2>{browse}</h2>
+      <Categories lang={lang} />
+    </section>
+    <section class="section listings">
+      <div class="section-title"><h2>{latest}</h2><a href={catalog}>{all}</a></div>
+      <div class="products">{products.map(item => <article class="product">
+        <a class="product-photo" href={item.url}><img src={item.image} alt={item.name} loading="lazy" /></a>
+        <div><h3>{item.name}</h3><a href={item.url}>{details}</a></div>
+      </article>)}</div>
+      <article class="feature feature-inline">
+        <a href={featured.url} class="feature-photo"><img src={featured.image} alt={featured.name} loading="lazy" /></a>
+        <div class="feature-copy">
+          <small>{featuredLabel}</small>
+          <a class="feature-name" href={featured.url}>{featured.name}</a>
+          <span class="id">ID 7632511460</span>
+          <a class="button blue" href={buy}>{purchase}</a>
+        </div>
+      </article>
+    </section>
+    <div class="editorial">
+      <section><h2><a href={localized(lang,'faq/')}>{faqLabel}</a></h2>
+        {faq.slice(0,3).map(([question],i) => <a class="mini-card" lang="en" href={localized(lang,'faq/#question-' + (i + 1))}>{question}</a>)}
+      </section>
+      <section><h2><a href={localized(lang,'articles/')}>{articlesLabel}</a></h2>
+        {articles.slice(0,3).map(([slug, headline]) => <a class="mini-card" lang="en" href={localized(lang,'articles/' + slug + '/')}>{headline}</a>)}
+      </section>
+    </div>
+  </main>
+</Layout>

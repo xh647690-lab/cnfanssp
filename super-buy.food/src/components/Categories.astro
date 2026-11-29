@@ -1,0 +1,9 @@
+---
+import {origin} from '../lib/catalog.mjs';
+import {copy} from '../lib/locales.mjs';
+const labels = copy[Astro.props.lang].slice(16);
+const categories = ['shoes','hoodies-sweaters','t-shirts','jackets','accessories','jersey'];
+---
+<div class="categories">
+  {labels.map((label,i) => <a href={origin + '/' + categories[i] + '/'}>{label}</a>)}
+</div>

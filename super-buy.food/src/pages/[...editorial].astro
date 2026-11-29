@@ -1,0 +1,49 @@
+---
+import Layout from '../components/Layout.astro';
+import Categories from '../components/Categories.astro';
+import {articles, faq, help} from '../lib/editorial.mjs';
+import {copy, languages, localized, navigation} from '../lib/locales.mjs';
+
+export function getStaticPaths() {
+  const sections = ['categories', 'faq', 'articles', ...articles.map(([slug]) => 'articles/' + slug)];
+  return Object.keys(languages).flatMap(lang => sections.map(section => ({
+    params: {editorial: (lang === 'en' ? '' : lang + '/') + section},
+    props: {lang, section: section + '/', article: articles.find(([slug]) => section === 'articles/' + slug)}
+  })));
+}
+const {lang, section, article} = Astro.props;
+const [faqLabel, articlesLabel,,,,,, languageNote] = navigation[lang];
+const isFAQ = section === 'faq/';
+const isCategories = section === 'categories/';
+const title = article?.[1] ?? (isCategories ? copy[lang][9] : isFAQ ? faqLabel : articlesLabel);
+---
+<Layout lang={lang} section={section} title={title + ' | Superbuy Spreadsheet'} description={article?.[2] ?? title}>
+  <main class="wrap">
+    <div class="reading">
+      {article && <a class="back" href={localized(lang, 'articles/')}>{articlesLabel}</a>}
+      <h1 class="heading" lang={article ? 'en' : lang}>{title}</h1>
+      {lang !== 'en' && !isCategories && <p class="disclosure">{languageNote}</p>}
+      {isCategories ? <Categories lang={lang} /> : isFAQ ? <div lang="en">
+        {faq.map(([question, answer],i) => <details class="question" id={'question-' + (i + 1)}><summary>{question}</summary><p>{answer}</p></details>)}
+        <p><a href={help}>Superbuy Help Center</a></p>
+      </div> : article ? <div lang="en">
+        <p>{article[2]}</p>
+        <article class="article-body">
+          {article[3].map(([heading, paragraph]) => <section><h2>{heading}</h2><p>{paragraph}</p></section>)}
+          <a href={article[4]}>Source and further reading</a>
+        </article>
+      </div> : <ul class="article-list" lang="en">
+        {articles.map(([slug, headline, description]) => <li><a href={localized(lang, 'articles/' + slug + '/')}>{headline}</a><p>{description}</p></li>)}
+      </ul>}
+    </div>
+  </main>
+</Layout>
+<script>
+  function openQuestion() {
+    const id = window.location.hash.slice(1);
+    const question = document.getElementById(id);
+    if (question instanceof HTMLDetailsElement) question.open = true;
+  }
+  openQuestion();
+  window.addEventListener('hashchange', openQuestion);
+</script>
