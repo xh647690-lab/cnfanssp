@@ -1,0 +1,12 @@
+---
+import Site from '../../layouts/Site.astro';
+import { guides } from '../../editorial.js';
+---
+<Site title="LitBuy Guides | LitBuy Spreadsheet" description="Read practical LitBuy guides covering product links, how to order, QC photos and shipping.">
+  <div class="page">
+    <h1 data-label="guideTitle">LitBuy spreadsheet guides</h1>
+    <div class="grid" lang="en">
+      {guides.map(guide => <a class="panel article-card" href={'/guides/' + guide.slug + '/'}><strong>{guide.title}</strong><p>{guide.keyword}</p></a>)}
+    </div>
+  </div>
+</Site>

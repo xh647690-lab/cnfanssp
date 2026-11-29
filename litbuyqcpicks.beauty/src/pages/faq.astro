@@ -1,0 +1,24 @@
+---
+import Site from '../layouts/Site.astro';
+import { faqs, help } from '../editorial.js';
+---
+<Site title="FAQ | LitBuy Spreadsheet" description="Find answers about LitBuy catalogue search, product links, QC photos, warehousing and shipping.">
+  <div class="page">
+    <h1 data-label="faqTitle">Frequently asked questions</h1>
+    <div class="faq-list" lang="en">
+      {faqs.map(([question, answer], index) => <details id={'question-' + (index + 1)} name="litbuy-faq"><summary>{question}</summary><p>{answer}</p></details>)}
+    </div>
+    <p class="source" style="margin-top:16px"><a href={help}>LitBuy Help Center</a></p>
+  </div>
+</Site>
+<script>
+function openQuestion() {
+  const question = document.getElementById(location.hash.slice(1));
+  if (question instanceof HTMLDetailsElement) {
+    question.open = true;
+    question.scrollIntoView();
+  }
+}
+openQuestion();
+addEventListener('hashchange', openQuestion);
+</script>

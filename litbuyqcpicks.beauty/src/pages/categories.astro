@@ -1,0 +1,12 @@
+---
+import Site from '../layouts/Site.astro';
+import { catalog, loadCategories } from '../catalog.js';
+const categories = await loadCategories();
+---
+<Site title="Categories | LitBuy Spreadsheet">
+  <div class="page">
+    <h1 data-label="categoryTitle">Browse by category</h1>
+    <div class="grid topic-list" lang="en">{categories.map(item => <a class="panel category" href={item.url}>{item.name}</a>)}</div>
+    <p class="source" style="margin-top:16px"><a href={catalog} data-label="all">View all products</a></p>
+  </div>
+</Site>

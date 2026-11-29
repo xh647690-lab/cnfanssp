@@ -1,0 +1,84 @@
+---
+const { title = 'LitBuy Spreadsheet', description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>
+  <meta name="referrer" content="no-referrer">
+  {description && <meta name="description" content={description}>}
+  <link rel="icon" href="/favicon.ico" type="image/png">
+  <title>{title}</title>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="LitBuy Spreadsheet home"><img src="/litbuy-logo.png" alt="" width="36" height="36">LitBuy<span>Spreadsheet</span></a>
+    <nav aria-label="Main">
+      <a href="/categories/" data-label="categories">Categories</a>
+      <a href="/faq/" data-label="faq">FAQ</a>
+      <a href="/guides/" data-label="guides">Guides</a>
+    </nav>
+    <div class="actions">
+      <select id="language" aria-label="Language">
+        <option value="en">English</option><option value="de">Deutsch</option>
+        <option value="es">Español</option><option value="fr">Français</option>
+        <option value="zh">简体中文</option>
+      </select>
+      <a class="button" href="https://www.litbuy.com/register" data-label="register">Sign up</a>
+    </div>
+  </div>
+</header>
+<main class="wrap"><slot /></main>
+<footer class="wrap"><span data-label="independent">Independent catalogue guide</span><a href="https://www.cnfanssp.com/">cnfanssp.com</a></footer>
+<script>
+const labels = {
+  en: ['Categories','FAQ','Guides','Sign up','Independent catalogue guide','Browse products from cnfanssp or search by name.','Search','Search products','Latest products','View all products','View details','More questions','All guides','Home','LitBuy spreadsheet guides','Frequently asked questions','Browse by category'],
+  de: ['Kategorien','FAQ','Ratgeber','Registrieren','Unabhängiger Katalogratgeber','Produkte von cnfanssp durchsuchen oder nach Namen suchen.','Suchen','Produkte suchen','Neueste Produkte','Alle Produkte','Details ansehen','Weitere Fragen','Alle Ratgeber','Startseite','Ratgeber zur LitBuy-Produktliste','Häufig gestellte Fragen','Nach Kategorie stöbern'],
+  es: ['Categorías','Preguntas','Guías','Registrarse','Guía independiente del catálogo','Explora productos de cnfanssp o búscalos por nombre.','Buscar','Buscar productos','Últimos productos','Ver todos los productos','Ver detalles','Más preguntas','Todas las guías','Inicio','Guías del catálogo de LitBuy','Preguntas frecuentes','Explorar por categoría'],
+  fr: ['Catégories','FAQ','Guides','S’inscrire','Guide indépendant du catalogue','Parcourez les produits de cnfanssp ou recherchez-les par nom.','Rechercher','Rechercher un produit','Derniers produits','Voir tous les produits','Voir les détails','Autres questions','Tous les guides','Accueil','Guides du catalogue LitBuy','Questions fréquentes','Parcourir par catégorie'],
+  zh: ['分类','常见问题','购物指南','注册','独立商品目录指南','浏览 cnfanssp 商品，或按商品名称搜索。','搜索','搜索商品','最新商品','查看全部商品','查看详情','更多常见问题','全部指南','首页','LitBuy 商品目录指南','常见问题','按分类浏览'],
+};
+const keys = ['categories','faq','guides','register','independent','intro','search','placeholder','latest','all','details','moreFaq','allGuides','home','guideTitle','faqTitle','categoryTitle'];
+const select = document.querySelector<HTMLSelectElement>('#language')!;
+const search = document.querySelector<HTMLInputElement>('input[type=search]');
+function changeLanguage(language: string) {
+  if (!Object.hasOwn(labels, language)) language = 'en';
+  const translations = labels[language as keyof typeof labels];
+  document.documentElement.lang = language === 'zh' ? 'zh-Hans' : language;
+  select.value = language;
+  document.querySelectorAll<HTMLElement>('[data-label]').forEach(node => {
+    node.textContent = translations[keys.indexOf(node.dataset.label!)];
+  });
+  if (search) {
+    search.placeholder = translations[7];
+    search.setAttribute('aria-label', translations[7]);
+  }
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="/"]').forEach(link => {
+    const url = new URL(link.href);
+    if (language === 'en') url.searchParams.delete('lang');
+    else url.searchParams.set('lang', language);
+    link.href = url.pathname + url.search + url.hash;
+  });
+}
+changeLanguage(new URL(location.href).searchParams.get('lang') ?? 'en');
+select.addEventListener('change', () => {
+  const url = new URL(location.href);
+  if (select.value === 'en') url.searchParams.delete('lang');
+  else url.searchParams.set('lang', select.value);
+  history.replaceState(null, '', url);
+  changeLanguage(select.value);
+});
+</script>
+</body>
+</html>
+
+<style is:global>
+:root{font-family:Inter,system-ui,sans-serif;color:#251a14;background:#fffdf9;--accent:#ad3600;--line:#eedccd;--muted:#69544a}
+*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button,select,input{font:inherit}button,select,summary{cursor:pointer}:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.wrap{width:min(1150px,calc(100% - 48px));margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}.bar,.actions,nav,.brand,footer,.section-head{display:flex;align-items:center;gap:18px}.bar,footer,.section-head{justify-content:space-between}.bar{min-height:70px}.brand{gap:5px;font-weight:850;white-space:nowrap}.brand span{color:var(--muted);font-weight:600;font-size:.85rem}nav{font-weight:650}select,.button{padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:white}.button,button{background:var(--accent);color:white;font-weight:700;border-color:transparent}.button{white-space:nowrap}
+main{padding-top:22px}footer{border-top:1px solid var(--line);margin-top:30px!important;padding:20px 0;color:var(--muted);font-size:.875rem}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2rem,5.5vw,4rem);line-height:1.02;letter-spacing:-.04em}h2{font-size:clamp(1.3rem,3vw,1.8rem);line-height:1.2}p{line-height:1.55}.section-head a,.source a,.breadcrumbs a{color:var(--accent);text-decoration:underline}.section-head h2{margin:0}.section-head{margin-bottom:12px}.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:14px}.grid{display:grid;gap:10px}.three{grid-template-columns:repeat(3,1fr)}.page{max-width:760px;margin:auto}.page h1{margin-bottom:16px}.breadcrumbs{margin-bottom:14px}.article h2{margin-bottom:7px}.article section{margin-top:20px}.article .source{border-top:1px solid var(--line);padding-top:16px}.faq-list details{border-bottom:1px solid var(--line)}.faq-list summary{padding:10px 0;font-weight:650}.faq-list p{padding-left:15px;margin-bottom:10px}.article-card{display:grid;gap:5px}.article-card p{margin:0;color:var(--muted);font-size:.94rem}.topic-list{grid-template-columns:repeat(2,1fr)}.category{display:block;font-weight:650}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:700px){.wrap{width:calc(100% - 28px)}.bar{min-height:0;flex-wrap:wrap;padding:8px 0;gap:8px}.brand span{display:none}nav{order:3;width:100%;padding-bottom:3px;gap:18px;font-size:.875rem}.actions{gap:6px}main{padding-top:12px}.three{grid-template-columns:1fr}.panel{padding:9px 11px}}
+</style>
