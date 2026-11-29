@@ -1,0 +1,4 @@
+---
+import { origin, categories } from '../catalog.mjs';
+---
+<section class="section" id="categories"><h2 data-i="categories">Categories</h2><div class="chips">{categories.map(({path,label}) => <a href={origin + path}>{label}</a>)}</div></section>

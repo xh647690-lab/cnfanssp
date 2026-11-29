@@ -1,0 +1,4 @@
+---
+import { origin, products } from '../catalog.mjs';
+---
+<section class="section" id="catalog"><div class="section-head"><h2 data-i="latest">Latest products</h2><a href={origin + '/AllProducts/'} data-i="browse">Browse all products</a></div><div class="grid">{products.map(({path,image,name,price}) => <a class="card" href={origin + path}><img loading="lazy" src={origin + image} alt={name}/><div><b>{name}</b><span>¥{price}</span></div></a>)}</div></section>

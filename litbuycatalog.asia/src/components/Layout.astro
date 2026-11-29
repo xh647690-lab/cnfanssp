@@ -1,0 +1,54 @@
+---
+const { title = 'LitBuy Spreadsheet | Catalog Preview', description = 'Browse CNFansSP products and LitBuy guides.' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content={description}/><link rel="icon" href="/brand/favicon.png" type="image/png"/><title>{title}</title></head>
+<body>
+<header><div class="nav shell"><a class="brand" href="/"><img src="/brand/litbuy.png" alt="" width="38" height="38"/> LitBuy <small>Spreadsheet</small></a><nav><a href="/catalog/" data-i="catalog">Catalog</a><a href="/categories/" data-i="categories">Categories</a><a href="/faq/" data-i="faq">FAQ</a><a href="/articles/" data-i="articles">Articles</a></nav><select id="language" aria-label="Language"><option value="en">English · EN</option><option value="de">Deutsch · DE</option><option value="es">Español · ES</option><option value="fr">Français · FR</option><option value="zh">中文 · ZH</option></select><a class="register" href="https://litbuy.com/register" data-i="register">Register</a></div></header>
+<main class="shell"><slot/></main>
+<footer class="shell"><span data-i="footer">Independent catalog preview</span><a href="https://www.cnfanssp.com/">CNFansSP</a></footer>
+<script>
+const translations = {
+ en:['Catalog','Categories','Register','Browse products from CNFansSP, open the original listing, or continue to LitBuy to shop.','Search','Browse all products','Open in LitBuy','Latest products','Independent catalog preview','Search for a product…'],
+ de:['Katalog','Kategorien','Registrieren','Entdecke Produkte von CNFansSP und öffne das Angebot oder kaufe über LitBuy.','Suchen','Alle Produkte','In LitBuy öffnen','Neueste Produkte','Unabhängige Katalogvorschau','Produkt suchen…'],
+ es:['Catálogo','Categorías','Registrarse','Explora productos de CNFansSP y abre el anuncio original o continúa a LitBuy.','Buscar','Ver todos los productos','Abrir en LitBuy','Últimos productos','Vista previa independiente','Buscar un producto…'],
+ fr:['Catalogue','Catégories','S’inscrire','Parcourez les produits de CNFansSP et ouvrez l’annonce d’origine ou poursuivez sur LitBuy.','Rechercher','Voir tous les produits','Ouvrir dans LitBuy','Derniers produits','Aperçu indépendant du catalogue','Rechercher un produit…'],
+ zh:['商品目录','分类','注册','浏览 CNFansSP 商品，打开原始商品详情，或前往 LitBuy 选购。','搜索','浏览全部商品','在 LitBuy 打开','最新商品','独立商品目录预览','搜索商品…']
+};
+const keys = ['catalog','categories','register','intro','search','browse','buy','latest','footer'];
+const picker = document.querySelector<HTMLSelectElement>('#language')!;
+const search = document.querySelector<HTMLInputElement>('input[name=keywords]');
+const navigation = {en:['FAQ','Articles'],de:['FAQ','Artikel'],es:['Preguntas','Artículos'],fr:['FAQ','Articles'],zh:['常见问题','攻略文章']};
+function applyLanguage(code: string) {
+ const locale = Object.hasOwn(translations,code) ? code as keyof typeof translations : 'en';
+ const words = translations[locale];
+ document.documentElement.lang = picker.value = locale;
+ keys.forEach((key,index) => document.querySelectorAll(`[data-i="${key}"]`).forEach(node => node.textContent = words[index]));
+ ['faq','articles'].forEach((key,index) => document.querySelectorAll(`[data-i="${key}"]`).forEach(node => node.textContent = navigation[locale][index]));
+ if (search) {
+  search.placeholder = words[9];
+  search.setAttribute('aria-label',words[4]);
+ }
+ document.querySelectorAll<HTMLAnchorElement>('a[href^="/"]').forEach(link => {
+  const url = new URL(link.href);
+  if (locale === 'en') url.searchParams.delete('lang');
+  else url.searchParams.set('lang',locale);
+  link.href = url.pathname + url.search + url.hash;
+ });
+}
+applyLanguage(new URL(location.href).searchParams.get('lang') ?? 'en');
+picker.addEventListener('change', () => {
+ const url = new URL(location.href);
+ url.searchParams.set('lang',picker.value);
+ history.replaceState(null,'',url);
+ applyLanguage(picker.value);
+});
+</script>
+</body></html>
+<style is:global>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#18241b;font:16px/1.5 system-ui,sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}header{background:white;border-bottom:1px solid #d9e1d6}.shell{width:min(1190px,calc(100% - 36px));margin:auto}.nav{display:flex;align-items:center;gap:24px;min-height:72px}.brand{font-weight:850;white-space:nowrap;font-size:22px}.brand span{color:#fff;background:#235037;padding:7px;border-radius:8px;font-size:15px}.brand small{font-size:14px;color:#566358}.nav nav{margin-left:auto;display:flex;gap:18px}.register,.buy{display:inline-block;border-radius:8px;padding:9px 14px;background:#235037;color:white;font-weight:650}select,input,button{font:inherit}select{padding:7px;background:white;color:inherit;border:1px solid #c3d0c3;border-radius:6px}.hero{margin-top:28px;border-radius:24px;background:#153728;color:#f9fff9;display:grid;grid-template-columns:1.3fr .8fr;gap:32px;padding:clamp(24px,5vw,72px);align-items:center}.source{letter-spacing:.15em;font-size:.8rem;color:#d2e5c6;font-weight:700}.hero h1{font-size:clamp(3rem,8vw,7rem);letter-spacing:-.075em;line-height:.92;margin:18px 0}.hero em{font-style:normal;color:#c7f78c}.hero p{max-width:490px}form{display:flex;gap:8px;margin:24px 0 13px}input{width:100%;min-width:0;border:0;border-radius:8px;padding:12px}button{border:0;border-radius:8px;background:#c7f78c;color:#13281b;padding:10px 17px;font-weight:750;cursor:pointer}.subtle{text-decoration:underline}figure{margin:0;background:white;color:#18241b;padding:14px;border-radius:15px}figure img,.card img{display:block;width:100%;object-fit:contain;background:#f0f2ed;border-radius:9px;aspect-ratio:4/3}figcaption,.card div,.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px}figcaption{padding:10px 0}.buy{text-align:center;width:100%}.section{margin:35px 0}h2{font-size:clamp(1.6rem,3vw,2.35rem);letter-spacing:-.04em;margin:0 0 12px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips a{padding:7px 12px;border:1px solid #ccd7ca;border-radius:30px;background:white}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:white;border:1px solid #d9e1d6;border-radius:12px;padding:9px}.card div{padding:7px 2px}footer{display:flex;justify-content:space-between;border-top:1px solid #ccd7ca;padding:18px 0;color:#515e52}@media(max-width:720px){.hero{grid-template-columns:1fr;gap:20px}.nav{flex-wrap:wrap;gap:8px 12px;padding:10px 0}.nav nav{order:2;width:100%;margin:0}.brand{margin-right:auto}.brand small{display:none}.grid{grid-template-columns:repeat(2,1fr)}.section-head{align-items:baseline}}
+
+.brand{display:inline-flex;align-items:center;gap:8px}.brand img{object-fit:contain;border-radius:8px}.reading{max-width:770px;margin:32px auto}.reading h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.08;margin:18px 0}.reading h2{font-size:1.4rem;margin:24px 0 6px}.reading a:not(.story){text-decoration:underline}.story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.story,.reading details{background:white;border:1px solid #d9e1d6;border-radius:10px;padding:12px;display:block}.story p,.reading details p{margin:6px 0 0}.reading details{margin:5px 0;padding:7px 10px}.reading summary{cursor:pointer;font-weight:650}.story-list{display:grid;gap:7px}.catalog-panel{margin:24px 0}.catalog-panel [hidden]{display:none}
+@media(max-width:720px){.story-grid{grid-template-columns:1fr}.hero figure img{max-height:155px}.hero{margin-top:14px}.section{margin:22px 0}.nav nav{gap:9px 14px;flex-wrap:wrap}.nav{min-height:0}.card img{max-height:122px}.reading{margin:22px auto}}
+</style>

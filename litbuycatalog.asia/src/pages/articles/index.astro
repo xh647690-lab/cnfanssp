@@ -1,0 +1,9 @@
+---
+import Layout from '../../components/Layout.astro';
+import { guides } from '../../editorial.mjs';
+---
+<Layout title="LitBuy Guides | Spreadsheet, QC and Shipping">
+ <div class="reading"><h1>LitBuy guides</h1><div class="story-list">
+ {guides.map(item => <a class="story" href={`/articles/${item.slug}/`}><strong>{item.title}</strong><p>{item.summary}</p></a>)}
+ </div></div>
+</Layout>
