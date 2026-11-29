@@ -63,6 +63,9 @@ export default {
   async fetch(request, env = {}) {
     const url = new URL(request.url);
     const {pathname} = url;
+    if (pathname === '/litbuy.css' || pathname.startsWith('/brand/')) {
+      return env.ASSETS.fetch(request);
+    }
     const live = url.origin === site;
     if (pathname === '/robots.txt') {
       const content = live ? 'User-agent: *\nAllow: /\nSitemap: ' + site + '/sitemap.xml\n' : 'User-agent: *\nDisallow: /\n';
