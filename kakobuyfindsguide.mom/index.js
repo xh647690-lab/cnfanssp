@@ -247,6 +247,6 @@ export default {
         if (featured && !products.some(item => item.url === featuredPath)) products = [featured, ...products];
       }
     }
-    return render(url, lang, path, products, categories, purchase, env.GA4_MEASUREMENT_ID);
+    return render(url, lang, path, products, categories, purchase, env.GA4_MEASUREMENT_ID ?? 'G-R1D29ZT9CR');
   }
 };
