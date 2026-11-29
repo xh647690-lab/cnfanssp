@@ -76,8 +76,11 @@ function analytics(id) {
 }
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/brand/litbuy-logo.png' || url.pathname === '/brand/litbuy-favicon.png') {
+      return env.ASSETS.fetch(request);
+    }
     if (url.pathname === '/robots.txt') {
       return new Response(url.origin === site ? 'User-agent: *\nAllow: /\nSitemap: ' + site + '/sitemap.xml\n' : 'User-agent: *\nDisallow: /\n', { headers: { 'content-type': 'text/plain' } });
     }
@@ -101,7 +104,7 @@ export default {
     return new Response(body, { headers: {
       'content-type': 'text/html; charset=utf-8',
       ...(url.origin === site ? {} : {'x-robots-tag': 'noindex'}),
-      'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src https://*.google-analytics.com https://*.googletagmanager.com https://www.cnfanssp.com https://litbuy.com; form-action https://www.cnfanssp.com; base-uri 'none'",
+      'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com https://www.cnfanssp.com; form-action https://www.cnfanssp.com; base-uri 'none'",
     } });
   },
 };

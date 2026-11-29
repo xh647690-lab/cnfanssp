@@ -31,14 +31,14 @@ const isHome = !route;
   <link rel="canonical" href={'https://litbuysheet.food' + path(route && route !== 'categories' ? 'en' : lang, route)}>
   <title>{isHome ? 'Litbuy Spreadsheet | Shop Finds, Product Links & QC Guides' : heading + ' | Litbuy Spreadsheet'}</title>
   <meta name="description" content={article?.[2] ?? description}>
-  <link rel="icon" type="image/png" href="https://litbuy.com/favicon-new.ico">
+  <link rel="icon" type="image/png" href="/brand/litbuy-favicon.png">
   {Object.keys(copy).map(code => <link rel="alternate" hreflang={code === 'zh' ? 'zh-CN' : code} href={'https://litbuysheet.food' + path(code, route)} />)}
   <link rel="alternate" hreflang="x-default" href={'https://litbuysheet.food' + path('en', route)}>
 </head>
 <body>
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href={local()} aria-label="Litbuy Spreadsheet"><img src="https://litbuy.com/static/logo.png" alt="Litbuy" width="127" height="33"></a>
+    <a class="brand" href={local()} aria-label="Litbuy Spreadsheet"><img src="/brand/litbuy-logo.png" alt="Litbuy" width="127" height="33"></a>
     <nav class="main-nav" aria-label={homeText}>
       {[['', homeText], ['categories', categoryText], ['faq', faqText], ['guides', guideText]].map(([target, label]) => <a href={local(target)} aria-current={route === target || (target === 'guides' && article) ? 'page' : undefined}>{label}</a>)}
     </nav>
