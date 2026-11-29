@@ -1,0 +1,1 @@
+{"name":"litbuy40-preview","private":true,"type":"module","scripts":{"build":"astro build && node build-worker.mjs"},"dependencies":{"astro":"latest"}}
