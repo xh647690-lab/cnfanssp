@@ -11,6 +11,18 @@ const nav = [['home', '/', 'Home'], ['categories', '/categories/', 'Categories']
 <meta name="description" content={description} />
 <link rel="icon" type="image/png" href="/brand/favicon.png" />
 <title>{title}</title>
+<script is:inline>
+  if (location.hostname === 'litbuyfinds.food') {
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-YH3L53BNPM');
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-YH3L53BNPM';
+    document.head.append(tag);
+  }
+</script>
 </head>
 <body>
 <header><div class="nav">
