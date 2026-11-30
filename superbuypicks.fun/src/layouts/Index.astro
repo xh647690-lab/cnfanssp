@@ -1,0 +1,14 @@
+---
+import Site from "./Site.astro";
+const { title, base, page = 1, total } = Astro.props;
+const href = number => number === 1 ? `/${base}/` : `/${base}/${number}/`;
+---
+<Site title={title + " | Superbuy Catalog"}>
+<main class="wrap content" lang="en">
+<h1>{title}</h1>
+<div class="index"><slot/></div>
+{total > 1 && <nav class="pager" aria-label="Pages">{Array.from({length:total}, (_, i) => i + 1).map(number =>
+<a class="card" href={href(number)} aria-current={page === number ? "page" : undefined} aria-label={`Page ${number}`}>{number}</a>)}</nav>}
+</main>
+</Site>
+<style>[aria-current=page]{background:#2759bc;color:white}</style>
