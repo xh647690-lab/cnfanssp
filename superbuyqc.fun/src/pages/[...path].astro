@@ -1,0 +1,17 @@
+---
+import Site from '../components/Site.astro';
+import { guides } from '../editorial.mjs';
+export function getStaticPaths() {
+  return ['en', 'zh-CN', 'es'].flatMap(lang => {
+    const prefix = lang === 'en' ? '' : lang.toLowerCase();
+    return ['', 'catalog', 'categories', 'faq', 'articles', ...guides.map(([slug]) => 'articles/' + slug)]
+      .filter(route => prefix || route)
+      .map(route => ({
+        params: { path: [prefix, route].filter(Boolean).join('/') },
+        props: { lang, route },
+      }));
+  });
+}
+const { lang, route } = Astro.props;
+---
+<Site {lang} {route} />
