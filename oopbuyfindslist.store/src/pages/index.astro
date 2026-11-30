@@ -1,0 +1,38 @@
+---
+import catalog from '../catalog.json';
+import Layout from '../components/Layout.astro';
+import { faq, guides } from '../content.mjs';
+const main = 'https://www.cnfanssp.com';
+const example = catalog.products.find((product) => product.url.endsWith('/6667.html'));
+const purchase = 'https://oopbuy.com/product/weidian/7632511460?inviteCode=U68CWQBN5';
+---
+<Layout title="Oopbuy Spreadsheet · Picklist">
+<main class="wrap">
+<section class="hero">
+<div class="intro"><p class="source" data-t="source">PRODUCT DIRECTORY BY CNFANSSP</p>
+<h1>Oopbuy<br/><em>Picklist.</em></h1>
+<p data-t="intro">Find products in CNFansSP and open the original listings.</p>
+<form action={main + '/search.html'} method="get" role="search">
+<input type="hidden" name="channelid" value="2">
+<input name="keywords" aria-label="Search products" id="search" placeholder="Search products…" required>
+<button data-t="search">Search</button>
+</form></div>
+{example && <a class="feature" href={example.url}><img src={example.photo} alt={example.name} fetchpriority="high"><span>{example.name}<small>CNFansSP</small></span></a>}
+</section>
+<section id="categories" class="section">
+<h2 data-t="categories">Categories</h2>
+<div class="chips">{catalog.categories.map(({url,name}, index) => <a href={url} data-category={index}>{name}</a>)}</div>
+</section>
+<section id="catalog" class="section">
+<div class="sectionhead"><h2 data-t="latest">Latest products</h2><a href={main + '/AllProducts/'} data-t="view">View full catalog</a></div>
+<div class="grid">{catalog.products.map(({url,photo,name,price}) => <article>
+<a href={url} class="product"><img src={photo} alt={name} loading="lazy" decoding="async"><div><strong>{name}</strong><span>¥{price}</span></div></a>
+{url === example?.url && <a class="buy" href={purchase} data-t="buy">Open in Oopbuy</a>}
+</article>)}</div>
+</section>
+<section class="section home-reading">
+<div><h2 data-t="faq">FAQ</h2>{faq.slice(0,3).map(([title], index) => <a class="reading-card" href={'/faq/#question-' + (index+1)} lang="en">{title}</a>)}</div>
+<div><h2 data-t="guides">Guides</h2>{guides.slice(0,3).map(({title,slug}) => <a class="reading-card" href={'/guides/' + slug + '/'} lang="en">{title}</a>)}</div>
+</section>
+</main>
+</Layout>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://oopbuyfindslist.store/sitemap.xml

@@ -1,0 +1,11 @@
+---
+import Layout from '../../components/Layout.astro';
+import { guides } from '../../content.mjs';
+---
+<Layout title="Oopbuy Shopping Guides · Picklist">
+<main class="wrap inner" lang="en">
+<h1>Oopbuy shopping guides</h1>
+<p class="lede">Practical guides to finding, checking and shipping products.</p>
+<ol class="guide-index">{guides.map(({title,slug}) => <li><a href={'/guides/' + slug + '/'}>{title}</a></li>)}</ol>
+</main>
+</Layout>

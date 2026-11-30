@@ -1,0 +1,11 @@
+---
+import Layout from '../../components/Layout.astro';
+import catalog from '../../catalog.json';
+---
+<Layout title="Product Categories · Oopbuy Picklist">
+<main class="wrap inner">
+<h1 data-t="categories">Categories</h1>
+<div class="chips">{catalog.categories.map(({url,name},index) => <a href={url} data-category={index}>{name}</a>)}</div>
+<section class="section"><a class="back" href="https://www.cnfanssp.com/AllProducts/" data-t="view">View full catalog</a></section>
+</main>
+</Layout>

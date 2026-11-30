@@ -1,0 +1,25 @@
+---
+const { title, description = 'An independent Oopbuy directory with product listings sourced from CNFansSP.' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>
+<meta name="description" content={description}>
+<title>{title}</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="/"><img src="/oopbuy-logo.png" width="134" height="48" alt="Oopbuy"><span>Picklist</span></a>
+<nav aria-label="Navigation"><a href="/catalog/" data-t="catalog">Catalog</a><a href="/categories/" data-t="categories">Categories</a><a href="/faq/" data-t="faq">FAQ</a><a href="/guides/" data-t="guides">Guides</a></nav>
+<div class="actions"><select aria-label="Language" id="language"><option value="en">English EN</option><option value="zh">简体中文 ZH</option><option value="es">Español ES</option><option value="fr">Français FR</option><option value="de">Deutsch DE</option></select><a class="register" href="https://oopbuy.com/register" data-t="register">Register on Oopbuy</a></div>
+</div></header>
+<slot />
+<footer class="wrap"><span data-t="footer">Independent picklist · Product source</span> <a href="https://www.cnfanssp.com">CNFansSP</a></footer>
+<script src="/language.js" is:inline></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+---
+import Layout from '../../components/Layout.astro';
+import catalog from '../../catalog.json';
+---
+<Layout title="Oopbuy Catalog · Picklist">
+<main class="wrap inner">
+<h1 data-t="catalog">Catalog</h1>
+<form action="https://www.cnfanssp.com/search.html" method="get" role="search">
+<input type="hidden" name="channelid" value="2">
+<input name="keywords" aria-label="Search products" id="search" placeholder="Search products…" required>
+<button data-t="search">Search</button>
+</form>
+<section class="section"><div class="sectionhead"><h2 data-t="latest">Latest products</h2><a href="https://www.cnfanssp.com/AllProducts/" data-t="view">View full catalog</a></div>
+<div class="grid">{catalog.products.map(({url,photo,name,price}) => <article><a href={url} class="product"><img src={photo} alt={name} loading="lazy" decoding="async"><div><strong>{name}</strong><span>¥{price}</span></div></a></article>)}</div>
+</section>
+</main>
+</Layout>

@@ -1,0 +1,31 @@
+---
+import Layout from '../../components/Layout.astro';
+import { faq } from '../../content.mjs';
+export function getStaticPaths() {
+  return Array.from({ length: Math.ceil(faq.length / 8) }, (_, index) => ({
+    params: { page: index === 0 ? undefined : String(index + 1) },
+    props: { index },
+  }));
+}
+const { index } = Astro.props;
+---
+<Layout title="Oopbuy FAQ · Picklist">
+<main class="wrap inner" lang="en">
+<h1>Oopbuy FAQ</h1>
+<p class="lede">Search, seller links, warehouse photos and shipping.</p>
+{faq.slice(index * 8, index * 8 + 8).map(([question,answer,source], offset) => (
+  <details id={'question-' + (index * 8 + offset + 1)} name="faq"><summary>{question}</summary><p>{answer}</p><a class="back" href={source}>Source</a></details>
+))}
+<nav class="pagination" aria-label="FAQ pages">
+{Array.from({ length: Math.ceil(faq.length / 8) }, (_, page) => <a aria-current={page === index ? 'page' : undefined} href={page === 0 ? '/faq/' : '/faq/' + (page + 1) + '/'}>Page {page+1}</a>)}
+</nav>
+</main>
+<script>
+  function expandLinkedQuestion() {
+    const question = document.getElementById(location.hash.slice(1));
+    if (question instanceof HTMLDetailsElement) question.open = true;
+  }
+  expandLinkedQuestion();
+  addEventListener('hashchange', expandLinkedQuestion);
+</script>
+</Layout>

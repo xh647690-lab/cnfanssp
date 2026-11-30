@@ -1,0 +1,17 @@
+---
+import Layout from '../../components/Layout.astro';
+import { guides } from '../../content.mjs';
+export function getStaticPaths() {
+  return guides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+const { guide } = Astro.props;
+---
+<Layout title={guide.title + ' · Picklist'} description={guide.description}>
+<main class="wrap inner" id="guide" lang="en">
+<a class="back" href="/guides/">All guides</a>
+<h1>{guide.title}</h1>
+<p class="lede">{guide.description}</p>
+{guide.sections.map(([title,body]) => <section><h2>{title}</h2><p>{body}</p></section>)}
+<aside class="sources"><h2>Sources</h2><ul>{guide.sources.map(([label,url]) => <li><a href={url}>{label}</a></li>)}</ul></aside>
+</main>
+</Layout>
