@@ -1,0 +1,7 @@
+---
+import Index from "../../layouts/Index.astro";
+import { articles } from "../../content";
+---
+<Index title="Superbuy Guides" base="articles" total={2}>
+{articles.slice(0,5).map(article => <a class="card" href={`/articles/${article.slug}/`}>{article.title}</a>)}
+</Index>
