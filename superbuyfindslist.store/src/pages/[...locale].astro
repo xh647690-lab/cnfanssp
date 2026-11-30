@@ -1,0 +1,76 @@
+---
+import { loadCatalog, origin } from '../lib/catalog.mjs';
+import { languages, navLabels } from '../lib/languages.mjs';
+import Header from '../components/Header.astro';
+import { articles, faqs } from '../lib/editorial.mjs';
+import '../style.css';
+
+export async function getStaticPaths() {
+  const catalog = await loadCatalog();
+  return Object.keys(languages).flatMap(locale => ['', 'categories'].map(section => ({
+    params: { locale: [locale === 'en' ? '' : locale, section].filter(Boolean).join('/') || undefined },
+    props: { locale, catalog, section },
+  })));
+}
+const { locale, catalog, section } = Astro.props;
+const [, , faqLabel, guideLabel] = navLabels[locale];
+const [,,,,title,intro,placeholder,search,feature,details,buy,latest,full,footer] = languages[locale];
+const categories = navLabels[locale][1];
+const { featured, purchase } = catalog;
+---
+<!DOCTYPE html>
+<html lang={locale === 'zh' ? 'zh-Hans' : locale}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+  <title>Superbuy Spreadsheet | CNFansSP</title>
+  <meta name="description" content={intro} />
+</head>
+<body>
+<Header locale={locale} section={section} />
+<main class="wrap">
+  {section === 'categories' ? <section class="editorial categories"><h1>{categories}</h1><div class="chips">{catalog.categories.map(item => <a href={item.link}>{item.label}</a>)}</div></section> : <>
+  <section class="hero">
+    <div class="intro">
+      <h1>{title}</h1>
+      <p>{intro}</p>
+      <form action={origin + '/search.html'} method="get">
+        <input type="hidden" name="channelid" value="2" />
+        <input type="search" name="keywords" required aria-label={placeholder} placeholder={placeholder} />
+        <button class="button primary">{search}</button>
+      </form>
+    </div>
+    <article class="featured">
+      <a class="featured-image" href={featured.link}><img src={featured.image} alt={featured.name} fetchpriority="high" /></a>
+      <div class="featured-body">
+        <span>{feature}</span>
+        <h2><a href={featured.link}>{featured.name}</a></h2>
+        <a class="button primary" href={purchase}>{buy}</a>
+      </div>
+    </article>
+  </section>
+  <section id="categories" class="categories">
+    <h2>{categories}</h2>
+    <div class="chips">{catalog.categories.map(item => <a href={item.link}>{item.label}</a>)}</div>
+  </section>
+  <section class="latest">
+    <div class="section-head"><h2>{latest}</h2><a href={origin + '/AllProducts/'}>{full}</a></div>
+    <div class="grid">
+      {catalog.products.map(item => <article class="card"><a href={item.link}><img src={item.image} alt="" loading="lazy" /><div><h3>{item.name}</h3><span>{details}</span></div></a></article>)}
+    </div>
+  </section>
+  <div class="home-editorial">
+    <section><div class="section-head"><h2>{faqLabel}</h2><a href="/faq/">{faqLabel}</a></div>
+      {faqs.flatMap(([, entries]) => entries).slice(0, 3).map(([question], index) => <a class="editorial-card" href={`/faq/#question-${index + 1}`} lang="en">{question}</a>)}
+    </section>
+    <section><div class="section-head"><h2>{guideLabel}</h2><a href="/articles/">{guideLabel}</a></div>
+      {articles.slice(0, 3).map(([slug, headline]) => <a class="editorial-card" href={`/articles/${slug}/`} lang="en">{headline}</a>)}
+    </section>
+  </div>
+  </>}
+</main>
+<footer class="wrap">{footer}</footer>
+
+</body>
+</html>

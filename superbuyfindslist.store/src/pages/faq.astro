@@ -1,0 +1,24 @@
+---
+import EditorialLayout from '../components/EditorialLayout.astro';
+import { faqs } from '../lib/editorial.mjs';
+let sequence = 0;
+---
+<EditorialLayout title="Superbuy FAQ" description="Answers about finding products, ordering through Superbuy, warehouse photos and shipping." section="faq">
+  <h1>Superbuy FAQ</h1>
+  <div class="faq-groups">
+    {faqs.map(([group, entries]) => <section><h2>{group}</h2>
+      {entries.map(([question, answer, source]) => <details name="superbuy-faq" id={`question-${++sequence}`}>
+        <summary>{question}</summary><p>{answer} <a href={source}>Source</a></p>
+      </details>)}
+    </section>)}
+  </div>
+</EditorialLayout>
+<script>
+  function openLinkedQuestion() {
+    if (!/^#question-\d+$/.test(location.hash)) return;
+    const question = document.getElementById(location.hash.slice(1));
+    if (question instanceof HTMLDetailsElement) question.open = true;
+  }
+  openLinkedQuestion();
+  window.addEventListener('hashchange', openLinkedQuestion);
+</script>

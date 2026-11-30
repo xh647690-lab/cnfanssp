@@ -1,0 +1,18 @@
+---
+import EditorialLayout from '../../components/EditorialLayout.astro';
+import { articles } from '../../lib/editorial.mjs';
+export function getStaticPaths() {
+  return articles.map(article => ({ params: { slug: article[0] }, props: { article } }));
+}
+const { article } = Astro.props;
+const [, title, description, sections, sources] = article;
+---
+<EditorialLayout title={title} description={description} section="articles">
+  <article class="guide">
+    <a href="/articles/">All guides</a>
+    <h1>{title}</h1>
+    <p class="guide-intro">{description}</p>
+    {sections.map(([heading, paragraph]) => <section><h2>{heading}</h2><p>{paragraph}</p></section>)}
+    <section><h2>Sources</h2><ul>{sources.map(([url, label]) => <li><a href={url}>{label}</a></li>)}</ul></section>
+  </article>
+</EditorialLayout>
