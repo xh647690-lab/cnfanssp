@@ -1,0 +1,11 @@
+---
+import Index from "../../layouts/Index.astro";
+import { faqs } from "../../content";
+export function getStaticPaths() {
+  return [2,3].map(page => ({params:{page:String(page)},props:{page,entries:faqs.slice((page-1)*8,page*8)}}));
+}
+const {page,entries} = Astro.props;
+---
+<Index title="Superbuy FAQ" base="faq" page={page} total={3}>
+{entries.map(([question, answer]) => <details name="faq"><summary>{question}</summary><p>{answer}</p></details>)}
+</Index>
