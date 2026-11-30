@@ -1,0 +1,139 @@
+---
+import { origin, loadCatalog } from '../lib/catalog.mjs';
+import { articles, faq } from '../lib/editorial.mjs';
+
+const locales = {
+  en: ['English', 'Browse catalog', 'Register', 'Find your next pick.', 'Explore the CNFansSP catalog and open supported items in Oopbuy.', 'Search products', 'Try jerseys, sneakers or jackets', 'Categories', 'Catalog picks', 'Browse all', 'View details', 'Buy via Oopbuy', 'Independent catalog. Product data from CNFansSP.'],
+  zh: ['简体中文', '浏览目录', '注册', '找到你的下一件好物。', '浏览 CNFansSP 商品目录，前往 Oopbuy 购买支持的商品。', '搜索商品', '试试球衣、运动鞋或夹克', '商品分类', '目录精选', '查看全部', '查看详情', '通过 Oopbuy 购买', '独立商品目录。商品数据来自 CNFansSP。'],
+  de: ['Deutsch', 'Katalog öffnen', 'Registrieren', 'Finde deinen nächsten Favoriten.', 'Entdecke den CNFansSP-Katalog und öffne verfügbare Artikel in Oopbuy.', 'Suchen', 'Trikots, Sneaker oder Jacken', 'Kategorien', 'Aus dem Katalog', 'Alle ansehen', 'Details ansehen', 'Über Oopbuy kaufen', 'Unabhängiger Katalog. Produktdaten von CNFansSP.'],
+  es: ['Español', 'Ver catálogo', 'Registrarse', 'Encuentra tu próximo favorito.', 'Explora el catálogo de CNFansSP y abre en Oopbuy los artículos compatibles.', 'Buscar', 'Camisetas, zapatillas o chaquetas', 'Categorías', 'Selección del catálogo', 'Ver todo', 'Ver detalles', 'Comprar en Oopbuy', 'Catálogo independiente. Datos de CNFansSP.'],
+  fr: ['Français', 'Voir le catalogue', "S’inscrire", 'Trouvez votre prochain favori.', 'Parcourez le catalogue CNFansSP et ouvrez les articles compatibles dans Oopbuy.', 'Rechercher', 'Maillots, baskets ou vestes', 'Catégories', 'Sélection du catalogue', 'Tout afficher', 'Voir le détail', 'Acheter via Oopbuy', 'Catalogue indépendant. Données de CNFansSP.']
+};
+
+export async function getStaticPaths() {
+  const catalog = await loadCatalog();
+  const pages = ['', 'faq', 'articles', ...articles.map(article => 'articles/' + article.slug)];
+  return ['en', 'zh', 'de', 'es', 'fr'].flatMap(code => pages.map(page => ({
+    params: { lang: [code === 'en' ? '' : code, page].filter(Boolean).join('/') || undefined },
+    props: { code, page, catalog }
+  })));
+}
+
+const { code, page, catalog } = Astro.props;
+const [language, browse, register, heading, intro, search, placeholder, categoryTitle, picks, all, details, buy, footer] = locales[code];
+const editorialLabels = {
+  en: ['FAQ', 'Guides', 'Latest questions', 'Latest guides', 'Sources', 'All guides'],
+  zh: ['常见问题', '购物指南', '最新问题', '最新指南', '信息来源', '全部指南'],
+  de: ['FAQ', 'Ratgeber', 'Neueste Fragen', 'Neueste Ratgeber', 'Quellen', 'Alle Ratgeber'],
+  es: ['Preguntas', 'Guías', 'Últimas preguntas', 'Últimas guías', 'Fuentes', 'Todas las guías'],
+  fr: ['FAQ', 'Guides', 'Questions récentes', 'Guides récents', 'Sources', 'Tous les guides']
+};
+const [faqLabel, articlesLabel, latestFaq, latestArticles, sourcesLabel, backLabel] = editorialLabels[code];
+const href = (lang, path = '') => '/' + [lang === 'en' ? '' : lang, path].filter(Boolean).join('/') + (lang !== 'en' || path ? '/' : '');
+const currentArticle = articles.find(article => page === 'articles/' + article.slug);
+const documentTitle = currentArticle?.title || (page === 'faq' ? faqLabel : page === 'articles' ? articlesLabel : '');
+const latestQuestions = faq.slice(-3).reverse();
+const sortedArticles = [...articles].reverse();
+---
+<html lang={code === 'zh' ? 'zh-Hans' : code}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="canonical" href={new URL(href(page ? "en" : code, page), Astro.site)} />
+    <meta name="description" content={currentArticle?.summary || intro} />
+    <title>{documentTitle ? documentTitle + " | " : ""}Oopbuy Spreadsheet</title>
+    <link rel="icon" type="image/png" href="/oopbuy-favicon.png" />
+    <link rel="stylesheet" href="/catalog.css" />
+    {!page && Object.keys(locales).map(lang => <link rel="alternate" hreflang={lang === 'zh' ? 'zh-Hans' : lang} href={new URL(href(lang), Astro.site)} />)}
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href={href(code)}><img class="official-logo" src="/oopbuy-logo.png" alt="Oopbuy" width="100" height="36" /><span class="brand-label">Spreadsheet</span></a>
+        <nav>
+          <a class="browse" href={origin + '/AllProducts/'}>{browse}</a>
+          <details class="languages">
+            <summary aria-label={language}>{code.toUpperCase()}</summary>
+            <div>{Object.entries(locales).map(([lang, values]) => <a href={href(lang, page)} lang={lang} aria-current={lang === code ? 'page' : undefined}>{values[0]} <span>{lang.toUpperCase()}</span></a>)}</div>
+          </details>
+          <a class="register" href="https://oopbuy.com/register">{register}</a>
+        </nav>
+      </div>
+      <nav class="wrap page-nav" aria-label="Pages">
+        <a href={href(code)} aria-current={!page ? 'page' : undefined}>Spreadsheet</a>
+        <a href={href(code, 'faq')} aria-current={page === 'faq' ? 'page' : undefined}>{faqLabel}</a>
+        <a href={href(code, 'articles')} aria-current={page.startsWith('articles') ? 'page' : undefined}>{articlesLabel}</a>
+      </nav>
+    </header>
+    <main class="wrap">
+      {!page && <>
+      <section class="hero">
+        <p class="eyebrow">OOPBUY SPREADSHEET</p>
+        <h1>{heading}</h1>
+        <p class="intro">{intro}</p>
+        <form action={origin + '/search.html'} method="get" role="search">
+          <input type="hidden" name="channelid" value="2" />
+          <input type="search" name="keywords" required aria-label={search} placeholder={placeholder} />
+          <button>{search}</button>
+        </form>
+      </section>
+      <section class="category">
+        <h2>{categoryTitle}</h2>
+        <div class="chips">{catalog.categories.map(item => <a href={item.url}>{item.name === 'ALL' ? all : item.name}</a>)}</div>
+      </section>
+      <section class="products">
+        <div class="section-head"><h2>{picks}</h2><a href={origin + '/AllProducts/'}>{all}</a></div>
+        <div class="grid">
+          {catalog.products.map((product, index) => <article>
+            <a class="photo" href={product.url}><img src={product.image} alt={product.title} loading={index < 3 ? 'eager' : 'lazy'} width="440" height="295" /></a>
+            <div class="card">
+              <h3><a href={product.url}>{product.title}</a></h3>
+              <p>¥{product.price}</p>
+              <div class="actions"><a href={product.url}>{details}</a>{product.url.endsWith("/AllProducts/6667.html") && <a href={catalog.purchase} rel="sponsored">{buy}</a>}</div>
+            </div>
+          </article>)}
+        </div>
+      </section>
+      <section class="reading latest">
+        <div>
+          <div class="section-head"><h2>{latestFaq}</h2><a href={href(code, 'faq')}>{all}</a></div>
+          <div class="link-cards" lang="en">{latestQuestions.map(item => <a href={href(code, 'faq') + '#' + item.id}>{item.question}</a>)}</div>
+        </div>
+        <div>
+          <div class="section-head"><h2>{latestArticles}</h2><a href={href(code, 'articles')}>{all}</a></div>
+          <div class="link-cards" lang="en">{sortedArticles.slice(0, 3).map(article => <a href={href(code, 'articles/' + article.slug)}>{article.title}</a>)}</div>
+        </div>
+      </section>
+      </>}
+      {page === 'faq' && <section class="reading">
+        <h1>{faqLabel}</h1>
+        <div class="questions" lang="en">
+          {faq.map(item => <details id={item.id} name="faq"><summary>{item.question}</summary><p>{item.answer}</p></details>)}
+        </div>
+      </section>}
+      {page === 'articles' && <section class="reading">
+        <h1>{articlesLabel}</h1>
+        <div class="link-cards article-list" lang="en">{sortedArticles.map(article => <a href={href(code, 'articles/' + article.slug)}><strong>{article.title}</strong><span>{article.summary}</span></a>)}</div>
+      </section>}
+      {currentArticle && <article class="reading story" lang="en">
+        <a class="back" href={href(code, 'articles')} lang={code}>{backLabel}</a>
+        <h1>{currentArticle.title}</h1>
+        <p class="lede">{currentArticle.summary}</p>
+        {currentArticle.sections.map(([title, paragraph]) => <section><h2>{title}</h2><p>{paragraph}</p></section>)}
+        <section class="sources"><h2 lang={code}>{sourcesLabel}</h2>
+          <ul>{currentArticle.sources.map(([title, url]) => <li><a href={url}>{title}</a></li>)}</ul>
+        </section>
+      </article>}
+    </main>
+    <script>
+      function openSelectedAnswer() {
+        const id = location.hash.slice(1);
+        const answer = document.getElementById(id);
+        if (answer instanceof HTMLDetailsElement) answer.open = true;
+      }
+      openSelectedAnswer();
+      window.addEventListener('hashchange', openSelectedAnswer);
+    </script>
+    <footer class="wrap">{footer}</footer>
+  </body>
+</html>
