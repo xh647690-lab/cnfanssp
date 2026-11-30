@@ -1,0 +1,19 @@
+---
+import Shell from '../../components/Shell.astro';
+import {articles} from '../../content.mjs';
+export function getStaticPaths() {
+  return articles.map(article => ({params:{slug:article.slug}, props:{article}}));
+}
+const {article} = Astro.props;
+---
+<Shell title={`${article.title} | Oopbuy Spreadsheet`} description={article.description}>
+  <main class="wrap editorial">
+    <a href="/articles/" data-nav="allArticles">All guides</a>
+    <article class="reading" lang="en">
+      <h1>{article.title}</h1>
+      <p>{article.description}</p>
+      {article.sections.map(([heading, paragraph]) => <section><h2>{heading}</h2><p>{paragraph}</p></section>)}
+      <a href={article.source}>Source reference</a>
+    </article>
+  </main>
+</Shell>

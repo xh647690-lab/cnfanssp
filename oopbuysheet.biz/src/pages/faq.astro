@@ -1,0 +1,22 @@
+---
+import Shell from '../components/Shell.astro';
+import {faq} from '../content.mjs';
+---
+<Shell title="Oopbuy FAQ | Oopbuy Spreadsheet" description="Answers about Oopbuy signup, Weidian IDs, QC photos and shipping.">
+  <main class="wrap editorial" lang="en">
+    <h1>Oopbuy FAQ</h1>
+    <p>Product links, order checks and international shipping.</p>
+    <div class="questions">
+      {faq.map(([question,answer],index) => <details id={`question-${index + 1}`} name="oopbuy-faq"><summary>{question}</summary><p>{answer}</p></details>)}
+    </div>
+  </main>
+</Shell>
+<script>
+function revealQuestion() {
+  const id = location.hash.slice(1);
+  const question = document.getElementById(id);
+  if (question instanceof HTMLDetailsElement) question.open = true;
+}
+revealQuestion();
+window.addEventListener('hashchange', revealQuestion);
+</script>
