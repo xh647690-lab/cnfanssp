@@ -13,7 +13,7 @@ export async function getStaticPaths() {
   })));
 }
 const { lang, page, data } = Astro.props;
-const measurementId = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID;
+const measurementId = 'G-EG8C86B5V5';
 const ga4Id = /^G-[A-Z0-9]+$/.test(measurementId ?? '') ? measurementId : undefined;
 const base = lang === 'en' ? '/' : `/${lang}/`;
 const [faqTitle, guideTitle] = ({en:['FAQ','Shopping guides'],zh:['常见问题','购物指南'],de:['FAQ','Ratgeber'],es:['Preguntas frecuentes','Guías de compra'],fr:['FAQ','Guides d’achat']})[lang];
