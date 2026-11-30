@@ -13,6 +13,18 @@ const links = [['/','home'], ['/faq/','faq'], ['/articles/','articles']] as cons
 {description && <meta name="description" content={description} />}
 <link rel="icon" href="/oopbuy-icon.png" type="image/png" />
 <title>{title}</title>
+<script is:inline define:vars={{ measurementId: 'G-BL9X73PNMR' }}>
+  if (location.hostname === 'oopbuyqcpicks.food') {
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', measurementId);
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+    document.head.appendChild(tag);
+  }
+</script>
 </head>
 <body>
 <header><nav class="wrap top" aria-label="Main">
