@@ -1,0 +1,38 @@
+---
+import { origin } from '../catalog.mjs';
+import { translations } from '../locales.mjs';
+import { faqs, articles } from '../content.mjs';
+const { catalog, ui, prefix } = Astro.props;
+const { featured, products, categories } = catalog;
+const english = translations.en[9].split('|');
+const labels = ui[9].split('|');
+---
+<main class="shell">
+<section class="hero">
+<div class="intro">
+<h1>Oopbuy<br />Spreadsheet</h1>
+<p >{ui[2]}</p>
+<form action={origin + '/search.html'} method="get" role="search"><input type="hidden" name="channelid" value="2" />
+<input type="search" name="keywords" required placeholder={ui[8]} aria-label={ui[3]} /><button >{ui[3]}</button>
+</form>
+<div class="actions"><a class="primary" href={origin + '/AllProducts/'} >{ui[1]}</a><a class="secondary" href="https://oopbuy.com/register" >{ui[4]}</a></div>
+</div>
+<article class="feature">
+<a href={featured.url}><img src={featured.image} alt={featured.title} fetchpriority="high" /></a>
+<div class="feature-info"><div><p class="eyebrow">Weidian · {featured.id}</p><h2>{featured.title}</h2></div><strong>¥{featured.price}</strong></div>
+<a class="purchase" href={featured.purchase} rel="sponsored" >{ui[5]}</a>
+</article>
+</section>
+<section id="categories"><h2 >{ui[0]}</h2>
+<div class="categories">{categories.map(({ title, url }) => <a href={url}>{labels[english.indexOf(title)] ?? title}</a>)}</div>
+</section>
+<section><div class="section-head"><h2 >{ui[6]}</h2><a href={origin + '/AllProducts/'} >{ui[1]}</a></div>
+<div class="grid">{products.map(product => <a class="card" href={product.url}><img src={product.image} alt={product.title} loading="lazy" /><div><strong>{product.title}</strong><span>¥{product.price}</span></div></a>)}</div>
+</section>
+<section class="home-guides" aria-label={ui[12]}>
+  <div><div class="section-head"><h2>FAQ</h2><a href={prefix + 'faq/'}>{ui[13]}</a></div>
+  <div class="compact">{faqs.slice(0, 3).map(([question], i) => <a href={prefix + 'faq/#faq-' + (i + 1)}>{question}</a>)}</div></div>
+  <div><div class="section-head"><h2>{ui[12]}</h2><a href={prefix + 'articles/'}>{ui[13]}</a></div>
+  <div class="compact">{articles.slice(0, 3).map(article => <a href={prefix + 'articles/' + article.slug + '/'}>{article.title}</a>)}</div></div>
+</section>
+</main>

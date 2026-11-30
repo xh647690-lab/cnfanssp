@@ -1,0 +1,77 @@
+---
+import Home from '../components/Home.astro';
+import { getCatalog, origin } from '../catalog.mjs';
+import { translations } from '../locales.mjs';
+import { articles, faqs, sources } from '../content.mjs';
+import '../site.css';
+
+export async function getStaticPaths() {
+  const catalog = await getCatalog();
+  const pages = ['', 'categories', 'faq', 'articles', ...articles.map(article => 'articles/' + article.slug)];
+  return Object.keys(translations).flatMap(language => pages.map(page => {
+    const path = [language === 'en' ? '' : language, page].filter(Boolean).join('/');
+    return { params: { path: path || undefined }, props: { language, page, catalog } };
+  }));
+}
+const { language, page, catalog } = Astro.props;
+const prefix = language === 'en' ? '/' : '/' + language + '/';
+const ui = translations[language];
+const measurementId = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID;
+const analyticsId = /^G-[A-Z0-9]+$/.test(measurementId ?? '') ? measurementId : null;
+const article = articles.find(entry => page === 'articles/' + entry.slug);
+const title = article?.title ?? ({ faq: 'Oopbuy FAQ', articles: ui[12], categories: ui[0] }[page] ?? 'Oopbuy Spreadsheet');
+const localePage = key => (key === 'en' ? '/' : '/' + key + '/') + (page ? page + '/' : '');
+const categoryLabels = ui[9].split('|');
+const originalCategories = translations.en[9].split('|');
+---
+<!doctype html>
+<html lang={language === 'zh' ? 'zh-CN' : language}>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+<meta name="description" content={article?.summary ?? ui[2]} />
+<link rel="icon" href="/oopbuy-favicon.png" type="image/png" />
+<title>{title}{page ? ' | Oopbuy Spreadsheet' : ''}</title>
+{Object.keys(translations).map(key => <link rel="alternate" hreflang={key === 'zh' ? 'zh-CN' : key} href={new URL(localePage(key), Astro.site)} />)}
+{analyticsId && <script is:inline async src={'https://www.googletagmanager.com/gtag/js?id=' + analyticsId}></script>}
+{analyticsId && <script is:inline define:vars={{ analyticsId }}>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', analyticsId);
+</script>}
+</head>
+<body>
+<header><div class="shell bar">
+<a class="brand" href={prefix} aria-label={ui[11]}><img src="/oopbuy-logo.png" width="134" height="48" alt="Oopbuy" /></a>
+<nav aria-label={ui[11]}><a href={prefix}>{ui[11]}</a><a href={prefix + 'categories/'}>{ui[0]}</a><a href={prefix + 'faq/'}>FAQ</a><a href={prefix + 'articles/'}>{ui[12]}</a></nav>
+<select id="language" aria-label={ui[10]}>{Object.entries(translations).map(([key, labels]) => <option value={localePage(key)} selected={key === language}>{labels[10]}</option>)}</select>
+</div></header>
+{!page ? <Home {catalog} {ui} {prefix} /> :
+<main class="shell content">
+<h1>{title}</h1>
+{page === 'categories' && <div class="categories">{catalog.categories.map(category => <a href={category.url}>{categoryLabels[originalCategories.indexOf(category.title)] ?? category.title}</a>)}</div>}
+{page === 'faq' && <div class="faq-list" lang="en">{faqs.map(([question, answer], index) => <details id={'faq-' + (index + 1)} name="oopbuy-faq"><summary>{question}</summary><p>{answer}</p></details>)}</div>}
+{page === 'articles' && <div class="article-grid" lang="en">{articles.map(entry => <a href={prefix + 'articles/' + entry.slug + '/'}><h2>{entry.title}</h2><p>{entry.summary}</p></a>)}</div>}
+{article && <article lang="en" class="reading"><p class="lead">{article.summary}</p>
+{article.sections.map(([heading, body]) => <section><h2>{heading}</h2><p>{body}</p></section>)}
+<h2>Sources</h2><ul>{article.refs.map(key => <li><a href={sources[key][1]}>{sources[key][0]}</a></li>)}</ul>
+</article>}
+</main>}
+<footer class="shell"><a href={origin}>CNFansSP</a><span>{ui[7]}</span></footer>
+<script>
+  const language = document.querySelector('#language');
+  if (language instanceof HTMLSelectElement) {
+    language.addEventListener('change', () => location.assign(language.value));
+  }
+  function openFaq() {
+    const id = location.hash.slice(1);
+    const target = document.getElementById(id);
+    if (target instanceof HTMLDetailsElement) target.open = true;
+  }
+  openFaq();
+  window.addEventListener('hashchange', openFaq);
+</script>
+</body>
+</html>

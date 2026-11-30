@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "astro": "7.4.13",
+    "cheerio": "1.2.0"
+  },
+  "name": "oopbuy-57-preview",
+  "scripts": {
+    "build": "astro build"
+  }
+}
