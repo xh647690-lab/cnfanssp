@@ -10,7 +10,8 @@ export function getStaticPaths() {
   })));
 }
 const {language, page} = Astro.props;
-const measurementId = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID;
+const measurementId = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID || 'G-TMMVYTW166';
+const analyticsHost = Astro.site.hostname;
 const analyticsId = /^G-[A-Z0-9]+$/.test(measurementId || '') ? measurementId : undefined;
 const translations = {
  en:['Catalog','Categories','Register','Find your next pickup','Browse the CNFansSP catalog and open finds with Oopbuy.','Search the catalog','Search','Latest finds','View details','Buy on Oopbuy','All products','Independent shopping directory. Product data from CNFansSP.'],
@@ -42,7 +43,18 @@ const title = article?.title || (isFaq ? faqLabel : ({
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="canonical" href={new URL(route(language, page), Astro.site)} />
 {analyticsId && <>
-<script is:inline async src={'https://www.googletagmanager.com/gtag/js?id=' + analyticsId}></script>
+<script is:inline define:vars={{analyticsId, analyticsHost}}>
+  if (window.location.hostname === analyticsHost) {
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', analyticsId);
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + analyticsId;
+    document.head.append(tag);
+  }
+</script>
 <script is:inline define:vars={{analyticsId}}>
   window.dataLayer = window.dataLayer || [];
   function gtag(){ window.dataLayer.push(arguments); }
