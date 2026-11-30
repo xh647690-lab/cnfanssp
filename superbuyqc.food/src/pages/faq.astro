@@ -1,0 +1,20 @@
+---
+import Site from '../layouts/Site.astro';
+import {faq} from '../lib/editorial.js';
+---
+<Site title="FAQ | Superbuy Spreadsheet">
+  <div class="reading faq-list">
+    <h1>FAQ</h1>
+    <p class="pageIntro">CNFansSP listings, Superbuy orders and parcel shipping.</p>
+    {faq.map(({id,question,answer})=><details id={id}><summary>{question}</summary><p>{answer}</p></details>)}
+    <p><a href="/articles/">Read the Superbuy guides</a></p>
+  </div>
+</Site>
+<script>
+  function openLinkedAnswer() {
+    const answer = document.getElementById(location.hash.slice(1));
+    if (answer instanceof HTMLDetailsElement) answer.open = true;
+  }
+  openLinkedAnswer();
+  addEventListener('hashchange', openLinkedAnswer);
+</script>

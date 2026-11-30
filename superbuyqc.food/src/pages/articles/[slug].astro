@@ -1,0 +1,23 @@
+---
+import Site from '../../layouts/Site.astro';
+import {articles} from '../../lib/editorial.js';
+export function getStaticPaths() {
+  return articles.map(article=>({params:{slug:article.slug},props:{article}}));
+}
+const {article} = Astro.props;
+---
+<Site title={article.title+' | Superbuy Spreadsheet'}>
+  <article class="reading" style="border:0;background:transparent">
+    <a href="/articles/">All guides</a>
+    <h1>{article.title}</h1>
+    <p class="pageIntro">{article.summary}</p>
+    {article.paragraphs.map(paragraph=><p>{paragraph}</p>)}
+    <section>
+      <h2>Sources</h2>
+      <ul>
+        <li><a href={article.reference}>Superbuy official reference</a></li>
+        <li><a href={article.related}>{new URL(article.related).hostname}</a></li>
+      </ul>
+    </section>
+  </article>
+</Site>

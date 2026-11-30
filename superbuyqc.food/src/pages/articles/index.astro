@@ -1,0 +1,13 @@
+---
+import Site from '../../layouts/Site.astro';
+import {articles} from '../../lib/editorial.js';
+---
+<Site title="Guides and articles | Superbuy Spreadsheet">
+  <div class="reading">
+    <h1>Superbuy guides</h1>
+    <p class="pageIntro">Find seller listings, review warehouse photos and estimate shipping.</p>
+    <ul class="article-list">
+      {articles.map(({slug,title,summary})=><li><a href={'/articles/'+slug+'/'}><strong>{title}</strong><span>{summary}</span></a></li>)}
+    </ul>
+  </div>
+</Site>

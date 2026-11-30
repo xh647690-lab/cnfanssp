@@ -1,0 +1,20 @@
+---
+import Site from '../layouts/Site.astro';
+import {source,categories,slugs,products,buy} from '../lib/catalog.js';
+import {faq, articles} from '../lib/editorial.js';
+---
+<Site>
+
+<section class="hero">
+<div><p class="eyebrow" data-i="eyebrow">INDEPENDENT SHOPPING DIRECTORY</p><h1>Superbuy<br/>Spreadsheet</h1><p class="intro" data-i="intro">Browse the CNFansSP catalog, check the original listing and open the item in Superbuy.</p>
+<form action={source+'/search.html'} method="get"><input type="hidden" name="channelid" value="2"/><input required aria-label="Search CNFansSP" name="keywords" placeholder="Try Jersey or a product ID"/><button data-i="search">Search</button></form>
+<a class="account" href="https://login.superbuy.com/en/page/login/" data-i="account">Superbuy account</a></div>
+<a class="heroImage" href={source+'/AllProducts/6667.html'}><img src={source+'/uploads/allimg/20260430/'+products[0]} alt="Jersey-60"/><span>Jersey-60 <small>CNFansSP</small></span></a>
+</section>
+<section id="categories"><h2 data-i="categories">Categories</h2><div class="categories">{categories.map((name,i)=><a href={source+'/'+slugs[i]+'/'} data-i={'c'+i}>{name}</a>)}</div></section>
+<section id="products"><div class="sectionTitle"><h2 data-i="featured">Featured listings</h2><a href={source+'/AllProducts/'} data-i="all">Full catalog</a></div>
+<div class="cards">{products.map((image,i)=><article><a href={source+'/AllProducts/'+(6667-i)+'.html'}><img src={source+'/uploads/allimg/20260430/'+image} alt={'Jersey-'+(60-i)} loading="lazy"/><div><small>Weidian · CNFansSP</small><h3>Jersey-{60-i}</h3></div></a><a class="buy" href={buy} data-i="buy">Open in Superbuy</a></article>)}</div></section>
+
+<section><div class="sectionTitle"><h2>FAQ</h2><a href="/faq/">All answers</a></div><div class="updates">{faq.slice(0,3).map(entry=><a href={'/faq/#'+entry.id}>{entry.question}</a>)}</div></section>
+<section><div class="sectionTitle"><h2 data-i="articles">Articles</h2><a href="/articles/">All guides</a></div><div class="updates">{articles.slice(0,3).map(entry=><a href={'/articles/'+entry.slug+'/'}>{entry.title}</a>)}</div></section>
+</Site>

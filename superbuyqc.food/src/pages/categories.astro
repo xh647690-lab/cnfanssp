@@ -1,0 +1,7 @@
+---
+import Site from '../layouts/Site.astro';
+import {source,categories,slugs,products,buy} from '../lib/catalog.js';
+---
+<Site title="Categories | Superbuy Spreadsheet">
+<section id="categories"><h2 data-i="categories">Categories</h2><div class="categories">{categories.map((name,i)=><a href={source+'/'+slugs[i]+'/'} data-i={'c'+i}>{name}</a>)}</div></section>
+</Site>
