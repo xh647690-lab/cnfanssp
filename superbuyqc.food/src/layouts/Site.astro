@@ -3,7 +3,20 @@ const { title = 'Superbuy Spreadsheet' } = Astro.props;
 const brandIcon = 'https://cdn.superbuy.com/starit-superbuy/dist/img/homepage-v2/brand/dino-mark.png';
 ---
 <html lang="en">
-<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}/><title>{title}</title><link rel="icon" href={brandIcon} type="image/png"/></head>
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}/><title>{title}</title><link rel="icon" href={brandIcon} type="image/png"/><script is:inline>
+  if (location.hostname === 'superbuyqc.food') {
+    const measurementId = 'G-H9P94HWJRS';
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', measurementId);
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+    document.head.append(tag);
+  }
+</script>
+</head>
 <body>
 <header><a class="brand" href="/"><img src={brandIcon} alt="" width="34" height="34"/> Superbuy Spreadsheet</a><nav><a href="/categories/" data-i="categories">Categories</a><a href="/products/" data-i="products">Products</a><a href="/faq/">FAQ</a><a href="/articles/" data-i="articles">Articles</a></nav><select aria-label="Language"><option value="en">English</option><option value="zh">简体中文</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option></select></header>
 <main><slot /></main><footer><span data-i="footer">Independent directory</span> · <a href="https://www.cnfanssp.com">CNFansSP</a></footer>
