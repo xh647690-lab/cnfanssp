@@ -1,0 +1,43 @@
+---
+import Site from "../layouts/Site.astro";
+import { articles, faqs } from "../content";
+const source = "https://www.cnfanssp.com";
+const languages = {
+ en: ["Home","Catalog","Categories","Sign up","Find your next pick","Browse the CNFansSP catalog and open your picks in Superbuy.","Search CNFansSP","Search","Featured listing","View details","Open in Superbuy","Independent product guide · Catalog by CNFansSP","Shoes","Jerseys"],
+ zh: ["首页","商品目录","分类","注册","发现下一件好物","浏览 CNFansSP 商品目录，通过 Superbuy 打开想买的商品。","搜索 CNFansSP 商品","搜索","精选商品","查看详情","在 Superbuy 打开","独立商品指南 · 商品来源 CNFansSP","鞋类","球衣"],
+ de: ["Start","Katalog","Kategorien","Registrieren","Finde deinen nächsten Favoriten","Durchsuche den CNFansSP-Katalog und öffne deine Auswahl bei Superbuy.","CNFansSP durchsuchen","Suchen","Vorgestelltes Produkt","Details ansehen","Bei Superbuy öffnen","Unabhängiger Produktführer · Katalog von CNFansSP","Schuhe","Trikots"],
+ es: ["Inicio","Catálogo","Categorías","Registrarse","Encuentra tu próximo favorito","Explora el catálogo de CNFansSP y abre tus favoritos en Superbuy.","Buscar en CNFansSP","Buscar","Producto destacado","Ver detalles","Abrir en Superbuy","Guía independiente · Catálogo de CNFansSP","Zapatos","Camisetas deportivas"],
+ fr: ["Accueil","Catalogue","Catégories","Inscription","Trouvez votre prochain favori","Explorez le catalogue CNFansSP et ouvrez vos favoris sur Superbuy.","Rechercher sur CNFansSP","Rechercher","Produit en vedette","Voir les détails","Ouvrir sur Superbuy","Guide indépendant · Catalogue CNFansSP","Chaussures","Maillots"]
+};
+---
+<Site><main class="wrap">
+<section class="hero">
+<h1 data-copy="4">Find your next pick</h1>
+<p data-copy="5">Browse the CNFansSP catalog and open your picks in Superbuy.</p>
+<form action={source+"/search.html"}><input type="hidden" name="channelid" value="2"/><input aria-label="Search CNFansSP" placeholder="Search CNFansSP" type="search" name="keywords" required/><button data-copy="7">Search</button></form>
+</section>
+<section id="categories" class="categories"><h2 data-copy="2">Categories</h2><div class="chips"><a href={source+"/shoes/"} data-copy="12">Shoes</a><a href={source+"/Jersey/"} data-copy="13">Jerseys</a><a href={source+"/AllProducts/"} data-copy="1">Catalog</a></div></section>
+<section><h2 data-copy="8">Featured listing</h2>
+<article><a class="photo" href={source+"/AllProducts/6667.html"}><img src={source+"/uploads/allimg/20260430/1-26043021142K50.jpg"} alt="Jersey-60" width="320" height="240" referrerpolicy="no-referrer"/></a>
+<div class="item"><h3>Jersey-60</h3><p class="id">Weidian · 7632511460</p><div class="chips"><a href={source+"/AllProducts/6667.html"} data-copy="9">View details</a><a class="button" href="https://www.superbuy.com/en/page/buy/?from=search-input&nTag=Home-search&partnercode=ES7pVI&url=https%3A%2F%2Fweidian.com%2Fitem.html%3FitemID%3D7632511460" data-copy="10">Open in Superbuy</a></div></div></article>
+</section>
+<section class="home-guides"><h2><a href="/faq/" data-copy="14">FAQ</a></h2><div class="cards">{faqs.slice(0,3).map(([question], i) => <a class="card" href={`/faq/#faq-${i+1}`} lang="en">{question}</a>)}</div>
+<h2><a href="/articles/" data-copy="15">Articles</a></h2><div class="cards">{articles.slice(0,3).map(article => <a class="card" href={`/articles/${article.slug}/`} lang="en">{article.title}</a>)}</div></section>
+</main>
+<script is:inline define:vars={{languages}}>
+const languageSelect = document.querySelector("select");
+const searchInput = document.querySelector("input[type=search]");
+const headings = {en:["FAQ","Articles"],zh:["常见问题","文章"],de:["FAQ","Artikel"],es:["Preguntas","Artículos"],fr:["FAQ","Articles"]};
+function updateHome() {
+ const language = languageSelect.value;
+ const copy = [...languages[language], ...headings[language]];
+ document.documentElement.lang = language;
+ document.querySelectorAll("main [data-copy], footer[data-copy]").forEach(node => {
+  node.textContent = copy[Number(node.dataset.copy)];
+ });
+ searchInput.placeholder = copy[6];
+ searchInput.setAttribute("aria-label",copy[6]);
+}
+document.addEventListener("DOMContentLoaded",updateHome);
+languageSelect.addEventListener("change",updateHome);
+</script></Site>
