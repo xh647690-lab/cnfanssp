@@ -1,0 +1,65 @@
+---
+import '../site.css';
+import { ui } from '../ui';
+const { title, description, editorial = false } = Astro.props;
+const links = [['/','home'], ['/faq/','faq'], ['/articles/','articles']] as const;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="canonical" href={new URL(Astro.url.pathname, "https://oopbuyqcpicks.food")} />
+{description && <meta name="description" content={description} />}
+<link rel="icon" href="/oopbuy-icon.png" type="image/png" />
+<title>{title}</title>
+</head>
+<body>
+<header><nav class="wrap top" aria-label="Main">
+<a class="brand" href="/" data-local><img src="/oopbuy-logo.svg" alt="Oopbuy" /><span>Spreadsheet</span></a>
+<div class="site-links">{links.map(([href,key]) => <a href={href} data-local data-key={key} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{ui[key][0]}</a>)}</div>
+<div class="actions"><select id="language" aria-label="Language"><option value="en">English · EN</option><option value="zh-CN">简体中文 · ZH</option><option value="es">Español · ES</option></select><a class="register" href="https://oopbuy.com/register" data-key="register">{ui.register[0]}</a></div>
+</nav></header>
+{editorial && <p class="wrap editorial-language" hidden data-key="languageNote">{ui.languageNote[0]}</p>}
+<slot />
+<footer class="wrap" data-key="footer">{ui.footer[0]}</footer>
+<script is:inline define:vars={{ ui }}>
+const language = document.querySelector('#language');
+const locales = ['en', 'zh-CN', 'es'];
+const url = new URL(location.href);
+const preferred = url.searchParams.get('lang') || localStorage.getItem('oopbuy74-language');
+function renderLanguage(locale) {
+  const index = Math.max(0, locales.indexOf(locale));
+  document.documentElement.lang = language.value = locales[index];
+  document.querySelectorAll('[data-key]').forEach(element => {
+    element.textContent = ui[element.dataset.key][index];
+  });
+  document.querySelectorAll('[data-labels]').forEach(element => {
+    element.textContent = JSON.parse(element.dataset.labels)[index];
+  });
+  const search = document.querySelector('[data-placeholder]');
+  if (search) {
+    search.placeholder = ui.placeholder[index];
+    search.setAttribute('aria-label', ui.search[index]);
+  }
+  const languageNote = document.querySelector('.editorial-language');
+  if (languageNote) languageNote.hidden = index === 0;
+  document.querySelectorAll('a[data-local]').forEach(link => {
+    const target = new URL(link.href);
+    if (index) target.searchParams.set('lang', locales[index]);
+    else target.searchParams.delete('lang');
+    link.href = target;
+  });
+}
+renderLanguage(preferred);
+language.addEventListener('change', () => {
+  localStorage.setItem('oopbuy74-language', language.value);
+  url.searchParams.set('lang', language.value);
+  history.replaceState(null, '', url);
+  renderLanguage(language.value);
+});
+const question = document.getElementById(location.hash.slice(1));
+if (question instanceof HTMLDetailsElement) question.open = true;
+</script>
+</body>
+</html>
