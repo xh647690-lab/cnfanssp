@@ -37,6 +37,19 @@ const sortedArticles = [...articles].reverse();
 ---
 <html lang={code === 'zh' ? 'zh-Hans' : code}>
   <head>
+    <script is:inline>
+      if (window.location.hostname === 'oopbuyfindslist.food') {
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { window.dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-Z0W0VB9MKP');
+
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-Z0W0VB9MKP';
+        document.head.appendChild(tag);
+      }
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="canonical" href={new URL(href(page ? "en" : code, page), Astro.site)} />
