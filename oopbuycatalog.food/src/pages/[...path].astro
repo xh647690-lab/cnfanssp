@@ -1,0 +1,255 @@
+---
+import catalog from '../catalog.json'
+import { guides, questions } from '../editorial.mjs'
+
+const languages = {
+  en: ['English','Home','Categories','FAQ','Sign up','Find your next pick.','Browse the CNFansSP catalog and open seller listings through Oopbuy.','Search products','Search','Browse categories','From the catalog','View full catalog','View on CNFansSP','Buy on Oopbuy','Independent shopping directory'],
+  de: ['Deutsch','Startseite','Kategorien','FAQ','Registrieren','Entdecke deinen nächsten Fund.','Durchsuche den CNFansSP-Katalog und öffne Angebote über Oopbuy.','Produkte suchen','Suchen','Kategorien entdecken','Aus dem Katalog','Zum gesamten Katalog','Auf CNFansSP ansehen','Bei Oopbuy kaufen','Unabhängiges Einkaufsverzeichnis'],
+  es: ['Español','Inicio','Categorías','Preguntas frecuentes','Registrarse','Encuentra tu próximo artículo.','Explora el catálogo de CNFansSP y abre los anuncios mediante Oopbuy.','Buscar productos','Buscar','Explorar categorías','Del catálogo','Ver catálogo completo','Ver en CNFansSP','Comprar en Oopbuy','Directorio de compras independiente'],
+  fr: ['Français','Accueil','Catégories','FAQ','Inscription','Trouvez votre prochain article.','Parcourez le catalogue CNFansSP et ouvrez les annonces via Oopbuy.','Rechercher des produits','Rechercher','Explorer les catégories','Dans le catalogue','Voir tout le catalogue','Voir sur CNFansSP','Acheter sur Oopbuy','Annuaire d’achat indépendant'],
+  zh: ['简体中文','首页','商品分类','常见问题','注册','找到你的下一件好物','浏览 CNFansSP 商品目录，通过 Oopbuy 打开购买入口。','搜索商品名称','搜索','按分类浏览','主站商品','查看主站完整目录','在 CNFansSP 查看','去 Oopbuy 购买','独立购物目录'],
+}
+export function getStaticPaths() {
+  const pages = ['', 'categories', 'faq', 'faq/2', 'faq/3', 'articles', ...guides.map(guide => 'articles/' + guide.slug)]
+  return ['en','de','es','fr','zh'].flatMap(lang => pages.map(page => ({
+    params: { path: [lang === 'en' ? '' : lang, page].filter(Boolean).join('/') || undefined }, props: {lang, page},
+  })))
+}
+const { lang, page } = Astro.props
+const t = languages[lang as keyof typeof languages]
+const { origin, products, buy } = catalog
+const url = (language: string, section = '') => '/' + [language === 'en' ? '' : language, section].filter(Boolean).map(part => part + '/').join('')
+const isFaq = page.startsWith('faq')
+const isArticles = page.startsWith('articles')
+const faqPage = Number(page.split('/')[1] || 1)
+const guide = guides.find(guide => page === 'articles/' + guide.slug)
+const guideLabel = {en: 'Guides', de: 'Ratgeber', es: 'Guías', fr: 'Guides', zh: '购物指南'}[lang as keyof typeof languages]
+const measurement = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID
+const currentLanguage = lang === 'zh' ? 'zh-Hans' : lang
+const categories = [
+  ['/shoes/', ['Shoes','Schuhe','Calzado','Chaussures','鞋类']],
+  ['/hoodies-sweaters/', ['Hoodies','Kapuzenpullover','Sudaderas','Sweats','连帽衫']],
+  ['/t-shirts/', ['T-shirts','T-Shirts','Camisetas','T-shirts','T 恤']],
+  ['/jackets/', ['Jackets','Jacken','Chaquetas','Vestes','夹克']],
+  ['/pants-shorts/', ['Pants & shorts','Hosen & Shorts','Pantalones','Pantalons','裤装']],
+  ['/headwear/', ['Headwear','Kopfbedeckungen','Gorras','Couvre-chefs','帽饰']],
+  ['/accessories/', ['Accessories','Accessoires','Accesorios','Accessoires','配饰']],
+  ['/Jersey/', ['Jerseys','Trikots','Camisetas deportivas','Maillots','球衣']],
+] as const
+const languageIndex = Object.keys(languages).indexOf(lang)
+const title = page === 'categories' ? t[2] : isFaq ? t[3] : guide?.title ?? (isArticles ? guideLabel : 'Oopbuy Spreadsheet')
+---
+<!doctype html>
+<html lang={currentLanguage}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href={new URL(url(lang, page), Astro.site)} />
+  <title>{title} · Oopbuy Finds</title>
+  <link rel="icon" type="image/png" href="/brand/favicon.png" />
+  {guide && <meta name="description" content={guide.summary} />}
+  {Object.keys(languages).map((code) => <link rel="alternate" hreflang={code === 'zh' ? 'zh-Hans' : code} href={new URL(url(code, page), Astro.site)} />)}
+  {/^G-[A-Z0-9]+$/.test(measurement ?? '') && <>
+    <script is:inline async src={'https://www.googletagmanager.com/gtag/js?id=' + measurement}></script>
+    <script is:inline define:vars={{ measurement }}>
+      if (location.hostname === 'oopbuycatalog.food') {
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){window.dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', measurement);
+      }
+    </script>
+  </>}
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href={url(lang)}><img src="/brand/logo.svg" alt="Oopbuy" width="120" height="32" /></a>
+    <nav aria-label="Navigation">
+      <a aria-current={!page ? 'page' : undefined} href={url(lang)}>{t[1]}</a>
+      <a aria-current={page === 'categories' ? 'page' : undefined} href={url(lang,'categories')}>{t[2]}</a>
+      <a aria-current={isFaq ? 'page' : undefined} href={url(lang,'faq')}>{t[3]}</a>
+      <a aria-current={isArticles ? 'page' : undefined} href={url(lang,'articles')}>{guideLabel}</a>
+    </nav>
+    <div class="tools">
+      <details class="languages"><summary>{t[0]}</summary>
+        <ul>{Object.entries(languages).map(([code, copy]) => <li><a aria-current={code === lang ? 'page' : undefined} lang={code} href={url(code,page)}>{copy[0]}</a></li>)}</ul>
+      </details>
+      <a class="signup" href="https://oopbuy.com/register">{t[4]}</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  {!page && <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">OOPBUY SPREADSHEET</p>
+      <h1>{t[5]}</h1>
+      <p>{t[6]}</p>
+      <form action={origin + '/search.html'} method="get">
+        <input type="hidden" name="channelid" value="2" />
+        <input type="search" required name="keywords" aria-label={t[7]} placeholder={t[7]} />
+        <button>{t[8]}</button>
+      </form>
+    </div>
+    <a class="hero-photo" href={products[0].url} aria-label={products[0].title}>
+      <img src={products[0].image} alt={products[0].title} fetchpriority="high" />
+      <span>{products[0].title} <small>7632511460</small></span>
+    </a>
+  </section>}
+
+  {(!page || page === 'categories') && <section class="section">
+    {!page ? <h2>{t[9]}</h2> : <h1>{t[2]}</h1>}
+    <div class="categories">
+      {categories.map(([path, names]) => <a href={origin + path}>{names[languageIndex]}</a>)}
+    </div>
+  </section>}
+
+  {!page && <section class="section">
+    <div class="section-head"><h2>{t[10]}</h2><a href={origin + '/AllProducts/'}>{t[11]}</a></div>
+    <div class="products">
+      {products.map((product, index) => <article>
+        <a href={product.url}><img src={product.image} alt={product.title} loading="lazy" /></a>
+        <div class="product-info">
+          <div class="product-title"><h3><a href={product.url}>{product.title}</a></h3><strong>¥{product.price}</strong></div>
+          <a href={product.url}>{t[12]}</a>
+          {index === 0 && <a href={buy} class="buy" rel="sponsored">{t[13]}</a>}
+        </div>
+      </article>)}
+    </div>
+  </section>}
+
+  {!page && <section class="section editorial">
+    <div>
+      <h2><a href={url(lang,'faq')}>{t[3]}</a></h2>
+      <div class="editorial-cards" lang="en">
+        {questions.slice(0,3).map(([question], index) => <a href={url(lang,'faq') + '#q-' + (index + 1)}>{question}</a>)}
+      </div>
+    </div>
+    <div>
+      <h2><a href={url(lang,'articles')}>{guideLabel}</a></h2>
+      <div class="editorial-cards" lang="en">
+        {guides.slice(0,3).map(item => <a href={url(lang,'articles/' + item.slug)}>{item.title}</a>)}
+      </div>
+    </div>
+  </section>}
+
+  {isFaq && <section class="section reading faq">
+    <h1>{t[3]}</h1>
+    <div lang="en">
+      {questions.slice((faqPage - 1) * 7, faqPage * 7).map(([question, answer], index) => <details id={'q-' + ((faqPage - 1) * 7 + index + 1)}><summary>{question}</summary><p>{answer}</p></details>)}
+    </div>
+    <nav class="pages" aria-label={t[3]}>
+      {[1,2,3].map(number => <a aria-current={faqPage === number ? 'page' : undefined} href={url(lang, number === 1 ? 'faq' : 'faq/' + number)}>{number}</a>)}
+    </nav>
+  </section>}
+
+  {isArticles && !guide && <section class="section reading">
+    <h1>{guideLabel}</h1>
+    <div class="guide-grid" lang="en">
+      {guides.map(item => <a href={url(lang,'articles/' + item.slug)}><h2>{item.title}</h2><p>{item.summary}</p></a>)}
+    </div>
+  </section>}
+
+  {guide && <section class="section reading article-body" lang="en">
+    <a class="back" href={url(lang,'articles')}>{guideLabel}</a>
+    <h1>{guide.title}</h1>
+    <p class="intro">{guide.summary}</p>
+    {guide.sections.map(([heading, content]) => <section><h2>{heading}</h2><p>{content}</p></section>)}
+    <div class="sources">
+      <h2>Sources</h2>
+      {guide.sources.map(([label, href]) => <a href={href}>{label}</a>)}
+    </div>
+  </section>}
+</main>
+<footer class="wrap"><span>{t[14]}</span><a href={origin}>CNFansSP</a></footer>
+<script>
+  function openLinkedQuestion() {
+    const id = location.hash.slice(1)
+    if (!id.startsWith('q-')) return
+    const question = document.getElementById(id)
+    if (question instanceof HTMLDetailsElement) question.open = true
+  }
+  openLinkedQuestion()
+  addEventListener('hashchange', openLinkedQuestion)
+</script>
+</body>
+</html>
+<style is:global>
+  *{box-sizing:border-box}
+  body{margin:0;color:#20231e;background:#f8f9f4;font:16px/1.5 system-ui,sans-serif}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #6f9423;outline-offset:3px}
+  .wrap{max-width:1200px;width:calc(100% - 64px);margin-inline:auto}
+  header{background:#fff;border-bottom:1px solid #e7e9e0}
+  .bar,.tools,nav,.brand,.section-head,.product-title,footer{display:flex;align-items:center;gap:18px}
+  .bar{min-height:76px;justify-content:space-between}
+  .brand{font-size:21px;font-weight:800;gap:8px;white-space:nowrap}
+  .brand img{width:120px;height:32px;object-fit:contain;object-position:left center}
+  nav a,.tools{font-size:14px}
+  [aria-current="page"]{font-weight:750;color:#436015}
+  .signup,button{background:#d4f76c;color:#253612;border:0;border-radius:9px;padding:10px 15px;font-weight:750;white-space:nowrap}
+  .languages{position:relative}
+  summary,button{cursor:pointer}
+  .languages ul{position:absolute;right:0;top:24px;margin:0;min-width:135px;padding:8px;list-style:none;background:white;border:1px solid #d9dece;border-radius:10px;z-index:2}
+  .languages a{display:block;padding:6px 10px}
+  .hero{margin-top:32px;display:grid;grid-template-columns:1.35fr 1fr;gap:36px;padding:42px;background:#eaf0da;border-radius:26px;align-items:center}
+  .eyebrow{letter-spacing:.14em;font-weight:750;color:#43572e;font-size:13px}
+  h1,h2,h3,p{margin:0}
+  h1{font-size:clamp(38px,6vw,80px);line-height:1.02;letter-spacing:-.065em;margin:12px 0 15px;text-wrap:balance}
+  .hero p:not(.eyebrow){max-width:38ch;color:#424a39}
+  form{display:flex;margin-top:26px;gap:7px;background:#fff;border:1px solid #d3dac9;border-radius:12px;padding:6px;max-width:470px}
+  input[type=search]{flex:1;min-width:0;padding:8px;border:0;background:transparent;font:inherit}
+  .hero-photo{display:block;position:relative;border-radius:16px;overflow:hidden;background:#e1e5db}
+  .hero-photo img{width:100%;height:330px;object-fit:cover;display:block}
+  .hero-photo span{position:absolute;bottom:13px;left:13px;background:#fff;padding:8px 12px;border-radius:8px;font-weight:750}
+  small{font-weight:500;color:#56604f;margin-left:8px}
+  .section{margin-block:32px}
+  h2{font-size:clamp(23px,3vw,35px);letter-spacing:-.04em}
+  .section-head,.product-title,footer{justify-content:space-between}
+  .section-head>a,.product-info>a,.faq a{color:#416018}
+  .section-head>a,.product-info>a{font-size:14px;font-weight:650}
+  .categories{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:14px}
+  .categories a{background:#fff;border:1px solid #dfe4d7;border-radius:9px;padding:12px 6px;text-align:center;font-size:14px;font-weight:650}
+  .products{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:14px}
+  article{min-width:0;border:1px solid #e2e6dd;border-radius:12px;overflow:hidden;background:#fff}
+  article img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#e1e5db}
+  .product-info{padding:10px 12px}
+  .product-title{gap:5px;margin-bottom:5px}
+  h3{font-size:15px}
+  .buy{display:block;margin-top:5px}
+  .faq details{border-bottom:1px solid #dfe4d7;padding:10px 2px}
+  .faq p{margin:8px 0;color:#424a39}
+  footer{border-top:1px solid #dfe4d7;padding:17px 0;font-size:14px;color:#4d5844}
+  .reading{max-width:860px;min-height:55vh}
+  .reading h1{font-size:clamp(34px,5vw,60px);letter-spacing:-.05em}
+  .editorial,.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .editorial-cards{display:grid;gap:6px;margin-top:8px}
+  .editorial-cards a,.guide-grid a{display:block;border:1px solid #dfe4d7;border-radius:10px;background:white;padding:9px 12px}
+  .editorial-cards a:hover,.guide-grid a:hover,.categories a:hover{border-color:#8aa453}
+  .guide-grid h2,.article-body h2{font-size:20px;line-height:1.25}
+  .guide-grid p{margin-top:4px;color:#424a39;font-size:15px}
+  .article-body section,.sources{margin-top:22px}
+  .article-body section p{margin-top:5px}
+  .article-body .intro{color:#424a39}
+  .sources a,.back{display:block;color:#416018;text-decoration:underline}
+  .pages{margin-top:16px}
+  .pages a{padding:7px 12px;border:1px solid #dfe4d7;border-radius:7px;background:white}
+  @media(max-width:620px){.editorial{grid-template-columns:1fr;gap:14px}.guide-grid{gap:8px}.guide-grid h2{font-size:17px}.guide-grid p{font-size:14px}.hero .hero-photo img{height:150px}}
+  @media(max-width:930px){.products{grid-template-columns:repeat(3,1fr)}.categories{grid-template-columns:repeat(4,1fr)}}
+  @media(max-width:620px){
+    .wrap{width:calc(100% - 28px)}
+    .bar{flex-wrap:wrap;gap:6px;padding:9px 0}
+    nav{order:3;width:100%;gap:12px;padding:5px 0;flex-wrap:wrap}
+    .brand{font-size:17px}.brand img{width:94px;height:28px}.tools{gap:8px}.signup{padding:6px 8px}
+    .hero{display:block;margin-top:14px;padding:19px;border-radius:16px}
+    .hero h1{font-size:44px}
+    form{margin-top:16px}
+    .hero-photo{margin-top:13px}
+    .hero-photo img{height:176px}
+    .section{margin-block:22px}
+    .categories a{padding:7px 3px}
+    .products{grid-template-columns:repeat(2,1fr);gap:8px}
+    .product-info{padding:8px}
+  }
+</style>

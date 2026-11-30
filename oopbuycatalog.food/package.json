@@ -1,0 +1,19 @@
+{
+  "name": "oopbuycatalog-food",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "astro build",
+    "dev": "astro dev",
+    "prebuild": "node scripts/catalog.mjs",
+    "predev": "node scripts/catalog.mjs",
+    "postbuild": "node scripts/sitemap.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "astro": "^7.4.13"
+  }
+}
