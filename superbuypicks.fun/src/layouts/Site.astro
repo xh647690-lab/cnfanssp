@@ -2,7 +2,17 @@
 const { title = "Superbuy Catalog" } = Astro.props;
 ---
 <html lang="en">
-<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="canonical" href={new URL(Astro.url.pathname,"https://superbuypicks.fun")}/><link rel="icon" href="https://www.superbuy.com/favicon.ico"/><title>{title}</title></head>
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="canonical" href={new URL(Astro.url.pathname,"https://superbuypicks.fun")}/><link rel="icon" href="https://www.superbuy.com/favicon.ico"/><title>{title}</title>{<>
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-88QMSCSZPN"></script>
+<script is:inline>
+window.dataLayer = window.dataLayer || [];
+function gtag() { window.dataLayer.push(arguments); }
+if (location.hostname === "superbuypicks.fun") {
+ gtag("js", new Date());
+ gtag("config", "G-88QMSCSZPN");
+}
+</script>
+</>}</head>
 <body><header><div class="wrap bar">
 <a class="brand" href="/"><img src="https://cdn.superbuy.com/starit-superbuy/dist/img/homepage-v2/brand/dino-mark.png" alt="" width="32" height="32"/>Superbuy<span> Catalog</span></a>
 <nav><a href="/" data-copy="0">Home</a><a href="/catalog/" data-copy="1">Catalog</a><a href="/categories/" data-copy="2">Categories</a><a href="/faq/" data-nav="0">FAQ</a><a href="/articles/" data-nav="1">Articles</a></nav>
