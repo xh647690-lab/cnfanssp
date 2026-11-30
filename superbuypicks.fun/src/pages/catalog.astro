@@ -1,0 +1,16 @@
+---
+import Site from "../layouts/Site.astro";
+const source = "https://www.cnfanssp.com";
+---
+<Site title="Product Catalog | Superbuy Catalog">
+<main class="wrap content" lang="en">
+<h1>Product catalog</h1>
+<form action={source+"/search.html"}><input type="hidden" name="channelid" value="2"/><input aria-label="Search CNFansSP" placeholder="Search CNFansSP" type="search" name="keywords" required/><button>Search</button></form>
+<section class="home-guides"><h2>Browse CNFansSP</h2><div class="index">
+<a class="card" href={source+"/AllProducts/"}>All products</a>
+<a class="card" href={source+"/shoes/"}>Shoes</a>
+<a class="card" href={source+"/Jersey/"}>Jerseys</a>
+<a class="card" href={source+"/AllProducts/6667.html"}>Jersey-60</a>
+</div></section>
+</main>
+</Site>
