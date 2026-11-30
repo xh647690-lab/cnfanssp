@@ -1,0 +1,24 @@
+---
+import Site from "../../layouts/Site.astro";
+import Index from "../../layouts/Index.astro";
+import { articles } from "../../content";
+export function getStaticPaths() {
+ return [
+  ...articles.map(article => ({params:{slug:article.slug},props:{article}})),
+  {params:{slug:"2"},props:{article:null}}
+ ];
+}
+const { article } = Astro.props;
+---
+{article ? <Site title={article.title}>
+<main class="wrap content prose" lang="en">
+<p><a href="/articles/">All guides</a></p>
+<h1>{article.title}</h1>
+<p>{article.description}</p>
+{article.sections.map(([title, text]) => <section><h2>{title}</h2><p>{text}</p></section>)}
+<h2>Sources</h2>
+<ul>{article.sources.map(([label,url]) => <li><a href={url}>{label}</a></li>)}</ul>
+</main>
+</Site> : <Index title="Superbuy Guides" base="articles" page={2} total={2}>
+{articles.slice(5).map(article => <a class="card" href={`/articles/${article.slug}/`}>{article.title}</a>)}
+</Index>}
