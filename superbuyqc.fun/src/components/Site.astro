@@ -15,7 +15,7 @@ function page(path, locale = lang) {
 }
 const site = 'https://superbuyqc.fun';
 const editorial = route === 'faq' || route.startsWith('articles');
-const measurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
+const measurementId = 'G-PEY4N0GQ3E';
 const analyticsEnabled = /^G-[A-Z0-9]+$/.test(measurementId ?? '');
 const article = guides.find(([slug]) => route === 'articles/' + slug);
 const nav = [['',home],['catalog',catalogTitle],['categories',categoryTitle],['faq',faqTitle],['articles',articlesTitle]];
