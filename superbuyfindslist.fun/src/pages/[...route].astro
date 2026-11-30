@@ -1,0 +1,98 @@
+---
+import { languages } from '../copy.mjs';
+import { catalog, origin, signup, loadCatalog } from '../upstream.mjs';
+import { guides, questions, checkpoints } from '../guides.mjs';
+import '../style.css';
+
+export async function getStaticPaths() {
+  const data = await loadCatalog();
+  return Object.keys(languages).flatMap(lang => {
+    const prefix = lang === 'en' ? '' : lang;
+    return ['', 'categories', 'faq', 'guides', ...guides.map(guide => 'guides/' + guide.slug)].map(page => ({
+      params: { route: [prefix, page].filter(Boolean).join('/') || undefined },
+      props: { data, lang, page }
+    }));
+  });
+}
+
+const { data, lang, page } = Astro.props;
+const { categories, products, featured } = data;
+const [language, home, categoryLabel, faq, guideLabel, register, headline, intro, placeholder, search, featuredLabel, view, buy, browse, recent, full, footer] = languages[lang];
+const path = (section = '', locale = lang) => '/' + [locale === 'en' ? '' : locale, section].filter(Boolean).join('/') + (locale === 'en' && !section ? '' : '/');
+const latestGuides = guides.slice(0, 3);
+const latestQuestions = questions.slice(0, 3);
+const article = guides.find(guide => page === 'guides/' + guide.slug);
+const title = article?.title ?? ({ categories: categoryLabel, faq, guides: guideLabel }[page] || 'Superbuy Spreadsheet');
+---
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-Hans' : lang}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href={new URL(Astro.url.pathname, "https://superbuyfindslist.fun").href}>
+  <meta name="description" content={article?.summary ?? intro}>
+  <title>{title} | Superbuy Catalog</title>
+  <link rel="icon" href="https://cdn.superbuy.com/starit-superbuy/dist/img/favicon/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href={path()}><img src="https://cdn.superbuy.com/starit-superbuy/dist/img/homepage-v2/brand/logo-artwork.svg" alt="Superbuy" width="120" height="35"><span>Catalog</span></a>
+    <nav aria-label="Main">
+      {[[home, ''], [categoryLabel, 'categories'], [faq, 'faq'], [guideLabel, 'guides']].map(([label, section]) => <a aria-current={page === section ? 'page' : undefined} href={path(section)}>{label}</a>)}
+    </nav>
+    <details class="language">
+      <summary>{language}</summary>
+      <ul>{Object.entries(languages).map(([code, [name]]) => <li><a href={path(page, code)} lang={code}>{name} <small>{code.toUpperCase()}</small></a></li>)}</ul>
+    </details>
+    <a class="button signup" href={signup}>{register}</a>
+  </div>
+</header>
+<main class="wrap">
+  {!page && <>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">SUPERBUY SPREADSHEET</p>
+        <h1>{headline}</h1>
+        <p>{intro}</p>
+        <form action={origin + '/search.html'} method="get">
+          <input type="hidden" name="channelid" value="2">
+          <input type="search" name="keywords" aria-label={search} placeholder={placeholder} required>
+          <button class="button" type="submit">{search}</button>
+        </form>
+      </div>
+      <article class="featured">
+        <a class="feature-image" href={featured.url}><img src={featured.image} alt={featured.name} fetchpriority="high"></a>
+        <div class="feature-copy">
+          <p class="eyebrow">{featuredLabel}</p>
+          <h2>{featured.name}</h2>
+          <p class="price">¥{featured.price} <span>· ID 7632511460</span></p>
+          <div class="feature-actions"><a href={featured.url}>{view}</a><a class="button" href={featured.buy}>{buy}</a></div>
+        </div>
+      </article>
+    </section>
+    <section>
+      <div class="section-title"><h2>{browse}</h2><a href={path('categories')}>{categoryLabel}</a></div>
+      <div class="categories">{categories.slice(0, 7).map(category => <a href={category.url}>{category.name}</a>)}</div>
+    </section>
+    <section>
+      <div class="section-title"><h2>{recent}</h2><a href={catalog}>{full}</a></div>
+      <div class="products">{products.map(item => <a class="product" href={item.url}><img src={item.image} alt={item.name} loading="lazy"><div><strong>{item.name}</strong><span>¥{item.price}</span></div></a>)}</div>
+    </section>
+    <section class="resources" lang="en">
+      <div><div class="section-title"><h2><a href={path('faq')}>{faq}</a></h2></div>{latestQuestions.map(([q], index) => <a href={path('faq') + '#q' + index}>{q}</a>)}</div>
+      <div><div class="section-title"><h2><a href={path('guides')}>{guideLabel}</a></h2></div>{latestGuides.map(guide => <a href={path('guides/' + guide.slug)}>{guide.title}</a>)}</div>
+    </section>
+  </>}
+  {page === 'categories' && <section class="inner"><h1>{browse}</h1><div class="categories">{categories.map(category => <a href={category.url}>{category.name}</a>)}</div><p><a href={catalog}>{full}</a></p></section>}
+  {page === 'faq' && <section class="inner"><h1>{faq}</h1><div lang="en" class="faq">{questions.map(([q, a], index) => <details id={'q' + index}><summary>{q}</summary><p>{a}</p></details>)}</div></section>}
+  {page === 'guides' && <section class="inner"><h1>{guideLabel}</h1><div lang="en" class="guides">{guides.map(guide => <a href={path('guides/' + guide.slug)}><strong>{guide.title}</strong><span>{guide.summary}</span></a>)}</div></section>}
+  {article && <article lang="en" class="inner article"><a href={path('guides')}>{guideLabel}</a><h1>{article.title}</h1><p>{article.summary}</p>{article.steps.map(([heading, body]) => <section><h2>{heading}</h2><p>{body}</p></section>)}<aside class="checkpoint"><h2>Before you continue</h2><p>{checkpoints[article.slug]}</p></aside><p><a href={article.source}>Source and further details</a></p></article>}
+</main>
+<footer class="wrap"><p>{footer}</p><a href={catalog}>CNFansSP</a></footer>
+<script>
+  const question = document.getElementById(location.hash.slice(1));
+  if (question instanceof HTMLDetailsElement) question.open = true;
+</script>
+</body>
+</html>
