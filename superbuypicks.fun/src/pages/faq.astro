@@ -1,0 +1,15 @@
+---
+import Index from "../layouts/Index.astro";
+import { faqs } from "../content";
+---
+<Index title="Superbuy FAQ" base="faq" total={3}>
+{faqs.slice(0,8).map(([question, answer], i) => <details id={`faq-${i+1}`} name="faq"><summary>{question}</summary><p>{answer}</p></details>)}
+</Index>
+<script is:inline>
+function revealAnswer() {
+ const target = document.getElementById(location.hash.slice(1));
+ if (target instanceof HTMLDetailsElement) target.open = true;
+}
+revealAnswer();
+addEventListener("hashchange",revealAnswer);
+</script>
