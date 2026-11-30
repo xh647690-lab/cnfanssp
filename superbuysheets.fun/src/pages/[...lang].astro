@@ -1,0 +1,167 @@
+---
+import { catalog, origin } from '../lib/catalog.js';
+import { articles, faq, links } from '../lib/editorial.js';
+import { routes, sitePath as routePath } from '../lib/routes.js';
+import { languages, editorialLabels } from '../lib/languages.js';
+
+export function getStaticPaths() {
+  return routes.map(({code, page, path}) => ({
+    params: {lang: path.slice(1, -1) || undefined},
+    props: {code, page},
+  }));
+}
+const {code, page} = Astro.props;
+const [language, home, categoryNav, register, title, description, placeholder, search, all, categoryHeading, latest, details, buy, original, footer, featuredLabel] = languages[code];
+const [faqLabel, guides, latestFaq, latestGuides, allFaq, allGuides, sources] = editorialLabels[code];
+const {categories, products, featured} = await catalog;
+const article = articles.find(({slug}) => page === 'guides/' + slug);
+const pageTitle = article?.title ?? ({categories: categoryNav, faq: faqLabel, guides})[page] ?? title;
+const sitePath = (target, locale = code) => routePath(target, locale);
+const editorialPage = page === 'faq' || page.startsWith('guides');
+const canonical = new URL(sitePath(page, editorialPage ? 'en' : code), Astro.site);
+const analyticsId = import.meta.env.PUBLIC_GA4_ID;
+const hasAnalytics = /^G-[A-Z0-9]+$/.test(analyticsId ?? '');
+const officialAsset = 'https://cdn.superbuy.com/starit-superbuy/dist/img/';
+const selectedFaq = faq[0].entries.slice(0, 3);
+const sourceNames = {
+  catalog: 'CNFansSP catalog', sample: 'CNFansSP · Jersey-60', register: 'Superbuy registration',
+  shopping: 'Superbuy shopping guide', freight: 'Superbuy shipping calculator', warehouse: 'Superbuy warehouse guide',
+  qc: 'Superbuy inspection rules', returns: 'Superbuy returns and refunds', restrictions: 'Superbuy mail restrictions',
+  status: 'Superbuy order status', support: 'Superbuy support', kako: 'Kakobuy Picklist', competitor: 'SuperSheet spreadsheet guide',
+};
+---
+<!doctype html>
+<html lang={code === 'zh' ? 'zh-Hans' : code}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <link rel="canonical" href={canonical.href} />
+  {!editorialPage && Object.keys(languages).map((locale) => <link rel="alternate" hreflang={locale === 'zh' ? 'zh-Hans' : locale} href={new URL(sitePath(page, locale), Astro.site).href} />)}
+  {hasAnalytics && <>
+    <script is:inline async src={'https://www.googletagmanager.com/gtag/js?id=' + analyticsId}></script>
+    <script is:inline define:vars={{analyticsId}}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){window.dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', analyticsId);
+    </script>
+  </>}
+  <meta name="description" content={article?.summary ?? description} />
+  <title>{page ? pageTitle + " | Superbuy Spreadsheet" : title}</title>
+  <link rel="icon" href={officialAsset + "favicon/favicon.svg"} type="image/svg+xml" />
+  <link rel="icon" href={officialAsset + "favicon/favicon-32x32.png"} type="image/png" sizes="32x32" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap header">
+      <a class="brand" href={sitePath('')} aria-label="Superbuy Spreadsheet">
+        <img class="brand-dino" src={officialAsset + 'homepage-v2/brand/dino-mark.png'} alt="" />
+        <img class="brand-word" src={officialAsset + 'homepage-v2/brand/logo-artwork.svg'} alt="Superbuy" />
+      </a>
+      <nav aria-label={home}>
+        {Object.entries({'':home, categories:categoryNav, faq:faqLabel, guides}).map(([target, label]) =>
+          <a href={sitePath(target)} aria-current={(page === target || target === 'guides' && article) ? 'page' : undefined}>{label}</a>
+        )}
+      </nav>
+      <div class="actions">
+        <details class="language">
+          <summary>{language} <span>{code.toUpperCase()}</span></summary>
+          <ul>{Object.entries(languages).map(([key, labels]) => <li><a lang={key} aria-current={key === code ? 'page' : undefined} href={sitePath(page, key)}>{labels[0]} <span>{key.toUpperCase()}</span></a></li>)}</ul>
+        </details>
+        <a class="button register" href={links.register}>{register}</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    {!page && <>
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <h1>{title}</h1>
+        <p>{description}</p>
+        <form action={origin + '/search.html'} method="get" role="search">
+          <input type="hidden" name="channelid" value="2" />
+          <input type="search" name="keywords" placeholder={placeholder} aria-label={placeholder} required />
+          <button class="button">{search}</button>
+        </form>
+        <a class="text-link" href={origin + '/AllProducts/'}>{all}</a>
+      </div>
+      <article class="spotlight">
+        <a href={featured.url} aria-label={featured.name}><img src={featured.image} alt={featured.name} fetchpriority="high" /></a>
+        <div class="spot-info">
+          <span class="small">{featuredLabel}</span>
+          <h2><a href={featured.url}>{featured.name}</a></h2>
+          <p class="item-id">Weidian · {featured.id}</p>
+          <a class="button buy" href={featured.buy} rel="sponsored">{buy}</a>
+          <a class="text-link original" href={featured.seller}>{original}</a>
+        </div>
+      </article>
+    </section>
+    <section id="categories" class="wrap categories">
+      <h2>{categoryHeading}</h2>
+      <div class="category-list">{categories.map(({name,url}) => <a href={url}>{name}</a>)}</div>
+    </section>
+    <section id="products" class="wrap products">
+      <div class="section-heading"><h2>{latest}</h2><a class="text-link" href={origin + '/AllProducts/'}>{all}</a></div>
+      <div class="grid">{products.map(({name,image,url,price}) =>
+        <article class="product">
+          <a href={url}><img src={image} alt={name} loading="lazy" /></a>
+          <div class="product-info"><h3><a href={url}>{name}</a></h3><p>¥{price}</p><a class="text-link" href={url}>{details}</a></div>
+        </article>
+      )}</div>
+    </section>
+    <section class="wrap editorial-home">
+      <div>
+        <div class="section-heading"><h2>{latestFaq}</h2><a class="text-link" href={sitePath('faq')}>{allFaq}</a></div>
+        <div class="home-cards">{selectedFaq.map(([question], index) => <a lang="en" class="editorial-card" href={sitePath('faq') + '#faq-0-' + index}>{question}</a>)}</div>
+      </div>
+      <div>
+        <div class="section-heading"><h2>{latestGuides}</h2><a class="text-link" href={sitePath('guides')}>{allGuides}</a></div>
+        <div class="home-cards">{articles.slice(0, 3).map(({slug,title}) => <a lang="en" class="editorial-card" href={sitePath('guides/' + slug)}>{title}</a>)}</div>
+      </div>
+    </section>
+    </>}
+    {page === 'categories' && <section class="wrap inner">
+      <h1>{categoryHeading}</h1>
+      <div class="category-list category-page">{categories.map(({name,url}) => <a href={url}>{name}</a>)}</div>
+      <a class="button" href={links.catalog}>{all}</a>
+    </section>}
+    {page === 'faq' && <section class="wrap inner editorial">
+      <h1>{faqLabel}</h1>
+      <div class="faq-groups" lang="en">
+        {faq.map(({name,entries}, group) => <section>
+          <h2>{name}</h2>
+          {entries.map(([q,a,source], index) => <details id={'faq-' + group + '-' + index}>
+            <summary>{q}</summary>
+            <div class="answer"><p>{a}</p><a class="text-link" href={links[source]}>{sourceNames[source]}</a></div>
+          </details>)}
+        </section>)}
+      </div>
+    </section>}
+    {page === 'guides' && <section class="wrap inner editorial">
+      <h1>{guides}</h1>
+      <div class="guide-grid" lang="en">
+        {articles.map(({slug,title,summary}) => <a class="editorial-card" href={sitePath('guides/' + slug)}>
+          <h2>{title}</h2><p>{summary}</p>
+        </a>)}
+      </div>
+    </section>}
+    {article && <article class="wrap inner editorial article" lang="en">
+      <a class="text-link" href={sitePath('guides')}>{allGuides}</a>
+      <h1>{article.title}</h1>
+      <p class="lead">{article.summary}</p>
+      {article.sections.map(([heading, paragraph]) => <section><h2>{heading}</h2><p>{paragraph}</p></section>)}
+      <section class="source-list"><h2>{sources}</h2><ul>{article.sources.map((source) => <li><a class="text-link" href={links[source]}>{sourceNames[source]}</a></li>)}</ul></section>
+    </article>}
+  </main>
+  <footer><div class="wrap"><span>Superbuy Spreadsheet</span><p>{footer}</p><a href={origin}>CNFansSP</a></div></footer>
+{page === 'faq' && <script>
+  function openQuestion() {
+    const question = document.getElementById(location.hash.slice(1));
+    if (question instanceof HTMLDetailsElement) question.open = true;
+  }
+  openQuestion();
+  window.addEventListener('hashchange', openQuestion);
+</script>}
+</body>
+</html>
