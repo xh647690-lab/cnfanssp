@@ -19,8 +19,7 @@ const pageTitle = article?.title ?? ({categories: categoryNav, faq: faqLabel, gu
 const sitePath = (target, locale = code) => routePath(target, locale);
 const editorialPage = page === 'faq' || page.startsWith('guides');
 const canonical = new URL(sitePath(page, editorialPage ? 'en' : code), Astro.site);
-const analyticsId = import.meta.env.PUBLIC_GA4_ID;
-const hasAnalytics = /^G-[A-Z0-9]+$/.test(analyticsId ?? '');
+const analyticsId = 'G-ZKXGYYSGBZ';
 const officialAsset = 'https://cdn.superbuy.com/starit-superbuy/dist/img/';
 const selectedFaq = faq[0].entries.slice(0, 3);
 const sourceNames = {
@@ -37,16 +36,19 @@ const sourceNames = {
   <meta name="viewport" content="width=device-width" />
   <link rel="canonical" href={canonical.href} />
   {!editorialPage && Object.keys(languages).map((locale) => <link rel="alternate" hreflang={locale === 'zh' ? 'zh-Hans' : locale} href={new URL(sitePath(page, locale), Astro.site).href} />)}
-  {hasAnalytics && <>
-    <script is:inline async src={'https://www.googletagmanager.com/gtag/js?id=' + analyticsId}></script>
-    <script is:inline define:vars={{analyticsId}}>
+  <script is:inline define:vars={{analyticsId}}>
+    if (window.location.hostname === 'superbuysheets.fun') {
       window.dataLayer = window.dataLayer || [];
       function gtag(){window.dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', analyticsId);
-    </script>
-  </>}
-  <meta name="description" content={article?.summary ?? description} />
+
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + analyticsId;
+      document.head.append(tag);
+    }
+  </script>  <meta name="description" content={article?.summary ?? description} />
   <title>{page ? pageTitle + " | Superbuy Spreadsheet" : title}</title>
   <link rel="icon" href={officialAsset + "favicon/favicon.svg"} type="image/svg+xml" />
   <link rel="icon" href={officialAsset + "favicon/favicon-32x32.png"} type="image/png" sizes="32x32" />
