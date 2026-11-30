@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://oopbuy.food/sitemap.xml

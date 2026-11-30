@@ -1,0 +1,30 @@
+---
+import Layout from '../components/Layout.astro';
+import {articles,faq} from '../content.mjs';
+import {catalog as getCatalog,main} from '../catalog.mjs';
+const {products,categories}=await getCatalog();
+---
+<Layout><main class="home">
+<section class="hero">
+<p class="source">CATALOG / CNFANSSP</p>
+<h1>Oopbuy<br/><em>Spreadsheet</em></h1>
+<p data-t="intro">Browse the CNFansSP catalog and shop via Oopbuy.</p>
+<form action={main + '/search.html'} method="get">
+<input type="hidden" name="channelid" value="2">
+<input type="search" name="keywords" required aria-label="Search CNFansSP" placeholder="Try Jersey, sneakers, hoodies…">
+<button data-t="search">Search</button>
+</form>
+</section>
+<section id="categories">
+<h2 data-t="categories">Categories</h2>
+<div class="categories">{categories.map(item => <a href={item.url}>{item.name}</a>)}</div>
+</section>
+<section id="latest">
+<div class="section-head"><h2 data-t="latest">New arrivals</h2><a href={main + '/AllProducts/'} data-t="catalog">Full catalog</a></div>
+<div class="grid">{products.map(item => <article>
+<a href={item.url}><img src={item.image} alt={item.name} loading="lazy" width="400" height="300"><strong>{item.name}</strong></a>
+{item.url.endsWith('/6667.html') && <a class="buy" href="https://oopbuy.com/product/weidian/7632511460" data-t="buy">Buy on Oopbuy</a>}
+</article>)}</div>
+</section>
+<section><h2>FAQ</h2><div class="cards">{faq.slice(0,3).map(([q],i)=><a data-site-link href={`/faq/#question-${i+1}`}>{q}</a>)}</div>
+<h2 data-t="articles">Articles</h2><div class="cards">{articles.slice(0,3).map(([slug,title])=><a data-site-link href={`/articles/${slug}/`}>{title}</a>)}</div></section></main></Layout>

@@ -1,0 +1,43 @@
+---
+import Layout from '../components/Layout.astro';
+import {catalog,main} from '../catalog.mjs';
+import {faq,articles} from '../content.mjs';
+export function getStaticPaths() {
+  return [
+    ...['categories','catalog','faq','articles'].map(section=>({params:{section}})),
+    ...[2,3,4].map(page=>({params:{section:`faq/page-${page}`},props:{page}})),
+    ...articles.map(article=>({params:{section:`articles/${article[0]}`},props:{article}}))
+  ];
+}
+const section=Astro.params.section;
+const {page=1,article}=Astro.props;
+const isFaq=section.startsWith('faq');
+const title=article?.[1] ?? (isFaq ? 'FAQ' : {categories:'Categories',catalog:'Spreadsheet',articles:'Oopbuy guides'}[section]);
+const data=section==='categories'||section==='catalog' ? await catalog() : null;
+---
+<Layout title={title+' | Oopbuy Spreadsheet'}>
+<main><section class="content">
+<h1 data-t={section==='categories'?'categories':section==='articles'?'articles':undefined}>{title}</h1>
+{section==='categories' && <div class="categories">{data.categories.map(({url,name})=><a href={url}>{name}</a>)}</div>}
+{section==='catalog' && <><p><a href={main+'/AllProducts/'} data-t="catalog">Full catalog</a></p><div class="grid">{data.products.map(({url,name,image})=><article><a href={url}><img src={image} alt={name} width="400" height="300" loading="lazy"><strong>{name}</strong></a></article>)}</div></>}
+{isFaq && <>
+<div class="listing">{faq.slice((page-1)*6,page*6).map(([q,a,url],i)=><details id={`question-${(page-1)*6+i+1}`}><summary>{q}</summary><p>{a}</p><a href={url}>Source</a></details>)}</div>
+<nav class="pager" aria-label="FAQ pages">{[1,2,3,4].map(i=><a data-site-link aria-current={i===page?'page':undefined} href={i===1?'/faq/':`/faq/page-${i}/`}>Page {i}</a>)}</nav>
+<script>
+function openQuestion(){
+ const item=document.getElementById(location.hash.slice(1));
+ if(item instanceof HTMLDetailsElement) item.open=true;
+}
+openQuestion();
+window.addEventListener('hashchange',openQuestion);
+</script>
+</>}
+{section==='articles' && <div class="listing">{articles.map(([slug,name,summary])=><a data-site-link href={`/articles/${slug}/`}><b>{name}</b><br/>{summary}</a>)}</div>}
+{article && <>
+<p>{article[2]}</p>
+{article[3].map(([heading,body])=><div><h2>{heading}</h2><p>{body}</p></div>)}
+<p class="sources">Sources · {article[4].map((url,i)=><> <a href={url}>{new URL(url).hostname.replace('www.','')} ({i+1})</a></>)}</p>
+<a data-site-link href="/articles/" data-t="articles">Articles</a>
+</>}
+</section></main>
+</Layout>
