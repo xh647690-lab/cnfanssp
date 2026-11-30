@@ -1,0 +1,60 @@
+---
+import Header from './Header.astro';
+import { faqs, articles } from '../editorial.mjs';
+import { copy, navCopy, editorialPath } from '../copy.mjs';
+import '../styles.css';
+const { lang, route, article } = Astro.props;
+const [faqLabel, articlesLabel, categoriesLabel, , , catalogLabel] = navCopy[lang];
+const isFaq = route === 'faq';
+const isCategories = route === 'categories';
+const title = article?.title ?? (isFaq ? 'Oopbuy Spreadsheet FAQ' : isCategories ? categoriesLabel : 'Oopbuy Spreadsheet Guides');
+const canonicalPath = isCategories ? Astro.url.pathname : "/" + route + "/";
+const description = article?.description ?? 'Browse CNFansSP listings and learn how to use Oopbuy product links, inspection photos and shipping estimates.';
+const catalogData = isCategories ? await (await import('../catalog.mjs')).catalog : null;
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href={new URL(canonicalPath, Astro.site)} />
+  <meta name="description" content={description} />
+  <title>{title}</title>
+  <link rel="icon" href="/favicon.png" />
+</head>
+<body>
+<Header lang={lang} route={route} />
+<main class="wrap editorial">
+  {isCategories ? <>
+    <h1>{title}</h1>
+    <div class="chips">{catalogData.categories.map(category => <a href={category.url}>{category.name}</a>)}</div>
+    <div class="article-links"><a href="https://www.cnfanssp.com/AllProducts/">{catalogLabel}</a></div>
+  </> : <section lang="en">
+    <h1>{title}</h1>
+    {isFaq ? <>
+      <div class="faq-list">{faqs.map(entry => <details id={entry.id}><summary>{entry.question}</summary><p>{entry.answer}</p></details>)}</div>
+      <a class="article-source" href="https://oopbuy.com/product/1688/622576235285">Oopbuy purchasing and warehouse guide</a>
+      <script>
+        function openQuestion() {
+          const item = document.getElementById(location.hash.slice(1));
+          if (item instanceof HTMLDetailsElement) item.open = true;
+        }
+        openQuestion();
+        window.addEventListener('hashchange', openQuestion);
+      </script>
+    </> : article ? <article>
+      <p>{article.description}</p>
+      {article.sections.map(([heading, text]) => <section><h2>{heading}</h2><p>{text}</p></section>)}
+      <a class="article-source" href={article.source}>Source reference</a>
+    </article> : <div class="article-list">
+      {articles.map(entry => <a class="editorial-card" href={editorialPath(lang,'articles/' + entry.slug)}><strong>{entry.title}</strong><p>{entry.description}</p></a>)}
+    </div>}
+  </section>}
+  <div class="article-links">
+    <a href={editorialPath(lang,'faq')}>{faqLabel}</a>
+    <a href={editorialPath(lang,'articles')}>{articlesLabel}</a>
+  </div>
+</main>
+<footer><div class="wrap">{copy[lang][14]}</div></footer>
+</body>
+</html>

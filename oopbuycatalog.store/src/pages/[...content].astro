@@ -1,0 +1,14 @@
+---
+import Editorial from '../components/Editorial.astro';
+import { articles } from '../editorial.mjs';
+import { copy } from '../copy.mjs';
+export function getStaticPaths() {
+  const views = ['categories', 'faq', 'articles'].map(route => ({ route }));
+  views.push(...articles.map(article => ({ route: 'articles/' + article.slug, article })));
+  return Object.keys(copy).flatMap(lang => views.map(view => ({
+    params: { content: (lang === 'en' ? '' : lang + '/') + view.route },
+    props: { lang, ...view }
+  })));
+}
+---
+<Editorial {...Astro.props} />

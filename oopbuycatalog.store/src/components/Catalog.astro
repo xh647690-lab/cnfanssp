@@ -1,0 +1,67 @@
+---
+import { catalog, origin } from '../catalog.mjs';
+import { copy, navCopy, editorialPath } from '../copy.mjs';
+import { faqs, articles } from '../editorial.mjs';
+import Header from './Header.astro';
+import '../styles.css';
+const { lang } = Astro.props;
+const [, home, categoriesLabel, signup, title, intro, placeholder, search, featured, buy, details, explore, browse, full, footer, productId] = copy[lang];
+const { sample, purchase, id, categories, sorts, cards } = await catalog;
+const [, , , latestFaq, latestArticles] = navCopy[lang];
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <title>Oopbuy Spreadsheet | Product Catalog</title>
+  <link rel="icon" href="/favicon.png" />
+</head>
+<body>
+<Header lang={lang} />
+<main class="wrap">
+  <section class="hero">
+    <div class="pitch">
+      <h1>{title}</h1><p>{intro}</p>
+      <form action={origin + '/search.html'} method="get">
+        <input type="hidden" name="channelid" value="2" />
+        <input type="search" name="keywords" required aria-label={search} placeholder={placeholder} />
+        <button>{search}</button>
+      </form>
+    </div>
+    <div class="feature">
+      <a class="cover" href={sample.url}><img src={sample.image} alt={sample.name} fetchpriority="high" /></a>
+      <div class="feature-info">
+        <span>{featured}</span><h2><a href={sample.url}>{sample.name}</a></h2>
+        <p>{productId} {id}</p>
+        <a class="button" href={purchase} rel="nofollow">{buy}</a>
+      </div>
+    </div>
+  </section>
+  <section id="categories" class="section">
+    <h2>{explore}</h2>
+    <div class="chips">{categories.map(category => <a href={category.url}>{category.name}</a>)}</div>
+  </section>
+  <section class="section">
+    <div class="section-heading"><h2>{browse}</h2><a href={origin + '/AllProducts/'}>{full}</a></div>
+    <div class="sort">{sorts.map(sort => <a href={sort.url}>{sort.name}</a>)}</div>
+    <div class="grid">{cards.map(card => (
+      <a class="item" href={card.url}>
+        <img src={card.image} alt="" loading="lazy" />
+        <div><strong>{card.name}</strong><p><span>¥{card.price}</span><small>{details}</small></p></div>
+      </a>
+    ))}</div>
+  </section>
+  <section class="section">
+    <div class="section-heading"><h2>{latestFaq}</h2><a href={editorialPath(lang, 'faq')}>{navCopy[lang][0]}</a></div>
+    <div class="editorial-grid" lang="en">{faqs.slice(0, 3).map(entry => <a class="editorial-card" href={editorialPath(lang,'faq') + '#' + entry.id}>{entry.question}</a>)}</div>
+  </section>
+  <section class="section">
+    <div class="section-heading"><h2>{latestArticles}</h2><a href={editorialPath(lang, 'articles')}>{navCopy[lang][1]}</a></div>
+    <div class="editorial-grid" lang="en">{articles.slice(0, 3).map(entry => <a class="editorial-card" href={editorialPath(lang,'articles/' + entry.slug)}>{entry.title}</a>)}</div>
+  </section>
+</main>
+<footer><div class="wrap">{footer}</div></footer>
+</body>
+</html>

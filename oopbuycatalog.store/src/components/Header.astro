@@ -1,0 +1,30 @@
+---
+import { copy, navCopy, homePath, editorialPath } from '../copy.mjs';
+const { lang, route } = Astro.props;
+const path = homePath(lang);
+const [faq, articles, categories,,,, menu] = navCopy[lang];
+const urls = [
+  [path, copy[lang][1]], [editorialPath(lang, 'categories'), categories],
+  [editorialPath(lang, 'faq'), faq], [editorialPath(lang, 'articles'), articles]
+];
+---
+<header>
+  <div class="wrap bar">
+    <a class="brand" href={path} aria-label="Oopbuy Spreadsheet"><img src="/oopbuy-logo.png" alt="Oopbuy" width="90" height="32" /><span>Spreadsheet</span></a>
+    <nav class="desktop-nav">{urls.map(([href,label]) => <a href={href}>{label}</a>)}</nav>
+    <details class="languages mobile-nav">
+      <summary>{menu}</summary>
+      <div class="menu">{urls.map(([href,label]) => <a href={href}>{label}</a>)}</div>
+    </details>
+    <details class="languages">
+      <summary><span class="locale-name">{copy[lang][0]} </span>{lang.toUpperCase()} ⌄</summary>
+      <div class="menu">
+        {Object.entries(copy).map(([code, labels]) => {
+          const href = route ? editorialPath(code, route) : homePath(code);
+          return <a href={href} hreflang={code} lang={code} aria-current={lang === code ? 'page' : undefined}>{labels[0]} <small>{code.toUpperCase()}</small></a>;
+        })}
+      </div>
+    </details>
+    <a class="button signup" href="https://oopbuy.com/register">{copy[lang][3]}</a>
+  </div>
+</header>
