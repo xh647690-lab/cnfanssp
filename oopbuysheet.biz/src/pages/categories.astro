@@ -1,0 +1,21 @@
+---
+import Shell from '../components/Shell.astro';
+import {load} from 'cheerio';
+const origin = 'https://www.cnfanssp.com';
+const response = await fetch(`${origin}/AllProducts/`, {signal:AbortSignal.timeout(15000)});
+if (!response.ok) throw new Error(`CNFansSP returned ${response.status}`);
+const catalog = load(await response.text());
+const categories = catalog('button.filter-btn').map((_, button) => {
+  const element = catalog(button);
+  const path = element.attr('onclick')?.match(/'([^']+)'/)?.[1];
+  if (!path?.startsWith('/') || path.startsWith('//')) return;
+  return {name:element.text().trim(), href:new URL(path, origin).href};
+}).get();
+if (!categories.length) throw new Error('CNFansSP categories unavailable');
+---
+<Shell title="Categories | Oopbuy Spreadsheet">
+  <main class="wrap editorial">
+    <h1 data-nav="categories">Categories</h1>
+    <div class="article-grid">{categories.map(({name,href}) => <a class="content-card" href={href}>{name}</a>)}</div>
+  </main>
+</Shell>

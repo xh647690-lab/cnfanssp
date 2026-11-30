@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://oopbuysheet.biz/sitemap.xml

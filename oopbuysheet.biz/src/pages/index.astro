@@ -1,0 +1,94 @@
+---
+import Shell from '../components/Shell.astro';
+import {faq, articles} from '../content.mjs';
+import {load} from 'cheerio';
+const origin = 'https://www.cnfanssp.com';
+async function source(path) {
+  const response = await fetch(new URL(path, origin), {signal: AbortSignal.timeout(15000)});
+  if (!response.ok) throw new Error(`CNFansSP returned ${response.status}`);
+  return load(await response.text());
+}
+const [catalog, sample] = await Promise.all([source('/AllProducts/'), source('/AllProducts/6667.html')]);
+const url = value => new URL(value, origin).href;
+const products = catalog('.product-grid .product-card').slice(0, 8).map((_, card) => {
+  const item = catalog(card);
+  return {
+    name: item.find('.product-name').text().trim(),
+    link: url(item.find('a.product-image').attr('href')),
+    image: url(item.find('img[data-src]').attr('data-src')),
+    price: item.find('.product-price').text().trim()
+  };
+}).get();
+const featured = products.find(product => new URL(product.link).pathname === '/AllProducts/6667.html');
+const buy = sample('a[href^="https://oopbuy.com/product/weidian/7632511460?"]').first().attr('href');
+if (!featured || !buy || !products.length) throw new Error('CNFansSP product data unavailable');
+const invite = new URL(buy).searchParams.get('inviteCode');
+const register = new URL('/register', buy);
+if (invite) register.searchParams.set('inviteCode', invite);
+const categories = [
+  ['Shoes','/shoes/'], ['Sweatshirts','/hoodies-sweaters/'], ['T-Shirts','/t-shirts/'],
+  ['Jackets','/jackets/'], ['Pants / Shorts','/pants-shorts/'], ['Headwear','/headwear/'],
+  ['Accessories','/accessories/'], ['Jersey','/jersey/']
+];
+---
+<Shell title="Oopbuy Spreadsheet" registration={register.href}>
+<main class="wrap">
+  <section class="hero">
+    <div class="intro">
+      <span class="source"><i></i> CNFansSP</span>
+      <h1 data-t="title">Oopbuy<br/>Spreadsheet</h1>
+      <p data-t="intro">Explore products from CNFansSP and open seller listings through Oopbuy.</p>
+      <form action={url('/search.html')} method="get"><input type="hidden" name="channelid" value="2"><input type="search" name="keywords" aria-label="Search CNFansSP" placeholder="Search products or enter an item ID" required><button data-t="search">Search</button></form>
+    </div>
+    <article class="featured">
+      <a href={featured.link}><img src={featured.image} alt={featured.name} fetchpriority="high"/></a>
+      <div class="feature-info"><a href={featured.link}><b>{featured.name}</b><small>ID 7632511460 · ¥{featured.price}</small></a><a class="button" href={buy} data-t="buy">Buy via Oopbuy</a></div>
+    </article>
+  </section>
+  <section id="categories" class="categories"><h2 data-t="categories">Categories</h2><div>{categories.map(([label, href], index) => <a href={url(href)} data-category={index}>{label}</a>)}</div></section>
+  <section id="catalog" class="catalog"><div class="section-head"><h2 data-t="latest">Latest products</h2><a href={url('/AllProducts/')} data-t="all">View full catalog</a></div>
+  <div class="grid">{products.map(product => <a class="card" href={product.link}><img src={product.image} alt={product.name} loading="lazy"/><div><b>{product.name}</b><span>¥{product.price}</span></div></a>)}</div></section>
+  <section class="collections">
+    <div><div class="section-head"><h2>FAQ</h2><a href="/faq/" data-nav="allFaq">All questions</a></div>
+      {faq.slice(-3).reverse().map(([question]) => <a class="content-card" href={`/faq/#question-${faq.findIndex(([q]) => q === question) + 1}`}>{question}</a>)}
+    </div>
+    <div><div class="section-head"><h2 data-nav="articles">Guides</h2><a href="/articles/" data-nav="allArticles">All guides</a></div>
+      {articles.slice(-3).reverse().map(({slug,title}) => <a class="content-card" href={`/articles/${slug}/`}>{title}</a>)}
+    </div>
+  </section>
+</main>
+<script>
+const copy = {
+  en: ['Catalog','Categories','Sign up','Oopbuy|Spreadsheet','Explore products from CNFansSP and open seller listings through Oopbuy.','Search','Buy via Oopbuy','Latest products','View full catalog','Catalog by CNFansSP','Search products or enter an item ID','Shoes|Sweatshirts|T-Shirts|Jackets|Pants / Shorts|Headwear|Accessories|Jersey'],
+  zh: ['商品目录','商品分类','注册','Oopbuy|商品目录','浏览 CNFansSP 商品，通过 Oopbuy 打开代购页面。','搜索','通过 Oopbuy 购买','最新商品','查看完整目录','商品来源 CNFansSP','搜索商品或输入商品 ID','鞋履|卫衣|T 恤|夹克|裤装|帽饰|配件|球衣'],
+  es: ['Catálogo','Categorías','Registrarse','Catálogo|Oopbuy','Explora productos de CNFansSP y abre los anuncios en Oopbuy.','Buscar','Comprar en Oopbuy','Últimos productos','Ver catálogo completo','Catálogo de CNFansSP','Busca productos o introduce un ID','Calzado|Sudaderas|Camisetas|Chaquetas|Pantalones|Gorras|Accesorios|Camisetas deportivas'],
+  de: ['Katalog','Kategorien','Registrieren','Oopbuy|Produktkatalog','Entdecke Produkte von CNFansSP und öffne die Angebote bei Oopbuy.','Suchen','Über Oopbuy kaufen','Neueste Produkte','Gesamten Katalog ansehen','Katalog von CNFansSP','Produkte suchen oder Artikel-ID eingeben','Schuhe|Sweatshirts|T-Shirts|Jacken|Hosen|Kopfbedeckungen|Accessoires|Trikots'],
+  fr: ['Catalogue','Catégories','Inscription','Catalogue|Oopbuy','Explorez les produits de CNFansSP et ouvrez les annonces sur Oopbuy.','Rechercher','Acheter via Oopbuy','Derniers produits','Voir tout le catalogue','Catalogue de CNFansSP','Rechercher un produit ou saisir un identifiant','Chaussures|Sweats|T-shirts|Vestes|Pantalons|Casquettes|Accessoires|Maillots']
+};
+const keys = ['catalog','categories','register','title','intro','search','buy','latest','all','source'];
+const picker = document.querySelector<HTMLSelectElement>('#language')!;
+function update(language: string) {
+  const selected = Object.hasOwn(copy, language) ? language as keyof typeof copy : 'en';
+  const labels = copy[selected];
+  document.documentElement.lang = selected;
+  picker.value = selected;
+  keys.forEach((key, index) => document.querySelectorAll(`[data-t="${key}"]`).forEach(element => {
+    element.replaceChildren(...labels[index].split('|').flatMap((part, partIndex) => partIndex ? [document.createElement('br'),part] : [part]));
+  }));
+  const search = document.querySelector<HTMLInputElement>('input[type="search"]')!;
+  search.placeholder = labels[10];
+  search.setAttribute('aria-label', labels[10]);
+  const categories = labels[11].split('|');
+  document.querySelectorAll<HTMLElement>('[data-category]').forEach(element => {
+    element.textContent = categories[Number(element.dataset.category)];
+  });
+}
+update(new URL(location.href).searchParams.get('lang') || localStorage.getItem('oopbuy-language') || 'en');
+picker.addEventListener('change', () => {
+  const current = new URL(location.href);
+  current.searchParams.set('lang', picker.value);
+  history.replaceState(null, '', current);
+  update(picker.value);
+});
+</script>
+</Shell>

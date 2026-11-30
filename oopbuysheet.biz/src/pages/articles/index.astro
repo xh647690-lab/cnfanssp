@@ -1,0 +1,13 @@
+---
+import Shell from '../../components/Shell.astro';
+import {articles} from '../../content.mjs';
+---
+<Shell title="Oopbuy Guides | Oopbuy Spreadsheet" description="Ten Oopbuy guides on buying, Weidian links, QC, shipping, and tracking.">
+  <main class="wrap editorial" lang="en">
+    <h1>Oopbuy Guides</h1>
+    <p>Buying, inspection and shipping from seller link to delivery.</p>
+    <div class="article-grid">
+      {[...articles].reverse().map(({slug,title,description}) => <a class="content-card" href={`/articles/${slug}/`}><b>{title}</b><span>{description}</span></a>)}
+    </div>
+  </main>
+</Shell>
