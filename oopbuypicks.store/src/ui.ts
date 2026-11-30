@@ -1,0 +1,17 @@
+export const ui = {
+  catalog:['Catalog','商品目录','Catálogo'],
+  register:['Register on Oopbuy','注册 Oopbuy','Registrarse en Oopbuy'],
+  headline:['Find your next pick.','找到下一件想买的商品。','Encuentra tu próxima compra.'],
+  intro:['Browse the CNFansSP catalog and open seller listings before ordering through Oopbuy.','浏览 CNFansSP 目录，核对卖家商品后可通过 Oopbuy 代购。','Explora el catálogo de CNFansSP y revisa el anuncio del vendedor antes de pedir con Oopbuy.'],
+  search:['Search','搜索','Buscar'], placeholder:['Try jerseys, shoes or jackets','试试球衣、鞋履或夹克','Prueba camisetas, calzado o chaquetas'],
+  sample:['Featured listing','示例商品','Producto destacado'], details:['View details','查看详情','Ver detalles'],
+  open:['Open in Oopbuy','在 Oopbuy 打开','Abrir en Oopbuy'],
+  categories:['Browse by category','按分类浏览','Explorar por categoría'],
+  latest:['Latest from CNFansSP','CNFansSP 最新商品','Novedades de CNFansSP'],
+  all:['View full catalog','查看完整目录','Ver catálogo completo'],
+  faq:['FAQ','常见问题','Preguntas frecuentes'],
+  articles:['Guides','购买指南','Guías'],
+  home:['Home','首页','Inicio'],
+  languageNote:['Guides and FAQ answers are in English.','指南正文和 FAQ 答案目前为英文。','Las guías y respuestas están en inglés.'],
+  footer:['Independent catalog · Product listings and images from CNFansSP','独立商品目录 · 商品和图片来自 CNFansSP','Catálogo independiente · Productos e imágenes de CNFansSP'],
+};

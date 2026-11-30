@@ -1,0 +1,20 @@
+---
+import Layout from '../components/Layout.astro';
+import { faq, official } from '../editorial';
+const groups = [
+  ['Catalog and product links', 0, 9],
+  ['Orders and inspection', 9, 13],
+  ['Shipping, tracking and forwarding', 13, 21],
+] as const;
+---
+<Layout title="Oopbuy FAQ | Spreadsheet, QC and Shipping" description="Answers about CNFansSP product links, Oopbuy buying, QC photos, shipping and forwarding." editorial>
+<main class="wrap editorial">
+<h1 data-key="faq">FAQ</h1>
+<div lang="en">
+{groups.map(([title, start, end]) => <section class="faq-group"><h2>{title}</h2>
+{faq.slice(start, end).map(([question, answer], offset) => <details name="oopbuy-faq" id={'question-' + (start + offset + 1)}><summary>{question}</summary><p>{answer}</p></details>)}
+</section>)}
+<p class="sources"><a href={official.order}>Official order tutorial</a><a href={official.warehouse}>Warehouse guide</a><a href={official.shipping}>Shipping estimator</a></p>
+</div>
+</main>
+</Layout>

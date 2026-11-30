@@ -1,0 +1,12 @@
+---
+import Layout from '../../components/Layout.astro';
+import { articles } from '../../editorial';
+---
+<Layout title="Oopbuy Guides | Catalog, QC, Shipping and Tracking" description="Ten practical guides to Oopbuy product links, warehouse inspections, international freight and parcel tracking." editorial>
+<main class="wrap editorial">
+<h1 data-key="articles">Guides</h1>
+<div class="guide-grid" lang="en">
+{articles.map(article => <a class="mini guide" data-local href={'/articles/' + article.slug + '/'}><strong>{article.title}</strong><span>{article.summary}</span></a>)}
+</div>
+</main>
+</Layout>

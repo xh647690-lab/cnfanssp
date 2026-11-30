@@ -1,0 +1,21 @@
+---
+import Layout from '../../components/Layout.astro';
+import { articles } from '../../editorial';
+
+export function getStaticPaths() {
+  return articles.map(article => ({ params: { slug: article.slug }, props: { article } }));
+}
+
+const { article } = Astro.props;
+---
+<Layout title={article.title + ' | Oopbuy Spreadsheet'} description={article.summary} editorial>
+<main class="wrap editorial">
+<a class="back" href="/articles/" data-local data-key="articles">Guides</a>
+<article lang="en">
+<h1>{article.title}</h1>
+<p class="standfirst">{article.summary}</p>
+{article.sections.map(([title, paragraph]: string[]) => <section><h2>{title}</h2><p>{paragraph}</p></section>)}
+<p class="sources"><a href={article.source}>Read the source</a></p>
+</article>
+</main>
+</Layout>

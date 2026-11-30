@@ -1,0 +1,37 @@
+---
+import Layout from '../components/Layout.astro';
+import { ui } from '../ui';
+import { articles, faq } from '../editorial';
+
+const origin = 'https://www.cnfanssp.com';
+const main = await fetch(origin + '/', { signal: AbortSignal.timeout(15000) });
+if (!main.ok) throw new Error('CNFansSP returned ' + main.status);
+const html = await main.text();
+const products = [...html.matchAll(/<a href="(\/AllProducts\/\d+\.html)" class="product-image">\s*<img[^>]*data-src="(\/uploads\/[^"]+)" alt="([^"]+)"/g)]
+  .slice(0, 12).map(([, path, image, title]) => ({ path, image, title }));
+if (!products.length) throw new Error('No products found on CNFansSP');
+const featured = products.find(product => product.path === '/AllProducts/6667.html');
+const categories = [['Shoes','鞋履','Calzado','shoes'], ['Hoodies & sweaters','卫衣与毛衣','Sudaderas','hoodies-sweaters'], ['T-shirts','T 恤','Camisetas','t-shirts'], ['Jackets','夹克','Chaquetas','jackets'], ['Pants & shorts','裤装','Pantalones','pants-shorts'], ['Headwear','帽饰','Gorras','headwear'], ['Accessories','配饰','Accesorios','accessories'], ['Jersey','球衣','Camisetas deportivas','Jersey'], ['Electronics','电子产品','Electrónica','electronics'], ['Other','其他','Otros','other-stuff']];
+
+---
+<Layout title="Oopbuy Spreadsheet | CNFansSP Catalog">
+<main class="wrap">
+<section class="hero">
+<div>
+<p class="eyebrow">CNFansSP / Oopbuy</p>
+<h1 data-key="headline">{ui.headline[0]}</h1>
+<p class="intro" data-key="intro">{ui.intro[0]}</p>
+<form action={origin + '/search.html'} role="search"><input type="hidden" name="channelid" value="2" /><input type="search" name="keywords" data-placeholder="placeholder" aria-label={ui.search[0]} placeholder={ui.placeholder[0]} required /><button data-key="search">{ui.search[0]}</button></form>
+</div>
+{featured && <aside><a class="feature-image" href={origin + featured.path}><img src={origin + featured.image} alt={featured.title} /></a><div class="feature-copy"><p data-key="sample">{ui.sample[0]}</p><a href={origin + featured.path}><strong>{featured.title}</strong></a><a class="feature-buy" href="https://oopbuy.com/product/weidian/7632511460" data-key="open">{ui.open[0]}</a></div></aside>}
+</section>
+<section class="categories"><h2 data-key="categories">{ui.categories[0]}</h2><div class="pills">{categories.map(([en,zh,es,path]) => <a href={origin + '/' + path + '/'} data-labels={JSON.stringify([en,zh,es])}>{en}</a>)}</div></section>
+<section id="catalog"><div class="section-title"><h2 data-key="latest">{ui.latest[0]}</h2><a href={origin + '/AllProducts/'} data-key="all">{ui.all[0]}</a></div><div class="grid">{products.map(product => <a class="card" href={origin + product.path}><img loading="lazy" src={origin + product.image} alt={product.title} /><div><strong>{product.title}</strong><span data-key="details">{ui.details[0]}</span></div></a>)}</div></section>
+<section class="home-editorial">
+<div><div class="section-title"><h2 data-key="faq">{ui.faq[0]}</h2><a href="/faq/" data-local data-key="faq">{ui.faq[0]}</a></div>
+<div class="mini-grid">{faq.slice(0,3).map(([question], index) => <a class="mini" href={'/faq/#question-' + (index + 1)} data-local>{question}</a>)}</div></div>
+<div><div class="section-title"><h2 data-key="articles">{ui.articles[0]}</h2><a href="/articles/" data-local data-key="articles">{ui.articles[0]}</a></div>
+<div class="mini-grid">{articles.slice(0,3).map(article => <a class="mini" href={'/articles/' + article.slug + '/'} data-local>{article.title}</a>)}</div></div>
+</section>
+</main>
+</Layout>
