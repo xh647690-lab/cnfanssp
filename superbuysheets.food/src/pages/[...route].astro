@@ -1,0 +1,140 @@
+---
+import { catalog, origin } from '../catalog.mjs'
+import { categoryNames, copy, languages } from '../locale.mjs'
+import { articles, faqs, editorialLabels } from '../editorial.mjs'
+import '../style.css'
+
+export function getStaticPaths() {
+  return Object.keys(languages).flatMap(lang => ['', 'categories', 'how-to-buy', 'faq', 'articles', ...articles.map(article => 'articles/' + article.slug)].map(page => ({
+    params: { route: [lang === 'en' ? '' : lang, page].filter(Boolean).join('/') || undefined },
+    props: { lang, page }
+  })))
+}
+const { lang, page } = Astro.props
+const { categories, products, featured, buy, itemID } = await catalog
+const t = copy[lang]
+const path = (language, route = '') => '/' + [language === 'en' ? '' : language, route].filter(Boolean).map(part => part + '/').join('')
+const labels = editorialLabels[lang]
+const inChinese = lang === 'zh'
+const contentLang = inChinese ? 'zh' : 'en'
+const editorialFallback = lang !== contentLang
+const article = articles.find(entry => page === 'articles/' + entry.slug)
+const getArticleTitle = entry => inChinese ? entry.zh : entry.title
+const pageTitle = article ? getArticleTitle(article) : ({'categories':t[12], 'how-to-buy': t[2], 'faq':labels[0], 'articles':labels[1]})[page]
+const home = path(lang)
+const guide = path(lang, 'how-to-buy')
+const all = origin + '/AllProducts/'
+const signup = 'https://www.superbuy.com/en/page/register/'
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={t[6]} />
+  <link rel="icon" href="/brand/favicon-32x32.png" type="image/png" sizes="32x32" />
+  {Object.keys(languages).map(code => <link rel="alternate" hreflang={code} href={new URL(path(code, page), 'https://superbuysheets.food').href} />)}
+  <title>{pageTitle ? pageTitle + ' | ' : ''}{t[5]}</title>
+</head>
+<body>
+  <header class="top"><div class="wrap topbar">
+    <a href={home} class="brand"><img class="brand-mark" src="/brand/dino-mark.png" alt="" /><span><img class="brand-logo" src="/brand/logo-artwork.svg" alt="Superbuy" /><span class="brand-sub">Spreadsheet</span></span></a>
+    <nav aria-label="Navigation">
+      <a href={home} aria-current={!page ? 'page' : undefined}>{t[0]}</a>
+      <a href={path(lang, 'categories')} aria-current={page === 'categories' ? 'page' : undefined}>{t[1]}</a>
+      <a href={guide} aria-current={page === 'how-to-buy' ? 'page' : undefined}>{t[2]}</a>
+      <a href={path(lang, 'faq')} aria-current={page === 'faq' ? 'page' : undefined}>{labels[0]}</a>
+      <a href={path(lang, 'articles')} aria-current={page.startsWith('articles') ? 'page' : undefined}>{labels[1]}</a>
+    </nav>
+    <div class="actions">
+      <details class="locale"><summary>{languages[lang]} <span>{lang.toUpperCase()}</span></summary><ul>
+        {Object.entries(languages).map(([code, name]) => <li><a href={path(code, page)} lang={code} aria-current={code === lang ? 'page' : undefined}>{name} <span>{code.toUpperCase()}</span></a></li>)}
+      </ul></details>
+      <a class="button signup" href={signup}>{t[3]}</a>
+    </div>
+  </div></header>
+  <main class="wrap">
+    {!page ? <>
+      <section class="hero">
+        <div class="intro">
+          <p class="eyebrow"><span></span>{t[4]}</p>
+          <h1>{t[5]}</h1>
+          <p class="description">{t[6]}</p>
+          <form action={origin + '/search.html'} method="get" role="search">
+            <input name="keywords" placeholder={t[7]} aria-label={t[7]} required />
+            <button class="button">{t[8]}</button>
+          </form>
+        </div>
+        <div class="showcase">
+          <a class="feature-img" href={featured.href}><img src={featured.image} alt={featured.name} fetchpriority="high" /></a>
+          <div class="feature-info">
+            <p class="feature-label">{t[9]}</p>
+            <h2><a href={featured.href}>{featured.name}</a></h2>
+            <div class="item-meta"><strong>¥{featured.price}</strong><span>ID {itemID}</span></div>
+            <a class="button buy" href={buy} rel="sponsored">{t[11]}</a>
+          </div>
+        </div>
+      </section>
+      <section class="category" id="categories">
+        <h2>{t[12]}</h2>
+        <div class="chips">{categories.map((category, index) => <a href={category.href}>{categoryNames[lang]?.[index] ?? category.name}</a>)}</div>
+      </section>
+      <section class="list">
+        <div class="section-heading"><h2>{t[13]}</h2><a href={all}>{t[14]}</a></div>
+        <div class="grid">{products.map(product => <article class="card">
+          <a href={product.href}><img src={product.image} alt={product.name} loading="lazy" /></a>
+          <div class="card-info"><h3><a href={product.href}>{product.name}</a></h3><strong>¥{product.price}</strong></div>
+          <a class="detail" href={product.href}>{t[10]}</a>
+        </article>)}</div>
+      </section>
+      <div class="editorial-home">
+        <section>
+          <div class="section-heading"><h2>{labels[0]}</h2><a href={path(lang, 'faq')}>{labels[2]}</a></div>
+          <ul lang={contentLang}>{faqs.slice(0, 3).map((entry, index) => <li><a href={path(lang, 'faq') + '#question-' + (index + 1)}>{entry[inChinese ? 2 : 0]}</a></li>)}</ul>
+        </section>
+        <section>
+          <div class="section-heading"><h2>{labels[1]}</h2><a href={path(lang, 'articles')}>{labels[3]}</a></div>
+          <ul lang={contentLang}>{articles.slice(0, 3).map(entry => <li><a href={path(lang, 'articles/' + entry.slug)}>{getArticleTitle(entry)}</a></li>)}</ul>
+        </section>
+      </div>
+    </> : page === 'categories' ? <section class="guide editorial">
+      <h1>{t[12]}</h1>
+      <ul class="link-list category-links">{categories.map((category, index) => <li><a href={category.href}>{categoryNames[lang]?.[index] ?? category.name}</a></li>)}</ul>
+      <a class="button" href={all}>{t[14]}</a>
+    </section> : page === 'faq' ? <section class="guide editorial">
+      <h1>{labels[0]}</h1>
+      {editorialFallback && <p class="language-note">{labels[5]}</p>}
+      <div class="faq-list" lang={contentLang}>{faqs.map((entry, index) => <details id={'question-' + (index + 1)}>
+        <summary>{entry[inChinese ? 2 : 0]}</summary>
+        <div><p>{entry[inChinese ? 3 : 1]}</p><a href={entry[4][0]}>{entry[4][1]}</a></div>
+      </details>)}</div>
+      <script>
+        function openLinkedQuestion() {
+          const question = document.getElementById(window.location.hash.slice(1))
+          if (question instanceof HTMLDetailsElement) question.open = true
+        }
+        openLinkedQuestion()
+        window.addEventListener('hashchange', openLinkedQuestion)
+      </script>
+    </section> : page === 'articles' ? <section class="guide editorial">
+      <h1>{labels[1]}</h1>
+      {editorialFallback && <p class="language-note">{labels[5]}</p>}
+      <ul class="link-list" lang={contentLang}>{articles.map(entry => <li><a href={path(lang, 'articles/' + entry.slug)}>{getArticleTitle(entry)}</a></li>)}</ul>
+    </section> : article ? <article class="guide editorial">
+      <a class="back-link" href={path(lang, 'articles')}>{labels[3]}</a>
+      {editorialFallback && <p class="language-note">{labels[5]}</p>}
+      <div lang={contentLang}>
+        <h1>{getArticleTitle(article)}</h1>
+        {article.sections.map(section => <section class="article-section"><h2>{section[inChinese ? 2 : 0]}</h2><p>{section[inChinese ? 3 : 1]}</p></section>)}
+        <section class="references"><h2>{labels[4]}</h2><ul>{article.references.map(([href, title]) => <li><a href={href}>{title}</a></li>)}</ul></section>
+      </div>
+    </article> : <section class="guide">
+      <p class="eyebrow"><span></span>{t[4]}</p>
+      <h1>{t[2]}</h1>
+      <ol>{[16,18,20].map(index => <li><h2>{t[index]}</h2><p>{t[index + 1]}</p></li>)}</ol>
+      <a class="button" href={home}>{t[22]}</a>
+    </section>}
+  </main>
+  <footer class="wrap"><span>Superbuy Spreadsheet</span><a href={origin}>{t[15]}</a></footer>
+</body>
+</html>
