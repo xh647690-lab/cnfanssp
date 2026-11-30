@@ -19,6 +19,22 @@ const route = (code) => code === 'en' ? '/' : '/' + code + '/';
   <meta name="description" content={intro}/>
   <title>Oopbuy Spreadsheet · {heading}</title>
   <link rel="icon" href={featured.logo}/>
+  <script is:inline>
+    if (window.location.hostname === 'oopbuyfindslist.mom') {
+      const measurementId = 'G-JR6LXPGS03';
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag('js', new Date());
+      window.gtag('config', measurementId);
+
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+      document.head.append(tag);
+    }
+  </script>
 </head>
 <body>
   <header>
