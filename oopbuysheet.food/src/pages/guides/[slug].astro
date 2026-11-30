@@ -1,0 +1,8 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import {guides, official, detail} from '../../data.js';
+import {steps} from '../../guide-steps.js';
+export function getStaticPaths(){return guides.map(([slug,title,summary,body])=>({params:{slug},props:{title,summary,body,slug}}))}
+const {title,summary,body,slug}=Astro.props;
+---
+<Shell title={title}><article class="reading article"><a href="/guides/" data-i="guides">Buying guides</a><h1>{title}</h1><h2>{summary}</h2><p>{body}</p><h2>What to check</h2><ol>{steps[slug].map(step => <li>{step}</li>)}</ol><div class="references"><a href={detail}>CNFansSP product example</a><a href={official}>Oopbuy ordering guide</a>{slug === "cost" && <a href="https://oopbuy.com/estimation">Oopbuy shipping estimator</a>}</div></article></Shell>

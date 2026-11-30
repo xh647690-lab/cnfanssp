@@ -1,0 +1,5 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import {guides} from '../../data.js';
+---
+<Shell title="Buying guides"><section class="reading"><h1 data-i="guides">Buying guides</h1><div class="guide-grid">{guides.map(([slug,title,summary])=><a class="guide" href={'/guides/'+slug+'/'}><strong>{title}</strong><span>{summary}</span></a>)}</div></section></Shell>

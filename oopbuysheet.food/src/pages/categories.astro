@@ -1,0 +1,11 @@
+---
+import Shell from '../layouts/Shell.astro';
+import {categories, source} from '../data.js';
+---
+<Shell title="Categories">
+  <section class="reading">
+    <h1 data-i="categories">Categories</h1>
+    <div class="guide-grid">{categories.map(([name, url]) => <a class="guide" href={url}>{name}</a>)}</div>
+    <a class="catalog" href={source + '/AllProducts/'} data-i="browse">Browse full catalog</a>
+  </section>
+</Shell>

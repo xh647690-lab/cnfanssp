@@ -1,0 +1,13 @@
+---
+import Shell from '../layouts/Shell.astro';
+import {source, detail, photo, buy, categories, guides, faq, latestProducts} from '../data.js';
+---
+<Shell title="Find products">
+<section class="hero">
+<div class="pitch"><p class="kicker">OOPBUY SPREADSHEET</p><h1 data-i="title">Find your next pick.</h1><p class="intro" data-i="intro">Browse the CNFansSP catalog and open seller listings in Oopbuy.</p><form action={source + '/search.html'}><input type="hidden" name="channelid" value="2"/><input type="search" name="keywords" aria-label="Search CNFansSP" placeholder="Try jerseys, shoes, sweatshirts" data-placeholder="placeholder" required/><button data-i="search">Search</button></form><a class="catalog" href={source + '/AllProducts/'} data-i="browse">Browse full catalog</a></div>
+<div class="feature"><a class="picture" href={detail}><img src={photo} alt="Jersey-60" width="420" height="300" referrerpolicy="no-referrer"/></a><div class="product"><div><span class="label" data-i="featured">Featured listing</span><a class="item" href={detail}>Jersey-60</a><span class="id">Weidian · 7632511460</span></div><a class="button dark" href={buy} data-i="buy">Buy on Oopbuy</a></div></div>
+</section>
+<section id="categories"><h2 data-i="categories">Categories</h2><div class="categories">{categories.map(([label,path])=><a href={path}>{label}</a>)}</div></section>
+<section><div class="section-heading"><h2 data-i="latest">Latest products</h2><a href={source + '/AllProducts/'} data-i="all">View all</a></div><div class="latest-products">{latestProducts.map(([name,image,link])=><a href={link}><img src={image} alt="" loading="lazy" width="240" height="145" referrerpolicy="no-referrer"/><strong>{name}</strong></a>)}</div></section>
+<section class="quick"><div><div class="section-heading"><h2 data-i="faq">FAQ</h2><a href="/faq/" data-i="all">View all</a></div>{faq.slice(-3).reverse().map(([q],i)=><a class="row" href={'/faq/#q' + (faq.length-i)}>{q}</a>)}</div><div><div class="section-heading"><h2 data-i="guides">SEO articles</h2><a href="/guides/" data-i="all">View all</a></div>{guides.slice(-3).reverse().map(([slug,title])=><a class="row" href={'/guides/'+slug+'/'}>{title}</a>)}</div></section>
+</Shell>

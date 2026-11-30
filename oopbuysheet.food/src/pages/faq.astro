@@ -1,0 +1,5 @@
+---
+import Shell from '../layouts/Shell.astro';
+import {faq} from '../data.js';
+---
+<Shell title="FAQ"><section class="reading"><h1 data-i="faq">FAQ</h1><div class="questions">{faq.map(([question,answer],i)=><details id={'q'+(i+1)}><summary>{question}</summary><p>{answer}</p></details>)}</div></section><script is:inline>function expandQuestion(){const match=location.hash.match(/^#q\d+$/);const target=match&&document.getElementById(match[0].slice(1));if(target){target.open=true;target.scrollIntoView()}}expandQuestion();addEventListener('hashchange',expandQuestion);</script></Shell>
