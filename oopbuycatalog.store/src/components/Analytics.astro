@@ -1,0 +1,13 @@
+<script is:inline>
+  if (window.location.hostname === 'oopbuycatalog.store') {
+    const measurementId = 'G-B2734Q2MKP';
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', measurementId);
+    const loader = document.createElement('script');
+    loader.async = true;
+    loader.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+    document.head.append(loader);
+  }
+</script>

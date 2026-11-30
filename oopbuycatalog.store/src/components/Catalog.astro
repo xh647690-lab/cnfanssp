@@ -3,6 +3,7 @@ import { catalog, origin } from '../catalog.mjs';
 import { copy, navCopy, editorialPath } from '../copy.mjs';
 import { faqs, articles } from '../editorial.mjs';
 import Header from './Header.astro';
+import Analytics from './Analytics.astro';
 import '../styles.css';
 const { lang } = Astro.props;
 const [, home, categoriesLabel, signup, title, intro, placeholder, search, featured, buy, details, explore, browse, full, footer, productId] = copy[lang];
@@ -12,6 +13,7 @@ const [, , , latestFaq, latestArticles] = navCopy[lang];
 <!doctype html>
 <html lang={lang}>
 <head>
+  <Analytics />
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
