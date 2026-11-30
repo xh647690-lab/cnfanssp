@@ -14,7 +14,16 @@ const catalog = origin + '/AllProducts/';
 ---
 <!doctype html>
 <html lang={locale}>
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="canonical" href={new URL(Astro.url.pathname, "https://oopbuyqc.store")}><link rel="icon" type="image/png" href="/oopbuy-favicon.png"><title>{item?.[1] ?? (page.startsWith("faq") ? "Oopbuy FAQ" : page === "articles" ? "Oopbuy Guides" : page === "categories" ? "Oopbuy Categories" : page === "catalog" ? "Oopbuy Catalog" : "Oopbuy Spreadsheet")}</title>{item && <meta name="description" content={item[4][1]}>}</head>
+<head>
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-MEWPB8EHSC"></script>
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
+  gtag('js', new Date());
+  gtag('config', 'G-MEWPB8EHSC');
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="canonical" href={new URL(Astro.url.pathname, "https://oopbuyqc.store")}><link rel="icon" type="image/png" href="/oopbuy-favicon.png"><title>{item?.[1] ?? (page.startsWith("faq") ? "Oopbuy FAQ" : page === "articles" ? "Oopbuy Guides" : page === "categories" ? "Oopbuy Categories" : page === "catalog" ? "Oopbuy Catalog" : "Oopbuy Spreadsheet")}</title>{item && <meta name="description" content={item[4][1]}>}</head>
 <body>
 <header><nav><a class="brand" href={route()}><img src="/oopbuy-logo.png" alt="Oopbuy" width="134" height="48"></a><select aria-label="Language" data-page={page}>{[['en','English'],['zh-cn','简体中文'],['de','Deutsch'],['es','Español'],['fr','Français']].map(([code, name]) => <option value={code} selected={locale === code}>{name}</option>)}</select><a class="register" href="https://oopbuy.com/register" data-t="register">Register</a><div class="navlinks"><a href={route('catalog')} data-t="catalog">Catalog</a><a href={route('categories')} data-t="categories">Categories</a><a href={route('faq')}>FAQ</a><a href={route('articles')} data-t="articles">Articles</a></div></nav></header>
 <main>
