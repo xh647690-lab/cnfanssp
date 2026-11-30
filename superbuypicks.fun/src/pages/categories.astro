@@ -1,0 +1,8 @@
+---
+import Index from "../layouts/Index.astro";
+const categories = [["Shoes","shoes"],["Jerseys","Jersey"]];
+---
+<Index title="Product Categories" base="categories" total={1}>
+{categories.map(([label,path]) => <a class="card" href={`https://www.cnfanssp.com/${path}/`}>{label}</a>)}
+<a class="card" href="https://www.cnfanssp.com/AllProducts/">All categories on CNFansSP</a>
+</Index>
