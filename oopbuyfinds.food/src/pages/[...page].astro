@@ -1,0 +1,6 @@
+---
+import Catalog from '../components/Catalog.astro';
+import { paths } from '../routes.mjs';
+export function getStaticPaths() { return paths(false); }
+---
+<Catalog {...Astro.props} />

@@ -1,0 +1,1 @@
+{"name":"oopbuy-spreadsheet-64","private":true,"type":"module","scripts":{"build":"node scripts/catalog.mjs && astro build"},"dependencies":{"astro":"7.4.13","cheerio":"1.2.0"}}
