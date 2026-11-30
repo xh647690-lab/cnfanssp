@@ -16,7 +16,7 @@ export async function getStaticPaths() {
 const { language, page, catalog } = Astro.props;
 const prefix = language === 'en' ? '/' : '/' + language + '/';
 const ui = translations[language];
-const measurementId = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID;
+const measurementId = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID ?? 'G-Z5JFLH1W1F';
 const analyticsId = /^G-[A-Z0-9]+$/.test(measurementId ?? '') ? measurementId : null;
 const article = articles.find(entry => page === 'articles/' + entry.slug);
 const title = article?.title ?? ({ faq: 'Oopbuy FAQ', articles: ui[12], categories: ui[0] }[page] ?? 'Oopbuy Spreadsheet');
