@@ -1,0 +1,1 @@
+{"name":"superbuy-77","private":true,"type":"module","scripts":{"build":"astro build","dev":"astro dev"},"dependencies":{"astro":"latest","cheerio":"^1.2.0"}}
