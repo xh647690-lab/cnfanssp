@@ -13,6 +13,21 @@ const links = [['/','home'], ['/faq/','faq'], ['/articles/','articles']] as cons
 {description && <meta name="description" content={description} />}
 <link rel="icon" href="/oopbuy-icon.png" type="image/png" />
 <title>{title}</title>
+<script is:inline>
+  if (location.hostname === 'oopbuypicks.store') {
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-JGCSZ3W9QB', {
+      page_location: location.origin + location.pathname,
+      allow_google_signals: false,
+    });
+    const googleTag = document.createElement('script');
+    googleTag.async = true;
+    googleTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-JGCSZ3W9QB';
+    document.head.append(googleTag);
+  }
+</script>
 </head>
 <body>
 <header><nav class="wrap top" aria-label="Main">
