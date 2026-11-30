@@ -1,0 +1,29 @@
+---
+import { languages, localePath, navLabels } from '../lib/languages.mjs';
+import { register } from '../lib/catalog.mjs';
+const { locale = 'en', section = '' } = Astro.props;
+const [catalog,categories,faq,articles] = navLabels[locale];
+const root = localePath(locale);
+---
+<header class="header">
+  <div class="wrap bar">
+    <a class="brand" href={root} aria-label="Superbuy Spreadsheet"><img src="/brand/superbuy.svg" alt="Superbuy" width="124" height="30" /></a>
+    <nav aria-label={catalog}>
+      <a href={root} aria-current={section === '' ? 'page' : undefined}>{catalog}</a>
+      <a href={root + 'categories/'} aria-current={section === 'categories' ? 'page' : undefined}>{categories}</a>
+      <a href="/faq/" aria-current={section === 'faq' ? 'page' : undefined}>{faq}</a>
+      <a href="/articles/" aria-current={section === 'articles' ? 'page' : undefined}>{articles}</a>
+    </nav>
+    <div class="controls">
+      <select aria-label="Language" class="language">
+        {Object.entries(languages).map(([code, [name]]) => <option value={localePath(code) + (section === 'categories' ? 'categories/' : '')} selected={code === locale}>{name}</option>)}
+      </select>
+      <a class="button primary" href={register}>{languages[locale][3]}</a>
+    </div>
+  </div>
+</header>
+<script>
+  for (const select of document.querySelectorAll<HTMLSelectElement>('.language')) {
+    select.addEventListener('change', () => window.location.assign(select.value));
+  }
+</script>

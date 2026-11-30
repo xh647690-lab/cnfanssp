@@ -1,0 +1,1 @@
+{"name":"superbuyfindslist.store","private":true,"type":"module","scripts":{"build":"astro build","dev":"astro dev"},"dependencies":{"astro":"^7.4.13","cheerio":"^1.2.0"}}

@@ -1,0 +1,10 @@
+---
+import EditorialLayout from '../../components/EditorialLayout.astro';
+import { articles } from '../../lib/editorial.mjs';
+---
+<EditorialLayout title="Superbuy guides" description="Practical guides to seller links, ordering, warehouse inspection and international shipping." section="articles">
+  <h1>Superbuy guides</h1>
+  <div class="guide-list">
+    {articles.map(([slug, title, description]) => <a class="editorial-card" href={`/articles/${slug}/`}><h2>{title}</h2><p>{description}</p></a>)}
+  </div>
+</EditorialLayout>

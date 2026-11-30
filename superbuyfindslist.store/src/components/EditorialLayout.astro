@@ -1,0 +1,20 @@
+---
+import Header from './Header.astro';
+import '../style.css';
+const { title, description, section } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+  <title>{title} | Superbuy Spreadsheet</title>
+</head>
+<body>
+  <Header section={section} />
+  <main class="wrap editorial"><slot /></main>
+  <footer class="wrap">Independent catalog. Product listings and images provided by CNFansSP.</footer>
+</body>
+</html>
