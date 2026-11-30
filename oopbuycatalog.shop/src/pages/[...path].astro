@@ -3,7 +3,7 @@ import {faq, articles, official, sample as sampleLink, competitor} from '../cont
 export function getStaticPaths() {
   return [undefined,'catalog','categories','faq','faq/2','faq/3','articles', ...articles.map(([slug]) => 'articles/'+slug)].map(path => ({params:{path}}));
 }
-const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
+const gaId = 'G-8F3W034SZ7';
 const route = Astro.params.path ?? '';
 const article = articles.find(([slug]) => route === 'articles/'+slug);
 const faqPage = Number(route.split('/')[1] || 1);
@@ -48,12 +48,17 @@ if (['','catalog'].includes(route) && (!products.length || !categories.length ||
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
 <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
 {gaId && /^G-[A-Z0-9]+$/.test(gaId) && <>
-  <script is:inline async src={'https://www.googletagmanager.com/gtag/js?id='+gaId}></script>
   <script define:vars={{gaId}}>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { window.dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', gaId);
+    if (window.location.hostname === 'oopbuycatalog.shop') {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', gaId);
+      const loader = document.createElement('script');
+      loader.async = true;
+      loader.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+      document.head.append(loader);
+    }
   </script>
 </>}<link rel="icon" type="image/png" href="/brand/favicon.png" /><title>{pageTitle}</title>
 </head>
