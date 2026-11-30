@@ -42,6 +42,13 @@ const faqGroups = [faq.slice(0, 10), faq.slice(10, 16), faq.slice(16)]
 <!doctype html>
 <html lang={lang === 'zh' ? 'zh-CN' : lang}>
 <head>
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-QB1XXYNELE"></script>
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-QB1XXYNELE');
+</script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="canonical" href={canonical} />
