@@ -1,0 +1,32 @@
+---
+import Layout from '../../components/Layout.astro';
+import Home from '../../components/Home.astro';
+import { articles, faq } from '../../guides.mjs';
+import { catalog, loadCatalog } from '../../catalog.mjs';
+
+export function getStaticPaths() {
+  const routes = ['catalog', 'categories', 'faq', 'articles', ...articles.map(article => 'articles/' + article.slug)];
+  return ['en','de','es','fr','zh'].flatMap(locale =>
+    (locale === 'en' ? routes : ['', ...routes]).map(page => ({
+      params: { route: [locale === 'en' ? '' : locale, page].filter(Boolean).join('/') },
+      props: { locale, page }
+    }))
+  );
+}
+const { locale, page } = Astro.props;
+const prefix = locale === 'en' ? '' : '/' + locale;
+const article = articles.find(article => page === 'articles/' + article.slug);
+const title = article?.title ?? ({catalog:'Catalog',categories:'Categories',faq:'FAQ',articles:'Articles'}[page] || 'Oopbuy Spreadsheet');
+const data = ['catalog','categories'].includes(page) ? await loadCatalog() : undefined;
+const route = page ? '/' + page + '/' : '/';
+---
+<Layout {title} {locale} {route}>
+  {!page ? <Home {locale} /> : <main class="wrap content">
+    <h1>{title}</h1>
+    {page === 'catalog' && <><div class="grid">{data.products.map(product => <a class="product" href={product.link}><img src={product.photo} alt="" loading="lazy" /><div><strong>{product.name}</strong><span>¥{product.price}</span></div></a>)}</div><p><a href={catalog}>View all on CNFansSP</a></p></>}
+    {page === 'categories' && <div class="categories">{data.categories.map(category => <a href={category.link}>{category.name}</a>)}</div>}
+    {page === 'faq' && faq.map(([question, answer], index) => <details id={'q-' + (index+1)} lang="en"><summary>{question}</summary><p>{answer}</p></details>)}
+    {page === 'articles' && <ul class="guide-list" lang="en">{articles.map(item => <li><a href={prefix + '/articles/' + item.slug + '/'}>{item.title}</a></li>)}</ul>}
+    {article && <article lang="en">{article.sections.map(([heading, body]) => <section><h2>{heading}</h2><p>{body}</p></section>)}<h2>Sources</h2><ul>{article.sources.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul><p><a href={prefix + '/articles/'}>All articles</a></p></article>}
+  </main>}
+</Layout>

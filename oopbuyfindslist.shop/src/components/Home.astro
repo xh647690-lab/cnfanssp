@@ -1,0 +1,48 @@
+---
+import { catalog, loadCatalog, origin } from '../catalog.mjs';
+import { faq, articles } from '../guides.mjs';
+const { locale } = Astro.props;
+const prefix = locale === "en" ? "" : "/" + locale;
+const { categories, products, featured } = await loadCatalog();
+---
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <p class="source">CNFansSP</p>
+        <h1 id="title">Oopbuy<br />Spreadsheet</h1>
+        <p data-copy="intro">Browse the CNFansSP catalog, check the original listing, and open the item on Oopbuy.</p>
+        <form action={origin + '/search.html'} method="get" role="search">
+          <input type="hidden" name="channelid" value="2" />
+          <label class="sr" for="keywords" data-copy="search">Search</label>
+          <input id="keywords" name="keywords" type="search" placeholder="Try jerseys or sneakers" required />
+          <button data-copy="search">Search</button>
+        </form>
+      </div>
+      <article class="featured">
+        <a class="featured-photo" href={featured.link}><img src={featured.photo} alt={featured.name} fetchpriority="high" /></a>
+        <div class="featured-info">
+          <div><small>Weidian · {featured.id}</small><h2><a href={featured.link}>{featured.name}</a></h2></div>
+          <a class="buy" href={featured.buy} data-copy="buy">Open on Oopbuy</a>
+        </div>
+      </article>
+    </section>
+    <section id="categories">
+      <h2 data-copy="categories">Categories</h2>
+      <div class="categories">{categories.map(category => <a href={category.link} data-category={category.name}>{category.name}</a>)}</div>
+    </section>
+    <section id="catalog">
+      <div class="section-head"><h2 data-copy="latest">Latest listings</h2><a href={catalog} data-copy="all">View all on CNFansSP</a></div>
+      <div class="grid">{products.map(product => (
+        <a class="product" href={product.link}>
+          <img src={product.photo} alt="" loading="lazy" />
+          <div><strong>{product.name}</strong><span>¥{product.price}</span></div>
+        </a>
+      ))}</div>
+    </section>
+    <section id="faq"><div class="section-head"><h2>FAQ</h2><a href={prefix + "/faq/"}>View all</a></div>
+      <div class="cards">{faq.slice(0,3).map(([question], index) => <a href={prefix + "/faq/#q-" + (index+1)}>{question}</a>)}</div>
+    </section>
+    <section id="articles"><div class="section-head"><h2 data-copy="articles">Articles</h2><a href={prefix + "/articles/"}>View all</a></div>
+      <div class="cards">{articles.slice(0,3).map(article => <a href={prefix + "/articles/" + article.slug + "/"}>{article.title}</a>)}</div>
+    </section>
+  </main>

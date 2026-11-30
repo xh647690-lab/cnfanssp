@@ -1,0 +1,106 @@
+---
+const { title = "Oopbuy Spreadsheet", locale = "en", route = "/", alternate } = Astro.props;
+const prefix = locale === "en" ? "" : "/" + locale;
+---
+<!doctype html>
+<html lang={locale}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/png" href="/oopbuy-favicon.png" />
+  <link rel="canonical" href={new URL(prefix + route, Astro.site).href} />
+  <title>{title}</title>{alternate && <link rel="alternate" hreflang={alternate.lang} href={alternate.href} />}
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a class="brand" href={prefix + "/"}><img src="/oopbuy-logo.png" alt="Oopbuy" width="82" height="29" /><span>Spreadsheet</span></a>
+    <nav aria-label="Main">
+      <a href={prefix + "/categories/"} data-copy="categories">Categories</a>
+      <a href={prefix + "/catalog/"} data-copy="catalog">Catalog</a>
+      <a href={prefix + "/faq/"}>FAQ</a>
+      <a href={prefix + "/articles/"} data-copy="articles">Articles</a>
+    </nav>
+    <label><span class="sr">Language</span><select id="language" data-route={route}>
+      <option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="zh">简体中文</option>
+    </select></label>
+    <a class="register" href="https://oopbuy.com/register" data-copy="register">Register</a>
+  </div></header>
+  <slot />
+  <footer class="wrap"><span data-copy="footer">Independent catalog · Product data from CNFansSP</span></footer>
+  <script>
+    import '../language';
+  </script>
+</body>
+</html>
+<style is:global>
+  :root{font-family:Inter,system-ui,sans-serif;color:#19221e;background:#f4f6f1;scroll-behavior:smooth}
+  *{box-sizing:border-box}
+  body,h1,h2,p{margin:0}
+  a{color:inherit;text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{width:min(1160px,calc(100% - 40px));margin-inline:auto}
+  header{border-bottom:1px solid #dce4dc;background:#fff}
+  .bar{min-height:70px;display:flex;align-items:center;gap:24px}
+  .brand{font-weight:850;font-size:20px;margin-right:auto;letter-spacing:-.04em}
+  .brand span{color:#446055}
+  nav{display:flex;gap:20px}
+  button,select,input{font:inherit}
+  select{max-width:135px;background:#f4f6f1;border:1px solid #dce4dc;border-radius:8px;padding:8px}
+  .register,.buy,button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:8px;padding:10px 16px;font-weight:750;cursor:pointer}
+  .register,.buy{background:#d3ef93;color:#172c23}
+  .hero{display:grid;grid-template-columns:1.18fr 1fr;gap:36px;background:#142c23;color:#fff;border-radius:24px;margin-top:30px;padding:36px}
+  .intro{align-self:center}
+  .source{font-weight:800;color:#d3ef93}
+  h1{font-size:clamp(46px,7vw,89px);letter-spacing:-.07em;line-height:.95;margin:18px 0 22px}
+  .intro>p:not(.source){color:#e0e9e1;line-height:1.5;max-width:44ch}
+  form{display:flex;background:white;padding:5px;border-radius:10px;max-width:500px;margin-top:24px}
+  input[type=search]{min-width:0;width:100%;border:0;color:#172c23;background:transparent;padding:10px}
+  button{background:#d3ef93;color:#172c23}
+  .featured{background:#223c31;border-radius:16px;overflow:hidden}
+  .featured-photo{display:block;background:#e5e9e1}
+  .featured img,.product img{width:100%;object-fit:cover;display:block}
+  .featured img{aspect-ratio:1.6;object-fit:contain}
+  .featured-info{padding:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .featured-info small{color:#d9e6dc}
+  section[id]{margin-top:35px;scroll-margin-top:20px}
+  .categories{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .categories a{padding:8px 14px;background:white;border:1px solid #dce4dc;border-radius:99px}
+  .section-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:15px}
+  .section-head a{color:#34594b;text-decoration:underline}
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .product{overflow:hidden;background:white;border:1px solid #dce4dc;border-radius:14px}
+  .product img{aspect-ratio:1.25;background:#e5e9e1}
+  .product div{display:flex;justify-content:space-between;gap:6px;padding:12px}
+  .product span{color:#34594b;white-space:nowrap}
+  footer{border-top:1px solid #dce4dc;margin-top:32px;padding-block:18px;color:#446055}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  @media(max-width:710px){
+    .wrap{width:calc(100% - 28px)}
+    .bar{min-height:64px;gap:8px;flex-wrap:wrap;padding-block:9px}
+    .brand{font-size:17px}
+    nav{order:1;width:100%;gap:16px;font-size:14px}
+    .hero{grid-template-columns:1fr;gap:18px;padding:17px;margin-top:15px}
+    h1{margin:12px 0;font-size:clamp(40px,11vw,63px)}
+    .featured img{aspect-ratio:2}
+    .featured-info{padding:10px}
+    .buy,.register{font-size:14px;padding:8px 10px}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .categories a,.section-head a{font-size:14px}
+  }
+</style>
+
+<style is:global>
+.content {max-width:850px;padding-block:38px}
+.content h1 {font-size:clamp(36px,8vw,65px);line-height:1.04}
+.content p,.content li {line-height:1.65}
+.content h2 {margin-block:22px 8px}
+.content details {background:white;border:1px solid #dce4dc;padding:10px 14px;border-radius:9px;margin-bottom:7px}
+.content summary {cursor:pointer;font-weight:650}
+.content details p {margin-top:8px}
+.guide-list {list-style:none;padding:0}
+.guide-list li {border-bottom:1px solid #dce4dc;padding:10px 0}
+.guide-list a,.content p a {text-decoration:underline}
+.cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.cards a {background:#fff;border:1px solid #dce4dc;border-radius:10px;padding:10px;font-weight:600}
+@media(max-width:480px){.cards{grid-template-columns:1fr}.content{padding-block:20px}.content details{padding:7px 10px}}
+</style><style is:global>.brand{display:flex;align-items:center;gap:6px}.brand img{width:82px;height:auto}.brand span{font-size:14px}@media(max-width:420px){.brand span{display:none}}</style>
