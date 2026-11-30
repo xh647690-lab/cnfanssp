@@ -1,0 +1,7 @@
+export const languages = {
+  en: ['English', 'Catalog', 'Categories', 'Sign up', 'Find your next item', 'Browse the CNFansSP catalog and open seller listings through Oopbuy.', 'Search products', 'Search', 'Buy on Oopbuy', 'Latest finds', 'View full catalog', 'Independent catalog · Product data from CNFansSP'],
+  zh: ['简体中文', '商品目录', '商品分类', '注册', '发现下一件好物', '浏览 CNFansSP 商品目录，通过 Oopbuy 打开购买页面。', '搜索商品', '搜索', '在 Oopbuy 购买', '最新商品', '查看完整目录', '独立商品目录 · 商品数据来自 CNFansSP'],
+  de: ['Deutsch', 'Katalog', 'Kategorien', 'Registrieren', 'Entdecke neue Produkte', 'Durchsuche den CNFansSP-Katalog und öffne Händlerangebote über Oopbuy.', 'Produkte suchen', 'Suchen', 'Bei Oopbuy kaufen', 'Neu im Katalog', 'Gesamten Katalog ansehen', 'Unabhängiger Katalog · Produktdaten von CNFansSP'],
+  es: ['Español', 'Catálogo', 'Categorías', 'Registrarse', 'Encuentra tu próximo producto', 'Explora el catálogo de CNFansSP y abre los anuncios de vendedores en Oopbuy.', 'Buscar productos', 'Buscar', 'Comprar en Oopbuy', 'Últimos productos', 'Ver todo el catálogo', 'Catálogo independiente · Datos de CNFansSP'],
+  fr: ['Français', 'Catalogue', 'Catégories', 'Inscription', 'Trouvez votre prochain article', 'Parcourez le catalogue CNFansSP et ouvrez les annonces des vendeurs via Oopbuy.', 'Rechercher des produits', 'Rechercher', 'Acheter sur Oopbuy', 'Derniers articles', 'Voir tout le catalogue', 'Catalogue indépendant · Données de CNFansSP'],
+};
