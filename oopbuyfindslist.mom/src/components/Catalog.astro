@@ -1,0 +1,76 @@
+---
+import { getCatalog, source } from '../catalog.mjs';
+import { locales } from '../copy.mjs';
+import '../styles/site.css';
+
+const { locale = 'en' } = Astro.props;
+const [language, home, category, catalog, signup, heading, intro, searchLabel, placeholder, search, browse, recent, all, details, buy, footer, highlight, idLabel] = locales[locale];
+const { categories, products, featured } = await getCatalog();
+const route = (code) => code === 'en' ? '/' : '/' + code + '/';
+---
+<!doctype html>
+<html lang={locale}>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link rel="canonical" href={new URL(route(locale), Astro.site)}/>
+  {Object.keys(locales).map(code => <link rel="alternate" hreflang={code} href={new URL(route(code), Astro.site)}/>)}
+  <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)}/>
+  <meta name="description" content={intro}/>
+  <title>Oopbuy Spreadsheet · {heading}</title>
+  <link rel="icon" href={featured.logo}/>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href={route(locale)}><img src={featured.logo} alt="" width="34" height="34"/><span>Oopbuy <small>Spreadsheet</small></span></a>
+      <nav aria-label={catalog}><a href={route(locale)}>{home}</a><a href="#categories">{category}</a><a href="#catalog">{catalog}</a></nav>
+      <div class="controls">
+        <details class="language">
+          <summary>{language}</summary>
+          <ul>{Object.entries(locales).map(([code, [name]]) => <li><a lang={code} href={route(code)} aria-current={code === locale ? 'page' : undefined}>{name}</a></li>)}</ul>
+        </details>
+        <a class="button register" href="https://oopbuy.com/register">{signup}</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">OOPBUY SPREADSHEET</p>
+        <h1>{heading}</h1>
+        <p class="intro">{intro}</p>
+        <form action={source + '/search.html'} method="get" role="search">
+          <input type="hidden" name="channelid" value="2"/>
+          <input aria-label={searchLabel} type="search" name="keywords" placeholder={placeholder} required/>
+          <button class="button">{search}</button>
+        </form>
+        <a class="browse" href="#categories">{browse}</a>
+      </div>
+      <article class="featured">
+        <a href={featured.url} class="feature-image"><img src={featured.image} alt={featured.name} fetchpriority="high"/></a>
+        <div class="feature-copy">
+          <p class="eyebrow">{highlight}</p>
+          <h2><a href={featured.url}>{featured.name}</a></h2>
+          <p class="metadata">{idLabel} {featured.id}</p>
+          <a class="button purchase" rel="nofollow sponsored" href={featured.buy}>{buy}</a>
+        </div>
+      </article>
+    </section>
+    <section class="section" id="categories">
+      <div class="section-head"><h2>{browse}</h2></div>
+      <div class="categories">{categories.map(entry => <a href={entry.url}>{entry.name}</a>)}</div>
+    </section>
+    <section class="section" id="catalog">
+      <div class="section-head"><h2>{recent}</h2><a href={source + '/AllProducts/'}>{all}</a></div>
+      <div class="products">{products.filter(entry => entry.url !== featured.url).slice(0,4).map(entry => (
+        <article class="product">
+          <a href={entry.url} class="product-image"><img src={entry.image} alt={entry.name} loading="lazy"/></a>
+          <div class="product-copy"><h3><a href={entry.url}>{entry.name}</a></h3><a href={entry.url}>{details}</a></div>
+        </article>
+      ))}</div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>{footer}</span><a href={source}>CNFansSP</a></div></footer>
+</body>
+</html>

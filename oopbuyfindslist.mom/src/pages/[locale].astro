@@ -1,0 +1,8 @@
+---
+import Catalog from '../components/Catalog.astro';
+import { locales } from '../copy.mjs';
+export function getStaticPaths() {
+  return Object.keys(locales).filter(locale => locale !== 'en').map(locale => ({params: {locale}}));
+}
+---
+<Catalog locale={Astro.params.locale} />
