@@ -24,7 +24,7 @@ const isArticles = page.startsWith('articles')
 const faqPage = Number(page.split('/')[1] || 1)
 const guide = guides.find(guide => page === 'articles/' + guide.slug)
 const guideLabel = {en: 'Guides', de: 'Ratgeber', es: 'Guías', fr: 'Guides', zh: '购物指南'}[lang as keyof typeof languages]
-const measurement = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID
+const measurement = 'G-6TFJ13Q671'
 const currentLanguage = lang === 'zh' ? 'zh-Hans' : lang
 const categories = [
   ['/shoes/', ['Shoes','Schuhe','Calzado','Chaussures','鞋类']],
