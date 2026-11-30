@@ -1,7 +1,7 @@
 ---
 const {title='Oopbuy Spreadsheet'}=Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const analyticsId = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID;
+const analyticsId = 'G-NR76VLP0GH';
 const validAnalyticsId = /^G-[A-Z0-9]+$/.test(analyticsId ?? '');
 ---
 <!doctype html>
@@ -16,7 +16,7 @@ const validAnalyticsId = /^G-[A-Z0-9]+$/.test(analyticsId ?? '');
     window.dataLayer = window.dataLayer || [];
     function gtag(){window.dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', analyticsId);
+    if (location.hostname === 'oopbuy.food') gtag('config', analyticsId);
   </script>
 </>}
 <link rel="icon" type="image/png" href="/oopbuy-favicon.png">
