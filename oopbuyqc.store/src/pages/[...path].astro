@@ -1,0 +1,15 @@
+---
+import Site from '../components/Site.astro';
+import { articles } from '../editorial.mjs';
+export function getStaticPaths() {
+  const pages = ['', 'catalog', 'categories', 'faq', 'faq/2', 'faq/3', 'articles', ...articles.map(([slug]) => 'articles/' + slug)];
+  return ['en', 'zh-cn', 'de', 'es', 'fr'].flatMap(locale => pages
+    .filter(page => page || locale !== 'en')
+    .map(page => ({
+      params: { path: [locale === 'en' ? '' : locale, page].filter(Boolean).join('/') },
+      props: { page, locale },
+    })));
+}
+const { page, locale } = Astro.props;
+---
+<Site page={page} locale={locale} />
