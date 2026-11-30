@@ -1,0 +1,13 @@
+---
+import Catalog from '../components/Catalog.astro';
+import { languages } from '../catalog.mjs';
+import { guides } from '../guides.mjs';
+export function getStaticPaths() {
+  const sections = ['categories','catalog','faq','guides',...guides.map(g=>'guides/'+g.slug)];
+  return Object.keys(languages).flatMap(lang=>sections.map(section=>({
+    params:{page:[lang==='en'?'':lang,section].filter(Boolean).join('/')},
+    props:{lang,section}
+  })));
+}
+---
+<Catalog {...Astro.props} />
