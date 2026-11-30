@@ -29,6 +29,13 @@ const signup = 'https://www.superbuy.com/en/page/register/'
 <!doctype html>
 <html lang={lang}>
 <head>
+  <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-WS6DN0GR06"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-WS6DN0GR06');
+  </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content={t[6]} />
