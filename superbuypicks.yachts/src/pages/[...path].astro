@@ -1,0 +1,180 @@
+---
+import { getCatalog, origin, register } from '../lib/catalog.mjs'
+import '../styles.css'
+
+import { articles, faq, faqSources } from '../lib/guides.mjs'
+
+import { routes, locales, localizedRoutes, routePath } from '../lib/routes.mjs'
+
+export function getStaticPaths() {
+  return locales.flatMap(lang =>
+    routes.map(route => ({
+      params: { path: [lang === 'en' ? '' : lang, route].filter(Boolean).join('/') || undefined },
+      props: { lang, route }
+    })))
+}
+
+const translations = {
+  en: ['Home','Categories','Latest finds','Sign up','Discover your next find.','Browse the CNFansSP catalog and open seller listings with Superbuy.','Search shoes, jerseys, accessories…','Search','Featured find','View product','Buy with Superbuy','Browse by category','Fresh from CNFansSP','View all products','Independent catalog · Product data from CNFansSP'],
+  zh: ['首页','商品分类','最新商品','注册','发现下一件好物','浏览 CNFansSP 商品目录，通过 Superbuy 打开代购页面。','搜索鞋履、球衣、配饰…','搜索','精选商品','查看详情','通过 Superbuy 购买','按分类浏览','CNFansSP 最新商品','查看全部商品','独立目录 · 商品数据来自 CNFansSP'],
+  de: ['Startseite','Kategorien','Neuheiten','Registrieren','Entdecke deinen nächsten Fund.','Stöbere im CNFansSP-Katalog und öffne Angebote mit Superbuy.','Schuhe, Trikots, Zubehör suchen…','Suchen','Ausgewählter Fund','Produkt ansehen','Mit Superbuy kaufen','Nach Kategorie stöbern','Neu bei CNFansSP','Alle Produkte ansehen','Unabhängiger Katalog · Produktdaten von CNFansSP'],
+  es: ['Inicio','Categorías','Novedades','Registrarse','Descubre tu próximo hallazgo.','Explora el catálogo de CNFansSP y abre los anuncios con Superbuy.','Busca calzado, camisetas, accesorios…','Buscar','Producto destacado','Ver producto','Comprar con Superbuy','Explorar por categoría','Novedades de CNFansSP','Ver todos los productos','Catálogo independiente · Datos de CNFansSP'],
+  fr: ['Accueil','Catégories','Nouveautés','Créer un compte','Découvrez votre prochaine trouvaille.','Parcourez CNFansSP et ouvrez les annonces avec Superbuy.','Chaussures, maillots, accessoires…','Rechercher','Produit à découvrir','Voir le produit','Acheter avec Superbuy','Explorer par catégorie','Les nouveautés de CNFansSP','Voir tous les produits','Catalogue indépendant · Données de CNFansSP']
+}
+const languages = { en: 'English', zh: '简体中文', de: 'Deutsch', es: 'Español', fr: 'Français' }
+const { lang, route } = Astro.props
+const page = (path = '', language = lang) => routePath(path, language)
+const fullyLocalized = localizedRoutes.includes(route)
+const canonical = new URL(page(route, fullyLocalized ? lang : 'en'), Astro.site)
+const measurementId = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID
+const analyticsEnabled = /^G-[A-Z0-9]+$/.test(measurementId ?? '')
+const article = articles.find(item => route === 'articles/' + item.slug)
+const ui = {
+  en: ['Spreadsheet','FAQ','SEO Articles','Sources','Articles and answers are available in English.','Latest questions','Latest articles'],
+  zh: ['商品目录','常见问题','SEO 文章','资料来源','文章及问答正文为英文。','最新问答','最新文章'],
+  de: ['Produktliste','FAQ','SEO-Artikel','Quellen','Artikel und Antworten sind auf Englisch verfügbar.','Neueste Fragen','Neueste Artikel'],
+  es: ['Catálogo','Preguntas frecuentes','Artículos SEO','Fuentes','Los artículos y las respuestas están en inglés.','Últimas preguntas','Últimos artículos'],
+  fr: ['Catalogue','FAQ','Articles SEO','Sources','Les articles et les réponses sont disponibles en anglais.','Questions récentes','Articles récents']
+}
+const [catalogLabel, faqLabel, articleLabel, sourcesLabel, englishNote, latestFaq, latestArticles] = ui[lang]
+const recentArticles = articles.slice(-3).reverse()
+const recentFaq = faq.slice(-3).reverse()
+const compactContent = route === 'faq' || route === 'articles' || Boolean(article)
+const [home,category,latest,signup,title,intro,placeholder,search,featured,view,buy,browse,fresh,all,footer] = translations[lang]
+const { categories, products, feature } = compactContent ? {} : await getCatalog()
+const isHome = route === ''
+const showCategories = isHome || route === 'categories'
+const showProducts = isHome || route === 'spreadsheet'
+const categoryOrder = ['shoes','hoodies-sweaters','t-shirts','jackets','pants-shorts','headwear','accessories','jersey','electronics','other-stuff']
+const icons = ['↗','◇','▤','◈','▥','◉','✦','◎','▣','＋']
+const localizedCategories = {
+ zh: ['鞋履','卫衣 / 毛衣','T 恤','夹克','裤装 / 短裤','帽饰','配饰','球衣','电子产品','其他'],
+ de: ['Schuhe','Hoodies / Pullover','T-Shirts','Jacken','Hosen / Shorts','Kopfbedeckung','Accessoires','Trikots','Elektronik','Sonstiges'],
+ es: ['Calzado','Sudaderas / Jerséis','Camisetas','Chaquetas','Pantalones','Gorras','Accesorios','Camisetas deportivas','Electrónica','Otros'],
+ fr: ['Chaussures','Sweats / Pulls','T-shirts','Vestes','Pantalons / Shorts','Couvre-chefs','Accessoires','Maillots','Électronique','Autres']
+}
+const routeTitle = ({categories: category, spreadsheet: catalogLabel, faq: faqLabel, articles: articleLabel})[route]
+const localName = (name, url) => localizedCategories[lang]?.[categoryOrder.indexOf(new URL(url).pathname.split('/')[1].toLowerCase())] ?? name
+const siteLogo = 'https://cdn.superbuy.com/starit-superbuy/dist/img/homepage-v2/brand/logo-artwork.svg'
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href={canonical.href}>
+  {fullyLocalized && locales.map(language =>
+    <link rel="alternate" hreflang={language === 'zh' ? 'zh-Hans' : language} href={new URL(page(route, language), Astro.site).href}>
+  )}
+  {fullyLocalized && <link rel="alternate" hreflang="x-default" href={new URL(page(route, 'en'), Astro.site).href}>}
+  {analyticsEnabled && <>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}></script>
+    <script define:vars={{ measurementId }}>
+      window.dataLayer = window.dataLayer || []
+      function gtag() { window.dataLayer.push(arguments) }
+      gtag('js', new Date())
+      gtag('config', measurementId)
+    </script>
+  </>}
+  {!article && <meta name="description" content={intro}>}
+  <link rel="icon" href="https://cdn.superbuy.com/starit-superbuy/dist/img/favicon/favicon-32x32.png">
+  <title>{article?.title ?? routeTitle ?? 'Superbuy Spreadsheet'}{route && ' | Superbuy Spreadsheet'}</title>
+  {article && <meta name="description" content={article.summary}>}
+</head>
+<body>
+<header>
+  <div class="shell top">
+    <a class="brand" href={page()} aria-label={home}><img src={siteLogo} alt="Superbuy"><span>SPREADSHEET</span></a>
+    <nav aria-label={home}>
+      {[['spreadsheet',catalogLabel],['categories',category],['faq',faqLabel],['articles',articleLabel]].map(([path,label]) => <a href={page(path)} aria-current={(route === path || route.startsWith(path + '/')) ? 'page' : undefined}>{label}</a>)}
+    </nav>
+    <div class="actions">
+      <details class="language"><summary aria-label="Language">{languages[lang]} <span aria-hidden="true">⌄</span></summary><div>{Object.entries(languages).map(([code, label]) => <a lang={code} aria-current={code === lang ? 'page' : undefined} href={page(route, code)}>{label}</a>)}</div></details>
+      <a class="button small" href={register}>{signup}</a>
+    </div>
+  </div>
+</header>
+<main class="shell">
+  {isHome && <section class="hero">
+    <div class="intro">
+      <p class="eyebrow">SUPERBUY SPREADSHEET</p>
+      <h1>{title}</h1>
+      <p class="description">{intro}</p>
+      <form action={origin + '/search.html'} method="get">
+        <input name="keywords" type="search" aria-label={search} placeholder={placeholder} required>
+        <button>{search}</button>
+      </form>
+    </div>
+    <article class="spotlight">
+      <a class="spot-image" href={feature.url}><img src={feature.image} alt={feature.name} fetchpriority="high"></a>
+      <div class="spot-info">
+        <p class="eyebrow">{featured}</p>
+        <h2><a href={feature.url}>{feature.name}</a></h2>
+        <span class="product-id">ID {feature.id}</span>
+        <a class="button small buy" href={feature.purchase} rel="sponsored">{buy}</a>
+      </div>
+    </article>
+  </section>}
+  {showCategories && <section id="categories" class:list={[!isHome && 'standalone']}>
+    {!isHome && <h1>{category}</h1>}
+    {isHome && <h2>{browse}</h2>}
+    <div class="categories">{categories.map(({name,url}, index) => <a href={url}><span aria-hidden="true">{icons[index % icons.length]}</span>{localName(name, url)}</a>)}</div>
+  </section>}
+  {showProducts && <section id="products" class:list={[!isHome && 'standalone']}>
+    {!isHome && <><h1>{catalogLabel}</h1><form class="catalog-search" action={origin + '/search.html'} method="get"><input name="keywords" type="search" aria-label={search} placeholder={placeholder} required><button>{search}</button></form></>}
+    <div class="section-title"><h2>{fresh}</h2><a href={origin + '/AllProducts/'}>{all}</a></div>
+    <div class="products">{(isHome ? products.slice(0, 4) : [feature, ...products]).map(({name,url,image,price}) => <article><a class="product" href={url}><img src={image} alt={name} loading="lazy"><div><h3>{name}</h3>{price && <span>¥{price}</span>}</div><p>{view}</p></a></article>)}</div>
+  </section>}
+  {isHome && <section class="home-guides">
+    <div>
+      <div class="section-title"><h2>{latestFaq}</h2><a href={page('faq')}>{faqLabel}</a></div>
+      <div class="guide-list" lang="en">{recentFaq.map(({ id, question }) => <a class="guide-card" href={page('faq') + '#' + id}>{question}</a>)}</div>
+    </div>
+    <div>
+      <div class="section-title"><h2>{latestArticles}</h2><a href={page('articles')}>{articleLabel}</a></div>
+      <div class="guide-list" lang="en">{recentArticles.map(({ slug, title }) => <a class="guide-card" href={page('articles/' + slug)}>{title}</a>)}</div>
+    </div>
+  </section>}
+  {route === 'faq' && <section class="standalone reading">
+    <h1>{faqLabel}</h1>
+    {lang !== 'en' && <p class="language-note">{englishNote}</p>}
+    <div class="faq-list" lang="en">
+      {faq.map(({id,question,answer}) => <details id={id} name="faq">
+        <summary>{question}</summary><p>{answer}</p>
+      </details>)}
+    </div>
+    <div class="sources"><h2>{sourcesLabel}</h2><ul lang="en">{faqSources.map(([label,url]) => <li><a href={url}>{label}</a></li>)}</ul></div>
+  </section>}
+  {route === 'articles' && <section class="standalone reading">
+    <h1>{articleLabel}</h1>
+    {lang !== 'en' && <p class="language-note">{englishNote}</p>}
+    <div class="article-list" lang="en">{articles.slice().reverse().map(({slug,title,summary}) =>
+      <a class="guide-card" href={page('articles/' + slug)}><h2>{title}</h2><p>{summary}</p></a>)}</div>
+  </section>}
+  {article && <article class="standalone reading">
+    <a class="back-link" href={page('articles')}>{articleLabel}</a>
+    {lang !== 'en' && <p class="language-note">{englishNote}</p>}
+    <div lang="en">
+      <h1>{article.title}</h1>
+      <p class="article-lede">{article.summary}</p>
+      {article.sections.map(([heading,body]) => <section class="article-section"><h2>{heading}</h2><p>{body}</p></section>)}
+    </div>
+    <div class="sources"><h2>{sourcesLabel}</h2><ul lang="en">{article.links.map(([label,url]) => <li><a href={url}>{label}</a></li>)}</ul></div>
+  </article>}
+</main>
+<footer class="shell"><a href={origin}>{footer}</a></footer>
+</body>
+</html>
+
+<script>
+  function openLinkedQuestion() {
+    const id = location.hash.slice(1)
+    const question = document.getElementById(id)
+    if (question instanceof HTMLDetailsElement) {
+      question.open = true
+      question.scrollIntoView({ block: 'nearest' })
+    }
+  }
+  openLinkedQuestion()
+  window.addEventListener('hashchange', openLinkedQuestion)
+</script>
