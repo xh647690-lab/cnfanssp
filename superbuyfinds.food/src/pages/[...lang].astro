@@ -1,0 +1,144 @@
+---
+import {catalog, origin, register, all} from '../catalog.mjs';
+import {languages, categoryNames, editorialLabels} from '../translations.mjs';
+import {articles, faqs, help} from '../editorial.mjs';
+import {locales, pathFor, routes, site} from '../routes.mjs';
+const logo = 'https://cdn.superbuy.com/starit-superbuy/dist/img/homepage-v2/brand/';
+const favicon = 'https://cdn.superbuy.com/starit-superbuy/dist/img/favicon/favicon.svg';
+
+export function getStaticPaths() {
+  return locales.flatMap(code => routes.map(page => ({
+    params: {lang: ((code === 'en' ? '' : code + '/') + page).replace(/\/$/, '') || undefined},
+    props: {code, page},
+  })));
+}
+const {code, page} = Astro.props;
+const [language, home, categoriesLabel, signUp, title, subtitle, placeholder, search, browse, catalogLabel, details, buy, allLabel, footer, featured] = languages[code];
+const [faqLabel, guideLabel, latestFAQs, latestGuides, readGuide, sourceLabel, languageNotice, nextLabel, prevLabel] = editorialLabels[code];
+const {hero, categories, cards} = await catalog;
+const path = pathFor(code);
+const section = page.split('/')[0];
+const article = articles.find(([slug]) => page === 'guides/' + slug + '/');
+const pageNumber = page.match(/\/(\d+)\/$/) ? Number(page.split('/')[1]) : 1;
+const latest = [...articles].reverse();
+const questions = [...faqs].reverse();
+const listing = {catalog: cards, faq: questions, guides: latest}[section];
+const pageSize = {catalog: 6, faq: 8, guides: 5}[section];
+const maxPages = listing ? Math.ceil(listing.length / pageSize) : 1;
+const slice = listing?.slice((pageNumber - 1) * pageSize, pageNumber * pageSize);
+const pageHref = number => path + section + '/' + (number === 1 ? '' : number + '/');
+const pageTitle = article?.[1] ?? ({categories: browse, catalog: catalogLabel, faq: faqLabel, guides: guideLabel}[section] || title);
+const categoryPaths = ['/shoes/', '/hoodies-sweaters/', '/t-shirts/', '/jackets/', '/pants-shorts/', '/headwear/', '/accessories/', '/jersey/', '/electronics/', '/other-stuff/'];
+const translatedCategory = category => categoryNames[code]?.[categoryPaths.indexOf(new URL(category.href).pathname.toLowerCase())] ?? category.name;
+---
+<!doctype html>
+<html lang={code}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href={site + pathFor(code, page)} />
+  <title>Superbuy Spreadsheet | {pageTitle}</title>
+  <meta name="description" content={article?.[2] ?? subtitle} />
+  <link rel="icon" href={favicon} type="image/svg+xml" />
+  {Object.keys(languages).map(locale => <link rel="alternate" hreflang={locale} href={site + pathFor(locale, page)} />)}
+</head>
+<body>
+<header>
+  <nav class="wrap nav" aria-label="Superbuy Spreadsheet">
+    <a class="brand" href={path} aria-label="Superbuy Spreadsheet"><img src={logo + 'dino-mark.png'} alt="" width="32" height="32" /><img class="wordmark" src={logo + 'logo-artwork.svg'} alt="Superbuy" width="112" height="28" /></a>
+    <div class="links">
+      <a href={path}>{home}</a><a href={path + 'catalog/'}>{catalogLabel}</a><a href={path + 'categories/'}>{categoriesLabel}</a><a href={path + 'faq/'}>{faqLabel}</a><a href={path + 'guides/'}>{guideLabel}</a>
+    </div>
+    <details class="language">
+      <summary>{language}</summary>
+      <ul>{Object.entries(languages).map(([locale, words]) => <li><a lang={locale} href={pathFor(locale, page)} aria-current={locale === code ? 'page' : undefined}>{words[0]}</a></li>)}</ul>
+    </details>
+    <a class="register" href={register}>{signUp}</a>
+  </nav>
+</header>
+<main class="wrap">
+  {!page && <>
+  <section class="hero">
+    <div class="intro">
+      <p class="eyebrow">SUPERBUY SPREADSHEET</p>
+      <h1>{title}</h1>
+      <p class="lede">{subtitle}</p>
+      <form action={origin + '/search.html'} method="get" role="search">
+        <input type="hidden" name="channelid" value="2" />
+        <input type="search" name="keywords" required aria-label={placeholder} placeholder={placeholder} />
+        <button>{search}</button>
+      </form>
+    </div>
+    <article class="feature">
+      <a href={hero.href}><img src={hero.image} alt={hero.name} fetchpriority="high" /></a>
+      <div class="caption"><div><span>{featured}</span><a href={hero.href}><strong>{hero.name}</strong></a></div><a class="purchase" rel="sponsored" href={hero.buy}>{buy}</a></div>
+    </article>
+  </section>
+
+    <section id="categories">
+      <div class="section-title"><h2>{browse}</h2><a href={path + 'categories/'}>{categoriesLabel}</a></div>
+      <div class="categories">{categories.map(category => <a href={category.href}>{translatedCategory(category)}</a>)}</div>
+    </section>
+    <section>
+      <div class="section-title"><h2>{catalogLabel}</h2><a href={path + 'catalog/'}>{allLabel}</a></div>
+      <div class="cards">{cards.slice(0, 8).map(item => <a class="card" href={item.href}><img src={item.image} alt="" loading="lazy" /><div><strong>{item.name}</strong><span>{details}</span></div></a>)}</div>
+    </section>
+    <section>
+      <div class="section-title"><h2>{latestFAQs}</h2><a href={path + 'faq/'}>{faqLabel}</a></div>
+      <div class="editorial-cards" lang="en">{questions.slice(0, 3).map(([question], index) => <a href={path + 'faq/#question-' + (index + 1)}>{question}</a>)}</div>
+    </section>
+    <section>
+      <div class="section-title"><h2>{latestGuides}</h2><a href={path + 'guides/'}>{guideLabel}</a></div>
+      <div class="editorial-cards" lang="en">{latest.slice(0, 3).map(([slug, heading]) => <a href={path + 'guides/' + slug + '/'}>{heading}</a>)}</div>
+    </section>
+  </>}
+  {page && <section class="inner">
+    <h1 lang={article ? 'en' : code}>{pageTitle}</h1>
+    {(section === 'faq' || section === 'guides') && languageNotice && <p class="notice">{languageNotice}</p>}
+    {section === 'categories' && <div class="categories">{categories.map(category => <a href={category.href}>{translatedCategory(category)}</a>)}</div>}
+    {section === 'catalog' && <>
+      <form action={origin + '/search.html'} method="get" role="search">
+        <input type="hidden" name="channelid" value="2" />
+        <input type="search" name="keywords" required aria-label={placeholder} placeholder={placeholder} />
+        <button>{search}</button>
+      </form>
+      <div class="cards">{slice.map(item => <a class="card" href={item.href}><img src={item.image} alt="" loading="lazy" /><div><strong>{item.name}</strong><span>{details}</span></div></a>)}</div>
+      <p><a href={all}>{allLabel}</a></p>
+    </>}
+    {section === 'faq' && <><div class="questions" lang="en">{slice.map(([question, answer], index) => <details id={'question-' + ((pageNumber - 1) * pageSize + index + 1)}><summary>{question}</summary><p>{answer}</p></details>)}</div><p><a href={help}>{sourceLabel} · Superbuy Help Center</a></p></>}
+    {section === 'guides' && !article && <div class="guide-list">{slice.map(([slug, heading, summary]) => <a href={path + 'guides/' + slug + '/'}><strong lang="en">{heading}</strong><span lang="en">{summary}</span><small>{readGuide}</small></a>)}</div>}
+    {article && <article class="prose" lang="en"><p class="description">{article[2]}</p>{article[4].map(([heading, body]) => <section><h2>{heading}</h2><p>{body}</p></section>)}<p><a href={article[3]}>{sourceLabel}</a> · <a href={path + 'guides/'}>{guideLabel}</a></p></article>}
+    {!article && maxPages > 1 && <nav class="pagination" aria-label={pageTitle}>
+      {pageNumber > 1 && <a href={pageHref(pageNumber - 1)}>{prevLabel}</a>}
+      {Array.from({length: maxPages}, (_, i) => <a aria-current={i + 1 === pageNumber ? 'page' : undefined} href={pageHref(i + 1)}>{i + 1}</a>)}
+      {pageNumber < maxPages && <a href={pageHref(pageNumber + 1)}>{nextLabel}</a>}
+    </nav>}
+  </section>}
+</main>
+<footer class="wrap">{footer}</footer>
+<script>
+  const openQuestion = () => {
+    if (!/^#question-\d+$/.test(location.hash)) return;
+    const question = document.getElementById(location.hash.slice(1));
+    if (question instanceof HTMLDetailsElement) question.open = true;
+  };
+  openQuestion();
+  window.addEventListener('hashchange', openQuestion);
+</script>
+</body>
+</html>
+
+<style is:global>
+  :root{font-family:Inter,system-ui,sans-serif;color:#132b24;background:#f5f7f3;scroll-behavior:smooth}
+  *{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}button,input{font:inherit}button,summary{cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #479965;outline-offset:3px}
+  .wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+  header{background:white;border-bottom:1px solid #e1e9df}.nav{display:flex;align-items:center;gap:24px;min-height:72px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;white-space:nowrap}.brand img{object-fit:contain;border-radius:6px}.brand-sub{font-weight:600;color:#587065}.links{margin-left:auto;display:flex;gap:22px;font-size:.9rem}.register,.purchase{background:#174c39;color:white;padding:.7rem 1rem;border-radius:9px;font-weight:700;font-size:.9rem;text-align:center}
+  .language{position:relative;font-size:.9rem}.language summary{padding:.6rem;white-space:nowrap}.language ul{position:absolute;z-index:2;top:100%;right:0;list-style:none;margin:0;padding:6px;background:white;border:1px solid #dce5da;border-radius:10px;min-width:135px;box-shadow:0 8px 20px #132b2420}.language a{display:block;padding:8px}.language a:hover,.language a[aria-current]{background:#eef4eb}
+  .hero{margin-top:30px;border-radius:26px;background:#102f25;color:white;display:grid;grid-template-columns:1.2fr 1fr;gap:24px;padding:30px;align-items:center}.intro{padding:18px}.eyebrow{letter-spacing:.12em;font-weight:800;font-size:.82rem;color:#bfed9e}h1{font-size:clamp(2.3rem,5vw,4.75rem);line-height:1;letter-spacing:-.055em;margin:.22em 0}.lede{color:#deebe2;max-width:35ch;line-height:1.55;margin-bottom:22px}
+  form{display:flex;background:white;padding:5px;border-radius:12px;color:#132b24;max-width:490px}form input[type=search]{width:100%;min-width:0;border:0;padding:9px 10px;border-radius:8px}button{border:0;background:#c5ef9d;color:#12351f;font-weight:800;padding:8px 16px;border-radius:8px}.feature{min-width:0;background:#e9efe8;color:#132b24;border-radius:17px;overflow:hidden}.feature img{width:100%;display:block;height:clamp(160px,25vw,290px);object-fit:contain;background:#e9efe8}.caption{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;background:white}.caption span,.caption strong{display:block}.caption span,.card span{font-size:.8rem;color:#4d6458}
+  main>section+section{margin-top:28px}h2{font-size:clamp(1.45rem,2.5vw,2rem);letter-spacing:-.035em;margin:0 0 12px}.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.section-title>a{text-decoration:underline}.categories{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.categories a{background:white;border:1px solid #dce5da;border-radius:10px;padding:12px;font-weight:650}.categories a:hover,.card:hover{border-color:#69977c}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{background:white;border:1px solid #dce5da;border-radius:14px;overflow:hidden}.card img{width:100%;aspect-ratio:1.25;object-fit:contain;display:block;background:#e9efe8}.card div{display:grid;gap:5px;padding:10px}.card strong{overflow-wrap:anywhere}footer{color:#496356;font-size:.9rem;padding:22px 0}
+  @media(max-width:760px){.wrap{width:calc(100% - 24px)}.nav{min-height:60px;gap:8px}.brand{margin-right:auto}.brand-sub,.links{display:none}.hero{grid-template-columns:1fr;gap:12px;padding:12px;margin-top:12px;border-radius:17px}.intro{padding:8px}.lede{margin:10px 0 15px}.feature img{height:165px}.categories{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card img{max-height:140px}.section-title>a{font-size:.9rem}}
+  .nav{flex-wrap:wrap}.brand img.wordmark{border-radius:0}.inner{margin-top:30px;min-height:55vh}.inner h1{max-width:22ch;font-size:clamp(2rem,4.5vw,3.8rem);margin:0 0 20px;line-height:1.08}.inner form{margin:0 0 16px;border:1px solid #dce5da}.notice{color:#496356}
+  .editorial-cards,.guide-list,.questions{display:grid;gap:9px}.editorial-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.editorial-cards a,.guide-list a,.questions details{background:white;border:1px solid #dce5da;border-radius:10px;padding:12px 14px}.editorial-cards a,.questions summary{font-weight:650}.questions details:target{border-color:#479965}.questions p{margin:9px 0 0;line-height:1.5}.guide-list a{display:grid;gap:4px}.guide-list span{color:#496356}.guide-list small{color:#174c39;font-weight:700}.prose{max-width:68ch;line-height:1.6}.prose h2{margin:18px 0 2px}.prose p{margin:0 0 12px}.description{color:#496356;font-size:1.1rem}.inner>p a,.prose a{text-decoration:underline}.pagination{display:flex;flex-wrap:wrap;gap:6px;margin-top:15px}.pagination a{padding:8px 10px;border:1px solid #dce5da;border-radius:7px;background:white}.pagination [aria-current]{background:#174c39;color:white}
+  @media(max-width:760px){.nav{padding:8px 0;gap:6px}.links{display:flex;order:5;flex-basis:100%;gap:4px;justify-content:space-between;margin:0;flex-wrap:wrap}.links a{padding:5px;font-size:.875rem}.editorial-cards{grid-template-columns:1fr;gap:5px}.editorial-cards a,.guide-list a,.questions details{padding:9px 11px}.card img{max-height:115px}.card div{padding:7px}.card strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.inner{margin-top:14px}.inner h1{margin-bottom:12px}.prose h2{font-size:1.3rem}}
+</style>
