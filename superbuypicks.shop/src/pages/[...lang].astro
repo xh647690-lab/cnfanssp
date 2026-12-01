@@ -1,0 +1,98 @@
+---
+import { catalog, main, featuredPath } from '../lib/catalog.js';
+import { locales, pathFor } from '../lib/locales.js';
+import { articles, faq } from '../lib/editorial.js';
+import Layout from '../components/Layout.astro';
+import Catalog from '../components/Catalog.astro';
+import Search from '../components/Search.astro';
+
+export function getStaticPaths() {
+  const routes = ['', 'categories', 'spreadsheet', 'faq', 'articles', ...articles.map(article => 'articles/' + article.slug)];
+  return Object.keys(locales).flatMap(lang => routes.map(route => ({
+    params: { lang: [lang === 'en' ? '' : lang, route].filter(Boolean).join('/') || undefined },
+    props: { lang, route }
+  })));
+}
+
+const { lang, route } = Astro.props;
+const copy = locales[lang];
+const article = articles.find(item => route === 'articles/' + item.slug);
+const catalogPage = ['', 'categories', 'spreadsheet'].includes(route);
+const { categories, products } = catalogPage ? await catalog : { categories: [], products: [] };
+const [featured, ...more] = products;
+const buy = 'https://www.superbuy.com/en/page/buy/?from=search-input&nTag=Home-search&partnercode=ES7pVI&url=https%3A%2F%2Fweidian.com%2Fitem.html%3FitemID%3D7632511460';
+const title = article?.title || ({ faq: copy.faq, articles: copy.articles, categories: copy.categories, spreadsheet: copy.catalog })[route];
+const categoryLabels = Object.fromEntries(['shoes','hoodies-sweaters','t-shirts','jackets','pants-shorts','headwear','accessories','jersey','electronics','other-stuff'].map((key,index) => [key,copy.labels[index]]));
+const href = path => pathFor(lang,path);
+---
+<Layout lang={lang} route={route} title={title ? title + ' · Superbuy Spreadsheet' : copy.title} description={article?.description}>
+  {!route && <>
+    <section class="hero">
+      <div class="intro">
+        <h1>{copy.title}</h1>
+        <p>{copy.intro}</p>
+        <Search copy={copy}/>
+        <a class="hero-link" href={`${main}/AllProducts/`}>{copy.all}</a>
+      </div>
+      <div class="featured">
+        <a class="feature-image" href={main + featured.path}><img src={featured.image} alt={featured.name} fetchpriority="high"/></a>
+        <div class="feature-meta">
+          <div><a href={main + featured.path}>{featured.name}</a><span>¥{featured.price}</span></div>
+          {featured.path === featuredPath && <a class="buy" href={buy}>{copy.buy}</a>}
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2><a href={href('categories')}>{copy.categories}</a></h2>
+      <div class="categories">{categories.map(item => <a href={main + item.path}>{categoryLabels[item.path.toLowerCase().replaceAll('/','')] ?? item.name}</a>)}</div>
+    </section>
+    <section>
+      <div class="section-head"><h2>{copy.picks}</h2><a href={href('spreadsheet')}>{copy.catalog}</a></div>
+      <Catalog items={more.slice(0,4)} detail={copy.detail}/>
+    </section>
+    <section>
+      <h2>{copy.latest}</h2>
+      <div class="resource-grid">
+        <a href={href('faq')}><strong>{copy.faq}</strong><span>{copy.faqDescription}</span></a>
+        {articles.slice(0,2).map(item => <a href={href('articles/' + item.slug)} lang="en"><strong>{item.title}</strong><span>{item.description}</span></a>)}
+      </div>
+    </section>
+  </>}
+  {route === 'categories' && <div class="inner-page">
+    <h1>{copy.categories}</h1>
+    <div class="categories category-index">{categories.map(item => <a href={main + item.path}>{categoryLabels[item.path.toLowerCase().replaceAll('/','')] ?? item.name}</a>)}</div>
+    <section><h2>{copy.picks}</h2><Catalog items={products.slice(0,4)} detail={copy.detail}/></section>
+  </div>}
+  {route === 'spreadsheet' && <div class="inner-page">
+    <h1>{copy.catalog}</h1>
+    <Search copy={copy}/>
+    <section><div class="section-head"><h2>{copy.picks}</h2><a href={`${main}/AllProducts/`}>{copy.all}</a></div>
+    <Catalog items={products} detail={copy.detail}/></section>
+  </div>}
+  {route === 'faq' && <div class="inner-page reading">
+    <h1>{copy.faq}</h1><p>{copy.faqDescription}</p>
+    {copy.editorialLanguage && <p>{copy.editorialLanguage}</p>}
+    <div class="faq-list" lang="en">
+      {faq.map(([question, answer, index]) => <details name="faq">
+        <summary>{question}</summary>
+        <p>{answer} <a href={href('articles/' + articles[index].slug)}>{articles[index].title}</a></p>
+      </details>)}
+    </div>
+  </div>}
+  {route === 'articles' && <div class="inner-page reading">
+    <h1>{copy.articles}</h1>
+    {copy.editorialLanguage && <p>{copy.editorialLanguage}</p>}
+    <div class="resource-grid guide-index" lang="en">
+      {articles.map(item => <a href={href('articles/' + item.slug)}><strong>{item.title}</strong><span>{item.description}</span><time datetime={item.date}>{item.date}</time></a>)}
+    </div>
+  </div>}
+  {article && <article class="inner-page reading article">
+    <a class="back" href={href('articles')}>{copy.allGuides}</a>
+    {copy.editorialLanguage && <p>{copy.editorialLanguage}</p>}
+    <div lang="en">
+      <h1>{article.title}</h1><p class="deck">{article.description}</p>
+      {article.sections.map(([heading,body]) => <section><h2>{heading}</h2><p>{body}</p></section>)}
+    </div>
+    <section><h2>{copy.sources}</h2><ul>{article.refs.map(([url,label]) => <li><a href={url} lang="en">{label}</a></li>)}</ul></section>
+  </article>}
+</Layout>

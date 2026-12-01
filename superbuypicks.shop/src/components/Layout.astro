@@ -1,0 +1,41 @@
+---
+import { main, registration } from '../lib/catalog.js';
+import { locales, pathFor } from '../lib/locales.js';
+import '../style.css';
+
+const { lang, route = '', title, description } = Astro.props;
+const copy = locales[lang];
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <link rel="canonical" href={new URL(pathFor(lang, route), "https://superbuypicks.shop").href}/>
+  <meta name="description" content={description || copy.intro}/>
+  <title>{title || copy.title}</title>
+  <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png"/>
+  {Object.keys(locales).map(key => <link rel="alternate" hreflang={key} href={new URL(pathFor(key, route), "https://superbuypicks.shop").href}/>)}
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap top">
+      <a class="brand" href={pathFor(lang)} aria-label={copy.title}>
+        <img src="/brand/dino-mark.png" width="36" height="36" alt=""/>
+        <img src="/brand/logo-artwork.svg" width="112" height="28" alt="Superbuy"/>
+      </a>
+      <nav aria-label={copy.navigation}>
+        {['categories','spreadsheet','faq','articles'].map((key,index) => <a href={pathFor(lang,key)} aria-current={route.split('/')[0] === key ? 'page' : undefined}>{copy[['categories','catalog','faq','articles'][index]]}</a>)}
+      </nav>
+      <details class="language">
+        <summary>{copy.language} <span aria-hidden="true">{lang.toUpperCase()}</span></summary>
+        <div>{Object.entries(locales).map(([key,value]) => <a href={pathFor(key,route)} lang={key} hreflang={key} aria-current={key === lang ? 'page' : undefined}>{value.language} <span aria-hidden="true">{key.toUpperCase()}</span></a>)}</div>
+      </details>
+      <a class="register" href={registration}>{copy.register}</a>
+    </div>
+  </header>
+  <main class="wrap"><slot/></main>
+  <footer class="wrap"><span>{copy.independent}</span><a href={main}>CNFansSP</a></footer>
+</body>
+</html>

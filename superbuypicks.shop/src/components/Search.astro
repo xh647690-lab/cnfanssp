@@ -1,0 +1,9 @@
+---
+import { main } from '../lib/catalog.js';
+const { copy } = Astro.props;
+---
+<form action={`${main}/search.html`} method="get" role="search">
+  <input type="hidden" name="channelid" value="2"/>
+  <input type="search" name="keywords" aria-label={copy.search} placeholder={copy.placeholder} required/>
+  <button>{copy.search}</button>
+</form>

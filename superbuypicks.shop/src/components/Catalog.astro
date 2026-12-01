@@ -1,0 +1,10 @@
+---
+import { main } from '../lib/catalog.js';
+const { items, detail } = Astro.props;
+---
+<div class="products">
+  {items.map(product => <a class="card" href={main + product.path}>
+    <img src={product.image} alt={product.name} loading="lazy"/>
+    <div class="card-info"><strong>{product.name}</strong><span>¥{product.price}</span><small>{detail}</small></div>
+  </a>)}
+</div>
