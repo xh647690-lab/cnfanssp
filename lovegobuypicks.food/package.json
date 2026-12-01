@@ -1,0 +1,1 @@
+{"name":"lovegobuy-100-preview","private":true,"type":"module","scripts":{"build":"astro build && node scripts/sitemap.mjs"},"dependencies":{"astro":"7.4.13","cheerio":"1.2.0"}}

@@ -1,0 +1,49 @@
+---
+import './theme.css';
+import { names, translations, editorialLabels } from '../lib/languages.js';
+import { register } from '../lib/editorial.js';
+const { lang, page, title, description } = Astro.props;
+const prefix = lang === 'en' ? '' : '/' + lang;
+const url = (suffix) => prefix + '/' + suffix;
+const copy = translations[lang];
+const labels = editorialLabels[lang];
+const logo = '/lovegobuy-logo.png';
+---
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-Hans' : lang}>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="canonical" href={new URL(Astro.url.pathname, "https://lovegobuypicks.food/")} />
+<meta name="description" content={description} />
+<link rel="icon" href="/lovegobuy-favicon.png" type="image/png" />
+<title>{title}</title>
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href={url('')}><img class="official-logo" src={logo} width="200" height="37" alt="LoveGoBuy" /><span> Spreadsheet</span></a>
+<nav aria-label="Navigation">
+<a href={url('catalog/')} aria-current={page === 'catalog' ? 'page' : undefined}>{copy[0]}</a>
+<a href={url('categories/')} aria-current={page === 'categories' ? 'page' : undefined}>{copy[1]}</a>
+<a href={url('faq/')} aria-current={page === 'faq' ? 'page' : undefined}>{labels[0]}</a>
+<a href={url('articles/')} aria-current={page === 'articles' || page.startsWith('articles/') ? 'page' : undefined}>{labels[1]}</a>
+</nav>
+<details class="languages">
+<summary>{names[lang]} <small>{lang.toUpperCase()}</small></summary>
+<div>{Object.entries(names).map(([code,name]) => <a lang={code} hreflang={code === 'zh' ? 'zh-Hans' : code} href={(code === 'en' ? '' : '/' + code) + '/' + (page ? page.replace(/\/$/, '') + '/' : '')} aria-current={code === lang ? 'true' : undefined}>{name} <small>{code.toUpperCase()}</small></a>)}</div>
+</details>
+<a class="primary signup" href={register} rel="nofollow">{copy[2]}</a>
+</div></header>
+<main><slot /></main>
+<footer><span>{copy[8]}</span><a href="https://www.cnfanssp.com/">CNFansSP</a></footer>
+<script>
+  function openQuestion() {
+    const id = location.hash.slice(1);
+    const question = document.getElementById(id);
+    if (question instanceof HTMLDetailsElement) question.open = true;
+  }
+  openQuestion();
+  addEventListener('hashchange', openQuestion);
+</script>
+</body>
+</html>

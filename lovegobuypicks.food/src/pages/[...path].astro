@@ -1,0 +1,70 @@
+---
+import Shell from '../layouts/Shell.astro';
+import { origin, products, categories } from '../lib/catalog.js';
+import { translations, editorialLabels, names } from '../lib/languages.js';
+import { articles, faqs, buy, detail } from '../lib/editorial.js';
+export function getStaticPaths() {
+  const pages = ['', 'catalog', 'categories', 'faq', 'articles', ...articles.map(({slug}) => 'articles/' + slug)];
+  return Object.keys(names).flatMap(lang => pages.map(page => ({
+    params: { path: [lang === 'en' ? '' : lang, page].filter(Boolean).join('/') || undefined },
+    props: { lang, page },
+  })));
+}
+const { lang, page } = Astro.props;
+const copy = translations[lang];
+const labels = editorialLabels[lang];
+const prefix = lang === 'en' ? '' : '/' + lang;
+const url = (path) => prefix + '/' + path;
+const article = articles.find(({slug}) => page === 'articles/' + slug);
+const title = article?.title ?? ({catalog:copy[0],categories:copy[1],faq:labels[0],articles:labels[1]}[page] ?? 'LoveGoBuy Spreadsheet');
+const sample = products.find(product => product.url === detail);
+const recentFAQ = faqs.slice(-3).reverse();
+const recentArticles = articles.slice(-3).reverse();
+const isHome = page === '';
+---
+<Shell lang={lang} page={page} title={isHome ? title : title + ' | LoveGoBuy Spreadsheet'} description={article?.summary ?? copy[3]}>
+{isHome && <section class="hero">
+  <div class="hero-text">
+    <div class="source">CNFansSP</div>
+    <h1>LoveGoBuy<br />Spreadsheet</h1>
+    <p>{copy[3]}</p>
+    <form action={origin + '/search.html'} method="get"><input type="hidden" name="channelid" value="2" /><input name="keywords" type="search" required aria-label={copy[4]} placeholder={copy[9]} /><button>{copy[4]}</button></form>
+  </div>
+  {sample && <aside><a href={sample.url}><img src={sample.image} alt={sample.title} /><strong>{sample.title}</strong></a><a class="buy" href={buy} rel="nofollow">{copy[5]}</a></aside>}
+</section>}
+{!isHome && !article && <h1 class="page-title">{title}</h1>}
+
+{(isHome || page === 'categories') && <section id="categories">
+  {isHome && <div class="section-head"><h2>{copy[1]}</h2><a href={url('categories/')}>{labels[4]}</a></div>}
+  <div class="chips">{categories.map(category => <a href={category.url}>{category.title}</a>)}</div>
+</section>}
+
+{(isHome || page === 'catalog') && <section id="catalog">
+  <div class="section-head"><h2>{copy[6]}</h2><a href={origin + '/AllProducts/'}>{copy[7]}</a></div>
+  {page === 'catalog' && <form class="catalog-search" action={origin + '/search.html'} method="get"><input type="hidden" name="channelid" value="2" /><input name="keywords" type="search" required aria-label={copy[4]} placeholder={copy[9]} /><button>{copy[4]}</button></form>}
+  <div class="grid">{products.slice(0, isHome ? 4 : 8).map(product => <a class="product" href={product.url}><img src={product.image} alt={product.title} loading="lazy" /><div><strong>{product.title}</strong><span>¥{product.price}</span></div></a>)}</div>
+</section>}
+
+{isHome && <div class="editorial-overview" lang="en">
+  <section><div class="section-head"><h2 lang={lang}>{labels[2]}</h2><a lang={lang} href={url('faq/')}>{labels[4]}</a></div>
+    <div class="editorial-cards">{recentFAQ.map(({id,question}) => <a href={url('faq/#' + id)}>{question}</a>)}</div>
+  </section>
+  <section><div class="section-head"><h2 lang={lang}>{labels[3]}</h2><a lang={lang} href={url('articles/')}>{labels[4]}</a></div>
+    <div class="editorial-cards">{recentArticles.map(({slug,title}) => <a href={url('articles/' + slug + '/')}>{title}</a>)}</div>
+  </section>
+</div>}
+
+{(page === 'faq' || page === 'articles' || article) && lang !== 'en' && <p class="language-note">{labels[5]}</p>}
+{page === 'faq' && <section class="questions" lang="en">
+  {faqs.map(({id,question,answer,source}) => <details name="faq" id={id}><summary>{question}</summary><div><p>{answer}</p><a href={source}>Source</a></div></details>)}
+</section>}
+{page === 'articles' && <section class="guide-list" lang="en">
+  {articles.slice().reverse().map(({slug,title,summary}) => <a href={url('articles/' + slug + '/')}><strong>{title}</strong><span>{summary}</span></a>)}
+</section>}
+{article && <article class="guide" lang="en">
+  <a href={url('articles/')} lang={lang}>{labels[7]}</a>
+  <h1 class="page-title">{article.title}</h1><p class="intro">{article.summary}</p>
+  {article.sections.map(([heading,text]) => <section><h2>{heading}</h2><p>{text}</p></section>)}
+  <p><a href={article.source}>Source</a></p>
+</article>}
+</Shell>
