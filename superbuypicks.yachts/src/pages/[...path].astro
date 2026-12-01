@@ -26,8 +26,8 @@ const { lang, route } = Astro.props
 const page = (path = '', language = lang) => routePath(path, language)
 const fullyLocalized = localizedRoutes.includes(route)
 const canonical = new URL(page(route, fullyLocalized ? lang : 'en'), Astro.site)
-const measurementId = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID
-const analyticsEnabled = /^G-[A-Z0-9]+$/.test(measurementId ?? '')
+const measurementId = 'G-HKL4KVWBF4'
+const analyticsHost = Astro.site.hostname
 const article = articles.find(item => route === 'articles/' + item.slug)
 const ui = {
   en: ['Spreadsheet','FAQ','SEO Articles','Sources','Articles and answers are available in English.','Latest questions','Latest articles'],
@@ -67,15 +67,18 @@ const siteLogo = 'https://cdn.superbuy.com/starit-superbuy/dist/img/homepage-v2/
     <link rel="alternate" hreflang={language === 'zh' ? 'zh-Hans' : language} href={new URL(page(route, language), Astro.site).href}>
   )}
   {fullyLocalized && <link rel="alternate" hreflang="x-default" href={new URL(page(route, 'en'), Astro.site).href}>}
-  {analyticsEnabled && <>
-    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}></script>
-    <script define:vars={{ measurementId }}>
+  <script define:vars={{ measurementId, analyticsHost }}>
+    if (window.location.hostname === analyticsHost) {
       window.dataLayer = window.dataLayer || []
       function gtag() { window.dataLayer.push(arguments) }
       gtag('js', new Date())
       gtag('config', measurementId)
-    </script>
-  </>}
+      const tag = document.createElement('script')
+      tag.async = true
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId
+      document.head.append(tag)
+    }
+  </script>
   {!article && <meta name="description" content={intro}>}
   <link rel="icon" href="https://cdn.superbuy.com/starit-superbuy/dist/img/favicon/favicon-32x32.png">
   <title>{article?.title ?? routeTitle ?? 'Superbuy Spreadsheet'}{route && ' | Superbuy Spreadsheet'}</title>
