@@ -10,7 +10,7 @@ export async function getStaticPaths() {
   })));
 }
 const { lang, path, data } = Astro.props;
-const analyticsId = import.meta.env.GA4_MEASUREMENT_ID;
+const analyticsId = import.meta.env.GA4_MEASUREMENT_ID || 'G-821Q8DQW2F';
 const analyticsEnabled = /^G-[A-Z0-9]+$/.test(analyticsId ?? '');
 const canonical = new URL(route(lang, path), Astro.site);
 
