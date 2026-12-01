@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://superbuycatalog.store/sitemap.xml

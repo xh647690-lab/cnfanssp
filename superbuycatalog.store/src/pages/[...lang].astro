@@ -1,0 +1,99 @@
+---
+import { catalog, origin } from '../catalog.js';
+import { articles, faq } from '../guides.js';
+
+const languages = {
+  en: ['English','Browse categories','Latest finds','Search products…','Search','Full catalog','Sign up','View details','Discover products from CNFansSP and open the original listing.','Shop with Superbuy'],
+  zh: ['简体中文','浏览分类','最新商品','搜索商品…','搜索','全部商品','注册','查看详情','浏览 CNFansSP 的商品，打开主站查看商品详情。','通过 Superbuy 代购'],
+  de: ['Deutsch','Kategorien','Neue Produkte','Produkte suchen…','Suchen','Alle Produkte','Registrieren','Details ansehen','Entdecke Produkte von CNFansSP und öffne das Originalangebot.','Mit Superbuy einkaufen'],
+  es: ['Español','Categorías','Novedades','Buscar productos…','Buscar','Todos los productos','Registrarse','Ver detalles','Explora productos de CNFansSP y abre la ficha original.','Comprar con Superbuy'],
+  fr: ['Français','Catégories','Nouveautés','Rechercher…','Rechercher','Catalogue complet','S’inscrire','Voir la fiche','Parcourez les produits de CNFansSP et ouvrez la fiche originale.','Acheter avec Superbuy'],
+};
+export async function getStaticPaths() {
+  const data = await catalog();
+  const suffixes = ['', 'categories', 'products', 'faq', ...[2,3,4].map(n => 'faq/' + n), 'articles', 'articles/page/2', ...articles.map(([slug]) => 'articles/' + slug)];
+  return ['en','zh','de','es','fr'].flatMap(code => suffixes.map(section => ({
+    params: { lang: [code === 'en' ? '' : code, section].filter(Boolean).join('/') || undefined },
+    props: { code, section, ...data },
+  })));
+}
+const {code,section,categories,cards} = Astro.props;
+const [language,browse,latest,placeholder,search,full,signup,details,intro,buy] = languages[code];
+const labels = {
+  en: ['Home','FAQ','Guides','This content is in English.','Page','Official source','All categories'],
+  zh: ['首页','常见问题','购买指南','以下内容为英文。','第几页','官方资料','全部分类'],
+  de: ['Start','FAQ','Ratgeber','Dieser Inhalt ist auf Englisch.','Seite','Offizielle Quelle','Alle Kategorien'],
+  es: ['Inicio','Preguntas frecuentes','Guías','Este contenido está en inglés.','Página','Fuente oficial','Todas las categorías'],
+  fr: ['Accueil','FAQ','Guides','Ce contenu est en anglais.','Page','Source officielle','Toutes les catégories'],
+}[code];
+const [home,faqLabel,guides,englishNote,pageLabel,sourceLabel,categoryLabel] = labels;
+const route = (part = '', locale = code) => '/' + [locale === 'en' ? '' : locale,part].filter(Boolean).join('/') + ((locale === 'en' && !part) ? '' : '/');
+const article = articles.find(([slug]) => section === 'articles/' + slug);
+const faqPage = section.startsWith('faq/') ? Number(section.split('/')[1]) : 1;
+const articlePage = section === 'articles/page/2' ? 2 : 1;
+const isFAQ = section.startsWith('faq');
+const isGuides = section.startsWith('articles');
+const title = article?.[1] ?? (isFAQ ? faqLabel : isGuides ? guides : section === 'products' ? full : section === 'categories' ? categoryLabel : 'Superbuy Spreadsheet');
+const logo = 'https://cdn.superbuy.com/starit-superbuy/dist/img/homepage-v2/brand/logo-artwork.svg';
+const icon = 'https://cdn.superbuy.com/starit-superbuy/dist/img/favicon/favicon.svg';
+const official = 'https://www.superbuy.com/en/';
+const sample = 'https://www.superbuy.com/en/page/buy/?url=' + encodeURIComponent('https://weidian.com/item.html?itemID=7632511460');
+---
+<!doctype html>
+<html lang={code === 'zh' ? 'zh-Hans' : code}>
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link rel="canonical" href={new URL(route(section), Astro.site).href}/><link rel="icon" href={icon}/><title>{title}{section ? " | Superbuy Spreadsheet" : ""}</title>
+{Object.keys(languages).map(id => <link rel="alternate" hreflang={id === "zh" ? "zh-Hans" : id} href={new URL(route(section,id), Astro.site).href}/>)}
+</head>
+<body>
+<header><div class="nav">
+<a class="brand" href={route()} aria-label="Superbuy Spreadsheet"><img src={logo} width="106" height="30" alt="Superbuy"/><span>Spreadsheet</span></a>
+<nav class="actions"><details><summary>{language} <small>{code.toUpperCase()}</small></summary><div class="menu">{Object.entries(languages).map(([id,[name]])=><a href={route(section,id)} hreflang={id} aria-current={id === code ? 'page' : undefined}>{name} <small>{id.toUpperCase()}</small></a>)}</div></details><a class="button" href={official}>{signup}</a></nav>
+</div><nav class="site-nav">
+{[[home,''],[full,'products'],[categoryLabel,'categories'],[faqLabel,'faq'],[guides,'articles']].map(([label,path])=><a href={route(path)} aria-current={(section === path || (path && section.startsWith(path+'/'))) ? 'page' : undefined}>{label}</a>)}
+</nav></header>
+<main>
+{(section === '' || section === 'products') &&
+<section class="hero">
+<div class="hero-inner"><p class="source">CNFansSP</p><h1>Superbuy<br/>Spreadsheet</h1><p>{intro}</p>
+<form action={origin+'/search.html'} method="get"><input type="hidden" name="channelid" value="2"/><input name="keywords" type="search" required aria-label={placeholder} placeholder={placeholder}/><button>{search}</button></form>
+</div>
+</section>}
+{(section === "" || section === "categories") && <section class="section"><h2>{browse}</h2><div class="chips">{categories.map(category=><a href={category.href}>{category.name}</a>)}</div></section>}
+{(section === "" || section === "products") && <section class="section"><div class="heading"><h2>{latest}</h2><a href={origin+'/AllProducts/'}>{full}</a></div>
+<div class="grid">{cards.map((card,index)=><article><a href={card.href}><img src={card.image} alt={card.name} loading={index < 2 ? 'eager' : 'lazy'} width="230" height="210" referrerpolicy="no-referrer"/><div class="info"><strong>{card.name}</strong><span>¥{card.price}</span><small>{details}</small></div></a>{card.href.endsWith('/6667.html') && <a class="buy" href={sample}>{buy}</a>}</article>)}</div>
+</section>}
+{!section && <div class="home-resources">
+<section class="section"><div class="heading"><h2>{faqLabel}</h2><a href={route('faq')}>{faqLabel}</a></div>
+<div class="resource-cards" lang="en">{faq.slice(-3).reverse().map(([question,answer],index)=><a href={route('faq/4')+'#q'+(24-index)}><strong>{question}</strong><span>{answer}</span></a>)}</div></section>
+<section class="section"><div class="heading"><h2>{guides}</h2><a href={route('articles')}>{guides}</a></div>
+<div class="resource-cards" lang="en">{articles.slice(-3).reverse().map(([slug,name])=><a href={route('articles/'+slug)}><strong>{name}</strong></a>)}</div></section>
+</div>}
+{isFAQ && <section class="reading section"><h1>{faqLabel}</h1>
+{code !== 'en' && <p>{englishNote}</p>}
+<div class="questions" lang="en">{faq.slice((faqPage-1)*6,faqPage*6).map(([question,answer],i)=><details id={'q'+((faqPage-1)*6+i+1)}><summary>{question}</summary><p>{answer}</p></details>)}</div>
+<nav class="pages" aria-label={pageLabel}>{[1,2,3,4].map(n=><a href={route(n === 1 ? 'faq' : 'faq/'+n)} aria-current={faqPage === n ? 'page' : undefined}>{n}</a>)}</nav>
+</section>}
+{isGuides && !article && <section class="reading section"><h1>{guides}</h1>{code !== 'en' && <p>{englishNote}</p>}
+<div class="resource-cards listing" lang="en">{[...articles].reverse().slice((articlePage-1)*5,articlePage*5).map(([slug,name,lead])=><a href={route('articles/'+slug)}><strong>{name}</strong><span>{lead}</span></a>)}</div>
+<nav class="pages" aria-label={pageLabel}>{[1,2].map(n=><a href={route(n === 1 ? 'articles' : 'articles/page/2')} aria-current={articlePage === n ? 'page' : undefined}>{n}</a>)}</nav>
+</section>}
+{article && <section class="reading section"><a class="back" href={route('articles')}>{guides}</a>{code !== 'en' && <p>{englishNote}</p>}
+<div lang="en"><h1>{article[1]}</h1>{article.slice(2,5).map(paragraph=><p>{paragraph}</p>)}</div><a class="back" href={article[5]}>{sourceLabel}</a></section>}
+</main>
+<footer><a href={origin}>CNFansSP</a><a href={official}>Superbuy</a></footer>
+</body></html>
+<style is:global>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f5;color:#182a23;font:16px/1.5 system-ui,sans-serif}a{color:inherit;text-decoration:none}button,summary{cursor:pointer;font:inherit}header{background:#fff;border-bottom:1px solid #dce5df}.nav,main,footer{max-width:1240px;margin:auto;padding-inline:24px}.nav,.brand,nav,.heading,footer{display:flex;align-items:center;gap:16px}.nav,.heading{justify-content:space-between}.nav{min-height:70px}.brand{font-weight:800;gap:9px}.brand img{display:block}nav details{position:relative}summary{white-space:nowrap}.menu{position:absolute;right:0;top:32px;background:white;border:1px solid #dce5df;border-radius:12px;padding:7px;min-width:145px;z-index:2;box-shadow:0 12px 30px #15291d22}.menu a{display:block;padding:6px 10px;border-radius:6px}.menu a:hover,.menu [aria-current]{background:#e5f3ea}.button,button{background:#d6f99e;color:#182a23;border:0;border-radius:10px;padding:9px 15px;font-weight:750;white-space:nowrap}.hero{margin-top:24px;background:radial-gradient(ellipse at 95% 0%,#38684e 0%,#162e26 62%);color:#fff;border-radius:24px;padding:clamp(28px,6vw,78px)}.source{color:#d6f99e;font-weight:700;letter-spacing:.08em}.hero h1{font-size:clamp(45px,8vw,93px);line-height:.96;letter-spacing:-.07em;margin:.11em 0 .22em}.hero p{margin:0 0 16px}.hero form{display:flex;gap:7px;background:white;padding:6px;border-radius:13px;max-width:600px;margin-top:24px}.hero input{font:inherit;flex:1;min-width:0;padding:5px 10px;border:0;border-radius:6px}.section{margin-block:30px}.section h2{margin:0 0 12px;font-size:clamp(22px,4vw,32px);letter-spacing:-.035em}.heading>a,.buy{font-size:14px;text-decoration:underline;text-underline-offset:4px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips a{background:#fff;border:1px solid #dce5df;border-radius:30px;padding:6px 12px;font-size:14px}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}article{background:#fff;border:1px solid #dce5df;border-radius:14px;overflow:hidden}article img{width:100%;height:auto;aspect-ratio:1.15;object-fit:contain;background:#edf0ed;display:block}.info{padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:4px 5px}.info strong{overflow-wrap:anywhere}.info span{color:#286748;font-weight:700}.info small{color:#526758;grid-column:1/-1}.buy{display:block;margin:0 12px 12px;color:#286748}a:hover{color:#27794d}.hero a:hover,button:hover{background:#c4ed80}footer{border-top:1px solid #dce5df;padding-block:16px 25px;font-size:14px;color:#526758}@media(max-width:780px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:530px){.nav,main,footer{padding-inline:14px}.nav{flex-wrap:wrap;gap:5px;padding-block:8px}.brand{flex:1}.catalog{display:none}nav{gap:9px}.button{padding:6px 9px;font-size:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{margin-top:14px;border-radius:16px}.info{font-size:14px}.heading{gap:6px}}
+.brand img{object-fit:contain}.brand span{font-size:14px}.site-nav{max-width:1240px;margin:auto;padding:0 24px;gap:8px 20px;flex-wrap:wrap}.site-nav a{padding:7px 0;font-size:14px}.site-nav [aria-current]{font-weight:750;color:#236545;border-bottom:2px solid}.section>h2,.heading{margin-bottom:10px}.reading{max-width:760px;margin-inline:auto}.reading h1{font-size:clamp(28px,5vw,46px);line-height:1.12;letter-spacing:-.035em}.reading p{overflow-wrap:anywhere}.questions details,.resource-cards a{padding:11px 14px;border:1px solid #dce5df;background:#fff;border-radius:12px}.questions{display:grid;gap:8px}.questions summary{white-space:normal;font-weight:650}.questions p{margin:8px 0 0}.resource-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.resource-cards span{display:block;margin-top:3px;font-size:14px;color:#526758}.listing{grid-template-columns:1fr}.pages{margin-top:16px;gap:8px}.pages a{padding:6px 13px;border-radius:8px;background:white}.pages [aria-current]{background:#d6f99e;font-weight:750}.back{text-decoration:underline;text-underline-offset:4px}.home-resources .section{margin-block:20px}.resource-cards a:hover,.chips a:hover{border-color:#27794d}@media(max-width:530px){.site-nav{padding-inline:14px;gap:3px 12px}.resource-cards{grid-template-columns:1fr}.grid{gap:8px}article img{aspect-ratio:1.55}.hero{padding:22px}.hero h1{font-size:clamp(35px,11vw,51px)}.section{margin-block:18px}.brand span{display:none}}
+</style>
+<script>
+function openQuestion() {
+  if (!/^#q[0-9]+$/.test(location.hash)) return;
+  const question = document.getElementById(location.hash.slice(1));
+  if (question instanceof HTMLDetailsElement) question.open = true;
+}
+openQuestion();
+window.addEventListener('hashchange', openQuestion);
+</script>
