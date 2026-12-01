@@ -40,6 +40,13 @@ const [featured, ...remaining] = catalog.products;
 <meta name="description" content={guide?.summary ?? t.intro}>
 <title>{title} · LoveGoBuy</title>
 {locales.map(item => <link rel="alternate" hreflang={item.code} href={new URL(pathFor(item.code), Astro.site)} />)}
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-8F1J87PN2T"></script>
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-8F1J87PN2T');
+</script>
 </head>
 <body>
 <header class="top"><div class="wrap bar">
