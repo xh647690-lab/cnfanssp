@@ -1,0 +1,58 @@
+---
+import {base, catalog, categories, products, featured} from '../catalog.mjs';
+import {faqs, guides} from '../guides.mjs';
+export async function getStaticPaths() {
+  const {guides} = await import('../guides.mjs');
+  const pages = ['', 'catalog', 'categories', 'faq', 'articles', ...guides.map(([slug]) => 'articles/'+slug)];
+  return ['', 'zh', 'es'].flatMap(locale => pages.map(page => ({
+    params: {lang: [locale, page].filter(Boolean).join('/') || undefined},
+    props: {lang: locale || 'en', page}
+  })));
+}
+const {lang, page} = Astro.props;
+const route = (locale, path = '') => '/' + [locale === 'en' ? '' : locale, path].filter(Boolean).map(part => part + '/').join('');
+const home = route(lang);
+const url = path => route(lang, path);
+const article = page.startsWith('articles/') ? guides.find(([slug]) => page === 'articles/' + slug) : undefined;
+const extra = {
+  en: ['Home','FAQ','Articles','Read all FAQs','All articles','Source','', 'Language'],
+  zh: ['首页','常见问题','购买指南','查看全部问题','查看全部文章','来源','以下正文为英文。','语言'],
+  es: ['Inicio','Preguntas frecuentes','Guías','Ver todas las preguntas','Ver todas las guías','Fuente','Contenido en inglés.','Idioma'],
+}[lang];
+const copy = {
+ en: ['Catalog','Categories','Sign up','Find your next pick.','Explore products from CNFansSP and open seller listings through LoveGoBuy.','Search products on CNFansSP','Search','Explore categories','From the catalog','View all products','Product details','Buy on LoveGoBuy','Independent product directory. Catalog and images by CNFansSP.'],
+ zh: ['商品目录','分类','注册','找到你想买的商品','浏览 CNFansSP 商品，通过 LoveGoBuy 打开代购链接。','在 CNFansSP 搜索商品','搜索','浏览分类','主站商品','查看全部商品','商品详情','去 LoveGoBuy 购买','独立商品目录，商品及图片来自 CNFansSP。'],
+ es: ['Catálogo','Categorías','Registrarse','Encuentra tu próxima compra.','Explora el catálogo de CNFansSP y abre enlaces de compra en LoveGoBuy.','Buscar productos en CNFansSP','Buscar','Explorar categorías','Del catálogo','Ver todos los productos','Detalles','Comprar con LoveGoBuy','Directorio independiente. Catálogo e imágenes de CNFansSP.']
+}[lang];
+const purchase = 'https://www.lovegobuy.com/product?id=7632511460&invite_code=161CPG&shop_type=weidian';
+---
+<!doctype html><html lang={lang}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="canonical" href={new URL(url(page), Astro.site)}>{["en","zh","es"].map(locale => <link rel="alternate" hreflang={locale === "zh" ? "zh-Hans" : locale} href={new URL(route(locale,page), Astro.site)}/>)}<link rel="icon" type="image/png" href="/lovegobuy-icon.png"><title>{article?.[1] || ({faq: extra[1], articles: extra[2], catalog: copy[0], categories: copy[1]}[page] ?? 'LoveGoBuy Spreadsheet')}</title>{article && <meta name="description" content={article[2]}/>}</head><body>
+<header><div class="shell bar"><a class="brand" href={home}><img src="/lovegobuy-logo.png" alt="LoveGoBuy" width="34" height="34"><span>Spreadsheet</span></a><nav aria-label={extra[0]}><a href={url('catalog')}>{copy[0]}</a><a href={url('categories')}>{copy[1]}</a><a href={url('faq')}>{extra[1]}</a><a href={url('articles')}>{extra[2]}</a></nav><div class="actions"><label><span class="sr">{extra[7]}</span><select id="language"><option value={route('en',page)} selected={lang==='en'}>English</option><option value={route('zh',page)} selected={lang==='zh'}>简体中文</option><option value={route('es',page)} selected={lang==='es'}>Español</option></select></label><a class="button" href="https://www.lovegobuy.com/?invite_code=161CPG">{copy[2]}</a></div></div></header>
+<main class="shell">{!page && <section class="hero"><div><p class="eyebrow">LOVEGOBUY SPREADSHEET</p><h1>{copy[3]}</h1><p class="intro">{copy[4]}</p><form action={base+'/search.html'} method="get"><input type="hidden" name="channelid" value="2"><input aria-label={copy[5]} name="keywords" placeholder={copy[5]} required><button>{copy[6]}</button></form></div><article class="feature"><a href={featured.href}><img src={featured.image} alt={featured.title}></a><div><a href={featured.href}><strong>{featured.title}</strong></a><a class="buy" href={purchase}>{copy[11]}</a></div></article></section>}
+{(!page || page === "categories") && <section id="categories" class:list={{standalone:page}}><h2>{copy[7]}</h2><div class="chips">{categories.map(category => <a href={category.href}>{category.label}</a>)}</div></section>}
+{(!page || page === "catalog") && <section id="catalog" class:list={{standalone:page}}><div class="heading"><h2>{copy[8]}</h2><a href={catalog}>{copy[9]}</a></div><div class="grid">{products.slice(0, page ? 12 : 6).map(product => <a class="card" href={product.href}><img src={product.image} alt={product.title} loading="lazy"><div><strong>{product.title}</strong><p>¥{product.price}</p></div></a>)}</div></section>}
+{!page && <div class="editorial home-editorial">
+<section><div class="heading"><h2>{extra[1]}</h2><a href={url('faq')}>{extra[3]}</a></div><div class="teasers" lang="en">{faqs.slice(-3).reverse().map(([question], i) => <a class="teaser" href={url('faq')+'#q-'+(faqs.length-i)}>{question}</a>)}</div></section>
+<section><div class="heading"><h2>{extra[2]}</h2><a href={url('articles')}>{extra[4]}</a></div><div class="teasers" lang="en">{guides.slice(-3).reverse().map(([slug,title,description]) => <a class="teaser" href={url('articles/'+slug)}><strong>{title}</strong><small>{description}</small></a>)}</div></section>
+</div>}
+{page === 'faq' && <section class="editorial standalone"><h1>{extra[1]}</h1>{extra[6] && <p>{extra[6]}</p>}<div lang="en" class="faq-list">{faqs.map(([question,answer,source],i) => <details id={'q-'+(i+1)}><summary>{question}</summary><p>{answer} <a href={source}>Source</a></p></details>)}</div></section>}
+{page === 'articles' && <section class="editorial standalone"><h1>{extra[2]}</h1>{extra[6] && <p>{extra[6]}</p>}<div class="article-list" lang="en">{[...guides].reverse().map(([slug,title,description]) => <a class="teaser" href={url('articles/'+slug)}><strong>{title}</strong><small>{description}</small></a>)}</div></section>}
+{article && <article class="editorial standalone prose"><a href={url('articles')}>{extra[2]}</a>{extra[6] && <p>{extra[6]}</p>}<div lang="en"><h1>{article[1]}</h1><p class="deck">{article[2]}</p>{article[3].map(([title,body]) => <section><h2>{title}</h2><p>{body}</p></section>)}<p><a href={article[4]}>Reference</a></p></div></article>}
+</main><footer class="shell">{copy[12]}</footer><script>document.querySelector<HTMLSelectElement>('#language')?.addEventListener('change', event => location.assign((event.currentTarget as HTMLSelectElement).value + location.hash));
+const openQuestion = () => {
+  const match = location.hash.match(/^#q-\d+$/);
+  if (!match) return;
+  const question = document.getElementById(match[0].slice(1));
+  if (question instanceof HTMLDetailsElement) {
+    question.open = true;
+    question.scrollIntoView({block:'center'});
+  }
+};
+openQuestion();
+window.addEventListener('hashchange',openQuestion);</script>
+</body></html>
+<style>
+:global(*){box-sizing:border-box}:global(body){margin:0;background:#f7f8fb;color:#17213a;font:16px/1.5 system-ui,sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}.shell{width:min(1180px,calc(100% - 36px));margin:auto}header{background:white;border-bottom:1px solid #dde3ef}.bar,.actions,nav,.heading{display:flex;align-items:center;gap:20px}.bar,.heading{justify-content:space-between}.bar{min-height:72px}.brand{font-weight:850;font-size:20px}.brand span{color:#52607c;font-size:14px}.button,button{background:#204add;color:white;border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer}select{font:inherit;background:white;border:1px solid #cdd6e8;border-radius:9px;padding:8px}.hero{margin-top:30px;border-radius:25px;background:#e7eeff;display:grid;grid-template-columns:1.6fr 1fr;gap:38px;padding:44px;align-items:center}.eyebrow{font-size:13px;font-weight:800;letter-spacing:.09em;color:#204add}h1{font-size:clamp(36px,5vw,66px);line-height:1.03;letter-spacing:-.055em;margin:10px 0}.intro{color:#384766;max-width:440px}form{display:flex;gap:6px;background:white;padding:6px;border-radius:13px;max-width:480px}input{width:100%;min-width:0;padding:8px;border:0;font:inherit}.feature,.card{background:white;border-radius:15px;overflow:hidden;border:1px solid #dfe5f0}.feature img,.card img{display:block;width:100%;object-fit:cover;aspect-ratio:1.35;background:#f0f1f5}.feature div,.card div{padding:12px}.feature div{display:flex;justify-content:space-between;gap:10px}.buy,.heading>a{color:#204add;font-weight:700}section{margin-bottom:28px}h2{font-size:26px;letter-spacing:-.03em;margin:0 0 12px}.heading h2{margin:0}.heading{margin-bottom:12px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips a{border:1px solid #dbe3f2;background:white;border-radius:20px;padding:7px 13px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card p{margin:5px 0 0;color:#204add;font-weight:700}footer{border-top:1px solid #dbe3f2;padding:18px 0;color:#52607c}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:700px){.bar{flex-wrap:wrap;padding:12px 0;gap:8px}.brand span{display:none}nav{order:3;width:100%}.actions{gap:6px}.hero{grid-template-columns:1fr;padding:20px;gap:16px;margin-top:18px}.feature img{aspect-ratio:2;object-fit:contain}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card:nth-child(n+7){display:none}.heading>a{text-align:right}}
+.brand{display:flex;align-items:center;gap:8px}.brand img{width:auto;height:34px;max-width:135px;object-fit:contain}.standalone{padding-top:30px;min-height:60vh}.editorial{max-width:960px}.editorial h1{font-size:clamp(32px,5vw,48px);margin:14px 0 20px}.home-editorial{max-width:none}.teasers,.article-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.article-list{grid-template-columns:repeat(2,minmax(0,1fr))}.teaser,details{background:white;border:1px solid #dfe5f0;border-radius:10px;padding:12px}.teaser{display:block;font-weight:650}.teaser small{display:block;font-size:14px;font-weight:400;color:#52607c;margin-top:4px}.faq-list{display:grid;gap:6px}.faq-list details p{margin:6px 0}.faq-list a,.prose a{color:#204add;text-decoration:underline}.faq-list summary{cursor:pointer;font-weight:650}.prose{max-width:700px}.prose h2{font-size:21px}.prose p{margin:0 0 12px}.prose section{margin-bottom:18px}.deck{color:#52607c}
+@media(max-width:700px){nav{flex-wrap:wrap;gap:4px 16px;font-size:14px}.teasers,.article-list{grid-template-columns:1fr}.card:nth-child(n+7){display:block}.standalone .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.standalone .card div{padding:6px;font-size:12px}.standalone .card strong{overflow-wrap:anywhere}.faq-list details{padding:7px 10px}.faq-list summary{font-size:15px}.brand span{display:inline;font-size:12px}.brand img{height:30px;max-width:80px}.teaser{padding:8px 10px}.heading{gap:10px}.heading h2{font-size:22px}.heading>a{font-size:14px}}
+</style>
