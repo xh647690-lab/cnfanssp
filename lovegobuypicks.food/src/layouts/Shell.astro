@@ -12,6 +12,21 @@ const logo = '/lovegobuy-logo.png';
 <!doctype html>
 <html lang={lang === 'zh' ? 'zh-Hans' : lang}>
 <head>
+{Astro.url.hostname === 'lovegobuypicks.food' || import.meta.env.PROD ? (
+  <script is:inline>
+    if (location.hostname === 'lovegobuypicks.food') {
+      const measurementId = 'G-7W3ZJB7NYS';
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+      document.head.append(tag);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', measurementId);
+    }
+  </script>
+) : null}
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="canonical" href={new URL(Astro.url.pathname, "https://lovegobuypicks.food/")} />
