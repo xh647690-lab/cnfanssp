@@ -4,6 +4,12 @@ import {logo} from '../editorial.js';
 import '../site.css';
 const {title, description='An independent LoveGoBuy shopping guide and CNFansSP catalog.'}=Astro.props;
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href}><meta name="description" content={description}><link rel="icon" type="image/webp" href={logo}><title>{title}</title></head><body>
+<!doctype html><html lang="en"><head><script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-QZN5KCDHXN"></script>
+<script is:inline>
+window.dataLayer = window.dataLayer || [];
+function gtag(){window.dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-QZN5KCDHXN');
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href}><meta name="description" content={description}><link rel="icon" type="image/webp" href={logo}><title>{title}</title></head><body>
 <Nav/><slot/><footer><a href="https://www.cnfanssp.com">CNFansSP</a><span>Independent LoveGoBuy shopping guide</span></footer>
 </body></html>
