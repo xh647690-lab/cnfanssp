@@ -3,7 +3,7 @@ const {faq, articles} = JSON.parse(readFileSync('editorial.json', 'utf8'));
 const template = readFileSync('homepage.html', 'utf8');
 const escape = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const origin = 'https://lovegobuysheet.biz';
-const measurementId = process.env.GA4_MEASUREMENT_ID;
+const measurementId = 'G-LL2T3DH69D';
 if (measurementId && !/^G-[A-Z0-9]+$/.test(measurementId)) {
   throw new Error('Invalid GA4_MEASUREMENT_ID');
 }
@@ -52,7 +52,7 @@ const listHeader = (key,title,path) => '<div class="section-head"><h2 data-i="'+
 function write(path,title,contents,description='Browse the CNFansSP catalog and LoveGoBuy guides.') {
   const dir = 'dist'+path;
   paths.push(path);
-  const tag = measurementId ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${measurementId}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${measurementId}');</script>` : '';
+  const tag = measurementId ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${measurementId}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}if(location.hostname==='lovegobuysheet.biz'){gtag('js',new Date());gtag('config','${measurementId}');}</script>` : '';
   const metadata = '<link rel="canonical" href="'+origin+path+'">'+tag;
   mkdirSync(dir,{recursive:true});
   writeFileSync(dir+'index.html',base.replace('<meta name="robots" content="noindex,nofollow">',metadata).replace(/<title>.*?<\/title>/,'<title>'+escape(title)+' · LoveGoBuy Spreadsheet</title><meta name="description" content="'+escape(description)+'">').replace(/<main>[\s\S]*?<\/main>/,'<main>'+contents+'</main>').replace('</script>','function openQuestion(){ const id=location.hash.slice(1); const question=document.getElementById(id); if(question instanceof HTMLDetailsElement){ question.open=true; question.scrollIntoView(); } } if(location.hash) window.addEventListener("load",openQuestion); window.addEventListener("hashchange",openQuestion);</script>'));
