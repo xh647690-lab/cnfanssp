@@ -1,0 +1,131 @@
+---
+import { categories, products, origin } from '../../scripts/catalog.mjs';
+import { articles, faq } from '../lib/editorial.mjs';
+export function getStaticPaths() {
+  const pages = ['', 'categories', 'products', 'faq', 'articles', ...articles.map(item => 'articles/' + item.slug)];
+  return ['en', 'zh', 'de', 'es', 'fr'].flatMap(lang => pages.map(page => ({
+    params: {route: [lang === 'en' ? '' : lang, page].filter(Boolean).join('/') || undefined},
+    props: {lang, page}
+  })));
+}
+const ga = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
+const measurementId = /^G-[A-Z0-9]+$/.test(ga ?? '') ? ga : '';
+const locales = ['en', 'zh', 'de', 'es', 'fr'];
+const {lang, page} = Astro.props;
+const urlFor = (path, locale = lang) => '/' + [locale === 'en' ? '' : locale, path].filter(Boolean).join('/') + (path || locale !== 'en' ? '/' : '');
+const navLabels = {
+  en: ['Home', 'Products', 'FAQ', 'Buying guides', 'Articles are in English', 'Sources', 'All guides'],
+  zh: ['首页', '商品', '常见问题', '购物指南', '正文为英文', '参考资料', '全部指南'],
+  de: ['Startseite', 'Produkte', 'FAQ', 'Kaufratgeber', 'Die Inhalte sind auf Englisch', 'Quellen', 'Alle Ratgeber'],
+  es: ['Inicio', 'Productos', 'Preguntas frecuentes', 'Guías de compra', 'Contenido en inglés', 'Fuentes', 'Todas las guías'],
+  fr: ['Accueil', 'Produits', 'FAQ', 'Guides d’achat', 'Contenu en anglais', 'Sources', 'Tous les guides'],
+};
+const [homeLabel, productsLabel, faqLabel, articlesLabel, englishNote, sourcesLabel, allGuides] = navLabels[lang];
+const article = articles.find(item => page === 'articles/' + item.slug);
+const copy = {
+  en: ['Product catalog','Browse CNFansSP listings and open verified seller links in Superbuy.','Search products on CNFansSP','Search','Categories','Latest listings','View full catalog','Register on Superbuy','Buy on Superbuy','Independent catalog powered by CNFansSP','Featured listing'],
+  zh: ['商品目录','在 CNFansSP 浏览商品，通过 Superbuy 打开对应的代购入口。','在 CNFansSP 搜索商品','搜索','浏览分类','最新商品','查看全部商品','注册 Superbuy','在 Superbuy 购买','独立商品目录，数据来自 CNFansSP','示例商品'],
+  de: ['Produktkatalog','Durchsuche CNFansSP und öffne Händlerangebote in Superbuy.','Produkte auf CNFansSP suchen','Suchen','Kategorien','Neue Angebote','Gesamten Katalog ansehen','Bei Superbuy registrieren','Bei Superbuy kaufen','Unabhängiger Katalog mit Daten von CNFansSP','Ausgewähltes Angebot'],
+  es: ['Catálogo de productos','Explora CNFansSP y abre los anuncios de vendedores en Superbuy.','Buscar productos en CNFansSP','Buscar','Categorías','Últimos productos','Ver todo el catálogo','Registrarse en Superbuy','Comprar en Superbuy','Catálogo independiente con datos de CNFansSP','Producto destacado'],
+  fr: ['Catalogue de produits','Parcourez CNFansSP et ouvrez les annonces des vendeurs dans Superbuy.','Rechercher sur CNFansSP','Rechercher','Catégories','Dernières annonces','Voir le catalogue complet','S’inscrire sur Superbuy','Acheter sur Superbuy','Catalogue indépendant alimenté par CNFansSP','Produit à découvrir'],
+};
+const [title, intro, placeholder, search, category, latest, all, signup, buy, footer, featured] = copy[lang];
+const heading = article?.title || ({categories: category, products: productsLabel, faq: faqLabel, articles: articlesLabel})[page] || title;
+const sample = products.find(product => product.url.endsWith('/6667.html'));
+const purchase = 'https://www.superbuy.com/en/page/buy/?from=search-input&nTag=Home-search&partnercode=ES7pVI&url=https%3A%2F%2Fweidian.com%2Fitem.html%3FitemID%3D7632511460';
+---
+<!doctype html>
+<html lang={lang}>
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><link rel="icon" type="image/svg+xml" href="/brand/favicon.svg"/><title>{heading} | Superbuy Catalog</title><meta name="description" content={article?.summary || intro}/>
+{locales.map(locale => <link rel="alternate" hreflang={locale === 'zh' ? 'zh-Hans' : locale} href={new URL(urlFor(page, locale), Astro.url).href}/>)}
+<link rel="alternate" hreflang="x-default" href={new URL(urlFor(page, 'en'), Astro.url).href}/>{measurementId && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}></script>}
+{measurementId && <script is:inline define:vars={{measurementId}}>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', measurementId);
+</script>}
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href={urlFor('')} aria-label={homeLabel}><img src="/brand/superbuy.svg" alt="Superbuy" width="124" height="32"/></a>
+  <nav aria-label={title}>
+    {[['',homeLabel],['products',productsLabel],['categories',category],['faq',faqLabel],['articles',articlesLabel]].map(([path,label]) =>
+      <a href={urlFor(path)} aria-current={page === path ? 'page' : undefined}>{label}</a>
+    )}
+  </nav>
+  <select id="language" aria-label="Language">
+    {locales.map((locale, i) => <option value={urlFor(page, locale)} selected={locale === lang}>{['English EN','简体中文 ZH','Deutsch DE','Español ES','Français FR'][i]}</option>)}
+  </select>
+  <a class="button signup" href="https://login.superbuy.com/en/page/login/?type=register">{signup}</a>
+</div></header>
+<main class="wrap">
+  {!page && <section class="hero">
+    <div class="hero-copy">
+      <p class="source"><i></i> CNFansSP</p>
+      <h1>Superbuy<br/>{title}</h1>
+      <p class="intro">{intro}</p>
+      <form action={origin+'/search.html'} method="get">
+        <input type="hidden" name="channelid" value="2"/>
+        <input name="keywords" type="search" required placeholder={placeholder} aria-label={placeholder}/>
+        <button>{search}</button>
+      </form>
+    </div>
+    {sample && <div class="feature">
+      <a href={sample.url}><img src={sample.image} alt={sample.name}/></a>
+      <div class="feature-body"><div><small>{featured}</small><strong>{sample.name}</strong></div><a class="button" href={purchase}>{buy}</a></div>
+    </div>}
+  </section>}
+  {page && <section class="page-head">
+    {article && <a href={urlFor('articles')}>{allGuides}</a>}
+    <h1 lang={article ? 'en' : undefined}>{heading}</h1>
+    {article && <p lang="en">{article.summary}</p>}
+    {lang !== 'en' && (article || ['faq', 'articles'].includes(page)) && <p class="language-note">{englishNote}</p>}
+  </section>}
+  {(!page || page === 'categories') && <section id="categories">
+    {!page && <h2>{category}</h2>}
+    <div class="categories">{categories.map(item => <a href={item.url}>{item.name}</a>)}</div>
+  </section>}
+  {(!page || page === 'products') && <section id="listings">
+    <div class="section-head"><h2>{latest}</h2><a href={origin+'/AllProducts/'}>{all}</a></div>
+    <div class="grid">{products.map(item => <a class="product" href={item.url}><img src={item.image} alt={item.name} loading="lazy"/><div><strong>{item.name}</strong><span>¥{item.price}</span></div></a>)}</div>
+  </section>}
+  {(!page || page === 'faq') && <section class="editorial">
+    {!page && <div class="section-head"><h2>{faqLabel}</h2><a href={urlFor('faq')}>{faqLabel}</a></div>}
+    {page === 'faq' ? <div class="faq-list" lang="en">
+      {faq.map(([question, answer], i) => <details id={'q-' + (i + 1)} name="questions"><summary>{question}</summary><p>{answer}</p></details>)}
+    </div> : <div class="editorial-grid" lang="en">
+      {faq.slice(0,3).map(([question], i) => <a class="editorial-card" href={urlFor('faq') + '#q-' + (i + 1)}>{question}</a>)}
+    </div>}
+  </section>}
+  {(!page || page === 'articles') && <section class="editorial">
+    {!page && <div class="section-head"><h2>{articlesLabel}</h2><a href={urlFor('articles')}>{allGuides}</a></div>}
+    <div class="editorial-grid" lang="en">
+      {(page ? articles : articles.slice(0, 3)).map(item => <a class="editorial-card" href={urlFor('articles/' + item.slug)}><strong>{item.title}</strong><span>{item.summary}</span></a>)}
+    </div>
+  </section>}
+  {article && <article class="article" lang="en">
+    {article.sections.map(([subtitle,body]) => <section><h2>{subtitle}</h2><p>{body}</p></section>)}
+    <aside><h2 lang={lang}>{sourcesLabel}</h2><ul>{article.sources.map(([label,url]) => <li><a href={url}>{label}</a></li>)}</ul></aside>
+  </article>}
+</main>
+<footer class="wrap">{footer}</footer>
+<script>
+  const language = document.querySelector<HTMLSelectElement>('#language');
+  language?.addEventListener('change', () => location.assign(language.value + location.hash));
+  function expandQuestion() {
+    const id = location.hash.slice(1);
+    if (!/^q-[0-9]+$/.test(id)) return;
+    const question = document.getElementById(id);
+    if (question instanceof HTMLDetailsElement) question.open = true;
+  }
+  expandQuestion();
+  window.addEventListener('hashchange', expandQuestion);
+</script>
+</body></html>
+<style is:global>
+:root{font-family:Inter,Arial,sans-serif;color:#17263b;background:#f5f7fa;--blue:#165be7;--border:#e0e7ef}*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}a:hover{color:var(--blue)}:focus-visible{outline:3px solid #4797ff;outline-offset:3px}.wrap{width:min(1180px,calc(100% - 44px));margin:auto}header{background:#fff;border-bottom:1px solid var(--border)}.bar{min-height:72px;display:flex;align-items:center;gap:20px}.brand{font-size:22px;font-weight:800;letter-spacing:-.045em;white-space:nowrap}.brand span{color:var(--blue)}nav{display:flex;gap:24px;margin-right:auto}select,input,button{font:inherit}select{background:white;border:1px solid var(--border);padding:8px;border-radius:8px}.button,button{display:inline-flex;align-items:center;justify-content:center;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:12px 15px;font-size:14px;font-weight:700;cursor:pointer}.button:hover,button:hover{background:#0849c5;color:white}.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:38px;background:#e5eeff;border:1px solid #d5e3ff;border-radius:24px;padding:42px;margin-top:28px;align-items:center}.source{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:700;color:#234e9e}.source i{width:8px;height:8px;background:var(--blue);border-radius:50%}h1{font-size:clamp(36px,5.6vw,70px);letter-spacing:-.06em;line-height:1;margin:16px 0}.intro{color:#435572;line-height:1.5;max-width:410px}form{display:flex;background:white;border:1px solid #cdd9eb;gap:6px;border-radius:11px;padding:5px;margin-top:24px;max-width:490px}input{border:0;min-width:0;flex:1;padding:10px;background:transparent}.feature,.product{background:white;border:1px solid var(--border);border-radius:14px;overflow:hidden}.feature img{width:100%;height:225px;display:block;object-fit:contain;background:white}.feature-body,.product div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px}.feature small,.feature strong{display:block}.feature small{color:#526078;margin-bottom:5px}section+section{margin-top:34px}h2{margin:0 0 13px;font-size:25px;letter-spacing:-.03em}.categories{display:flex;gap:8px;flex-wrap:wrap}.categories a{border:1px solid var(--border);padding:10px 13px;border-radius:9px;background:white}.section-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.section-head a,.product span{color:#1355cc;font-weight:700}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.product img{width:100%;aspect-ratio:1.28;display:block;object-fit:contain}footer{border-top:1px solid var(--border);margin-top:36px!important;padding:24px 0;color:#536179}
+@media(max-width:740px){.wrap{width:calc(100% - 28px)}.bar{flex-wrap:wrap;gap:10px;padding:12px 0}.brand{margin-right:auto}.bar nav{order:4;width:100%;font-size:14px}.signup{font-size:13px;padding:9px}.hero{padding:18px;grid-template-columns:1fr;gap:15px;margin-top:16px}.feature img{height:145px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product div{padding:9px;font-size:14px}.categories a{font-size:14px;padding:8px}.section-head a{font-size:14px}}
+.brand img{display:block;width:124px;height:32px;object-fit:contain;object-position:left center}nav{gap:clamp(9px,1.5vw,24px);align-items:center}nav a[aria-current]{color:var(--blue);font-weight:700}.page-head{padding:24px 0 8px}.page-head h1{font-size:clamp(34px,6vw,56px);line-height:1.1;max-width:850px}.page-head p,.language-note{color:#435572}.editorial-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.editorial-card,.faq-list details{background:white;border:1px solid var(--border);border-radius:11px}.editorial-card{display:flex;flex-direction:column;gap:6px;padding:14px;font-weight:650}.editorial-card span{font-weight:400;color:#435572;font-size:.925rem;line-height:1.35}.faq-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}.faq-list summary{padding:10px 12px;cursor:pointer;font-weight:650}.faq-list p{margin:0;padding:0 12px 12px;color:#435572}.article{max-width:760px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px;line-height:1.6}.article p{margin:0}.article h2{font-size:21px;margin-bottom:5px}.article aside{margin-top:22px;border-top:1px solid var(--border);padding-top:12px}.article ul{margin:0;padding-left:20px}.article a,.page-head a{color:#1355cc;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:740px){nav{flex-wrap:wrap}.brand img{width:100px}.editorial-grid,.faq-list{grid-template-columns:1fr}.editorial-card{padding:10px 12px}.faq-list summary{padding:9px 11px}.article{padding:15px}.article section+section{margin-top:16px}.page-head{padding-top:10px}.wrap section+section{margin-top:22px}}
+</style>
