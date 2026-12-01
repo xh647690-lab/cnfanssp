@@ -17,6 +17,19 @@ const copy = locales[lang];
   <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg"/>
   <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png"/>
   {Object.keys(locales).map(key => <link rel="alternate" hreflang={key} href={new URL(pathFor(key, route), "https://superbuypicks.shop").href}/>)}
+  <script is:inline>
+    if (location.hostname === 'superbuypicks.shop') {
+      const measurementId = 'G-4DWEHKFQPX';
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', measurementId, { page_location: location.origin + location.pathname });
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+      document.head.appendChild(tag);
+    }
+  </script>
 </head>
 <body>
   <header class="bar">
