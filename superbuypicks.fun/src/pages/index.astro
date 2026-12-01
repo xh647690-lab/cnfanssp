@@ -1,5 +1,6 @@
 ---
 import Site from "../layouts/Site.astro";
+import CategoryLinks from "../components/CategoryLinks.astro";
 import { articles, faqs } from "../content";
 const source = "https://www.cnfanssp.com";
 const languages = {
@@ -16,7 +17,7 @@ const languages = {
 <p data-copy="5">Browse the CNFansSP catalog and open your picks in Superbuy.</p>
 <form action={source+"/search.html"}><input type="hidden" name="channelid" value="2"/><input aria-label="Search CNFansSP" placeholder="Search CNFansSP" type="search" name="keywords" required/><button data-copy="7">Search</button></form>
 </section>
-<section id="categories" class="categories"><h2 data-copy="2">Categories</h2><div class="chips"><a href={source+"/shoes/"} data-copy="12">Shoes</a><a href={source+"/Jersey/"} data-copy="13">Jerseys</a><a href={source+"/AllProducts/"} data-copy="1">Catalog</a></div></section>
+<section id="categories" class="categories"><h2 data-copy="2">Categories</h2><div class="chips"><CategoryLinks/><a href="/catalog/" data-copy="1">Catalog</a></div></section>
 <section><h2 data-copy="8">Featured listing</h2>
 <article><a class="photo" href={source+"/AllProducts/6667.html"}><img src={source+"/uploads/allimg/20260430/1-26043021142K50.jpg"} alt="Jersey-60" width="320" height="240" referrerpolicy="no-referrer"/></a>
 <div class="item"><h3>Jersey-60</h3><p class="id">Weidian · 7632511460</p><div class="chips"><a href={source+"/AllProducts/6667.html"} data-copy="9">View details</a><a class="button" href="https://www.superbuy.com/en/page/buy/?from=search-input&nTag=Home-search&partnercode=ES7pVI&url=https%3A%2F%2Fweidian.com%2Fitem.html%3FitemID%3D7632511460" data-copy="10">Open in Superbuy</a></div></div></article>
