@@ -1,0 +1,18 @@
+---
+import { categories } from "../catalog-data";
+---
+{categories.map(({ labels, url }) => <a href={url} data-category={JSON.stringify(labels)}>{labels[0]}</a>)}
+<script is:inline>
+(() => {
+ const picker = document.querySelector("select[aria-label='Language / 语言']");
+ const languages = ["en","zh","de","es","fr"];
+ function translateCategories() {
+  const index = Math.max(0, languages.indexOf(picker?.value));
+  document.querySelectorAll("[data-category]").forEach(link => {
+   link.textContent = JSON.parse(link.dataset.category)[index];
+  });
+ }
+ document.addEventListener("DOMContentLoaded", translateCategories);
+ picker?.addEventListener("change", translateCategories);
+})();
+</script>
