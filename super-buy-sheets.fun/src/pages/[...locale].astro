@@ -1,0 +1,136 @@
+---
+import { getCatalog, origin } from '../data/catalog.mjs';
+import { articles, articleZh, faqGroups, faqZh } from '../data/editorial.mjs';
+const locales = {
+ en: ['English','Home','Categories','Latest finds','Superbuy Spreadsheet','Browse products from CNFansSP and open the original listing before ordering through Superbuy.','Try jerseys, sneakers, hoodies…','Search','Register','View full catalog','Product details','Buy on Superbuy'],
+ zh: ['简体中文','首页','商品分类','最新商品','Superbuy 商品清单','浏览来自 CNFansSP 的商品，打开主站详情核对后，再前往 Superbuy 代购。','搜索球衣、运动鞋、卫衣…','搜索','注册','查看全部商品','商品详情','前往 Superbuy 购买'],
+ de: ['Deutsch','Start','Kategorien','Neue Produkte','Superbuy Spreadsheet','Durchsuche Produkte von CNFansSP und prüfe das Angebot vor deiner Bestellung über Superbuy.','Trikots, Sneaker, Hoodies…','Suchen','Registrieren','Alle Produkte','Produktdetails','Bei Superbuy kaufen'],
+ es: ['Español','Inicio','Categorías','Novedades','Catálogo Superbuy','Explora productos de CNFansSP y revisa el anuncio original antes de comprar con Superbuy.','Camisetas, zapatillas, sudaderas…','Buscar','Registrarse','Ver catálogo','Detalles','Comprar con Superbuy'],
+ fr: ['Français','Accueil','Catégories','Nouveautés','Catalogue Superbuy','Parcourez les produits de CNFansSP et vérifiez l’annonce avant de commander avec Superbuy.','Maillots, baskets, sweats…','Rechercher','S’inscrire','Voir le catalogue','Détails','Acheter avec Superbuy']
+};
+const labels = {
+ en:['FAQ','Articles','Catalog','Read all FAQs','View all articles','Sources'],
+ zh:['常见问题','SEO 文章','商品清单','查看全部问答','查看全部文章','资料来源'],
+ de:['Häufige Fragen','Artikel','Katalog','Alle Fragen','Alle Artikel','Quellen'],
+ es:['Preguntas frecuentes','Artículos','Catálogo','Todas las preguntas','Todos los artículos','Fuentes'],
+ fr:['FAQ','Articles','Catalogue','Toutes les questions','Tous les articles','Sources']
+};
+export function getStaticPaths() {
+ const pages = ['', 'categories', 'catalog', 'faq', 'articles', ...articles.map(article => 'articles/'+article.slug)];
+ return ['en','zh','de','es','fr'].flatMap(lang => pages.map(page => ({
+  params: {locale: [lang === 'en' ? '' : lang, page].filter(Boolean).join('/') || undefined},
+  props: {lang,page}
+ })));
+}
+const {lang,page} = Astro.props;
+const siteOrigin = 'https://super-buy-sheets.fun';
+const measurementId = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID;
+if (measurementId && !/^G-[A-Z0-9]+$/.test(measurementId)) throw new Error('Invalid GA4 measurement ID.');
+const [language,home,categoryTitle,latest,title,description,placeholder,search,register,all,details,buy] = locales[lang];
+const [faqLabel,articlesLabel,catalogLabel,allFaq,allArticles,sourcesLabel] = labels[lang];
+const href = (code, route = '') => '/' + [code === 'en' ? '' : code, route].filter(Boolean).join('/') + (code !== 'en' || route ? '/' : '');
+const editorialLang = lang === 'zh' ? 'zh' : 'en';
+const fallback = editorialLang !== lang;
+const faqs = lang === 'zh' ? faqZh : faqGroups;
+const guides = articles.map((article,i) => {
+ if(lang !== 'zh') return article;
+ const [title,description,sections] = articleZh[i];
+ return {...article,title,description,sections};
+});
+const current = page.startsWith('articles/') ? guides.find(article => page === 'articles/'+article.slug) : undefined;
+const pageTitle = current?.title ?? ({faq:faqLabel,articles:articlesLabel,categories:categoryTitle,catalog:catalogLabel}[page] ?? title);
+const hasCatalog = ['', 'categories', 'catalog'].includes(page);
+const { categories, products } = hasCatalog ? getCatalog() : { categories: [], products: [] };
+const featured = products.find(product => product.url.endsWith('/6667.html')) ?? products[0];
+const buyUrl = 'https://www.superbuy.com/en/page/buy/?from=search-input&nTag=Home-search&partnercode=ES7pVI&url=https%3A%2F%2Fweidian.com%2Fitem.html%3FitemID%3D7632511460';
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="canonical" href={siteOrigin + href(fallback && (page === 'faq' || page === 'articles' || current) ? 'en' : lang,page)} />
+{measurementId && <>
+ <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}></script>
+ <script is:inline define:vars={{measurementId}}>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', measurementId);
+ </script>
+</>}
+<meta name="description" content={current?.description ?? description} />
+<title>{pageTitle}{page ? ` | ${title}` : ""}</title>
+{Object.keys(locales).filter(code => !(page === 'faq' || page === 'articles' || current) || ['en','zh'].includes(code)).map(code => <link rel="alternate" hreflang={code} href={siteOrigin + href(code,page)} />)}
+<link rel="icon" href="https://cdn.superbuy.com/starit-superbuy/dist/img/favicon/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+<header><div class="bar wrap">
+<a class="brand" href={href(lang)}><img class="brand-logo" src="https://cdn.superbuy.com/starit-superbuy/dist/img/homepage-v2/brand/logo-artwork.svg" alt="Superbuy" /> <small>Spreadsheet</small></a>
+<nav aria-label={home}>{[['',home],['catalog',catalogLabel],['categories',categoryTitle],['faq',faqLabel],['articles',articlesLabel]].map(([route,label]) => <a href={href(lang,route)} aria-current={page===route || (route==='articles' && current)?'page':undefined}>{label}</a>)}</nav>
+<div class="actions"><details class="language"><summary>{language} <span aria-hidden="true">⌄</span></summary><div>{Object.entries(locales).map(([code,words])=><a href={href(code,page)} hreflang={code} aria-current={code===lang?'page':undefined}>{words[0]} <small>{code.toUpperCase()}</small></a>)}</div></details>
+<a class="register" href="https://www.superbuy.com/en/page/login/?type=register">{register}</a></div>
+</div></header>
+<main class="wrap">
+{!page && <section class="hero">
+<div class="intro"><a class="source" href={origin}>CNFansSP</a><h1>{title}</h1><p>{description}</p>
+<form role="search" action={origin+'/search.html'}><input type="hidden" name="channelid" value="2"/><input name="keywords" type="search" required aria-label={search} placeholder={placeholder}/><button>{search}</button></form>
+</div>
+<div class="hero-art"><a href={featured.url}><img src={featured.image} alt={featured.name} fetchpriority="high"/></a><div class="feature"><a href={featured.url}>{featured.name}</a>{featured.url.endsWith('/6667.html') && <a class="buy" href={buyUrl}>{buy}</a>}</div></div>
+</section>}
+{page && <div class="page-heading"><h1 lang={current ? editorialLang : undefined}>{pageTitle}</h1>{current && <p lang={editorialLang}>{current.description}</p>}</div>}
+{(page === '' || page === 'categories') && <section id="categories">{!page && <h2>{categoryTitle}</h2>}<div class="categories">{categories.map(category=><a href={category.url}>{category.name}</a>)}</div></section>}
+{page === 'catalog' && <form role="search" action={origin+'/search.html'}><input type="hidden" name="channelid" value="2"/><input name="keywords" type="search" required aria-label={search} placeholder={placeholder}/><button>{search}</button></form>}
+{(page === '' || page === 'catalog') && <section id="finds"><div class="section-head">{!page && <h2>{latest}</h2>}<a href={origin+'/AllProducts/'}>{all}</a></div>
+<div class="products">{products.slice(0,page ? 12 : 8).map((product,i)=><article><a href={product.url}><img src={product.image} alt={product.name} loading={i<4?'eager':'lazy'} /></a><div class="card-body"><h3><a href={product.url}>{product.name}</a></h3><div><strong>¥{product.price}</strong><a href={product.url}>{details}</a></div></div></article>)}</div>
+</section>}
+{page === '' && <div class="home-editorial" lang={editorialLang}>
+ <section><h2>{faqLabel}</h2><div class="teasers">{faqs.flatMap(group=>group[1]).slice(0,3).map(([q,a],i)=><a class="teaser" href={href(lang,'faq')+'#faq-0-'+i}><strong>{q}</strong><span>{a}</span></a>)}</div><a class="more" href={href(lang,'faq')}>{allFaq}</a></section>
+ <section><h2>{articlesLabel}</h2><div class="teasers">{guides.slice(0,3).map(article=><a class="teaser" href={href(lang,'articles/'+article.slug)}><strong>{article.title}</strong><span>{article.description}</span></a>)}</div><a class="more" href={href(lang,'articles')}>{allArticles}</a></section>
+</div>}
+{(page === 'faq' || page === 'articles' || current) && fallback && <p class="language-note" lang="en">Editorial content is available in <a href={href('en',page)}>English</a> and <a href={href('zh',page)}>简体中文</a>.</p>}
+{page === 'faq' && <section class="faq-list" lang={editorialLang}>{faqs.map(([group,entries],gi)=>
+ <details class="faq-group" name="faq-groups" open={gi===0}><summary>{group} <span>{entries.length}</span></summary>
+ <div>{entries.map(([q,a],i)=><details class="faq-item" id={`faq-${gi}-${i}`} name="faq-answers"><summary>{q}</summary><p>{a}</p></details>)}</div></details>)}
+ <div class="source-links"><a href="https://www.superbuy.com/en/page/shopguidelines/">Superbuy</a><a href="https://login.superbuy.com/en/page/query/freight/">{lang==='zh'?'运费计算器':'Shipping calculator'}</a></div>
+</section>}
+{page === 'articles' && <section class="article-list" lang={editorialLang}>{guides.map(article=>
+ <a class="teaser" href={href(lang,'articles/'+article.slug)}><strong>{article.title}</strong><span>{article.description}</span></a>
+)}</section>}
+{current && <div class="reading" lang={editorialLang}>
+ {current.sections.map(([heading,paragraph])=><section><h2>{heading}</h2><p>{paragraph}</p></section>)}
+ <section><h2>{sourcesLabel}</h2><div class="source-links">{current.sources.map(([name,url])=><a href={url}>{name}</a>)}</div></section>
+ <a class="more" href={href(lang,'articles')}>{allArticles}</a>
+</div>}
+</main>
+<footer class="wrap"><a href={origin}>CNFansSP</a><a href="https://www.superbuy.com/en">Superbuy</a></footer>
+<script>
+ function openLinkedAnswer() {
+  const key = window.location.hash.slice(1);
+  const answer = document.getElementById(key);
+  if (!(answer instanceof HTMLDetailsElement)) return;
+  const group = answer.closest('details.faq-group');
+  if (group instanceof HTMLDetailsElement) group.open = true;
+  answer.open = true;
+  answer.scrollIntoView({block:'nearest'});
+ }
+ openLinkedAnswer();
+ window.addEventListener('hashchange',openLinkedAnswer);
+</script>
+</body>
+</html>
+<style is:global>
+:root{font-family:Inter,system-ui,sans-serif;color:#151a15;background:#f7f8f2;--accent:#d4ee69;--line:#dce1d5}
+*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button,summary{cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #4c6817;outline-offset:3px}
+.wrap{width:min(1200px,calc(100% - 48px));margin-inline:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}.bar,.actions,nav{display:flex;align-items:center;gap:22px}.bar{justify-content:space-between;min-height:76px}.brand{font-size:1.15rem;font-weight:800;display:flex;align-items:center;gap:8px;white-space:nowrap}.brand small{font-size:.8rem;color:#535d51}.brand-logo{width:108px;height:32px;object-fit:contain}.register{font-weight:700;background:var(--accent);padding:10px 15px;border-radius:8px}.language{position:relative}.language summary{list-style:none;white-space:nowrap}.language div{position:absolute;z-index:4;right:0;top:31px;background:#fff;box-shadow:0 10px 24px #0002;border:1px solid var(--line);border-radius:10px;width:160px;padding:6px}.language a{display:flex;justify-content:space-between;padding:8px}.language a[aria-current]{background:#eff5dd;border-radius:5px}
+.hero{margin-top:32px;display:grid;grid-template-columns:1.55fr 1fr;background:#1a2920;color:white;border-radius:24px;overflow:hidden}.intro{padding:clamp(24px,5vw,62px);align-self:center}.source{font-size:.875rem;letter-spacing:.08em;color:var(--accent);font-weight:700}h1{font-size:clamp(2.45rem,5vw,4.6rem);letter-spacing:-.06em;line-height:.99;margin:15px 0 20px;max-width:9.4em}.intro p{color:#e2e8de;line-height:1.6;max-width:32rem}main > form{border:1px solid var(--line);margin-bottom:18px}form{display:flex;background:#fff;border-radius:10px;padding:5px;margin-top:24px;max-width:460px}input,button{font:inherit;border:0}input{background:white;padding:10px;flex:1;min-width:0}button{background:var(--accent);padding:10px 16px;border-radius:7px;font-weight:750}.hero-art{margin:20px;margin-left:0;min-width:0;border-radius:15px;overflow:hidden;background:#e9ebdf;color:#1a2920;display:flex;flex-direction:column}.hero-art>a{flex:1;min-height:190px;position:relative}.hero-art img{position:absolute;width:100%;height:100%;object-fit:contain}.feature{background:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:750}.buy{background:var(--accent);padding:8px 10px;border-radius:6px;font-size:.875rem}
+section{margin-bottom:34px}h2{font-size:clamp(1.4rem,3vw,2rem);letter-spacing:-.045em;margin:0 0 14px}.categories{display:flex;gap:8px;flex-wrap:wrap}.categories a{border:1px solid var(--line);border-radius:8px;background:#fff;padding:9px 13px;font-size:.9rem;font-weight:620}.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.section-head>a{font-size:.875rem;font-weight:700;text-decoration:underline}.products{display:grid;grid-template-columns:repeat(4, minmax(0,1fr));gap:14px}article{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:white}article img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;background:#eeeee8}h3{font-size:1rem;margin:0 0 8px}.card-body{padding:12px}.card-body div{display:flex;justify-content:space-between;gap:6px;font-size:.875rem}.card-body div a{text-decoration:underline}footer{padding-block:20px;border-top:1px solid var(--line);display:flex;gap:20px;font-size:.875rem}
+@media(max-width:800px){.bar{flex-wrap:wrap;gap:10px;padding-block:11px}.actions{gap:10px}.bar nav{order:3;width:100%;font-size:.875rem}.brand small{display:none}.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.wrap{width:calc(100% - 28px)}.hero{margin-top:14px;grid-template-columns:1fr;border-radius:16px}.hero-art{margin:0 12px 12px}.hero-art>a{min-height:170px}.intro{padding:24px 16px}section{margin-bottom:24px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card-body{padding:8px}.categories{gap:5px}.categories a{padding:6px 8px}}
+
+nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:5px}.bar nav{gap:15px;flex-wrap:wrap}
+.home-editorial,.article-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.teasers{display:grid;gap:8px;margin-bottom:10px}.teaser{display:grid;gap:4px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px;line-height:1.35}.teaser span{font-size:.875rem;color:#475347}.more,.source-links a,.language-note a{text-decoration:underline;text-underline-offset:3px;font-weight:650}
+.page-heading{margin:30px 0 18px}.page-heading h1{max-width:20ch;font-size:clamp(2rem,5vw,4rem);line-height:1.03;margin:0 0 12px}.page-heading p{max-width:45rem;margin:0;color:#475347;line-height:1.45}.reading,.faq-list{max-width:48rem}.reading{padding-bottom:25px}.reading section{margin-bottom:18px}.reading h2{font-size:1.3rem;margin-bottom:5px}.reading p{margin:0;line-height:1.55}.source-links{display:flex;gap:10px 20px;flex-wrap:wrap;margin-top:12px}.faq-group{background:#fff;border:1px solid var(--line);border-radius:10px;margin:8px 0}.faq-group>summary{padding:11px 12px;font-weight:750}.faq-group>summary span{color:#536454;font-size:.875rem}.faq-group>div{padding:0 12px}.faq-item{border-top:1px solid var(--line);padding:9px 0}.faq-item p{margin:6px 0 1px;line-height:1.45;color:#475347}.language-note{font-size:.875rem;color:#475347}
+@media(max-width:560px){.home-editorial,.article-list{grid-template-columns:1fr;gap:8px}.home-editorial section{margin-bottom:12px}.home-editorial .teaser span{display:none}.home-editorial .teaser{padding:8px 10px}.page-heading{margin:20px 0 12px}.article-list .teaser{padding:8px 10px}.bar nav{font-size:.85rem;gap:7px 12px}.hero-art>a{min-height:126px}article img{aspect-ratio:3/2}.card-body div{flex-wrap:wrap}.home-editorial h2{margin-bottom:7px}}
+</style>
