@@ -24,8 +24,7 @@ export function getStaticPaths() {
 }
 const {lang,page} = Astro.props;
 const siteOrigin = 'https://super-buy-sheets.fun';
-const measurementId = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID;
-if (measurementId && !/^G-[A-Z0-9]+$/.test(measurementId)) throw new Error('Invalid GA4 measurement ID.');
+const measurementId = 'G-M00ZHSVW18';
 const [language,home,categoryTitle,latest,title,description,placeholder,search,register,all,details,buy] = locales[lang];
 const [faqLabel,articlesLabel,catalogLabel,allFaq,allArticles,sourcesLabel] = labels[lang];
 const href = (code, route = '') => '/' + [code === 'en' ? '' : code, route].filter(Boolean).join('/') + (code !== 'en' || route ? '/' : '');
@@ -50,15 +49,18 @@ const buyUrl = 'https://www.superbuy.com/en/page/buy/?from=search-input&nTag=Hom
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="canonical" href={siteOrigin + href(fallback && (page === 'faq' || page === 'articles' || current) ? 'en' : lang,page)} />
-{measurementId && <>
- <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}></script>
- <script is:inline define:vars={{measurementId}}>
+<script is:inline define:vars={{measurementId}}>
+ if (window.location.hostname === 'super-buy-sheets.fun') {
   window.dataLayer = window.dataLayer || [];
   function gtag(){window.dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', measurementId);
- </script>
-</>}
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+  document.head.append(tag);
+ }
+</script>
 <meta name="description" content={current?.description ?? description} />
 <title>{pageTitle}{page ? ` | ${title}` : ""}</title>
 {Object.keys(locales).filter(code => !(page === 'faq' || page === 'articles' || current) || ['en','zh'].includes(code)).map(code => <link rel="alternate" hreflang={code} href={siteOrigin + href(code,page)} />)}
