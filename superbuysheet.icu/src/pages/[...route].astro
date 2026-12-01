@@ -1,0 +1,76 @@
+---
+import { catalog, origin, register } from '../catalog.mjs';
+import { articles, faq } from '../editorial.mjs';
+import { locales, paths, route } from '../routes.mjs';
+export async function getStaticPaths() {
+  const data = await catalog();
+  return locales.flatMap(lang => paths.map(path => ({
+    params: { route: route(lang, path).split('/').filter(Boolean).join('/') || undefined },
+    props: { lang, path, data }
+  })));
+}
+const { lang, path, data } = Astro.props;
+const analyticsId = import.meta.env.GA4_MEASUREMENT_ID;
+const analyticsEnabled = /^G-[A-Z0-9]+$/.test(analyticsId ?? '');
+const canonical = new URL(route(lang, path), Astro.site);
+
+const section = path === 'guides' ? 'articles' : path.split('/')[0];
+const second = path.endsWith('/page/2');
+const article = articles.find(item => path === 'articles/' + item.slug);
+const articleOrder = articles.slice().reverse();
+const faqOrder = faq.slice().reverse();
+const featured = data.products.find(product => product.href === origin + '/AllProducts/6667.html');
+const labels = {
+  en: ['Home','Spreadsheet','Categories','FAQ','SEO Articles','Sign up','Search CNFansSP products','Search','Find your next pickup.','Browse products from CNFansSP and open the original listings before ordering through Superbuy.','Latest finds','Buy with Superbuy','View all products','Independent product directory'],
+  zh: ['首页','商品清单','分类','常见问题','SEO 文章','注册','搜索 CNFansSP 商品','搜索','找到你的下一件好物','浏览 CNFansSP 商品，核对原商品信息后，通过 Superbuy 下单。','最新商品','通过 Superbuy 购买','查看全部商品','独立商品目录'],
+  de: ['Startseite','Produktliste','Kategorien','FAQ','SEO-Artikel','Registrieren','CNFansSP durchsuchen','Suchen','Entdecke neue Produkte.','Durchsuche CNFansSP und prüfe das Originalangebot vor deiner Bestellung über Superbuy.','Neue Produkte','Mit Superbuy kaufen','Alle Produkte','Unabhängiges Produktverzeichnis'],
+  es: ['Inicio','Catálogo','Categorías','Preguntas','Artículos SEO','Registrarse','Buscar en CNFansSP','Buscar','Encuentra tu próxima compra.','Explora CNFansSP y revisa el anuncio original antes de comprar con Superbuy.','Últimos productos','Comprar con Superbuy','Todos los productos','Directorio independiente'],
+  fr: ['Accueil','Catalogue','Catégories','FAQ','Articles SEO','Inscription','Rechercher sur CNFansSP','Rechercher','Trouvez votre prochain achat.','Explorez CNFansSP et vérifiez la fiche originale avant de commander avec Superbuy.','Nouveautés','Acheter avec Superbuy','Tous les produits','Annuaire indépendant']
+};
+const t = labels[lang];
+const nav = ['', 'catalog', 'categories', 'faq', 'articles'];
+const languages = {en:'English',zh:'简体中文',de:'Deutsch',es:'Español',fr:'Français'};
+const brand = 'https://cdn.superbuy.com/starit-superbuy/dist/img/';
+const help = 'https://www.superbuy.com/en/page/help/';
+const title = article?.title || (section ? t[nav.indexOf(section)] : 'Superbuy Spreadsheet');
+const notice = {
+  zh: 'FAQ 和文章正文为英文。', de: 'FAQ und Artikel sind auf Englisch.',
+  es: 'Las preguntas frecuentes y los artículos están en inglés.',
+  fr: 'La FAQ et les articles sont en anglais.'
+};
+const getArticleRoute = slug => route(lang, 'articles/' + slug);
+const pageLinks = Array.from({length: 2}, (_, i) => ({
+  label: i + 1, href: route(lang, section + (i ? '/page/2' : ''))
+}));
+---
+<!doctype html>
+<html lang={lang}>
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="canonical" href={canonical.href} /><title>{title === "Superbuy Spreadsheet" ? title : title + " · Superbuy Spreadsheet"}</title>{article && <meta name="description" content={article.summary} />}<link rel="icon" href={brand+'favicon/favicon.svg'} /><link rel="stylesheet" href="/site.css" />{Object.keys(languages).map(locale => <link rel="alternate" hreflang={locale} href={new URL(route(locale, path), Astro.site).href} />)}
+{analyticsEnabled && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${analyticsId}`}></script>}
+{analyticsEnabled && <script is:inline define:vars={{ analyticsId }}>
+  if (location.hostname === 'superbuysheet.icu') {
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', analyticsId);
+  }
+</script>}
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href={route(lang)}><img src={brand+'homepage-v2/brand/logo-artwork.svg'} alt="Superbuy" /></a><nav>{nav.map((key,i) => <a aria-current={key===section?'page':undefined} href={route(lang,key)}>{t[i]}</a>)}</nav><details class="language"><summary>{languages[lang]} <span>{lang.toUpperCase()}</span></summary><div>{Object.entries(languages).map(([locale,name]) => <a lang={locale} href={route(locale,path)}>{name} <span>{locale.toUpperCase()}</span></a>)}</div></details><a class="button signup" href={register}>{t[5]}</a></div></header>
+<main class="wrap">
+<Fragment>
+{!section && <section class="hero"><div><p class="eyebrow">SUPERBUY SPREADSHEET</p><h1>{t[8]}</h1><p>{t[9]}</p><form class="search" action={origin+'/search.html'}><input type="hidden" name="channelid" value="2" /><input name="keywords" required aria-label={t[6]} placeholder={t[6]} /><button>{t[7]}</button></form></div>{featured && <a class="hero-art" href={featured.href}><img src={featured.image} alt={featured.title} /><span>{featured.title}</span></a>}</section>}
+{section && !article && <h1 class="page-title">{title}</h1>}
+{section === 'catalog' && <form class="search" action={origin+'/search.html'}><input type="hidden" name="channelid" value="2" /><input name="keywords" required aria-label={t[6]} placeholder={t[6]} /><button>{t[7]}</button></form>}
+{['','catalog','categories'].includes(section) && <section><div class="section-title"><h2>{section==='categories' ? 'CNFansSP' : t[2]}</h2>{!section && <a href={route(lang,'categories')}>{t[2]}</a>}</div><div class="chips">{data.categories.map(category => <a href={category.href}>{category.title}</a>)}</div></section>}
+{['','catalog'].includes(section) && <section><div class="section-title"><h2>{t[10]}</h2><a href={origin+'/AllProducts/'}>{t[12]}</a></div><div class="grid">{data.products.slice(0,section ? 12 : 4).map(product => <article><a href={product.href}><img src={product.image} loading="lazy" alt={product.title} /><div class="product"><strong>{product.title}</strong><span>¥{product.price}</span></div></a>{product.href===featured?.href && data.buy && <a class="buy" href={data.buy}>{t[11]}</a>}</article>)}</div></section>}
+{!section && <section><div class="section-title"><h2>{t[3]}</h2><a href={route(lang,'faq')}>{t[3]}</a></div><div class="guides compact" lang="en">{faqOrder.slice(0,3).map(([question,answer]) => <article><h3>{question}</h3><p>{answer}</p></article>)}</div></section>}
+{section==='faq' && <section class="editorial">{lang!=='en' && <p class="notice">{notice[lang]}</p>}<div lang="en">{faqOrder.slice(second ? 11 : 0, second ? 22 : 11).map(([question,answer,related]) => <details class="faq" name="questions"><summary>{question}</summary><p>{answer}</p>{related!==undefined && <a href={getArticleRoute(articles[related].slug)}>{articles[related].title}</a>}</details>)}</div></section>}
+{(!section || (section==='articles' && !article)) && <section>{!section && <div class="section-title"><h2>{t[4]}</h2><a href={route(lang,'articles')}>{t[4]}</a></div>}{section && lang!=='en' && <p class="notice">{notice[lang]}</p>}<div class={'guides ' + (!section?'compact':'article-index')}>{articleOrder.slice(second ? 5 : 0, !section ? 3 : second ? 10 : 5).map(item => <article lang="en"><h3><a href={getArticleRoute(item.slug)}>{item.title}</a></h3><p>{item.summary}</p></article>)}</div></section>}
+{['faq','articles'].includes(section) && !article && <nav aria-label={title} class="pagination">{pageLinks.map(({label,href}) => <a href={href} aria-current={(second ? label===2 : label===1) ? 'page' : undefined}>{label}</a>)}</nav>}
+{article && <section class="editorial article-page"><a href={route(lang,'articles')}>{t[4]}</a>{lang!=='en' && <p class="notice">{notice[lang]}</p>}<div lang="en"><h1>{article.title}</h1><p class="intro">{article.summary}</p>{article.sections.map(([heading,body]) => <section><h2>{heading}</h2><p>{body}</p></section>)}<ul class="sources">{article.links.map(([label,url]) => <li><a href={url}>{label}</a></li>)}</ul></div></section>}
+</Fragment>
+</main><footer class="wrap"><span>{t[13]} · CNFansSP</span><a href={help}>Superbuy Help Center</a></footer>
+</body>
+</html>
