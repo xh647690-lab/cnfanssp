@@ -1,0 +1,211 @@
+---
+import catalog from '../../.catalog.json';
+import { faq, guides, official } from '../lib/editorial.mjs';
+import { origin, languages, pages, routeFor } from '../lib/site.mjs';
+
+export function getStaticPaths() {
+  return Object.keys(languages).flatMap(lang => pages.map(page => ({
+    params: { locale: routeFor(page, lang).slice(1, -1) || undefined },
+    props: { lang, page }
+  })));
+}
+
+const copy = {
+  en: ['Catalog','Categories','Sign up','Find your next pick','Search the CNFansSP catalog by product name, or browse by category.','Try jerseys, sneakers, hoodies…','Search','Browse categories','Recently added','View all items','View on CNFansSP','Independent catalog powered by CNFansSP.','Buy on LoveGoBuy','Language'],
+  zh: ['商品目录','分类','注册','找到你想买的商品','按商品名称搜索 CNFansSP，也可以按分类浏览。','试试球衣、运动鞋、连帽衫…','搜索','浏览分类','最新商品','查看全部商品','在 CNFansSP 查看','独立商品目录，数据来自 CNFansSP。','在 LoveGoBuy 购买','语言'],
+  es: ['Catálogo','Categorías','Registrarse','Encuentra tu próximo artículo','Busca por nombre en CNFansSP o explora por categoría.','Camisetas, zapatillas, sudaderas…','Buscar','Explorar categorías','Novedades','Ver todo','Ver en CNFansSP','Catálogo independiente con datos de CNFansSP.','Comprar en LoveGoBuy','Idioma'],
+  fr: ['Catalogue','Catégories','S’inscrire','Trouvez votre prochain article','Recherchez un article sur CNFansSP ou parcourez les catégories.','Maillots, baskets, sweats…','Rechercher','Parcourir les catégories','Nouveautés','Voir tous les articles','Voir sur CNFansSP','Catalogue indépendant alimenté par CNFansSP.','Acheter sur LoveGoBuy','Langue'],
+  de: ['Katalog','Kategorien','Registrieren','Finde deinen nächsten Artikel','Suche nach Artikeln auf CNFansSP oder stöbere nach Kategorien.','Trikots, Sneaker, Hoodies…','Suchen','Kategorien durchsuchen','Neu hinzugefügt','Alle Artikel ansehen','Auf CNFansSP ansehen','Unabhängiger Katalog mit Daten von CNFansSP.','Bei LoveGoBuy kaufen','Sprache']
+};
+const { lang, page } = Astro.props;
+const [nav, cat, signup, headline, intro, placeholder, search, browse, latest, all, detail, footer, buy, language] = copy[lang];
+const labels = {
+  en: ['FAQ', 'Guides', 'Latest questions', 'Latest guides', 'Official references', 'Editorial content in English'],
+  zh: ['常见问题', '购物指南', '最新问答', '最新指南', '官方参考资料', '问答和文章正文为英文'],
+  es: ['Preguntas frecuentes', 'Guías', 'Últimas preguntas', 'Últimas guías', 'Referencias oficiales', 'Contenido editorial en inglés'],
+  fr: ['FAQ', 'Guides', 'Dernières questions', 'Derniers guides', 'Références officielles', 'Contenu éditorial en anglais'],
+  de: ['FAQ', 'Ratgeber', 'Neueste Fragen', 'Neueste Ratgeber', 'Offizielle Quellen', 'Redaktionelle Inhalte auf Englisch']
+};
+const [faqLabel, guideLabel, latestFaq, latestGuides, sourcesLabel, editorialNote] = labels[lang];
+const route = (path = '', code = lang) => routeFor(path, code);
+const measurement = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID;
+const ga4Id = /^G-[A-Z0-9]+$/.test(measurement || '') ? measurement : undefined;
+const article = guides.find(guide => page === 'guides/' + guide.slug);
+const pageTitle = article?.title || ({catalog:nav,categories:cat,faq:faqLabel,guides:guideLabel})[page] || 'LoveGoBuy Spreadsheet';
+const sourceNames = { buying:'LoveGoBuy buying guide', estimate:'LoveGoBuy shipping calculator', register:'LoveGoBuy registration', catalog:'CNFansSP catalog', jersey:'CNFansSP Jersey-60', seller:'Weidian Jersey-60', competitor:'LoveGoBuy Finder link converter' };
+const root = 'https://www.cnfanssp.com';
+const featured = catalog.products.find(product => new URL(product.href).pathname === '/AllProducts/6667.html') || catalog.products[0];
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href={origin + route(page)} />
+  <title>{pageTitle} · LoveGoBuy Spreadsheet</title>
+  <meta name="description" content={article?.summary || intro} />
+  <link rel="icon" href="/lovegobuy-favicon.ico" />
+  {Object.keys(languages).map(code => <link rel="alternate" hreflang={code} href={origin + route(page, code)} />)}
+  <link rel="alternate" hreflang="x-default" href={origin + route(page, 'en')} />
+  {ga4Id && <>
+    <script is:inline async src={'https://www.googletagmanager.com/gtag/js?id=' + ga4Id}></script>
+    <script is:inline define:vars={{ ga4Id }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', ga4Id);
+    </script>
+  </>}
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href={route()}><img class="mark" width="149" height="33" src="/lovegobuy-logo.png" alt="LoveGoBuy" /></a>
+  <nav aria-label={nav}><a href={route("catalog")}>{nav}</a><a href={route("categories")}>{cat}</a><a href={route("faq")}>{faqLabel}</a><a href={route("guides")}>{guideLabel}</a></nav>
+  <div class="actions">
+    <label class="sr" for="language">{language}</label>
+    <select id="language">
+      {Object.entries(languages).map(([code, name]) => <option value={route(page, code)} selected={lang === code}>{name}</option>)}
+    </select>
+    <a class="register" href="https://www.lovegobuy.com/register">{signup}</a>
+  </div>
+</div></header>
+<main class="wrap">
+  {!page && <section class="hero">
+    <div class="pitch"><p class="eyebrow">LOVEGOBUY SPREADSHEET</p><h1>{headline}</h1><p class="intro">{intro}</p>
+      <form action={root + '/search.html'} method="get">
+        <input name="channelid" value="2" type="hidden" />
+        <input type="search" name="keywords" required aria-label={search} placeholder={placeholder} />
+        <button type="submit">{search}</button>
+      </form>
+    </div>
+    <div class="featured">
+      <a href={featured.href}><img src={featured.image} alt={featured.name} fetchpriority="high" /><span>{featured.name}</span></a>
+      {new URL(featured.href).pathname === '/AllProducts/6667.html' && <a class="buy" href="https://www.lovegobuy.com/product?id=7632511460&invite_code=161CPG&shop_type=weidian">{buy}</a>}
+    </div>
+  </section>}
+  {(!page || page === "categories") && <section id="categories">{page ? <h1 class="page-title">{browse}</h1> : <h2>{browse}</h2>}<div class="categories">{catalog.categories.map(item => <a href={item.href}>{item.name}</a>)}</div></section>}
+  {(!page || page === "catalog") && <section id="products"><div class="section-head">{page ? <h1 class="page-title">{nav}</h1> : <h2>{latest}</h2>}<a href={root + '/AllProducts/'}>{all}</a></div>
+    <div class="products">{catalog.products.map(item => <a class="product" href={item.href}>
+      <img src={item.image} alt={item.name} loading="lazy" />
+      <div class="item"><strong>{item.name}</strong><span>¥{item.price}</span></div><small>{detail}</small>
+    </a>)}</div>
+  </section>}
+  {!page && <section class="editorial-home">
+    <div><h2><a href={route('faq')}>{latestFaq}</a></h2><div class="cards" lang="en">
+      {faq.slice(-3).reverse().map(([question], index) => <a href={route('faq') + '#question-' + (faq.length - index)}>{question}</a>)}
+    </div></div>
+    <div><h2><a href={route('guides')}>{latestGuides}</a></h2><div class="cards" lang="en">
+      {guides.slice(-3).reverse().map(guide => <a href={route('guides/' + guide.slug)}>{guide.title}</a>)}
+    </div></div>
+  </section>}
+  {page === 'faq' && <section class="reading">
+    <h1 class="page-title">{faqLabel}</h1>
+    {lang !== 'en' && <p>{editorialNote}</p>}
+    <div class="faq-list" lang="en">
+      {faq.map(([question, answer], index) => <details id={'question-' + (index + 1)} name="faq"><summary>{question}</summary><p>{answer}</p></details>)}
+    </div>
+    <p class="sources"><a href={official.buying}>{sourceNames.buying}</a> · <a href={official.estimate}>{sourceNames.estimate}</a> · <a href={official.jersey}>{sourceNames.jersey}</a></p>
+  </section>}
+  {page === 'guides' && <section class="reading">
+    <h1 class="page-title">{guideLabel}</h1>
+    {lang !== 'en' && <p>{editorialNote}</p>}
+    <div class="cards guide-list" lang="en">
+      {[...guides].reverse().map(guide => <a href={route('guides/' + guide.slug)}><strong>{guide.title}</strong><span>{guide.summary}</span></a>)}
+    </div>
+  </section>}
+  {article && <article class="reading">
+    <a class="back" href={route('guides')}>{guideLabel}</a>
+    {lang !== 'en' && <p>{editorialNote}</p>}
+    <div lang="en">
+      <h1 class="page-title">{article.title}</h1><p class="standfirst">{article.summary}</p>
+      {article.sections.map(([title, body]) => <section><h2>{title}</h2><p>{body}</p></section>)}
+    </div>
+    <div class="sources"><strong>{sourcesLabel}</strong><ul>{article.sources.map(key => <li><a href={official[key]}>{sourceNames[key]}</a></li>)}</ul></div>
+  </article>}
+</main>
+<footer class="wrap"><p>{footer}</p><a href={root}>CNFansSP</a></footer>
+<script>
+  function openQuestion() {
+    const id = window.location.hash.slice(1);
+    const question = document.getElementById(id);
+    if (question instanceof HTMLDetailsElement) {
+      question.open = true;
+      question.scrollIntoView({block:'center'});
+    }
+  }
+  if (window.location.hash.startsWith('#question-')) openQuestion();
+  window.addEventListener('hashchange', openQuestion);
+  const language = document.querySelector<HTMLSelectElement>('#language');
+  language?.addEventListener('change', () => {
+    window.location.assign(language.value + window.location.hash);
+  });
+</script>
+</body></html>
+<style>
+  :global(*){box-sizing:border-box}
+  :global(body){margin:0;background:#f8faf7;color:#17241d;font:16px/1.5 system-ui,sans-serif}
+  a{color:inherit;text-decoration:none}
+  a:hover{text-decoration:underline}
+  :global(:focus-visible){outline:3px solid #287d55;outline-offset:3px}
+  .wrap{width:min(1180px,calc(100% - 48px));margin:auto}
+  header{background:white;border-bottom:1px solid #dde5dc}
+  .bar,.actions,nav,.section-head,.item{display:flex;align-items:center;gap:20px}
+  .bar{min-height:72px;justify-content:space-between}
+  .brand{font-weight:800}
+  .mark{display:inline-block;vertical-align:middle;width:149px;height:auto}
+  nav,select,.register,.buy{font-size:.9rem;font-weight:650}
+  select,.register{border:1px solid #d7e2d8;background:white;padding:8px 12px;border-radius:8px;color:#214432}
+  .register{background:#21543b;color:white}
+  .hero{display:grid;grid-template-columns:1.65fr 1fr;gap:35px;margin-top:32px;padding:36px 42px;background:#17392c;color:#fff;border-radius:22px}
+  .pitch{align-self:center}
+  .eyebrow{margin:0 0 12px;color:#c6f0a9;font-size:.88rem;font-weight:750;letter-spacing:.12em}
+  h1{font-size:clamp(2.3rem,6.2vw,5.1rem);line-height:.98;letter-spacing:-.055em;margin:0;max-width:10ch}
+  .intro{color:#e1eee6;margin:20px 0}
+  form{display:flex;background:white;border-radius:10px;padding:5px;max-width:510px}
+  input[type=search]{min-width:0;width:100%;border:0;padding:10px;color:#17241d;font:inherit;border-radius:8px}
+  button{border:0;border-radius:7px;background:#c6f0a9;color:#143423;padding:9px 15px;font:inherit;font-weight:750;cursor:pointer}
+  .featured{align-self:center;background:#f0f5ec;border-radius:14px;padding:10px;color:#17241d}
+  .featured img{width:100%;height:clamp(140px,23vw,282px);object-fit:contain;background:#e4eee1;border-radius:8px;display:block}
+  .featured span,.buy{display:inline-block;margin:9px 8px 2px;font-weight:750}
+  .buy{float:right;text-decoration:underline}
+  section:not(.hero){margin-top:30px}
+  h2{font-size:clamp(1.36rem,3vw,2rem);letter-spacing:-.035em;margin:0 0 12px}
+  .categories{display:flex;flex-wrap:wrap;gap:8px}
+  .categories a{background:#e8f1e7;border:1px solid #d6e6d6;border-radius:8px;padding:7px 12px;font-size:.9rem;font-weight:650}
+  .section-head,.item{justify-content:space-between}
+  .section-head a,small{color:#23523b;font-weight:650}
+  .products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .product{background:#fff;border:1px solid #dce5db;border-radius:12px;overflow:hidden;padding-bottom:10px}
+  .product img{width:100%;aspect-ratio:1.35;object-fit:contain;background:#edf1ea;display:block}
+  .item,small{margin:8px 10px 0;gap:5px}
+  footer{margin-top:32px!important;padding:15px 0;border-top:1px solid #dce5db;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .page-title{max-width:none;line-height:1.08;font-size:clamp(2rem,5vw,3.5rem);margin:0 0 18px}
+  .reading{max-width:780px;margin:32px auto 0}
+  .reading section h2{font-size:1.3rem;margin:0 0 6px}
+  .reading section p{margin:0}
+  .standfirst{font-size:1.1rem;color:#365342}
+  .back{display:inline-block;margin-bottom:14px;text-decoration:underline}
+  .sources{margin-top:24px;padding:12px 16px;background:#e8f1e7;border-radius:9px}
+  .sources a{text-decoration:underline}
+  .sources ul{margin:4px 0;padding-left:20px}
+  .editorial-home,.guide-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .cards a,details{display:block;border:1px solid #dce5db;background:#fff;border-radius:8px;padding:9px 12px;margin-bottom:7px}
+  .guide-list a{margin:0}
+  .guide-list span{display:block;font-size:.9rem;color:#365342;margin-top:4px}
+  details summary{cursor:pointer;font-weight:650}
+  details p{margin:5px 0 0}
+  @media(max-width:720px){
+    nav{flex-wrap:wrap}
+    .editorial-home,.guide-list{grid-template-columns:1fr;gap:8px}
+    .reading{margin-top:24px}
+    .reading section{margin-top:19px}
+    .faq-list details{padding:7px 10px}
+    .hero ~ #products .product:nth-child(n+9){display:none}
+
+    .wrap{width:calc(100% - 28px)} .bar{min-height:58px;flex-wrap:wrap;gap:7px;padding:8px 0}.actions{gap:6px}nav{order:3;width:100%;gap:15px}
+    .mark{width:114px;height:auto} select,.register{padding:6px}
+    .hero{grid-template-columns:1fr;gap:15px;padding:20px;margin-top:16px}.featured img{height:140px}.intro{margin:12px 0}
+    .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.section-head{gap:8px}.section-head a{font-size:.88rem}
+  }
+</style>
