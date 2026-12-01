@@ -34,6 +34,13 @@ const purchase = 'https://www.lovegobuy.com/product?id=7632511460&invite_code=16
 <!doctype html>
 <html lang={code}>
 <head>
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-9X81GJHB32"></script>
+<script is:inline>
+  window.dataLayer = window.dataLayer || []
+  function gtag() { window.dataLayer.push(arguments) }
+  gtag('js', new Date())
+  gtag('config', 'G-9X81GJHB32')
+</script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="canonical" href={new URL(route(code, page), Astro.site)} />
