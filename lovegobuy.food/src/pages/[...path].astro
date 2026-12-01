@@ -13,7 +13,7 @@ export function getStaticPaths() {
 }
 
 const { lang, page, catalog } = Astro.props;
-const ga4Id = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID;
+const ga4Id = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID ?? 'G-58Y05MVPZW';
 const t = locales[lang];
 const [guideLabel, latestFaq, latestGuides, editorialNote, sourcesLabel] = {
   en: ['Guides', 'Latest questions', 'Latest guides', '', 'Sources'],
