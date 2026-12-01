@@ -1,0 +1,1 @@
+{"name":"lovegobuysheet-biz","private":true,"type":"module","scripts":{"build":"node build.mjs"}}
