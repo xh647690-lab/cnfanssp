@@ -1,0 +1,45 @@
+---
+import {articles, faq, sources} from '../editorial.js';
+const {page, entry, base, language} = Astro.props;
+const article = articles.find(([slug]) => slug === entry);
+const news = articles.slice(0,3);
+const zh = language === 'zh';
+const guide = zh ? '购物指南' : 'Buying guides';
+const faqTitle = zh ? '常见问题' : 'FAQ';
+const sourceIds = ['sample','account','order','qc','estimate','fees','storage'];
+const link = slug => base + 'articles/' + slug + '/';
+---
+{(page === 'faq' || page === 'articles') && language !== 'en' && <p lang="en">The full FAQ and guides are currently available in English.</p>}
+{page === 'home' && <section class="editorial">
+  <div class="sectionhead"><h2>{faqTitle}</h2><a href={base + 'faq/'}>{zh ? '全部问题' : 'All questions'}</a></div>
+  <div class="tiles" lang="en">{faq.slice(0,3).map(([question],i) => <a href={base + 'faq/#faq-' + (i+1)}>{question}</a>)}</div>
+  <div class="sectionhead"><h2>{guide}</h2><a href={base + 'articles/'}>{zh ? '全部文章' : 'All guides'}</a></div>
+  <div class="tiles" lang="en">{news.map(([slug,title]) => <a href={link(slug)}>{title}</a>)}</div>
+</section>}
+{page === 'faq' && <section class="editorial reading" lang="en">
+  <h1>LoveGoBuy FAQ</h1>
+  <div class="questions">{faq.map(([question,answer],i) => <details id={'faq-' + (i+1)}><summary>{question}</summary><p>{answer}</p></details>)}</div>
+  <h2>References</h2><ul class="sources">{sourceIds.map(id => <li><a href={sources[id][1]}>{sources[id][0]}</a></li>)}</ul>
+</section>}
+{page === 'articles' && !article && <section class="editorial reading" lang="en">
+  <h1>LoveGoBuy buying guides</h1>
+  <div class="tiles guides">{articles.map(([slug,title,abstract]) => <a href={link(slug)}><strong>{title}</strong><span>{abstract}</span></a>)}</div>
+</section>}
+{article && <section class="editorial reading" lang="en">
+  <a class="back" href={base + 'articles/'}>All guides</a>
+  <h1>{article[1]}</h1><p class="lede">{article[2]}</p>
+  {article[4].map(([heading,body]) => <div class="prose"><h2>{heading}</h2><p>{body}</p></div>)}
+  <h2>References</h2><ul class="sources">{article[3].map(id => <li><a href={sources[id][1]}>{sources[id][0]}</a></li>)}</ul>
+</section>}
+<style>
+.editorial{margin:28px 0}.editorial .sectionhead{margin-top:22px}.tiles{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}.tiles>a,.questions>details{background:white;border:1px solid var(--border);border-radius:12px;padding:13px 15px}.tiles>a{font-weight:680}.guides{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}.guides span{display:block;color:#554a6e;font-weight:400;margin-top:5px}.reading{max-width:780px}.reading h1{font-size:clamp(2rem,6vw,3.6rem);margin:12px 0 18px;max-width:none}.questions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:20px;align-items:start}.questions>details{padding:8px 11px;scroll-margin-top:12px}.questions summary{cursor:pointer;font-weight:650}.questions p,.prose p{line-height:1.55;margin:7px 0 0}.prose{margin:19px 0}.prose h2{margin-bottom:0;font-size:1.14rem}.sources{padding-left:20px;line-height:1.5}.sources a,.back{color:var(--purple);text-decoration:underline}.lede{color:#554a6e}
+@media(max-width:600px){.tiles,.questions{grid-template-columns:1fr}.guides{grid-template-columns:1fr}.tiles>a{padding:9px 12px}}
+</style>
+<script>
+  function openQuestion() {
+    const item = document.getElementById(location.hash.slice(1));
+    if (item instanceof HTMLDetailsElement) item.open = true;
+  }
+  openQuestion();
+  window.addEventListener('hashchange', openQuestion);
+</script>
