@@ -1,8 +1,8 @@
 ---
 import Index from "../layouts/Index.astro";
-const categories = [["Shoes","shoes"],["Jerseys","Jersey"]];
+import CategoryLinks from "../components/CategoryLinks.astro";
 ---
 <Index title="Product Categories" base="categories" total={1}>
-{categories.map(([label,path]) => <a class="card" href={`https://www.cnfanssp.com/${path}/`}>{label}</a>)}
+<div class="chips"><CategoryLinks/></div>
 <a class="card" href="https://www.cnfanssp.com/AllProducts/">All categories on CNFansSP</a>
 </Index>
