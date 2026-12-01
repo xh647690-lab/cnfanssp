@@ -110,7 +110,7 @@ const purchase = 'https://www.lovegobuy.com/product?id=7632511460&invite_code=16
       {page === 'faq' && <>
         <h1 class="page-title">LoveGoBuy FAQ</h1>
         <p>Answers about catalog links, ordering, warehouse photos and international shipping.</p>
-        <div class="questions">{faqs.map(([question, answer], index) => <details id={`faq-${index + 1}`}>
+        <div class="questions">{faqs.map(([question, answer], index) => <details name="lovegobuy-faq" id={`faq-${index + 1}`}>
           <summary>{question}</summary><p>{answer}</p>
         </details>)}</div>
         <div class="references"><a href={purchaseGuide}>Official purchase guide</a><a href={estimator}>Official shipping estimator</a></div>
