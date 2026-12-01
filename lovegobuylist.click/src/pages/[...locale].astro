@@ -28,8 +28,7 @@ const labels = {
 };
 const [faqLabel, guideLabel, latestFaq, latestGuides, sourcesLabel, editorialNote] = labels[lang];
 const route = (path = '', code = lang) => routeFor(path, code);
-const measurement = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID;
-const ga4Id = /^G-[A-Z0-9]+$/.test(measurement || '') ? measurement : undefined;
+const ga4Id = 'G-55Z7CHNMC9';
 const article = guides.find(guide => page === 'guides/' + guide.slug);
 const pageTitle = article?.title || ({catalog:nav,categories:cat,faq:faqLabel,guides:guideLabel})[page] || 'LoveGoBuy Spreadsheet';
 const sourceNames = { buying:'LoveGoBuy buying guide', estimate:'LoveGoBuy shipping calculator', register:'LoveGoBuy registration', catalog:'CNFansSP catalog', jersey:'CNFansSP Jersey-60', seller:'Weidian Jersey-60', competitor:'LoveGoBuy Finder link converter' };
@@ -47,15 +46,18 @@ const featured = catalog.products.find(product => new URL(product.href).pathname
   <link rel="icon" href="/lovegobuy-favicon.ico" />
   {Object.keys(languages).map(code => <link rel="alternate" hreflang={code} href={origin + route(page, code)} />)}
   <link rel="alternate" hreflang="x-default" href={origin + route(page, 'en')} />
-  {ga4Id && <>
-    <script is:inline async src={'https://www.googletagmanager.com/gtag/js?id=' + ga4Id}></script>
-    <script is:inline define:vars={{ ga4Id }}>
+  <script is:inline define:vars={{ ga4Id, origin }}>
+    if (window.location.origin === origin) {
       window.dataLayer = window.dataLayer || [];
-      function gtag() { window.dataLayer.push(arguments); }
-      gtag('js', new Date());
-      gtag('config', ga4Id);
-    </script>
-  </>}
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', ga4Id);
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4Id;
+      document.head.append(tag);
+    }
+  </script>
 </head>
 <body>
 <header><div class="wrap bar">
