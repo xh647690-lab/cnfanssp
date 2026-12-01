@@ -1,7 +1,8 @@
 import pages from './pages.mjs';
 import copy from './copy.mjs';
-import { origin as siteOrigin } from './site.mjs';
+import { measurementId, origin as siteOrigin } from './site.mjs';
 
+const productionHost = new URL(siteOrigin).hostname;
 const origin = 'https://www.cnfanssp.com';
 const catalogUrl = origin + '/AllProducts/';
 const purchaseUrl = 'https://www.superbuy.com/en/page/buy/?from=search-input&nTag=Home-search&partnercode=ES7pVI&url=https%3A%2F%2Fweidian.com%2Fitem.html%3FitemID%3D7632511460';
@@ -64,7 +65,7 @@ export default {
       url.pathname = path;
       return Response.redirect(url, 308);
     }
-    const template = pages[path].replace('<!-- SITE_TAGS -->', () => siteTags(env));
+    const template = pages[path].replace('<!-- SITE_TAGS -->', () => siteTags(env, url.hostname === productionHost));
     if (!template.includes('<!-- LIVE_CATALOG -->')) {
       return new Response(template, { headers: pageHeaders(true) });
     }
@@ -97,13 +98,13 @@ function pageHeaders(cacheable) {
   };
 }
 
-function siteTags(env) {
+function siteTags(env, isProductionHost) {
   const verification = [
     ['google-site-verification', env.GSC_VERIFICATION],
     ['msvalidate.01', env.BING_VERIFICATION],
   ].filter(([, token]) => typeof token === 'string' && /^[A-Za-z0-9_-]+$/.test(token))
     .map(([name, token]) => `<meta name="${name}" content="${token}">`).join('');
-  const id = env.GA4_MEASUREMENT_ID;
-  if (typeof id !== 'string' || !/^G-[A-Z0-9]+$/.test(id)) return verification;
+  if (!isProductionHost) return verification;
+  const id = measurementId;
   return verification + `<script async src="https://www.googletagmanager.com/gtag/js?id=${id}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${id}');</script>`;
 }
