@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta name="robots" content="noindex">
+<title>LoveGoBuy Spreadsheet | CNFansSP Catalog</title>
+<style>
+:root{font:16px system-ui;color:#202823;background:#f6f8f4;--green:#14533d;--line:#dbe3da}*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}header{background:white;border-bottom:1px solid var(--line)}nav,main,footer{max-width:1190px;margin:auto;padding:0 24px}nav{min-height:72px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}.brand{font-weight:850;font-size:1.18rem;margin-right:auto}.brand span{color:var(--green)}nav a,select{font-size:.9rem}select{background:white;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}.button,button{background:var(--green);color:white;border:0;padding:12px 16px;border-radius:8px;font:inherit;cursor:pointer;display:inline-block}.hero{margin-top:24px;border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1.5fr 1fr;background:#123d30;color:white}.intro{padding:clamp(24px,5vw,64px)}h1{font-size:clamp(2.4rem,5vw,4.65rem);line-height:.98;letter-spacing:-.065em;margin:12px 0 20px}p{line-height:1.55}.intro p{color:#d7e8dc}.feature{display:grid;grid-template-rows:1fr auto;background:#dce6da;color:#162820;min-height:300px}.feature a:first-child{min-height:0;display:flex;flex-direction:column}.feature img{width:100%;height:270px;object-fit:cover}.feature strong,.feature .button{margin:12px 18px}.feature .button{justify-self:start;margin-top:0}form{display:flex;gap:8px;margin-top:24px}input{width:100%;min-width:0;padding:12px;border:0;border-radius:8px;font:inherit}form button{background:#c6efbc;color:#153828}section{margin:30px 0}.pills{display:flex;gap:8px;flex-wrap:wrap}.pills a{background:white;border:1px solid var(--line);padding:8px 12px;border-radius:99px;font-size:.88rem}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{display:block;background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden}.card img{display:block;width:100%;aspect-ratio:1.25;object-fit:cover;background:#e7eee6}.card strong{display:block;padding:12px;font-size:.93rem}footer{padding-bottom:25px;font-size:.9rem;color:#53635a}@media(max-width:650px){nav,main,footer{padding-inline:14px}nav{gap:10px;padding-block:10px}.hero{grid-template-columns:1fr}.feature{min-height:0}.feature img{height:160px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card:nth-child(n+9){display:none}}
+</style>
+</head>
+<body>
+<header><nav><a class="brand" href="/"><img src="/lovegobuy-logo.png" alt="LoveGoBuy"> Spreadsheet</a><a href="#catalog" data-i="catalog">Products</a><a href="#categories" data-i="categories">Categories</a><select id="language" aria-label="Language"><option value="en">English EN</option><option value="de">Deutsch DE</option><option value="es">Español ES</option><option value="fr">Français FR</option><option value="zh">简体中文 ZH</option></select><a class="button" href="https://www.lovegobuy.com/join" data-i="signup">Sign up</a></nav></header>
+<main>
+<div class="hero"><div class="intro"><h1 data-i="title">LoveGoBuy Spreadsheet</h1><p data-i="intro">Browse the CNFansSP catalog and open the original product details.</p>
+<form action="https://www.cnfanssp.com/search.html"><input type="hidden" name="channelid" value="2"><input type="search" name="keywords" required aria-label="Search products" placeholder="Search jerseys, shoes, jackets…"><button data-i="search">Search</button></form>
+</div><div class="feature"><a href="https://www.cnfanssp.com/AllProducts/6667.html"><img src="https://www.cnfanssp.com/uploads/allimg/20260430/1-26043021142K50.jpg" alt="Jersey-60"><strong>Jersey-60 · 7632511460</strong></a><a class="button" href="https://www.lovegobuy.com/product?id=7632511460&amp;shop_type=weidian" data-i="buy">Open in LoveGoBuy</a></div></div>
+<section id="categories"><h2 data-i="categories">Categories</h2><div class="pills">{{categories}}</div></section>
+<section id="catalog"><div class="section-head"><h2 data-i="catalog">Products</h2><a href="https://www.cnfanssp.com/AllProducts/" data-i="all">View full catalog</a></div><div class="grid">{{products}}</div></section>
+</main><footer data-i="footer">Independent catalog preview · Product data and images from CNFansSP.</footer>
+<script>
+const keys = ['catalog','categories','signup','title','intro','search','buy','all','footer'];
+const translations = {
+en:['Products','Categories','Sign up','LoveGoBuy Spreadsheet','Browse the CNFansSP catalog and open the original product details.','Search','Open in LoveGoBuy','View full catalog','Independent catalog preview · Product data and images from CNFansSP.','Search jerseys, shoes, jackets…'],
+de:['Produkte','Kategorien','Registrieren','LoveGoBuy-Produktliste','Durchsuche den CNFansSP-Katalog und öffne die Originaldetails.','Suchen','In LoveGoBuy öffnen','Gesamten Katalog ansehen','Unabhängige Vorschau · Produktdaten und Bilder von CNFansSP.','Trikots, Schuhe, Jacken suchen…'],
+es:['Productos','Categorías','Registrarse','Catálogo LoveGoBuy','Explora el catálogo de CNFansSP y abre las fichas originales.','Buscar','Abrir en LoveGoBuy','Ver todo el catálogo','Vista previa independiente · Datos e imágenes de CNFansSP.','Busca camisetas, zapatos, chaquetas…'],
+fr:['Produits','Catégories','Inscription','Catalogue LoveGoBuy','Parcourez le catalogue CNFansSP et ouvrez les fiches originales.','Rechercher','Ouvrir dans LoveGoBuy','Voir le catalogue complet','Aperçu indépendant · Données et images de CNFansSP.','Rechercher maillots, chaussures, vestes…'],
+zh:['商品','分类','注册','LoveGoBuy 商品清单','浏览 CNFansSP 商品目录，打开主站商品详情。','搜索','在 LoveGoBuy 打开','查看全部商品','独立目录预览 · 商品数据和图片来自 CNFansSP。','搜索球衣、鞋子、夹克…']
+};
+const language = document.querySelector('#language');
+function render() {
+ const requested = new URLSearchParams(location.search).get('lang');
+ const lang = Object.hasOwn(translations, requested) ? requested : 'en';
+ const copy = translations[lang];
+ language.value = lang;
+ document.documentElement.lang = lang;
+ for (const el of document.querySelectorAll('[data-i]')) el.textContent = copy[keys.indexOf(el.dataset.i)];
+ const search = document.querySelector('input[type=search]');
+ search.placeholder = copy[9];
+ search.setAttribute('aria-label', copy[9]);
+}
+language.addEventListener('change', () => {
+ const url = new URL(location.href);
+ url.searchParams.set('lang', language.value);
+ history.replaceState(null, '', url);
+ render();
+});
+render();
+</script>
+</body></html>

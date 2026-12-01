@@ -1,0 +1,21 @@
+What is the LoveGoBuy spreadsheet?|A browseable CNFansSP catalog with links to seller information and an entry point to LoveGoBuy.
+Where does search open?|It submits the keyword to CNFansSP’s product search.
+Where do category buttons go?|Each opens the corresponding category on CNFansSP.
+Where do product cards go?|They open the individual product detail page on CNFansSP.
+Which ID identifies Jersey-60?|The seller item ID is 7632511460. The CNFansSP page number is 6667.
+How do I find the seller URL?|Open the product detail page and follow the Buy Link section.
+Can I buy from Weidian?|Yes. Open the full original seller link through the LoveGoBuy search box.
+Can I import Taobao or 1688 listings?|LoveGoBuy’s purchasing guide lists both as supported sources.
+What if the direct buying link fails?|Copy the complete original marketplace URL and paste it into LoveGoBuy search.
+How do I check the imported product?|Compare seller, images, option and quantity against the original listing.
+Where do I register?|Use the Sign up link to open the LoveGoBuy registration route.
+Does the catalog price include shipping?|Check domestic shipping on the item order and international shipping when making a parcel.
+When do I see my QC photos?|Check the warehouse order after the seller’s parcel reaches the warehouse and is inspected.
+Are all catalog pictures QC photos?|Treat catalog images as listing images unless the source identifies them as warehouse photos.
+What should I check on QC photos?|Compare labels, size, color, quantity, visible measurements and damage.
+What if the warehouse receives the wrong item?|Keep it in the warehouse and contact LoveGoBuy with the order number and photos.
+How can I estimate international shipping?|Use the LoveGoBuy estimator with destination, packed weight, dimensions and category.
+Why do parcel dimensions matter?|Some routes use volumetric weight. Review the billed weight for the route.
+Can I ship several orders in one parcel?|Check the warehouse view for arrived items and compare eligible routes when grouping them.
+Where do I get the tracking number?|Open the parcel record after dispatch and use the listed number and carrier.
+Does changing the site language translate products?|The language menu translates navigation and interface labels. Product names use the original catalog text.

@@ -1,0 +1,40 @@
+spreadsheet|LoveGoBuy Spreadsheet: How to Search CNFansSP|catalog
+Start with the exact product name or a short category term. The search form opens the CNFansSP results page. For example, searching Jersey reaches the catalog results and lets you compare listings without guessing a seller URL.
+Open the product card on CNFansSP and check the displayed item ID and marketplace. For Jersey-60 the catalog page ends in 6667.html, while its Weidian listing uses 7632511460. Save the seller URL for placing or troubleshooting the order.
+Check the current seller variant and checkout price in LoveGoBuy. Keep the original catalog and seller URLs together so you can compare the same item if the listing title changes.
+buying-guide|How to Buy on LoveGoBuy From a Seller Link|purchase
+Copy the full product URL from the seller or from the Buy Link section on CNFansSP. Paste the URL into LoveGoBuy search and compare the imported listing title and pictures with the seller page.
+Select the exact option and quantity. If size and color are only visible in variant images, keep a reference screenshot and confirm those details before paying. Review the domestic shipping amount at checkout.
+After the seller ships to the warehouse, check the order’s QC photos before submitting a parcel. The official purchasing guide describes paying for the item first and arranging international shipment after warehouse intake.
+weidian-link|LoveGoBuy Weidian Links: Find and Check the Item ID|catalog
+A Weidian URL identifies a listing with the itemID parameter. Open the link from CNFansSP and check the number before importing it. Jersey-60 uses itemID 7632511460.
+The LoveGoBuy direct-link format uses product?id=7632511460 and shop_type=weidian for this example. If it fails to load, paste the full original seller URL into the official search box.
+When the imported title is translated or shortened, compare seller information, photos and options. Verify the option you intend to order in the cart before paying.
+taobao-1688|Import Taobao and 1688 Products Into LoveGoBuy|purchase
+Copy the URL for the individual Taobao, Tmall or 1688 item. A store homepage or search page may contain several listings, so start from the seller product page.
+Paste the link into LoveGoBuy and compare the title, variant images and quantity controls. On wholesale listings, check any minimum quantity and whether the listed price depends on the number ordered.
+If importing a shared URL fails, reopen it at the marketplace and copy the full resolved product URL. If the seller page itself no longer loads, find an active listing and verify it separately.
+qc-photos|LoveGoBuy QC Photos: What to Check Before Shipping|purchase
+Open the photos attached to your own warehouse order. Compare color, size label, seams, visible damage and the number of pieces received against the order details.
+Use measurement photos only when the tape endpoints and units are visible. Compare garment measurements with something that already fits you. Seller images and photos from previous orders are useful references for appearance.
+If a necessary angle is missing or the item differs from what you ordered, contact support from the warehouse order and hold parcel submission while you review the outcome.
+shipping-calculator|LoveGoBuy Shipping Calculator: Weight and Dimensions|shipping
+Enter the destination, estimated packed weight and parcel dimensions in the official estimator. Select the item category because available routes can depend on the contents.
+A route may charge on volumetric weight when the box takes up more space than its scale weight suggests. A 50 × 40 × 20 cm parcel gives 5 kg with a divisor of 8,000, but the divisor and pricing depend on the route.
+Use the estimate to compare eligible options. Recheck using the packed dimensions and actual payable amount when your parcel is ready.
+consolidation|LoveGoBuy Warehouse Consolidation: Plan Your Parcel|purchase
+Use the warehouse view to check which paid items have arrived and which are still with the seller. Review the QC photos for every item you intend to include.
+Build a draft parcel with the items you want together. Check packed dimensions, item restrictions and eligible routes before committing. Bulky packaging can change the billed weight.
+Keep a record of which items are assigned to each parcel if you ship in multiple boxes. Confirm the final charge for each parcel and keep its tracking number alongside that list.
+returns|LoveGoBuy Returns and Exchanges: Start at the Warehouse|purchase
+If a warehouse inspection shows the wrong color, size or item, open the original order and save the photos and the selected option. Ask support about the applicable return deadline and seller terms promptly.
+Describe what you ordered and what you received. Including a clear comparison and the order number can help the agent identify the issue.
+Confirm any return fee, replacement timeline or refund conditions before accepting the proposed resolution. Hold the item in the warehouse while the request is open.
+order-cost|LoveGoBuy Order Cost: Item Price and Shipping|shipping
+Start with the product variant price you actually plan to pay. Add any domestic seller shipping shown at checkout and keep that subtotal separate from the later international parcel payment.
+Estimate international shipping with the destination, packed weight and dimensions. If you use a coupon, verify that it applies to the route you selected and check the amount displayed at checkout.
+Record the item subtotal and the parcel payable amount separately. Recheck any charges listed for the route or destination before submitting the parcel.
+tracking|LoveGoBuy Parcel Tracking: From Warehouse to Delivery|purchase
+Once the parcel record shows a tracking number, save it with the selected route and the list of items inside. Use the official parcel record first to identify which carrier or tracking link applies.
+If the tracking history pauses, check the last event and whether a local carrier has taken over. Keep the dispatch confirmation and tracking history handy when contacting support.
+If the parcel shows delivered and you cannot locate it, confirm the delivery address in the order and ask the carrier for the delivery details. Give support the parcel number and last known scan.
