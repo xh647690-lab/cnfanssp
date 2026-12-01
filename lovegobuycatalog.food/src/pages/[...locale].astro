@@ -1,0 +1,136 @@
+---
+import {origin, catalogUrl, featureUrl, featurePurchase, register, categorySlugs, getCatalog} from '../data/catalog';
+import {faq, guides, newestFaq, newestGuides} from '../data/editorial';
+const translations = {
+ en: ['English','Home','Catalog','Categories','Sign up','Shopping spreadsheet','Find items in the CNFansSP catalog and open seller listings in LoveGoBuy.','Search for jerseys, shoes, hoodies…','Search','Browse all products','Featured listing','Buy via LoveGoBuy','Browse by category','From the catalog','Product data and photos from CNFansSP.','Shoes|Hoodies|T-shirts|Jackets|Pants|Headwear|Accessories|Jerseys|Electronics|Other'],
+ zh: ['简体中文','首页','商品目录','分类','注册','代购商品清单','浏览 CNFansSP 商品目录，查看原商品，再前往 LoveGoBuy 代购。','搜索球衣、鞋履、卫衣…','搜索','查看全部商品','精选商品','前往 LoveGoBuy','按分类浏览','主站商品','商品信息与图片来自 CNFansSP。','鞋履|卫衣|T 恤|外套|裤装|帽饰|配饰|球衣|电子产品|其他'],
+ de: ['Deutsch','Startseite','Katalog','Kategorien','Registrieren','Einkaufsliste','Durchsuche den CNFansSP-Katalog und öffne Angebote in LoveGoBuy.','Trikots, Schuhe, Hoodies suchen…','Suchen','Alle Produkte','Empfohlenes Angebot','Über LoveGoBuy kaufen','Nach Kategorie stöbern','Aus dem Katalog','Produktdaten und Fotos von CNFansSP.','Schuhe|Hoodies|T-Shirts|Jacken|Hosen|Kopfbedeckungen|Accessoires|Trikots|Elektronik|Sonstiges'],
+ es: ['Español','Inicio','Catálogo','Categorías','Registrarse','Lista de compras','Explora el catálogo de CNFansSP y abre los anuncios en LoveGoBuy.','Busca camisetas, zapatillas, sudaderas…','Buscar','Ver todos los productos','Producto destacado','Comprar con LoveGoBuy','Explorar por categoría','Del catálogo','Datos e imágenes de CNFansSP.','Calzado|Sudaderas|Camisetas|Chaquetas|Pantalones|Gorras|Accesorios|Equipaciones|Electrónica|Otros'],
+ fr: ['Français','Accueil','Catalogue','Catégories','S’inscrire','Liste d’achats','Parcourez le catalogue CNFansSP et ouvrez les annonces sur LoveGoBuy.','Maillots, chaussures, sweats…','Rechercher','Voir tous les produits','Produit à la une','Acheter via LoveGoBuy','Parcourir les catégories','Dans le catalogue','Données et photos issues de CNFansSP.','Chaussures|Sweats|T-shirts|Vestes|Pantalons|Casquettes|Accessoires|Maillots|Électronique|Autres'],
+} as const;
+export function getStaticPaths() {
+ const pages = ['', 'catalog', 'categories', 'faq', 'guides', ...guides.map(guide => 'guides/' + guide.slug)];
+ return ['en','zh','de','es','fr'].flatMap(locale => pages.map(page => ({
+   params: {locale: [locale === 'en' ? '' : locale, page].filter(Boolean).join('/') || undefined},
+   props: {locale, page},
+ })));
+}
+const {locale, page} = Astro.props as {locale: keyof typeof translations; page: string};
+const [language,home,catalog,categories,join,title,intro,placeholder,search,browse,featured,buy,categoryHeading,productHeading,credit,labels] = translations[locale];
+const extra = {
+ en: ['FAQ', 'Buying guides', 'See all', 'Source', 'Recent questions', 'Recent guides', 'Guide and FAQ content is shown in English.'],
+ zh: ['常见问题', '购买指南', '查看全部', '参考资料', '最新常见问题', '最新购买指南', ''],
+ de: ['FAQ', 'Kaufratgeber', 'Alle ansehen', 'Quelle', 'Aktuelle Fragen', 'Aktuelle Ratgeber', 'Ratgeber und FAQ sind auf Englisch verfügbar.'],
+ es: ['Preguntas frecuentes', 'Guías de compra', 'Ver todo', 'Fuente', 'Preguntas recientes', 'Guías recientes', 'Las guías y las preguntas se muestran en inglés.'],
+ fr: ['FAQ', 'Guides d’achat', 'Tout voir', 'Source', 'Questions récentes', 'Guides récents', 'Les guides et les réponses sont en anglais.'],
+};
+const [faqLabel, guideLabel, seeAll, sourceLabel, recentFaq, recentGuides, contentNotice] = extra[locale];
+const textLocale = locale === 'zh' ? 'zh' : 'en';
+const local = (path = '', lang = locale) => '/' + [lang === 'en' ? '' : lang, path].filter(Boolean).join('/') + (lang === 'en' && !path ? '' : '/');
+const untranslatedEditorial = (page === 'faq' || page.startsWith('guides')) && textLocale !== locale;
+const canonical = new URL(local(page, untranslatedEditorial ? 'en' : locale), Astro.site);
+const analyticsId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
+const guide = guides.find(entry => page === 'guides/' + entry.slug);
+const pageTitle = guide ? guide[textLocale] : ({catalog, categories, faq:faqLabel, guides:guideLabel}[page] ?? title);
+const description = guide ? guide.paragraphs[0][textLocale] : intro;
+const categoryLabels = labels.split('|');
+const brand = '/lovegobuy-icon.png';
+const preview = !page || page === 'catalog' ? await getCatalog() : null;
+const links = [['',home],['catalog',catalog],['categories',categories],['faq',faqLabel],['guides',guideLabel]];
+const faqSources = [
+ ['CNFansSP', featureUrl],
+ ['LoveGoBuy', 'https://www.lovegobuy.com/article/index?article_id=10003'],
+ ['Findsheet FAQ', 'https://lovegobuyfindsheet.com/faq/'],
+ ['LoveGoBuy Estimation', 'https://m.lovegobuy.com/shipping/estimation/index'],
+];
+---
+<!doctype html>
+<html lang={locale === 'zh' ? 'zh-Hans' : locale}>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+{untranslatedEditorial && <meta name="robots" content="noindex" />}
+<link rel="canonical" href={canonical.href} />
+{!untranslatedEditorial && Object.keys(translations)
+  .filter(key => (!page.startsWith('guides') && page !== 'faq') || key === 'en' || key === 'zh')
+  .map(key => <link rel="alternate" hreflang={key === 'zh' ? 'zh-Hans' : key} href={new URL(local(page, key as keyof typeof translations), Astro.site).href} />)}
+{!untranslatedEditorial && <link rel="alternate" hreflang="x-default" href={new URL(local(page, 'en'), Astro.site).href} />}
+{typeof analyticsId === 'string' && /^G-[A-Z0-9]+$/.test(analyticsId) && <Fragment>
+  <script is:inline async src={'https://www.googletagmanager.com/gtag/js?id=' + analyticsId}></script>
+  <script is:inline define:vars={{analyticsId}}>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ window.dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', analyticsId);
+  </script>
+</Fragment>}
+<link rel="icon" href={brand} />
+<meta name="description" content={description} />
+<title>{pageTitle} | LoveGoBuy</title>
+</head>
+<body>
+<header><div class="shell top">
+<a class="brand" href={local()}><img src={brand} alt="" />LoveGoBuy</a>
+<nav>{links.map(([path, label]) => <a href={local(path)} aria-current={page === path ? "page" : undefined}>{label}</a>)}</nav>
+<div class="actions"><details><summary aria-label={language}>{locale.toUpperCase()}</summary><div class="languages">{Object.entries(translations).map(([key,row]) => <a href={local(page, key as keyof typeof translations)} lang={key === 'zh' ? 'zh-Hans' : key} aria-current={key === locale ? 'page' : undefined}>{row[0]}</a>)}</div></details><a class="signup" href={register}>{join}</a></div>
+</div></header>
+<main class="shell">
+{!page && preview && <section class="hero">
+<div class="intro"><h1>LoveGoBuy<span>{title}</span></h1><p>{intro}</p>
+<form role="search" action={origin + '/search.html'} method="get"><input type="hidden" name="channelid" value="2" /><input type="search" name="keywords" aria-label={search} placeholder={placeholder} required /><button>{search}</button></form>
+<a class="browse" href={catalogUrl}>{browse}</a></div>
+<article class="feature"><a class="feature-image" href={featureUrl}><img src={preview.feature} alt="Jersey-60" fetchpriority="high" /></a><div class="feature-caption"><div><small>{featured} · 7632511460</small><h2><a href={featureUrl}>Jersey-60</a></h2></div><a class="buy" href={featurePurchase}>{buy}</a></div></article>
+</section>}
+{(!page || page === "categories") && <section id="categories">{page ? <h1 class="page-title">{categories}</h1> : <h2>{categoryHeading}</h2>}<div class="category-grid">{categorySlugs.map((slug,i) => <a href={origin + '/' + slug + '/'}>{categoryLabels[i]}</a>)}</div></section>}
+{preview && <section id="products"><div class="heading">{page ? <h1 class="page-title">{catalog}</h1> : <h2>{productHeading}</h2>}<a href={catalogUrl}>{browse}</a></div><div class="products">{preview.cards.map(item => <a class="product" href={item.url}><img src={item.image} alt="" loading="lazy" /><span>{item.title}</span></a>)}</div></section>}
+{!page && <section class="editorial-home">
+ <div><div class="heading"><h2>{recentFaq}</h2><a href={local('faq')}>{seeAll}</a></div>
+ <div class="editorial-cards">{newestFaq.map(item => <a lang={textLocale} href={local('faq') + '#' + item.id}>{item[textLocale]}</a>)}</div></div>
+ <div><div class="heading"><h2>{recentGuides}</h2><a href={local('guides')}>{seeAll}</a></div>
+ <div class="editorial-cards">{newestGuides.map(item => <a lang={textLocale} href={local('guides/' + item.slug)}>{item[textLocale]}</a>)}</div></div>
+</section>}
+{page === 'faq' && <section class="editorial-page">
+ <h1 class="page-title">{faqLabel}</h1>
+ {locale !== 'en' && locale !== 'zh' && <p class="notice">{contentNotice}</p>}
+ <div class="questions" lang={textLocale}>{faq.map(item => <details id={item.id}>
+  <summary>{item[textLocale]}</summary>
+  <p>{textLocale === 'zh' ? item.answerZh : item.answerEn}</p>
+ </details>)}</div>
+ <aside class="sources">{sourceLabel}<ul>{faqSources.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul></aside>
+</section>}
+{page === 'guides' && <section class="editorial-page">
+ <h1 class="page-title">{guideLabel}</h1>
+ {locale !== 'en' && locale !== 'zh' && <p class="notice">{contentNotice}</p>}
+ <div class="editorial-cards guides" lang={textLocale}>{[...guides].reverse().map(item => <a href={local('guides/' + item.slug)}>{item[textLocale]}</a>)}</div>
+</section>}
+{guide && <article class="editorial-page">
+ <a class="back" href={local('guides')}>{guideLabel}</a>
+ <div lang={textLocale}><h1 class="page-title">{guide[textLocale]}</h1>
+ {guide.paragraphs.map(p => <p class="guide-paragraph">{p[textLocale]}</p>)}
+ </div>
+ <div class="article-actions"><a href={guide.source}>{sourceLabel}</a><a href={catalogUrl}>{browse}</a></div>
+</article>}
+</main>
+<script>
+  function openLinkedQuestion() {
+    const id = window.location.hash.slice(1);
+    const question = document.getElementById(id);
+    if (question instanceof HTMLDetailsElement) {
+      question.open = true;
+      question.scrollIntoView({block: 'start'});
+    }
+  }
+  openLinkedQuestion();
+  window.addEventListener('hashchange', openLinkedQuestion);
+</script>
+<footer><div class="shell"><a href={origin + '/'}>{credit}</a></div></footer>
+</body>
+</html>
+<style is:global>
+*{box-sizing:border-box}html{color-scheme:light;scroll-behavior:smooth}body{margin:0;background:#fbfcff;color:#18223c;font:1rem/1.5 system-ui,sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button,summary{cursor:pointer}img{display:block;max-width:100%}.shell{width:min(1160px,calc(100% - 48px));margin-inline:auto}header{background:white;border-bottom:1px solid #e2e8f2}.top,.brand,.actions,nav{display:flex;align-items:center}.top{justify-content:space-between;gap:24px;min-height:72px}.brand{gap:10px;font-weight:800;font-size:1.15rem}.brand img{width:34px;height:34px;object-fit:contain}nav,.actions{gap:20px}nav{color:#475574;font-size:.92rem}.signup,.buy,button{font:inherit;font-weight:650;border-radius:9px;padding:.65rem .9rem;background:#233d76;color:white;border:none}.actions details{position:relative}.languages{position:absolute;z-index:3;right:0;top:2rem;min-width:150px;padding:.4rem;border:1px solid #dbe3f2;border-radius:10px;background:white;box-shadow:0 8px 20px #15234a1c}.languages a{display:block;padding:.38rem .6rem}.languages a[aria-current]{font-weight:750;background:#eef3ff}summary{font-size:.875rem;color:#233d76}.hero{margin-top:30px;display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center;padding:clamp(20px,5vw,56px);background:#edf2ff;border:1px solid #e1e8fb;border-radius:24px}h1,h2,p{margin:0}h1{font-size:clamp(2.5rem,5.1vw,4.65rem);line-height:1.02;letter-spacing:-.065em}h1 span{display:block;font-size:.59em;color:#385396;letter-spacing:-.045em;margin-top:.22em}.intro p{max-width:35ch;color:#425577;margin:20px 0}form{display:flex;gap:6px;padding:5px;background:white;border:1px solid #b9c7e1;border-radius:12px;max-width:480px}input[type=search]{border:0;background:transparent;min-width:0;flex:1;padding:.55rem;font:inherit;color:inherit}.browse{display:inline-block;margin-top:15px;color:#26437e;font-weight:700}.feature{border:1px solid #e1e6f0;border-radius:16px;overflow:hidden;background:white}.feature-image{display:block;background:#f2f4f9}.feature-image img{height:clamp(190px,25vw,315px);width:100%;object-fit:contain}.feature-caption{padding:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}.feature-caption h2{font-size:1.15rem}.feature-caption small{color:#4e6083}.buy{padding:.45rem .65rem;font-size:.85rem;text-align:center}main>section+section{margin-top:34px}.category-grid,.products{display:grid;gap:10px;margin-top:14px}.category-grid{grid-template-columns:repeat(5,1fr)}.category-grid a,.product{background:white;border:1px solid #e0e6f2;border-radius:11px}.category-grid a{padding:.7rem .8rem;font-weight:650;color:#273d70}.heading{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.heading a{color:#273d70;text-align:right}.products{grid-template-columns:repeat(6,1fr)}.product{overflow:hidden}.product img{width:100%;aspect-ratio:1;object-fit:contain;background:#f2f4f9}.product span{display:block;padding:.6rem;font-size:.875rem}footer{margin-top:38px;border-top:1px solid #e2e8f2;padding:22px 0;color:#465575}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #3163c2;outline-offset:3px}
+@media(max-width:760px){.shell{width:calc(100% - 28px)}.top{gap:10px;flex-wrap:wrap;padding-block:10px}.actions{gap:10px}nav{order:3;width:100%;padding:2px 0}.hero{grid-template-columns:1fr;gap:20px;margin-top:15px;border-radius:16px}.category-grid{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:360px){.category-grid,.products{grid-template-columns:repeat(2,1fr)}}
+
+nav a[aria-current=page]{color:#223d76;font-weight:750}.editorial-home{display:grid;grid-template-columns:1fr 1fr;gap:24px}.editorial-home h2{font-size:1.25rem}.editorial-cards{display:grid;gap:8px;margin-top:12px}.editorial-cards a,.questions details{border:1px solid #e0e6f2;border-radius:10px;background:white;color:#273d70}.editorial-cards a{display:block;padding:12px 14px;font-weight:650}.editorial-page{max-width:760px;margin:32px auto}.page-title{font-size:clamp(2rem,4.2vw,3.3rem);letter-spacing:-.04em;line-height:1.12;margin-bottom:16px}.editorial-page .back{display:inline-block;margin-bottom:12px;color:#294685}.notice{margin-bottom:12px;color:#495c85}.questions{display:grid;gap:6px}.questions summary{font-size:.96rem;padding:10px 12px;font-weight:650}.questions p{padding:0 14px 11px;color:#374968}.questions details{scroll-margin-top:14px}.guide-paragraph{margin:16px 0;color:#374968}.sources,.article-actions{margin-top:18px;color:#294685}.sources ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;padding:0}.article-actions{display:flex;flex-wrap:wrap;gap:16px}.article-actions a,.sources a{text-decoration:underline}
+@media(max-width:760px){nav{gap:10px 14px;flex-wrap:wrap}.editorial-home{grid-template-columns:1fr;gap:18px}.editorial-page{margin:24px auto}.editorial-cards a{padding:10px 12px}.questions summary{padding:8px 10px}.hero{padding:18px}.feature-image img{height:170px}.products{gap:7px}.product span{padding:.35rem .45rem}main>section+section{margin-top:24px}}
+</style>

@@ -1,0 +1,22 @@
+What is the LoveGoBuy spreadsheet?|LoveGoBuy 商品表是什么？|A catalog that opens CNFansSP listings and helps you find their original seller links.|它是通往 CNFansSP 商品详情和原卖家链接的目录。
+Where do I register?|在哪里注册？|Use the Sign up button to open LoveGoBuy’s registration page.|点击注册按钮进入 LoveGoBuy 官网。
+Do I need an account to browse?|浏览需要账户吗？|You can browse this directory and follow its catalog links without a LoveGoBuy account.|浏览此目录及商品目录无需 LoveGoBuy 账户。
+Where does search go?|搜索会跳到哪里？|It opens the CNFansSP results page for your exact search term.|搜索会打开 CNFansSP 上对应关键词的结果页。
+How do I find a category?|怎样打开某个分类？|Choose a category chip to open the source catalog for that category.|点击分类标签进入主站对应商品目录。
+What happens when I tap a product?|点商品后会去哪？|The product card opens the original CNFansSP detail page.|商品卡片会打开 CNFansSP 原详情页。
+What is the Jersey-60 item ID?|Jersey-60 的商品 ID 是多少？|Its Weidian item ID is 7632511460. CNFansSP lists it under page 6667.|微店商品 ID 为 7632511460，主站详情页编号为 6667。
+Can I import a Weidian link?|可以导入微店链接吗？|Paste the full Weidian product URL into LoveGoBuy and confirm the original listing matches.|把完整微店链接粘贴到 LoveGoBuy，核对导入商品。
+Can I use Taobao and 1688 links?|支持淘宝和 1688 链接吗？|LoveGoBuy’s purchase guide lists both marketplaces for link-based ordering.|LoveGoBuy 官方购买指南把两者都列为可通过链接购买的平台。
+What if a link fails to load?|如果链接打不开呢？|Open the seller page first, then paste its full URL into the agent’s search box.|先检查卖家原页，再把完整链接粘贴到代购搜索框。
+What should I check before ordering?|下单前要检查什么？|Confirm the seller, current variant, quantity and total in the order form.|在订单表单确认卖家、规格、数量和应付金额。
+How do I compare sizes?|如何比较尺码？|Measure a similar garment and compare the same points and units with the seller chart.|测量合身的同类衣服，对照卖家尺码表的相同部位及单位。
+Where are my warehouse photos?|我的到仓质检图在哪里？|Check the warehouse record for your LoveGoBuy order after the item arrives.|商品到仓后，在 LoveGoBuy 账户内查看对应仓库记录。
+What should I look for in QC photos?|质检图要看什么？|Check the selected color, size label, quantity and visible details against your order.|对照订单检查颜色、尺码标签、数量及可见细节。
+What if the warehouse item looks wrong?|发现到仓商品有问题怎么办？|Save the order number and relevant photo, then ask the agent about options before shipping.|保存订单号和相关照片，在发货前向代购咨询如何处理。
+How can I estimate shipping?|怎样估算运费？|Use LoveGoBuy’s Estimation tool with your destination and expected parcel weight and dimensions.|在 LoveGoBuy 运费估算工具中填写目的地、预计重量和尺寸。
+Why can quotes change after packing?|打包后运费估算为什么会变？|Packed weight, dimensions and available lines may differ from your initial estimates.|打包后的重量、尺寸和可用线路可能有变化。
+Can I send multiple warehouse items together?|多件商品可以一起发吗？|Review arrived items and select the ones you want included when creating a parcel.|确认到仓商品后，创建包裹时选择要一起发的商品。
+Does the listing price cover delivery?|目录价格包括运费吗？|Review any domestic freight in the order form and international freight in the parcel quote.|在订单页面检查境内运费，在包裹报价中检查国际运费。
+How do I check a coupon?|怎样核对优惠券？|Check the current terms in your account for eligible charges, thresholds and expiration.|在账户中核对适用费用、门槛及有效期。
+Where do I track a parcel?|在哪里查包裹物流？|Open the dispatched parcel in your LoveGoBuy account and use its tracking reference.|在 LoveGoBuy 账户打开已发包裹，查看物流单号。
+How do I change the site language?|如何切换语言？|Open the language selector in the header. It keeps you on the current page when you switch languages.|点击顶部语言菜单，切换后会保留当前页面。

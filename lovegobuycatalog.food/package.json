@@ -1,0 +1,11 @@
+{
+  "name": "lovegobuycatalog-food",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build && node scripts/sitemap.mjs"
+  },
+  "dependencies": {
+    "astro": "latest"
+  }
+}
