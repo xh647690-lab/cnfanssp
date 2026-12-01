@@ -1,0 +1,6 @@
+---
+import Layout from '../../components/Layout.astro';
+import {guides} from '../../editorial.js';
+---
+<Layout title="LoveGoBuy Guides | Buying, QC and shipping"><main class="reading"><h1 lang="en">LoveGoBuy guides</h1><p lang="en">Learn how to find, order, inspect and ship an item. Guides are in English.</p>
+<div class="editorial-grid guide-list" lang="en">{guides.map(({slug,title,summary})=><a href={`/guides/${slug}/`}><strong>{title}</strong><span>{summary}</span></a>)}</div></main></Layout>

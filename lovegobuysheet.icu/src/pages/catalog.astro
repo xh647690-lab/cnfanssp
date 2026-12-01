@@ -1,0 +1,8 @@
+---
+import Layout from '../components/Layout.astro';
+import {products,origin} from '../catalog.js';
+---
+<Layout title="Catalog | LoveGoBuy Finds"><main class="reading wide"><h1 data-i="catalog">Catalog</h1>
+<form action={origin+'/search.html'}><input type="hidden" name="channelid" value="2"><input type="search" name="keywords" required aria-label="Search CNFansSP"><button data-i="search">Search</button></form>
+<p class="sources"><a href={origin+'/AllProducts/'} data-i="all">View all on CNFansSP</a></p>
+<div class="grid">{products.map(({path,image,name})=><a class="product" href={origin+path}><img loading="lazy" src={origin+image} alt=""><strong>{name}</strong></a>)}</div></main></Layout>

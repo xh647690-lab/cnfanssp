@@ -1,0 +1,36 @@
+---
+import Layout from '../components/Layout.astro';
+import {origin,products,categories,featuredImage,purchase} from '../catalog.js';
+import {faq,guides} from '../editorial.js';
+---
+<Layout title="LoveGoBuy Finds | Spreadsheet"><main>
+<section class="hero">
+<div class="intro">
+<p class="eyebrow">CNFANSSP / LOVEGOBUY</p>
+<h1>LoveGoBuy<br/><em>Spreadsheet.</em></h1>
+<p data-i="intro">Browse CNFansSP finds and open the original listing before ordering through LoveGoBuy.</p>
+<form action={origin+'/search.html'}>
+<input type="hidden" name="channelid" value="2">
+<input type="search" name="keywords" required aria-label="Search CNFansSP" placeholder="Try jerseys, shoes, accessories…">
+<button data-i="search">Search</button>
+</form>
+</div>
+<article class="feature">
+<a href={origin+'/AllProducts/6667.html'}><img src={origin+featuredImage} alt="Jersey-60" fetchpriority="high"></a>
+<div class="feature-info"><div><a href={origin+'/AllProducts/6667.html'}><strong>Jersey-60</strong></a><small>Weidian · 7632511460</small></div><a class="buy" href={purchase.replaceAll('&amp;', '&')} data-i="buy">Buy on LoveGoBuy</a></div>
+</article>
+</section>
+<section id="categories">
+<div class="section-title"><h2 data-i="categories">Categories</h2></div>
+<div class="chips">{categories.map(([,path,name])=><a href={origin+path}>{name}</a>)}</div>
+</section>
+<section id="products">
+<div class="section-title"><h2 data-i="catalog">Catalog</h2><a href={origin+'/AllProducts/'} data-i="all">View all on CNFansSP</a></div>
+<div class="grid">{products.map(({path,image,name})=><a class="product" href={origin+path}><img loading="lazy" src={origin+image} alt="" ><strong>{name}</strong></a>)}</div>
+</section>
+
+<section aria-labelledby="faq-title"><div class="section-title"><h2 id="faq-title">FAQ</h2><a href="/faq/">All FAQs</a></div>
+<div class="editorial-grid">{faq.slice(0,3).map(([question,answer],i)=><a href={`/faq/#q-${i+1}`}><strong>{question}</strong><span>{answer}</span></a>)}</div></section>
+<section aria-labelledby="guides-title"><div class="section-title"><h2 data-i="guides" id="guides-title">Guides</h2><a href="/guides/">All guides</a></div>
+<div class="editorial-grid">{guides.slice(0,3).map(({slug,title,summary})=><a href={`/guides/${slug}/`}><strong>{title}</strong><span>{summary}</span></a>)}</div></section>
+</main></Layout>

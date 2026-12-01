@@ -1,0 +1,17 @@
+---
+import Layout from '../components/Layout.astro';
+import {faq,official,source} from '../editorial.js';
+---
+<Layout title="LoveGoBuy FAQ | Links, QC and shipping"><main class="reading"><h1 lang="en">LoveGoBuy FAQ</h1>
+<p lang="en">Product links, ordering, warehouse photos and parcels. Answers are in English.</p>
+<div class="faq-list" lang="en">{faq.map(([question,answer],i)=><details id={`q-${i+1}`}><summary>{question}</summary><p>{answer}</p></details>)}</div>
+<p class="sources"><a href={official}>Official purchase guide</a> <a href={source}>CNFansSP example listing</a></p>
+</main></Layout>
+<script>
+function revealQuestion(){
+ const q=document.getElementById(location.hash.slice(1));
+ if(q instanceof HTMLDetailsElement){q.open=true;q.scrollIntoView({block:'start'});}
+}
+revealQuestion();
+addEventListener('hashchange',revealQuestion);
+</script>

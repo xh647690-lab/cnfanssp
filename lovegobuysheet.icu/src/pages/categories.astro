@@ -1,0 +1,6 @@
+---
+import Layout from '../components/Layout.astro';
+import {categories,origin} from '../catalog.js';
+---
+<Layout title="Categories | LoveGoBuy Finds"><main class="reading"><h1 data-i="categories">Categories</h1>
+<div class="editorial-grid category-list">{categories.map(([,path,name])=><a href={origin+path}><strong>{name}</strong><span>CNFansSP</span></a>)}</div></main></Layout>

@@ -1,0 +1,11 @@
+---
+import Layout from '../../components/Layout.astro';
+import {guides,official,source} from '../../editorial.js';
+export function getStaticPaths() {
+ return guides.map(guide=>({params:{slug:guide.slug},props:{guide}}));
+}
+const {guide}=Astro.props;
+---
+<Layout title={guide.title} description={guide.summary}><main class="reading"><a class="back" href="/guides/" data-i="guides">Guides</a>
+<article lang="en"><h1>{guide.title}</h1><p class="lede">{guide.summary}</p>{guide.body.map(paragraph=><p>{paragraph}</p>)}
+<p class="sources"><a href={official}>Official purchase guide</a> <a href={source}>CNFansSP example listing</a></p></article></main></Layout>
