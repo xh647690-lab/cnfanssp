@@ -1,0 +1,119 @@
+---
+import '../styles.css';
+import { catalog, loadCatalog, origin, sample, search, signup } from '../lib/catalog.mjs';
+import { languages } from '../lib/languages.mjs';
+import { faq, guides, guideChecks } from '../lib/editorial.mjs';
+
+export async function getStaticPaths() {
+  const data = await loadCatalog();
+  return Object.keys(languages).flatMap(locale => {
+    const prefix = locale === 'en' ? '' : locale + '/';
+    return ['', 'spreadsheet', 'categories', 'faq', 'guides', ...guides.map(([slug]) => 'guides/' + slug)].map(page => ({
+      params: { route: (prefix + page).replace(/\/$/, '') || undefined },
+      props: { locale, page, data },
+    }));
+  });
+}
+
+const { locale, page, data } = Astro.props;
+const [language, home, spreadsheet, categories, faqTitle, guidesTitle, register, headline, tagline, placeholder, searchLabel, browse, picks, allProducts, priceLabel, about, disclaimer, buy, recent, common, englishNotice] = languages[locale];
+const nav = [['', home], ['spreadsheet', spreadsheet], ['categories', categories], ['faq', faqTitle], ['guides', guidesTitle]];
+const link = (path, lang = locale) => '/' + (lang === 'en' ? '' : lang + '/') + (path ? path + '/' : '');
+const entry = guides.find(([slug]) => page === 'guides/' + slug);
+const canonical = new URL(link(page, entry || page === 'faq' || page === 'guides' ? 'en' : locale), Astro.site);
+const title = entry?.[1] || nav.find(([path]) => path === page)?.[1] || '';
+const logo = 'https://cdn.superbuy.com/starit-superbuy/dist/img/homepage-v2/brand/logo-artwork.svg';
+const favicon = 'https://cdn.superbuy.com/starit-superbuy/dist/img/favicon/favicon.svg';
+const cards = page === 'spreadsheet' ? data.mixed.slice(0, 12) : data.mixed.slice(0, 6);
+const check = entry && guideChecks[entry[0]];
+const feature = data.latest.find(product => product.url === sample);
+---
+<!doctype html>
+<html lang={locale}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="canonical" href={canonical} />
+  <meta name="description" content={entry ? entry[2] : tagline} />
+  <link rel="icon" href={favicon} />
+  {(!entry && page !== 'faq' && page !== 'guides') && Object.keys(languages).map(lang => <link rel="alternate" hreflang={lang} href={new URL(link(page, lang), Astro.site)} />)}
+  <title>{page ? title + ' | ' : ''}Superbuy Spreadsheet</title>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap top">
+    <a class="brand" href={link('')}><img src={logo} alt="Superbuy" width="116" height="28" /><span>Spreadsheet</span></a>
+    <nav aria-label={home}>{nav.map(([path, label]) => <a href={link(path)} aria-current={page === path ? 'page' : undefined}>{label}</a>)}</nav>
+    <div class="actions">
+      <details class="language">
+        <summary aria-label={language}><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span>{locale.toUpperCase()}</span></summary>
+        <ul>{Object.entries(languages).map(([key, [name]]) => <li><a href={link(page, key)} lang={key} aria-current={key === locale ? 'true' : undefined}>{name} <small>{key.toUpperCase()}</small></a></li>)}</ul>
+      </details>
+      <a class="button small" href={signup}>{register}</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  {page === '' && <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Superbuy Spreadsheet</p>
+      <h1>{headline}</h1>
+      <p class="intro">{tagline}</p>
+      <form class="search" action={search} method="get">
+        <input type="hidden" name="channelid" value="2" />
+        <input type="search" name="keywords" required placeholder={placeholder} aria-label={placeholder} />
+        <button class="button" type="submit">{searchLabel}</button>
+      </form>
+    </div>
+    {feature && <div class="feature">
+      <a href={feature.url}><img src={feature.image} alt={feature.name} fetchpriority="high" width="265" height="215" /></a>
+      <div><strong>{feature.name}</strong><a href={data.purchase} rel="sponsored">{buy}</a></div>
+    </div>}
+  </section>}
+  {page !== '' && <div class="page-heading"><h1>{title}</h1></div>}
+  {(page === '' || page === 'categories') && <section class="section">
+    {page === '' && <h2>{browse}</h2>}
+    <div class="category-grid">{data.categories.map(({url, name}) => <a href={url}>{name}</a>)}</div>
+  </section>}
+  {(page === '' || page === 'spreadsheet') && <section class="section">
+    <div class="section-head"><h2>{picks}</h2><a href={catalog}>{allProducts}</a></div>
+    {page === 'spreadsheet' && <div class="sorts">{data.sorts.map(({url,name}) => <a href={url}>{name}</a>)}</div>}
+    <div class="products">{cards.map(product => <a class="product" href={product.url}>
+      <img src={product.image} alt={product.name} loading="lazy" width="260" height="160" />
+      <span><strong>{product.name}</strong>{product.price && <small aria-label={priceLabel}>{product.price}</small>}</span>
+    </a>)}</div>
+  </section>}
+  {page === '' && <section class="section editorial">
+    <div><div class="section-head"><h2>{common}</h2><a href={link('faq')}>{faqTitle}</a></div>
+      <div class="rows home-cards" lang="en">{faq.slice(-3).reverse().map(([question]) => <a href={link('faq') + '#faq-' + faq.findIndex(([q]) => q === question)}>{question}</a>)}</div>
+    </div>
+    <div><div class="section-head"><h2>{recent}</h2><a href={link('guides')}>{guidesTitle}</a></div>
+      <div class="rows home-cards" lang="en">{guides.slice(-3).reverse().map(([slug, heading]) => <a href={link('guides/' + slug)}>{heading}</a>)}</div>
+    </div>
+  </section>}
+  {page === 'faq' && <section class="reading">
+    {locale !== 'en' && <p>{englishNotice}</p>}
+    <div class="faq" lang="en">{faq.map(([q,a], i) => <details id={'faq-' + i}><summary>{q}</summary><p>{a}</p></details>)}</div>
+  </section>}
+  {page === 'guides' && <section class="reading">
+    {locale !== 'en' && <p>{englishNotice}</p>}
+    <div class="rows" lang="en">{guides.map(([slug, heading]) => <a href={link('guides/' + slug)}>{heading}</a>)}</div>
+  </section>}
+  {entry && <article class="reading article" lang="en">
+    {locale !== 'en' && <p lang={locale}>{englishNotice}</p>}
+    <p class="article-lead">{entry[2]}</p><p>{entry[3]}</p>
+    <h2>{check[0]}</h2><p>{check[1]}</p>
+    <p><a href={entry[4]}>Official Superbuy reference</a></p>
+  </article>}
+</main>
+<footer class="wrap footer"><small>{disclaimer}</small><a href={origin}>CNFansSP</a></footer>
+<script>
+  const openQuestion = () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target instanceof HTMLDetailsElement) target.open = true;
+  };
+  openQuestion();
+  addEventListener('hashchange', openQuestion);
+</script>
+</body>
+</html>
