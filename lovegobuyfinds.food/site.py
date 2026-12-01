@@ -123,7 +123,9 @@ sitemap = Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
 for page in sorted(root.rglob('index.html')):
     route = '/' + page.relative_to(root).as_posix().removesuffix('index.html')
     canonical = f'<link rel="canonical" href="{base}{route}">'
-    page.write_text(page.read_text().replace('<meta name="robots" content="noindex">', canonical))
+    tag = "<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-QB8ZENCHGQ\"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-QB8ZENCHGQ');</script>"
+    html = page.read_text().replace('<meta name="robots" content="noindex">', canonical)
+    page.write_text(html.replace('<head>', '<head>' + tag, 1))
     SubElement(SubElement(sitemap, 'url'), 'loc').text = base + route
 ElementTree(sitemap).write(root / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
 (root / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n')
