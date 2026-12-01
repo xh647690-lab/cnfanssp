@@ -38,6 +38,19 @@ const feature = data.latest.find(product => product.url === sample);
   <link rel="icon" href={favicon} />
   {(!entry && page !== 'faq' && page !== 'guides') && Object.keys(languages).map(lang => <link rel="alternate" hreflang={lang} href={new URL(link(page, lang), Astro.site)} />)}
   <title>{page ? title + ' | ' : ''}Superbuy Spreadsheet</title>
+  <script is:inline>
+    if (location.hostname === 'superbuycatalog.shop') {
+      const measurementId = 'G-M6TD3CJB99';
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', measurementId);
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+      document.head.append(tag);
+    }
+  </script>
 </head>
 <body>
 <header class="site-header">
