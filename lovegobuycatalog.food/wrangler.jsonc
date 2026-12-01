@@ -1,6 +1,13 @@
 {
   "name": "lovegobuycatalog-food",
   "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "lovegobuycatalog.food",
+      "custom_domain": true
+    }
+  ],
   "assets": {
     "directory": "./dist",
     "html_handling": "force-trailing-slash"
