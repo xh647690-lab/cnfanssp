@@ -1,0 +1,22 @@
+What is the LoveGoBuy spreadsheet?|It is an independent product directory with catalog information from CNFansSP and links to the buying platform.
+Where does the search box take me?|Search opens the matching CNFansSP results using your keyword.
+Can I browse by category?|Yes. Each category opens its corresponding page on CNFansSP.
+Where do I see the full product details?|Click the product name or image to open its CNFansSP detail page.
+Which ID belongs to Jersey-60?|The Weidian seller item ID is 7632511460. The CNFansSP detail page uses 6667.
+Where do I create a LoveGoBuy account?|Use the Sign up button to open LoveGoBuy’s official registration page.
+Which marketplaces can I import from?|LoveGoBuy’s buying guide lists Taobao, Tmall, 1688 and Weidian.
+How do I import a seller listing?|Paste the complete seller product URL into LoveGoBuy’s search field and verify the listing it loads.
+What if a purchase link does not open?|Try the original marketplace product URL in LoveGoBuy search and check that the seller listing still exists.
+How do I choose a size?|Compare the current seller chart with a similar garment you own, using the same units and measurement points.
+What should I check before placing an order?|Check the seller, variant, quantity, current price and any domestic delivery charges in the order summary.
+Is international shipping included in the item checkout?|LoveGoBuy’s guide shows item payment and international parcel payment as separate stages.
+Where are my QC photos?|After warehouse inspection, look for photos associated with the order in your LoveGoBuy warehouse.
+Which details are worth checking in QC photos?|Compare the label, selected colour, visible condition and any measurement photos with your order.
+What if my QC photos show the wrong item?|Open the affected order, preserve the photos and contact support through the order's after-sales options.
+Can I ship items from different sellers together?|Review the eligible stored items, then select which ones to include when submitting the parcel.
+Where do I check warehouse storage deadlines?|Look at the current storage information associated with each item in the warehouse.
+How do I estimate international shipping?|Use LoveGoBuy’s estimator with your destination and estimated packed weight and dimensions.
+Why might my final shipping quote change?|Packed dimensions, weight, selected route and applicable services can change the checkout quote.
+Can I return or exchange an item?|Check after-sales eligibility, fees and the deadline on the affected order before sending it internationally.
+How do I track a parcel?|Use the tracking number attached to the international parcel in LoveGoBuy and check the selected carrier’s tracking.
+Who handles questions about payments or deliveries?|Contact LoveGoBuy with the relevant order or parcel reference for transactions managed by that platform.
