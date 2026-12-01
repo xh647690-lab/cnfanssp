@@ -1,16 +1,32 @@
 ---
 import Site from "../layouts/Site.astro";
+import { categories } from "../catalog-data";
 const source = "https://www.cnfanssp.com";
 ---
 <Site title="Product Catalog | Superbuy Catalog">
 <main class="wrap content" lang="en">
 <h1>Product catalog</h1>
 <form action={source+"/search.html"}><input type="hidden" name="channelid" value="2"/><input aria-label="Search CNFansSP" placeholder="Search CNFansSP" type="search" name="keywords" required/><button>Search</button></form>
-<section class="home-guides"><h2>Browse CNFansSP</h2><div class="index">
-<a class="card" href={source+"/AllProducts/"}>All products</a>
-<a class="card" href={source+"/shoes/"}>Shoes</a>
-<a class="card" href={source+"/Jersey/"}>Jerseys</a>
-<a class="card" href={source+"/AllProducts/6667.html"}>Jersey-60</a>
-</div></section>
+<section class="home-guides">
+<h2>Products by category</h2>
+<div class="products">{categories.map(({ labels, url, product }) =>
+<div class="card">
+<a class="listing" href={product.url}>
+<img src={product.image} alt="" width="112" height="90" loading="lazy" referrerpolicy="no-referrer"/>
+<span>{product.name}<small>View details</small></span>
+</a>
+<a class="category" href={url}>{labels[0]}</a>
+</div>)}</div>
+<p><a href={source+"/AllProducts/"}>Browse all products on CNFansSP</a></p>
+</section>
 </main>
 </Site>
+
+<style>
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.listing{display:flex;gap:10px;align-items:center}
+.listing img{width:92px;height:78px;object-fit:contain;background:#f7f8fc;border-radius:8px}
+.listing small,.category{display:block;font-size:14px;font-weight:500;color:#31558d}
+.category{margin-top:5px}
+@media(max-width:520px){.listing{display:block}.listing img{width:100%;height:90px}}
+</style>
