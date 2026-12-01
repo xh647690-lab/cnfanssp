@@ -1,0 +1,49 @@
+lovegobuy-spreadsheet|LoveGoBuy spreadsheet: find the right listing|LoveGoBuy 商品表使用指南|https://lovegobuysheet.org/guide.html
+Start with a product noun such as Jersey, or choose a CNFansSP category when you have no specific model in mind. Compare several listings before opening a product card.|先用 Jersey 等品类词搜索。没有具体款式时，从 CNFansSP 分类浏览，打开几条候选商品比较。
+On the source page, save the seller URL and note the size or color you want. Jersey-60 is CNFansSP page 6667 and Weidian item 7632511460. Keeping both references makes it easier to find the same listing again.|保存主站详情和卖家原链接，同时记录尺码与颜色。Jersey-60 的主站页编号为 6667，微店商品 ID 为 7632511460。
+Open the agent link and compare the imported title, photos and options with the seller page. Use the price shown in the order form to make your decision. Recheck the seller URL if the imported listing looks different.|打开代购链接后，对比导入的标题、图片和规格。以订单表单报价作决定。导入商品有差异时，回头检查卖家地址。
+
+how-to-buy|How to buy on LoveGoBuy, from link to parcel|LoveGoBuy 下单到发货流程|https://www.lovegobuy.com/article/index?article_id=10003
+Open the official registration page. Copy the original seller URL from CNFansSP, paste it into the agent search field and wait for the listing to resolve. Compare it against the original before selecting a variant.|在官网注册。复制 CNFansSP 详情中的卖家地址，粘贴到代购搜索框，等页面加载后比对商品，再选择规格。
+Select size, color and quantity. Check the item subtotal and any domestic delivery charge in the order form. Save the seller link and selected options so you can match them to the warehouse record later.|选择尺码、颜色和数量，检查商品小计和境内运费。保存卖家链接与选项，便于仓库到货后核对。
+When the item reaches the warehouse, review the available inspection photos. Once the items you want have arrived, select them for a parcel, review the available shipping service and confirm the displayed charges.|商品到仓后查看可用质检照片。等计划发货的商品齐全后，勾选商品、查看可用线路，再确认费用。
+
+weidian-link|Weidian to LoveGoBuy: import a product link|微店链接如何导入 LoveGoBuy|https://www.lovegobuy.com/article/index?article_id=10003
+Start from the original seller listing. In a URL like weidian.com/item.html?itemID=7632511460, the number after itemID is the seller marketplace identifier. Keep the marketplace and ID together when comparing links.|从微店原商品页开始。URL 中 itemID=7632511460 的数字是平台商品 ID。对照链接时，保留平台与编号的组合。
+Use the LoveGoBuy link shown on the CNFansSP detail page. You can also paste the complete Weidian URL into LoveGoBuy search. Confirm it resolves to the same listing before you choose an option.|使用 CNFansSP 详情页的 LoveGoBuy 链接，也可把完整微店 URL 粘贴到 LoveGoBuy 搜索框。先核对商品，再选规格。
+If import fails, reopen the seller page and check whether it still loads. Retry with the full original URL. If the agent still cannot retrieve it, ask its support to check that listing.|导入失败时，检查卖家原页能否打开，再重试完整 URL。如果仍无法识别，请让代购客服核查该商品。
+
+taobao-1688|Taobao and 1688 links on LoveGoBuy|如何用 LoveGoBuy 购买淘宝和 1688 商品|https://www.lovegobuy.com/article/index?article_id=10003
+Open the original Taobao or 1688 product page and copy the full URL. Paste that address into LoveGoBuy search. Check the seller and listing images after import, especially when using a link forwarded by someone else.|从淘宝或 1688 商品原页复制完整 URL，粘贴到 LoveGoBuy 搜索框。导入后检查卖家和商品图，转发链接尤其需要核对。
+Read the selected option carefully. A low displayed price may correspond to a different pack size or configuration. On a wholesale listing, compare the minimum quantity with the quantity in the order form.|仔细核对规格。较低报价可能对应另一种包装数量或配置。批发商品要比较起订量和订单数量。
+If the order page cannot represent an option you need, save the original listing and the exact option label for support. Confirm quantity and price in the final order review.|订单页面缺少所需规格时，把原链接和准确规格名称提供给客服。提交前检查数量和报价。
+
+qc-photos|LoveGoBuy QC photos: what to inspect|LoveGoBuy QC 质检照片怎么看|https://www.lovegobuy.com/join?invite_code=FBMETA
+Open the warehouse record for the item you ordered and compare the photos with your saved option. Start with the label, quantity and color. For a jersey, inspect the printed name, number and visible seams.|打开对应订单的仓库记录，对照已保存规格查看照片。先检查标签、数量与颜色。球衣可重点看印字、号码和可见缝线。
+When fit matters, look for a photo with a measuring tape and check the starting point and units. Ask about additional photos if a label or detail is hard to read.|关注合身度时，找带尺照片，并核对量尺起点和单位。标签或细节不清楚时，可以询问能否补拍。
+Record discrepancies with the order number and the relevant photo. Ask the agent about the available resolution before including the item in an international parcel.|把差异、订单号和对应照片一起记录。装入国际包裹前，先向代购咨询可用的处理方式。
+
+shipping-estimate|LoveGoBuy shipping estimate: compare parcel quotes|LoveGoBuy 运费估算与线路比较|https://m.lovegobuy.com/shipping/estimation/index
+Open Estimation on the official site. Use the same destination, weight and dimensions when comparing available services. Keep a note of the inputs so you can reproduce the quote after packing.|在官网打开 Estimation。比较线路时使用相同的目的地、重量与尺寸，并保存填写条件，打包后便于重新对照。
+If a line uses volumetric weight, check the rule for that line. A light, bulky parcel can produce a different quote from a compact parcel of the same scale weight. Compare the listed restrictions for your contents.|如果线路按体积重计费，查看该线路的计算规则。实际重量相同的包裹可能因体积不同而有不同报价，同时检查货物限制。
+Revisit the quote after the warehouse confirms parcel measurements. Review coverage, any available tracking and the final displayed freight before payment.|仓库确认包裹重量尺寸后重新估算。付款前复核目的地覆盖、可用追踪服务和最终显示运费。
+
+order-costs|LoveGoBuy fees: budget the full order|LoveGoBuy 费用与预算拆分|https://www.lovegobuy.com/
+Use the agent order screen for the current item quote. Record the product subtotal, any domestic delivery and any optional service visible before payment. Keep your notes in one currency.|以代购订单页面报价为准，记录商品小计、可能产生的境内运费和付款前可见的可选服务。用同一币种整理预算。
+International parcel shipping is a separate estimate. Ask what inputs the freight quote uses, and account for any destination charges separately when they apply.|另列国际包裹运费，核对估算采用的重量、尺寸等条件。若目的地涉及额外费用，单独计入。
+If a coupon appears, read its eligibility, minimum charge and expiry before including the discount in your budget. Compare actual payable totals in the same currency.|看到优惠券时，先读适用范围、门槛和有效期，再计入预算。用同一币种比较实际应付金额。
+
+clothing-sizing|LoveGoBuy sizing: compare seller measurements|LoveGoBuy 服装尺码选择指南|https://lovegobuyfindsheet.com/guide/how-to-buy/
+Measure a similar garment that already fits you. Lay it flat and measure the points used on the seller chart, such as chest width and back length. Record the units next to each number.|找一件合身的类似衣服平铺测量，按卖家尺码表的测量点记录胸宽、后衣长等数值，并写清单位。
+Check whether the seller gives a flat width or a circumference. Compare your measurements to the chart and choose the cut and fit you want. Save a screenshot and the selected variant label.|确认卖家写的是平铺宽度还是围度。比较数值，按所需版型挑选，保存尺码表及所选规格名称。
+When the item arrives at the warehouse, check the size tag and any visible measurement photo. Raise a discrepancy before submitting international shipping.|到仓后复核尺码标签和可用测量照片。发现差异时，在提交国际发货前联系代购处理。
+
+warehouse-parcel|LoveGoBuy warehouse: prepare a combined parcel|LoveGoBuy 仓库合包流程|https://www.lovegobuy.com/join?invite_code=FBMETA
+Make a list of items you intend to ship together. Check the status of each order and review warehouse photos before selecting it. Leave unresolved items out of the parcel while you ask about them.|列出计划一起发货的商品。逐项核对订单状态与仓库照片，仍在沟通处理的商品先留在仓库。
+Check the warehouse storage information for items that arrived early. Compare one combined parcel with smaller shipments if dimensions or line restrictions affect the quote.|查看先到商品的仓储信息。如果尺寸或线路限制影响报价，比较合包与分包的条件。
+Verify the delivery address and selected item quantities on the parcel review screen. After dispatch, use the tracking reference in your account to follow the shipment.|在包裹确认页核对地址及商品数量。发出后在账户中使用物流单号追踪。
+
+broken-product-link|LoveGoBuy product link not loading: fix checklist|LoveGoBuy 商品链接打不开怎么办|https://www.lovegobuy.com/article/index?article_id=10003
+Open the CNFansSP detail page and copy its original seller link. Confirm that the marketplace and item ID agree with the product you intended to open. For Jersey-60, match Weidian item 7632511460.|打开 CNFansSP 详情，复制卖家原链接。核对来源平台与商品 ID，例如 Jersey-60 对应微店 7632511460。
+Try opening the seller listing directly, then paste its full URL into the LoveGoBuy search field. A page loading successfully and an option being available are separate checks.|先打开卖家原页，再把完整 URL 粘贴到 LoveGoBuy 搜索框。页面是否打开和所选规格是否有货需要分开核验。
+If the agent cannot retrieve it, save the original URL, item ID and the error message for its support team. If you choose another listing, compare seller, photos and options from the beginning.|仍无法导入时，保存原地址、商品 ID 和报错信息交给代购客服。改选其他链接时，重新核对卖家、照片与规格。
