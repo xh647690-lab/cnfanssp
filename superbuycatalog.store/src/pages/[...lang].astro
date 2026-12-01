@@ -45,6 +45,19 @@ const sample = 'https://www.superbuy.com/en/page/buy/?url=' + encodeURIComponent
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <link rel="canonical" href={new URL(route(section), Astro.site).href}/><link rel="icon" href={icon}/><title>{title}{section ? " | Superbuy Spreadsheet" : ""}</title>
 {Object.keys(languages).map(id => <link rel="alternate" hreflang={id === "zh" ? "zh-Hans" : id} href={new URL(route(section,id), Astro.site).href}/>)}
+<script is:inline>
+if (location.hostname === 'superbuycatalog.store') {
+  const measurementId = 'G-ZHLNJJ9PZS';
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', measurementId, { page_location: location.origin + location.pathname });
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+  document.head.appendChild(script);
+}
+</script>
 </head>
 <body>
 <header><div class="nav">
