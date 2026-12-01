@@ -1,0 +1,161 @@
+---
+import { categories, products } from '../catalog.js'
+import { faqs, guides, sources, purchaseGuide, estimator } from '../editorial.js'
+
+const languages = [
+  ['en','English','Find your next pickup.','Browse the CNFansSP catalog and take your finds to LoveGoBuy.','Search products','Search','Categories','Latest finds','View all','Details','Join LoveGoBuy','Product catalog','Independent catalog · Product data and images from CNFansSP.','Buy on LoveGoBuy'],
+  ['zh','简体中文','发现下一件好物','浏览 CNFansSP 商品目录，找到心仪商品后前往 LoveGoBuy。','搜索商品','搜索','商品分类','最新商品','查看全部','查看详情','注册 LoveGoBuy','商品目录','独立商品目录 · 商品数据和图片来自 CNFansSP。','去 LoveGoBuy 购买'],
+  ['es','Español','Encuentra tu próxima compra.','Explora el catálogo de CNFansSP y abre tus hallazgos en LoveGoBuy.','Buscar productos','Buscar','Categorías','Novedades','Ver todo','Detalles','Únete a LoveGoBuy','Catálogo','Catálogo independiente · Datos e imágenes de CNFansSP.','Comprar en LoveGoBuy'],
+  ['de','Deutsch','Entdecke deinen nächsten Fund.','Durchsuche den CNFansSP-Katalog und öffne deine Funde in LoveGoBuy.','Produkte suchen','Suchen','Kategorien','Neu im Katalog','Alle ansehen','Details','Bei LoveGoBuy registrieren','Produktkatalog','Unabhängiger Katalog · Produktdaten und Bilder von CNFansSP.','Bei LoveGoBuy kaufen'],
+  ['fr','Français','Trouvez votre prochain article.','Parcourez le catalogue CNFansSP et ouvrez vos trouvailles sur LoveGoBuy.','Rechercher un article','Rechercher','Catégories','Nouveautés','Tout voir','Détails','Inscription LoveGoBuy','Catalogue','Catalogue indépendant · Données et photos de CNFansSP.','Acheter sur LoveGoBuy']
+]
+export function getStaticPaths() {
+  const pages = ['', 'categories', 'catalog', 'faq', 'guides', ...guides.map(guide => `guides/${guide.slug}`)]
+  return ['en','zh','es','de','fr'].flatMap(code => pages.map(page => ({
+    params: { lang: [code === 'en' ? '' : code, page].filter(Boolean).join('/') || undefined },
+    props: { code, page }
+  })))
+}
+const { code, page } = Astro.props
+const [, , heading, intro, searchLabel, search, category, latest, all, details, join, catalog, footer, buy] = languages.find(language => language[0] === code)
+const home = code === 'en' ? '/' : `/${code}/`
+const route = (lang, path) => '/' + [lang === 'en' ? '' : lang, path].filter(Boolean).map(part => part + '/').join('')
+const guide = guides.find(entry => page === `guides/${entry.slug}`)
+const guideLabel = {en:'Guides',zh:'购买指南',es:'Guías',de:'Ratgeber',fr:'Guides'}[code]
+const faqLabel = {en:'FAQ',zh:'常见问题',es:'Preguntas',de:'FAQ',fr:'FAQ'}[code]
+const title = guide?.title ?? ({categories:category,catalog,faq:faqLabel,guides:guideLabel}[page])
+const latestFaqs = faqs.slice(0, 3)
+const latestGuides = guides.slice(-3).reverse()
+const editorialPage = page === 'faq' || page === 'guides' || Boolean(guide)
+const main = 'https://www.cnfanssp.com'
+const signUp = 'https://www.lovegobuy.com/join?invite_code=161CPG'
+const purchase = 'https://www.lovegobuy.com/product?id=7632511460&invite_code=161CPG&shop_type=weidian'
+---
+<!doctype html>
+<html lang={code}>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="canonical" href={new URL(route(code, page), Astro.site)} />
+<title>{title ? `${title} | LoveGoBuy Spreadsheet` : 'LoveGoBuy Spreadsheet'}</title>
+<link rel="icon" href="/favicon.ico" sizes="any" />
+{languages.map(([lang]) => <link rel="alternate" hreflang={lang} href={new URL(route(lang, page), Astro.site)} />)}
+<meta name="description" content={guide?.summary ?? intro} />
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href={home}><img src="/lovegobuy-logo.png" alt="LoveGoBuy" width="138" height="32" /><small>Spreadsheet</small></a>
+  <nav aria-label={catalog}>
+    {[['catalog', catalog], ['categories', category], ['faq', faqLabel], ['guides', guideLabel]].map(([path, label]) =>
+      <a href={route(code, path)} aria-current={page === path ? 'page' : undefined}>{label}</a>
+    )}
+  </nav>
+  <details class="language"><summary>{languages.find(language => language[0] === code)[1]}</summary>
+    <ul>{languages.map(([lang, name]) => <li><a lang={lang} aria-current={lang === code ? 'page' : undefined} href={route(lang, page)}>{name}<span>{lang.toUpperCase()}</span></a></li>)}</ul>
+  </details>
+</div></header>
+<main>
+  {!page && <section class="hero"><div class="wrap hero-inner">
+    <div>
+      <p class="eyebrow">LOVEGOBUY SPREADSHEET</p>
+      <h1>{heading}</h1><p class="intro">{intro}</p>
+      <form action={`${main}/search.html`}>
+        <input type="hidden" name="channelid" value="2" />
+        <input type="search" name="keywords" placeholder={searchLabel} aria-label={searchLabel} required />
+        <button type="submit">{search}</button>
+      </form>
+      <a class="join" href={signUp}>{join}</a>
+    </div>
+    <div class="hero-images" aria-hidden="true">
+      {products.slice(0, 3).map(item => <img src={item.image} alt="" width="270" height="270" />)}
+    </div>
+  </div></section>}
+  <div class="wrap sections">
+    {(!page || page === 'categories') && <section id="categories">
+      {page ? <h1 class="page-title">{category}</h1> : <h2>{category}</h2>}
+      <div class="categories">{categories.map(item => <a href={item.href}>{item.name}</a>)}</div>
+    </section>}
+    {(!page || page === 'catalog') && <section id="catalog">
+      <div class="section-top">{page ? <h1 class="page-title">{catalog}</h1> : <h2>{latest}</h2>}<a href={`${main}/AllProducts/`}>{all}</a></div>
+      <div class="products">{products.map(item => <article>
+        <a class="photo" href={item.href} tabindex="-1" aria-hidden="true"><img src={item.image} alt="" loading="lazy" width="300" height="300" /></a>
+        <div class="item"><h3><a href={item.href}>{item.name}</a></h3><p>¥{item.price}</p><a href={item.href}>{details}</a>
+        {new URL(item.href).pathname === '/AllProducts/6667.html' && <a class="purchase" href={purchase}>{buy}</a>}
+        </div>
+      </article>)}</div>
+    </section>}
+    {!page && <div class="home-editorial">
+      <section>
+        <div class="section-top"><h2>{faqLabel}</h2><a href={route(code, 'faq')}>{all}</a></div>
+        <div class="editorial-cards" lang="en">{latestFaqs.map(([question], index) =>
+          <a href={route(code, 'faq') + `#faq-${index + 1}`}>{question}</a>
+        )}</div>
+      </section>
+      <section>
+        <div class="section-top"><h2>{guideLabel}</h2><a href={route(code, 'guides')}>{all}</a></div>
+        <div class="editorial-cards" lang="en">{latestGuides.map(entry =>
+          <a href={route(code, `guides/${entry.slug}`)}>{entry.title}</a>
+        )}</div>
+      </section>
+    </div>}
+    {editorialPage && <div class="reading" lang="en">
+      {code !== 'en' && <p class="editorial-language">English editorial content</p>}
+      {page === 'faq' && <>
+        <h1 class="page-title">LoveGoBuy FAQ</h1>
+        <p>Answers about catalog links, ordering, warehouse photos and international shipping.</p>
+        <div class="questions">{faqs.map(([question, answer], index) => <details id={`faq-${index + 1}`}>
+          <summary>{question}</summary><p>{answer}</p>
+        </details>)}</div>
+        <div class="references"><a href={purchaseGuide}>Official purchase guide</a><a href={estimator}>Official shipping estimator</a></div>
+      </>}
+      {page === 'guides' && <>
+        <h1 class="page-title">LoveGoBuy guides</h1>
+        <p>From the first catalog search to the last parcel scan.</p>
+        <div class="editorial-cards guide-list">{guides.map(entry =>
+          <a href={route(code, `guides/${entry.slug}`)}><strong>{entry.title}</strong><span>{entry.summary}</span></a>
+        )}</div>
+      </>}
+      {guide && <article class="guide-article">
+        <a class="back" href={route(code, 'guides')}>All guides</a>
+        <h1 class="page-title">{guide.title}</h1>
+        <p class="lead">{guide.summary}</p>
+        {guide.sections.map(([subtitle, body]) => <section><h2>{subtitle}</h2><p>{body}</p></section>)}
+        <div class="references">{guide.refs.map(key => <a href={sources[key][1]}>{sources[key][0]}</a>)}</div>
+      </article>}
+    </div>}
+  </div>
+</main>
+<footer class="wrap">{footer}</footer>
+<script>
+  function openLinkedQuestion() {
+    const id = location.hash.slice(1)
+    if (!/^faq-[0-9]+$/.test(id)) return
+    const question = document.getElementById(id)
+    if (question instanceof HTMLDetailsElement) {
+      question.open = true
+      question.scrollIntoView()
+    }
+  }
+  openLinkedQuestion()
+  window.addEventListener('hashchange', openLinkedQuestion)
+</script>
+</body>
+</html>
+<style is:global>
+:root{font:16px/1.5 Inter,system-ui,sans-serif;color:#182727;background:#f8faf9;--ink:#18302b;--green:#006348;--lime:#dcfc9f;--line:#dce8e2}
+*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button,input{font:inherit}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #319e80;outline-offset:3px}
+.wrap{width:min(1180px,calc(100% - 44px));margin:auto}header{background:white;border-bottom:1px solid var(--line)}.bar{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;white-space:nowrap}.brand small{font-size:.8rem;font-weight:550;color:#4c675e}.mark{display:grid;place-items:center;background:var(--green);color:#fff;border-radius:10px;width:36px;height:36px}.bar nav{display:flex;gap:24px;margin-left:auto}.language{position:relative;z-index:2}.language summary{cursor:pointer;white-space:nowrap;padding:8px 12px;border:1px solid var(--line);border-radius:9px}.language ul{position:absolute;list-style:none;margin:6px 0;padding:6px;right:0;min-width:170px;background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 25px #1232}.language a{display:flex;justify-content:space-between;gap:12px;padding:8px}.language a[aria-current]{background:#e4f6ed;border-radius:6px}
+.hero{background:#102e27;color:white;overflow:hidden}.hero-inner{min-height:410px;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:40px;padding:52px 0}.eyebrow{font-weight:800;letter-spacing:.12em;color:var(--lime);font-size:.84rem}h1{font-size:clamp(2.6rem,6vw,5.2rem);line-height:1;letter-spacing:-.06em;margin:12px 0 18px;max-width:660px}.intro{color:#d5e6df;max-width:430px;margin-bottom:22px}.join{display:inline-block;margin-top:18px;font-weight:750;color:var(--lime)}
+form{display:flex;max-width:500px;gap:6px;border:1px solid #afcfc2;border-radius:12px;padding:5px;background:white}input{background:white;color:var(--ink);border:0;min-width:0;flex:1;padding:10px}button{border:0;border-radius:8px;background:var(--lime);color:#193a22;font-weight:750;cursor:pointer;padding:10px 15px}.hero-images{position:relative;height:310px;isolation:isolate}.hero-images img{position:absolute;width:53%;height:auto;aspect-ratio:1;object-fit:cover;border:6px solid #f4fff999;border-radius:20px;box-shadow:0 10px 40px #0005}.hero-images img:nth-child(1){left:2%;top:16%;transform:rotate(-12deg)}.hero-images img:nth-child(2){right:0;top:10%;transform:rotate(13deg)}.hero-images img:nth-child(3){left:24%;top:24%;transform:rotate(-1deg)}
+.sections{padding:27px 0 40px}h2{font-size:1.6rem;letter-spacing:-.035em;margin:0 0 12px}.categories{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:30px}.categories a{background:white;border:1px solid var(--line);border-radius:9px;padding:8px 12px}.section-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.section-top a,.item>a{color:var(--green);font-weight:700}.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}article{min-width:0;background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}.photo{display:block;background:#e8eeea}.photo img{width:100%;height:auto;aspect-ratio:1.2;object-fit:cover;display:block}.item{padding:12px}.item h3,.item p{margin:0 0 5px}.item h3{font-size:1rem}.purchase{display:block;margin-top:5px}footer{border-top:1px solid var(--line);padding:20px 0 30px;color:#49655b}
+@media(max-width:720px){.wrap{width:calc(100% - 28px)}.bar{min-height:62px;gap:8px}.brand small{display:none}.hero-inner{display:block;padding:33px 0;min-height:auto}.hero-images{display:none}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.categories{gap:6px}.categories a{padding:5px 8px;font-size:.875rem}.item{padding:9px}}
+
+.brand img{width:138px;height:auto;display:block}.bar nav a[aria-current]{color:var(--green);font-weight:750}
+.page-title{font-size:clamp(2rem,5vw,3.5rem);letter-spacing:-.045em;line-height:1.1;margin:0 0 18px}
+.home-editorial{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px}
+.editorial-cards{display:grid;gap:8px}.editorial-cards a{display:block;padding:12px 14px;border-radius:9px;border:1px solid var(--line);background:white;color:var(--green);font-weight:675}
+.reading{max-width:760px;margin:12px auto 20px}.questions{display:grid;gap:5px}.questions details{background:white;border-bottom:1px solid var(--line);scroll-margin:16px}.questions summary{padding:11px 12px;cursor:pointer;font-weight:650}.questions p{margin:0;padding:0 12px 12px}
+.guide-list span{display:block;color:var(--ink);font-weight:400}.guide-article{background:none;border:0;border-radius:0}.guide-article section{margin-top:24px}.guide-article h2{font-size:1.25rem;margin-bottom:5px}.guide-article section p{margin:0}
+.references{display:flex;flex-wrap:wrap;gap:8px 15px;margin-top:25px}.references a,.back{color:var(--green);text-decoration:underline}.back{display:inline-block;margin-bottom:12px}.lead,.editorial-language{color:#4c675e}
+@media(max-width:720px){.bar{display:grid;grid-template-columns:1fr auto;gap:0;min-height:auto;padding-top:10px}.bar nav{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:10px;margin:0;padding:10px 0}.bar nav a{font-size:.875rem}.language{grid-column:2;grid-row:1}.editorial-cards a{padding:10px 12px}.home-editorial{grid-template-columns:1fr;gap:16px}.reading{margin-top:0}.guide-article section{margin-top:19px}}
+</style>
