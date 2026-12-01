@@ -1,0 +1,17 @@
+---
+import Preview from '../Preview.astro';
+import { languages } from '../ui.mjs';
+import { guides } from '../editorial.mjs';
+
+export function getStaticPaths() {
+  const sections = ['', 'catalog', 'categories', 'faq', 'guides'];
+  const pages = sections.map(page => ({page, article: null})).concat(
+    guides.map(article => ({page: 'guides/' + article.slug, article}))
+  );
+  return Object.keys(languages).flatMap(locale => pages.flatMap(({page, article}) => {
+    const route = [locale === 'en' ? '' : locale, page].filter(Boolean).join('/');
+    return route ? [{params: {route}, props: {locale, page, article}}] : [];
+  }));
+}
+---
+<Preview {...Astro.props} />

@@ -1,0 +1,197 @@
+---
+import { catalog, catalogUrl, detail, origin } from './catalog.mjs';
+import { guides, faq, latestFaq, faqSources, slugify } from './editorial.mjs';
+import { languages, localePath } from './ui.mjs';
+const { locale = 'en', page = '', article = null } = Astro.props;
+const [language, browse, categoriesLabel, register, subtitle, placeholder, search, buy, categoryTitle, productsTitle, all, footer, spotlight, idLabel, translations] = languages[locale];
+const { categories, products, featured, logo, signup } = await catalog;
+const guidesLabel = { en: 'Guides', zh: '购物指南', de: 'Ratgeber', es: 'Guías', fr: 'Guides' }[locale];
+const englishNote = { zh: '指南及常见问题正文为英文。', de: 'Die Ratgeber und FAQ sind auf Englisch.', es: 'Las guías y las preguntas frecuentes están en inglés.', fr: 'Les guides et la FAQ sont en anglais.' }[locale];
+const path = (code = locale, section = page) => localePath(code) + (section ? section + '/' : '');
+const pageTitle = article?.title ?? ({ catalog: browse, categories: categoriesLabel, faq: 'FAQ', guides: guidesLabel }[page] ?? 'LoveGoBuy Spreadsheet');
+const sourceLinks = article?.sources ?? faqSources;
+const sourceLabels = ['Shoes','Sweatshirts','T-Shirts','Jackets','Pants/Shorts','Headwear','Accessories','Short Sets','Electronics','Other Stuff','Jersey'];
+---
+<!doctype html>
+<html lang={locale === 'zh' ? 'zh-Hans' : locale}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href={new URL(path(), Astro.site)} />
+  <meta name="description" content={article?.summary ?? subtitle} />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <title>{page ? pageTitle + ' | LoveGoBuy Spreadsheet' : pageTitle}</title>
+</head>
+<body>
+<header>
+  <div class="shell bar">
+    <a class="brand" href={localePath(locale)}><img src={logo} width="36" height="36" alt="" />LoveGoBuy<span> / Spreadsheet</span></a>
+    <nav aria-label={browse}>
+      {[['catalog', browse], ['categories', categoriesLabel], ['faq', 'FAQ'], ['guides', guidesLabel]].map(([key, label]) => <a href={path(locale, key)} aria-current={(page === key || page.startsWith(key + '/')) ? 'page' : undefined}>{label}</a>)}
+    </nav>
+    <div class="actions">
+      <details><summary>{language} <span class="locale-code">{locale.toUpperCase()}</span> <span aria-hidden="true">⌄</span></summary>
+        <div class="languages">{Object.entries(languages).map(([key, values]) => <a href={path(key)} hreflang={key === 'zh' ? 'zh-Hans' : key} aria-current={key === locale ? 'page' : undefined}>{values[0]}</a>)}</div>
+      </details>
+      <a class="register" href={signup} rel="sponsored">{register}</a>
+    </div>
+  </div>
+</header>
+<main class="shell">
+  {!page && <section class="hero">
+    <div class="intro">
+      <h1>LoveGoBuy<br />Spreadsheet</h1>
+      <p>{subtitle}</p>
+      <form method="get" action={origin + '/search.html'}>
+        <input type="hidden" name="channelid" value="2" />
+        <input name="keywords" type="search" aria-label={placeholder} placeholder={placeholder} required />
+        <button>{search}</button>
+      </form>
+    </div>
+    <aside class="featured">
+      <a href={detail} class="featured-image"><img src={featured.image} alt={featured.name} fetchpriority="high" /></a>
+      <div class="feature-info">
+        <small>{spotlight}</small>
+        <a href={detail} class="feature-name">{featured.name}</a>
+        <span class="item-id">{idLabel} {featured.id}</span>
+        <a class="buy" href={featured.buy} rel="sponsored">{buy}</a>
+      </div>
+    </aside>
+  </section>}
+  {(!page || page === 'categories') && <section id="categories" class="section">
+    {page ? <h1 class="page-title">{categoryTitle}</h1> : <h2>{categoryTitle}</h2>}
+    <div class="categories">{categories.map(category => <a href={category.url}>{translations[sourceLabels.indexOf(category.label)] ?? category.label}</a>)}</div>
+  </section>}
+  {(!page || page === 'catalog') && <section id="catalog" class="section">
+    <div class="section-head">{page ? <h1 class="page-title">{browse}</h1> : <h2>{productsTitle}</h2>}<a href={catalogUrl}>{all}</a></div>
+    <div class="grid">{products.map(product => <a class="card" href={product.url}>
+      <img src={product.image} alt="" loading="lazy" />
+      <div><h3>{product.name}</h3>{product.price && <p>¥{product.price}</p>}</div>
+    </a>)}</div>
+  </section>}
+  {!page && <section class="resource-grid section">
+    <div>
+      <div class="section-head"><h2>FAQ</h2><a href={path(locale, 'faq')}>{locale === 'zh' ? '查看全部' : 'FAQ'}</a></div>
+      <div class="resource-list" lang="en">{latestFaq.map(question => <a href={path(locale, 'faq') + '#' + slugify(question)}>{question}</a>)}</div>
+    </div>
+    <div>
+      <div class="section-head"><h2>{guidesLabel}</h2><a href={path(locale, 'guides')}>{guidesLabel}</a></div>
+      <div class="resource-list" lang="en">{guides.slice(-3).reverse().map(guide => <a href={path(locale, 'guides/' + guide.slug)}>{guide.title}</a>)}</div>
+    </div>
+  </section>}
+  {page === 'faq' && <section class="section reading">
+    <h1 class="page-title">LoveGoBuy FAQ</h1>
+    {englishNote && <p class="note">{englishNote}</p>}
+    <div class="faq-list" lang="en">{faq.map(([topic, questions]) => <details class="topic" id={slugify(topic)}>
+      <summary>{topic} <span>{questions.length}</span></summary>
+      <div class="questions">{questions.map(([question, answer]) => <details id={slugify(question)}><summary>{question}</summary><p>{answer}</p></details>)}</div>
+    </details>)}</div>
+    <script>
+      function expandTopic() {
+        const topic = document.getElementById(location.hash.slice(1));
+        if (!(topic instanceof HTMLDetailsElement)) return;
+        const group = topic.parentElement?.closest('details');
+        if (group) group.open = true;
+        topic.open = true;
+        topic.scrollIntoView({ block: 'nearest' });
+      }
+      expandTopic();
+      window.addEventListener('hashchange', expandTopic);
+    </script>
+    <div class="sources" lang="en">{sourceLinks.map(([label, url]) => <a href={url}>{label}</a>)}</div>
+  </section>}
+  {page === 'guides' && <section class="section reading">
+    <h1 class="page-title">{guidesLabel}</h1>
+    {englishNote && <p class="note">{englishNote}</p>}
+    <div class="guide-list" lang="en">{guides.slice().reverse().map(guide => <a href={path(locale, 'guides/' + guide.slug)}><strong>{guide.title}</strong><span>{guide.summary}</span></a>)}</div>
+  </section>}
+  {article && <article class="section reading" lang="en">
+    <a class="back" href={path(locale, 'guides')} lang={locale}>{guidesLabel}</a>
+    <h1 class="page-title">{article.title}</h1>
+    <p class="note">{article.summary}</p>
+    {article.sections.map(([heading, body]) => <section><h2>{heading}</h2><p>{body}</p></section>)}
+    <div class="sources">{sourceLinks.map(([label, url]) => <a href={url}>{label}</a>)}</div>
+  </article>}
+</main>
+<footer class="shell">{footer}</footer>
+</body>
+</html>
+<style is:global>
+  :root{color-scheme:light;--ink:#1a211f;--muted:#53605c;--green:#10392e;--lime:#e8f695;--paper:#f8faf7;--line:#dce3da;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+  *{box-sizing:border-box}
+  body{margin:0}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:3px solid #488a66;outline-offset:3px}
+  .shell{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+  header{background:#fff;border-bottom:1px solid var(--line)}
+  .bar,.brand,.actions,nav{display:flex;align-items:center}
+  .bar{min-height:74px;justify-content:space-between;gap:14px}
+  .brand{font-weight:800;gap:9px;white-space:nowrap}
+  .brand img{object-fit:contain;border-radius:8px}
+  .brand span{color:var(--muted);font-weight:500}
+  nav,.actions{gap:20px;font-size:.92rem}
+  .register,.buy,button{font:inherit;font-weight:750;cursor:pointer;border-radius:10px;padding:12px 16px;display:inline-block;text-align:center}
+  .register{background:#edf2eb;border:1px solid var(--line)}
+  details{position:relative}
+  summary{cursor:pointer;list-style:none;white-space:nowrap}
+  summary::-webkit-details-marker{display:none}
+  .languages{position:absolute;right:0;top:calc(100% + 12px);min-width:158px;z-index:2;display:grid;padding:6px;background:white;border:1px solid var(--line);box-shadow:0 10px 30px #142c2022;border-radius:12px}
+  .languages a{padding:9px 12px;border-radius:6px}
+  .languages a:hover,.languages a[aria-current]{background:#edf2eb}
+  .hero{margin-top:28px;background:var(--green);color:#fff;border-radius:24px;padding:clamp(24px,5vw,62px);display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:34px}
+  h1{font-size:clamp(2.5rem,6vw,5rem);letter-spacing:-.06em;line-height:.98;margin:0}
+  .intro>p{color:#e0ebe1;font-size:1.12rem;margin:20px 0 26px}
+  form{display:flex;gap:6px;padding:5px;background:#fff;border-radius:13px;max-width:480px}
+  input[type=search]{width:100%;min-width:0;padding:11px;border:0;background:transparent;font:inherit;color:var(--ink)}
+  button,.buy{border:0;background:var(--lime);color:var(--ink)}
+  .featured{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:16px;overflow:hidden;background:#f0f4ed;color:var(--ink)}
+  .featured-image{min-height:215px;background:#fff;display:grid;place-items:center}
+  .featured-image img{width:100%;max-height:245px;object-fit:contain}
+  .feature-info{padding:18px 14px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:9px}
+  .feature-info small,.item-id{color:var(--muted);font-size:.82rem}
+  .feature-name{font-size:1.3rem;font-weight:800}
+  .buy{font-size:.85rem;padding:10px;margin-top:5px}
+  .section{padding-top:32px;scroll-margin-top:15px}
+  h2{margin:0 0 16px;font-size:clamp(1.4rem,3vw,1.85rem);letter-spacing:-.03em}
+  .categories{display:flex;flex-wrap:wrap;gap:9px}
+  .categories a{border:1px solid var(--line);background:white;border-radius:100px;padding:9px 14px;font-size:.92rem}
+  .categories a:hover,.register:hover{background:#eaf3df}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .section-head>a{font-size:.9rem;text-decoration:underline;text-underline-offset:3px}
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .card{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .2s}
+  .card:hover{border-color:#559275}
+  .card img{width:100%;display:block;aspect-ratio:4/3;object-fit:contain;background:#edf0ea}
+  .card div{padding:13px}
+  .card h3{margin:0;font-size:.98rem;overflow-wrap:anywhere}
+  .card p{margin:7px 0 0;color:var(--green);font-weight:750}
+  nav a[aria-current]{font-weight:750;color:var(--green)}
+  .locale-code,.note{color:var(--muted)}
+  .locale-code{font-size:.75rem}
+  .page-title{font-size:clamp(1.9rem,5vw,3.3rem);letter-spacing:-.04em;line-height:1.08;margin:0 0 18px}
+  .resource-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .resource-list,.guide-list,.faq-list{display:grid;gap:9px}
+  .resource-list a,.guide-list a,.topic{border:1px solid var(--line);background:white;border-radius:12px}
+  .resource-list a,.guide-list a,.topic>summary{padding:12px 15px}
+  .resource-list a:hover,.guide-list a:hover{border-color:#559275}
+  .reading{max-width:760px;margin-inline:auto}
+  .reading h2{font-size:1.2rem;margin:22px 0 5px;letter-spacing:-.015em}
+  .reading p{line-height:1.6;margin:0 0 12px}
+  .guide-list a{display:grid;gap:4px}
+  .guide-list span{font-size:.9rem;color:var(--muted)}
+  .topic>summary{display:flex;justify-content:space-between;font-weight:750}
+  .topic>summary span{color:var(--muted);font-weight:500}
+  .topic>summary::after{content:'+';margin-left:8px}
+  .topic[open]>summary::after{content:'−'}
+  .topic>summary span{margin-left:auto}
+  .questions{padding:0 14px 9px}
+  .questions details{border-top:1px solid var(--line);padding:8px 0}
+  .questions summary{white-space:normal;list-style:revert;font-weight:600}
+  .questions p{margin:6px 0 0}
+  .sources{display:flex;flex-wrap:wrap;gap:9px 16px;margin-top:18px;font-size:.9rem}
+  .sources a,.back{text-decoration:underline;text-underline-offset:3px}
+  .back{display:inline-block;margin-bottom:12px;color:var(--green)}
+  footer{border-top:1px solid var(--line);padding:20px 0 28px;margin-top:32px;color:var(--muted);font-size:.9rem}
+  @media(max-width:860px){.hero{grid-template-columns:1fr 1fr;gap:20px}.brand span{display:none}.featured{grid-template-columns:1fr}.featured-image{min-height:0}.featured-image img{max-height:140px}.feature-info{padding:12px}}
+  @media(max-width:640px){.shell{width:calc(100% - 28px)}.bar{flex-wrap:wrap;padding-block:10px;gap:10px}.actions,nav{gap:12px}.register{padding:8px 10px}nav{order:3;width:100%;border-top:1px solid var(--line);padding-top:10px}.hero{margin-top:16px;grid-template-columns:1fr;border-radius:18px}.featured{grid-template-columns:1fr 1fr}.intro>p{margin:14px 0 18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.section{padding-top:25px}.resource-grid{grid-template-columns:1fr;gap:16px}.guide-list a{padding:9px 12px}.section-head>a{white-space:nowrap}}
+</style>
