@@ -1,0 +1,15 @@
+{
+  "name": "lovegobuylist-shop",
+  "compatibility_date": "2026-12-02",
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "lovegobuylist.shop",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "force-trailing-slash"
+  }
+}
