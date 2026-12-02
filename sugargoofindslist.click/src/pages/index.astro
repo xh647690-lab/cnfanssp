@@ -1,4 +1,5 @@
 ---
+import Analytics from "../components/Analytics.astro";
 import Header from "../components/Header.astro";
 import { guides, faqs } from "../editorial.js";
 import {main,load,categories,products} from "../catalog.js";
@@ -8,7 +9,7 @@ const buy = jersey.match(/href="(https:\/\/www\.sugargoo\.com\/[^"]+)"[^>]*class
 if (!sampleImage || !buy || products.length !== 8 || !categories.length || !jersey.includes('ID:7632511460')) throw new Error('CNFansSP catalog markup changed');
 ---
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href={new URL(Astro.url.pathname, "https://sugargoofindslist.click")} /><title>Sugargoo Spreadsheet</title><link rel="icon" href="https://www.sugargoo.com/favicon.ico"></head>
+<head><Analytics/><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href={new URL(Astro.url.pathname, "https://sugargoofindslist.click")} /><title>Sugargoo Spreadsheet</title><link rel="icon" href="https://www.sugargoo.com/favicon.ico"></head>
 <body>
 <Header/>
 <main>
