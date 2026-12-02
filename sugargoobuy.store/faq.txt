@@ -1,0 +1,31 @@
+Catalog
+Where do the product listings come from?|CNFansSP supplies the catalog, product photos and detail links.
+How do I find an item?|Enter a name in the search box, or open the closest CNFansSP category.
+Can I search by seller item ID?|Try the ID in search. If no result appears, search by product name and compare the original seller link.
+Where does a product card lead?|It opens the corresponding CNFansSP detail page.
+What is the Jersey-60 item ID?|The linked Weidian item ID is 7632511460. The CNFansSP detail page ends in 6667.html.
+Can the listing price change?|Yes. Confirm the selected option, current price and domestic delivery charge in the imported listing.
+
+Ordering
+Where do I register?|Use the Sign up link to open Sugargoo’s official registration route.
+How do I import a Weidian link?|Copy the full seller item URL and paste it into the Sugargoo search field.
+Can I use a Taobao link?|Paste the Taobao product URL and confirm the seller, item and options once loaded.
+How do 1688 minimums work?|Check the selected variant and quantity tier. The seller may require multiple units.
+What if the buying shortcut opens the home page?|Paste the original marketplace URL into the official Sugargoo search field.
+Who handles payment and shipping?|Use your Sugargoo account for purchase and parcel actions.
+
+Warehouse
+When can I look for QC photos?|Look in your Sugargoo account after the warehouse signs in the item.
+What should I check in warehouse photos?|Match the variant, color, quantity and visible condition to the order.
+Can I ask for a close-up?|Check the available photography services or ask Sugargoo support about the shot you need.
+Where do I report a wrong variant?|Raise it from the affected order while the item is still at the warehouse.
+Can I combine items in one parcel?|Select eligible warehouse items in the packing center and compare available lines.
+What is rehearsal shipping?|It is a package simulation service that helps estimate shipping from packed dimensions and weight.
+
+Shipping
+How do I estimate international shipping?|Use the destination, packed weight and outer dimensions in Sugargoo’s estimator.
+Why did the estimated price change?|Packing, measured dimensions, shipping services and route selection can change the quote.
+Where is my international tracking number?|Look under shipped parcels in the packing center.
+Why does tracking pause?|Scans may be spaced out during handoffs. Check the last carrier update and the quoted timeframe.
+Can I cancel an order?|Check the order stage and available after-sales options in Sugargoo.
+Can the seller decline a return?|Return approval can depend on seller policy and the order stage. Confirm with Sugargoo before dispatch.

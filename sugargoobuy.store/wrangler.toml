@@ -1,0 +1,7 @@
+name = "sugargoobuy-store"
+compatibility_date = "2026-12-02"
+workers_dev = false
+routes = [{ pattern = "sugargoobuy.store", custom_domain = true }]
+
+[assets]
+directory = "./dist"

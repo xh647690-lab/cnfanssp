@@ -1,0 +1,70 @@
+spreadsheet|Sugargoo Spreadsheet: How to Find and Verify Product Links|https://sugargoopicklist.com/
+Working from the CNFansSP catalog
+Search for a product name or open a category when your idea is broad. The search box sends your query to CNFansSP, where you can compare results before clicking a listing. If a seller ID produces no result, try the displayed name and check the source link on each matching page.
+Keep both links
+Save the CNFansSP product detail URL for your research, and the marketplace URL for purchasing. For Jersey-60, the catalog address ends in /6667.html while the linked Weidian listing contains itemID=7632511460. Keep the marketplace and ID together when sharing an item.
+Make a shortlist
+For each candidate, record the shop, variant, size chart and current price. Open your final candidate in Sugargoo and confirm those details again before paying. If the seller has edited the listing, compare the selected variant photos and price to your notes.
+weidian|How to Buy from Weidian with Sugargoo|https://blog.sugargoo.com/how-to-use-weidian-link-sugargoo-superbuy-acbuy-mulebuy-oopbuy/
+Copy the seller page
+Open the Weidian item and use the share menu to copy its full listing URL. The itemID identifies the product. If a share link opens a shop page, return to the individual item and copy that page instead.
+Import and verify
+Paste the URL into the Sugargoo search field. When it loads, match the seller, item photos and available options to the source. For a Jersey-60 listing with a printing option, check that the variant and seller instructions match what you intend to order.
+Keep a fallback
+If a spreadsheet shortcut lands on the home page or loses the selected option, paste the original seller URL directly. If Sugargoo marks an item unavailable or restricted, stop and choose another eligible listing.
+taobao|How to Order Taobao Products Through Sugargoo|https://blog.sugargoo.com/how-does-ordering-from-sugargoo-work-learn-how-to-buy-from-china-step-by-step/
+Start with the exact item
+Use the Taobao listing rather than the shop front. Compare the measurements shown for the chosen size with a similar item you own, and save the variant image so you can check it against the warehouse inspection later.
+Check the imported order
+Paste the listing into Sugargoo and reopen the color and size selectors. Some listings present bundles, individual pieces and accessory-only options together. Read what is included and review the domestic shipping charge before submitting the purchase.
+Review before international dispatch
+After the seller delivers to the warehouse, open your order’s QC photos and check the selected variant. Raise any mismatch on that order while the item is still at the warehouse.
+1688|How to Buy from 1688 with Sugargoo: Minimums and Tiers|https://blog.sugargoo.com/top-10-faqs-buying-from-taobao-1688-sugargoo/
+Read the minimum quantity
+A listing can show a low unit price tied to a minimum quantity or price tier. Check the chosen variant and the number of pieces the seller requires before assuming a single-unit order is available.
+Compare the amount for your quantity
+Record the minimum, displayed unit price, domestic delivery and pack contents. Ask whether different colors count together toward the minimum when the listing leaves the rule unclear. Compare the total for the actual quantity you need.
+Plan the warehouse check
+For a multi-piece shipment, check the counted quantity and any eligible photos or extra checks in your order. If you need individual units measured or photographed, ask which services apply before shipping.
+qc-photos|Sugargoo QC Photos: A Warehouse Inspection Checklist|https://blog.sugargoo.com/sugargoo-qc-service-quality-check-guide/
+Open photos for your own order
+Find the item in your Sugargoo warehouse or packing view after it is signed in. Match the photo set to the order and variant. Seller photos help you form expectations, while warehouse photos show what arrived for that order.
+Inspect by product type
+For clothing, check the color, label and visible stitching, and compare measurements if provided. For shoes, check the pair, size markings and any visible damage. For bundles, identify the pieces you can see and flag missing or obscured items.
+Act on problems before dispatch
+Save the image that shows the issue and describe the discrepancy in the order. Ask about a close-up or measurement if the photo cannot settle the question. Confirm the resolution before adding the item to an international parcel.
+shipping-calculator|Sugargoo Shipping Calculator: Estimate by Weight and Size|https://blog.sugargoo.com/sugargoo-oopbuy-acbuy-cnfans-shipping-calculator/
+Start with destination and units
+Select your destination and enter the estimated packed weight and dimensions in the units requested. Use the outer parcel dimensions, including padding. Compare routes using the same parcel assumptions.
+Check how a line bills
+Some lines consider parcel volume along with actual weight, and the applicable calculation can differ by line. A bulky, light parcel may cost more to ship than the scale reading alone suggests. Check the route’s billing rules and restrictions.
+Keep a comparable estimate
+Save the route name, estimated cost and dimensions. Recheck after packing or after changing protection, quantity or consolidation. The rate shown for the actual parcel is the figure to use at checkout.
+consolidation|Sugargoo Parcel Consolidation: Combine Warehouse Orders|https://blog.sugargoo.com/how-does-package-consolidation-work-at-sugargoo/
+Choose items ready to ship
+In the packing center, select only the products you are ready to send. Resolve QC issues first and group items with compatible shipping restrictions. Make sure the recipient and delivery address are correct.
+Compare the packed options
+A combined parcel may avoid repeated base charges. It can also become too large for a route or move to another weight bracket. Compare a single box with a split using the same destination, services and packaging assumptions.
+Confirm protection and cost
+Keep protective packaging where it matters. Review the available lines, estimated fee and any added services. After packing, check the final measurements and shipment status in your account.
+rehearsal-shipping|Sugargoo Rehearsal Shipping: Check the Packed Parcel|https://blog.sugargoo.com/sugargoo-pre-shipment-package-simulation-guide/
+When simulation helps
+Use the pre-shipment simulation when bulky items, extra padding or an uncertain box size could change your route. The service lets you evaluate a proposed package before committing to international shipping.
+Pick the items and packing options
+Include the products you intend to ship together and choose the packaging you actually need. If you change the contents or packaging later, ask whether the prior dimensions still apply.
+Use the measured result
+Compare the returned measurements with your earlier estimate. Recheck line eligibility and recalculate using the measured parcel. Compare split and combined options on both cost and practical protection.
+tracking|Sugargoo Tracking: Follow International Parcel Updates|https://blog.sugargoo.com/how-to-track-your-package-shipping-status-transit-nodes-and-delivery-time-estimates/
+Find the international number
+Open Packing Center, then Shipped, and select the parcel tracking number. Keep it with the parcel record so you can distinguish international updates from the seller’s earlier domestic delivery.
+Read the last confirmed scan
+Record the last location, date and status. Check whether the parcel is waiting for a carrier handoff or has a new local delivery number. Scan gaps can occur between transport stages, so look for a status change before drawing conclusions.
+When you need to ask for help
+If the tracking history shows a delivery exception or the parcel has exceeded the route’s reported timeframe, contact support with the number, route and last scan. For a delivered scan, check the delivery address and any carrier proof of delivery.
+returns|Sugargoo Returns and Cancellations: What to Check First|https://blog.sugargoo.com/how-to-cancel-order-on-sugargoo/
+Check the order stage
+Open the order and check whether the agent has purchased from the seller, whether the item is in transit in China, and whether it has arrived at the warehouse. Those stages affect which cancellation or after-sales options are available.
+Document the issue
+For a wrong size, missing piece or visible damage, provide the order number, expected option and the QC photo showing the difference. Submit the request from the affected order and ask about seller approval, deadlines and possible domestic return costs.
+Confirm the outcome
+Wait for the order record to show what has been approved before bundling the item for international shipment. Check the refund record in your account after the return or cancellation is processed.
