@@ -1,0 +1,14 @@
+{
+  "name": "lovegobuypicks-beauty",
+  "compatibility_date": "2026-12-02",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "force-trailing-slash"
+  },
+  "routes": [
+    {
+      "pattern": "lovegobuypicks.beauty",
+      "custom_domain": true
+    }
+  ]
+}
