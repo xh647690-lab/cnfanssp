@@ -221,7 +221,7 @@ function layout(lang, path, title, description, content, workerUrl, env) {
   const alt = Object.keys(copy).map(code => `<link rel="alternate" hreflang="${code === 'zh' ? 'zh-Hans' : code}" href="${escape(new URL(local(path, code), workerUrl))}">`).join('');
   const production = workerUrl.hostname === 'sugargoos.garden';
   const canonical = new URL(path, 'https://sugargoos.garden');
-  const measurement = /^G-[A-Z0-9]+$/.test(env.GA4_MEASUREMENT_ID ?? '') ? env.GA4_MEASUREMENT_ID : '';
+  const measurement = 'G-MNSH1YPXWC';
   const tag = production && measurement ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${measurement}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${measurement}');</script>` : '';
   return `<!doctype html><html lang="${lang === 'zh' ? 'zh-Hans' : lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${production ? `<link rel="canonical" href="${canonical}">` : '<meta name="robots" content="noindex,nofollow">'}${production && env.GOOGLE_SITE_VERIFICATION ? `<meta name="google-site-verification" content="${escape(env.GOOGLE_SITE_VERIFICATION)}">` : ''}${production && env.BING_SITE_VERIFICATION ? `<meta name="msvalidate.01" content="${escape(env.BING_SITE_VERIFICATION)}">` : ''}${tag}<meta name="description" content="${escape(description)}"><title>${escape(title)} · Sugargoo Spreadsheet</title><link rel="icon" href="${escape(officialIcon)}">${alt}<style>${css}${previewCss}</style></head><body>
   <header><div class="inner bar"><a class="brand" href="${local('/', lang)}"><img src="${escape(officialLogo)}" alt="Sugargoo" width="116" height="30"><span>Spreadsheet</span></a>
