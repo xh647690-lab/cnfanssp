@@ -1,0 +1,11 @@
+---
+import Site from '../layouts/Site.astro';
+import { getCatalog, origin } from '../catalog.mjs';
+const { categories } = await getCatalog();
+---
+<Site title="Categories">
+  <section class="subpage">
+    <div class="section-head"><h1 data-copy="categories">Categories</h1><a href={origin + '/AllProducts/'} data-copy="all">View full catalog</a></div>
+    <div class="categories category-page">{categories.map(({url,title}) => <a href={url} data-category={title}>{title}</a>)}</div>
+  </section>
+</Site>

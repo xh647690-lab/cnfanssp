@@ -1,0 +1,77 @@
+---
+import '../style.css';
+import { getCatalog, origin } from '../catalog.mjs';
+import { languages } from '../locale';
+const { title, description = 'Browse the CNFansSP catalog and learn how to order through LoveGoBuy.', contentLanguage } = Astro.props;
+const { buy } = await getCatalog();
+const invite = buy && new URL(buy).searchParams.get('invite_code');
+const signup = invite ? `https://www.lovegobuy.com/login/signup/?invite_code=${encodeURIComponent(invite)}` : 'https://www.lovegobuy.com/';
+const icon = origin + '/template/moban/pc/static/images/lovegobuy.webp';
+const links = [['/', 'home', 'Home'], ['/catalog/', 'catalog', 'Catalog'], ['/categories/', 'categories', 'Categories'], ['/faq/', 'faq', 'FAQ'], ['/guides/', 'guides', 'Guides']];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href={new URL(Astro.url.pathname, "https://lovegobuypicks.beauty").href} />
+  <meta name="description" content={description} />
+  <link rel="icon" type="image/webp" href={icon} />
+  <title>{title} | LoveGoBuy Spreadsheet</title>
+</head>
+<body>
+  <header><div class="wrap nav">
+    <a class="brand" href="/" data-local><img src={icon} width="33" height="33" alt="" />LoveGoBuy <small>Spreadsheet</small></a>
+    <nav aria-label="Main navigation">
+      {links.map(([href, key, label]) => <a href={href} data-local data-copy={key} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>)}
+    </nav>
+    <div class="tools">
+      <select aria-label="Language" id="language">
+        {languages.map(([code, label]) => <option value={code}>{label}</option>)}
+      </select>
+      <a class="join" href={signup} rel="nofollow" data-copy="join">Sign up</a>
+    </div>
+  </div></header>
+  <main class="wrap" lang={contentLanguage}><slot /></main>
+  <footer><div class="wrap"><span data-copy="footer">Product listings and images provided by CNFansSP.</span><a href={origin}>CNFansSP</a></div></footer>
+  <script>
+    import { locale, languages } from '../locale';
+    const selector = document.querySelector<HTMLSelectElement>('#language')!;
+    const search = document.querySelector<HTMLInputElement>('#search');
+    const allowed = new Set(languages.map(([code]) => code));
+    const requested = new URL(location.href).searchParams.get('lang');
+    function update(code: string) {
+      const active = allowed.has(code) ? code : 'en';
+      const translation = locale[active];
+      document.documentElement.lang = active;
+      selector.value = active;
+      for (const element of document.querySelectorAll<HTMLElement>('[data-copy]')) {
+        const value = translation.copy[element.dataset.copy!];
+        if (value) element.textContent = value;
+      }
+      for (const element of document.querySelectorAll<HTMLElement>('[data-category]')) {
+        const name = element.dataset.category!;
+        element.textContent = translation.categories[name] ?? name;
+      }
+      for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-local]')) {
+        const url = new URL(link.href);
+        if (active === 'en') url.searchParams.delete('lang');
+        else url.searchParams.set('lang', active);
+        link.href = url.href;
+      }
+      if (search) {
+        search.placeholder = translation.placeholder;
+        search.setAttribute('aria-label', translation.copy.search);
+      }
+    }
+    update(requested ?? 'en');
+    selector.addEventListener('change', () => {
+      update(selector.value);
+      const url = new URL(location.href);
+      if (selector.value === 'en') url.searchParams.delete('lang');
+      else url.searchParams.set('lang', selector.value);
+      history.replaceState(null, '', url);
+    });
+  </script>
+</body>
+</html>

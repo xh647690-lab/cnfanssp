@@ -1,0 +1,18 @@
+---
+import Site from '../layouts/Site.astro';
+import { getCatalog, origin } from '../catalog.mjs';
+const { products } = await getCatalog();
+---
+<Site title="Catalog">
+  <section class="subpage">
+    <div class="section-head"><h1 data-copy="catalog">Catalog</h1><a href={origin + '/AllProducts/'} data-copy="all">View full catalog</a></div>
+    <form action={origin + '/search.html'} method="get" role="search">
+      <input type="hidden" name="channelid" value="2" />
+      <input type="search" name="keywords" id="search" aria-label="Search CNFansSP" placeholder="Try jerseys, shoes, or hoodies" required />
+      <button type="submit" data-copy="search">Search</button>
+    </form>
+    <div class="grid">
+      {products.map((product) => <a class="card" href={product.url}><img src={product.image} alt="" loading="lazy" /><span>{product.title}</span></a>)}
+    </div>
+  </section>
+</Site>

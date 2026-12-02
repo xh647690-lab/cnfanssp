@@ -1,0 +1,20 @@
+---
+import Site from '../../layouts/Site.astro';
+import { articles, sources } from '../../editorial.mjs';
+export function getStaticPaths() {
+  return articles.map((entry) => ({params: {slug: entry.slug}, props: {entry}}));
+}
+const { entry } = Astro.props;
+---
+<Site title={entry.title} description={entry.description} contentLanguage="en">
+  <article class="subpage reading guide">
+    <a href="/guides/" data-local data-copy="allGuides">View all guides</a>
+    <h1>{entry.title}</h1>
+    <p class="lede">{entry.description}</p>
+    {entry.sections.map(([heading, copy]) => <section><h2>{heading}</h2><p>{copy}</p></section>)}
+    <aside class="references">
+      <h2>Sources</h2>
+      <ul>{entry.references.map((key) => <li><a href={sources[key][1]}>{sources[key][0]}</a></li>)}</ul>
+    </aside>
+  </article>
+</Site>

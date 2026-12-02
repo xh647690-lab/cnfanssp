@@ -1,0 +1,52 @@
+---
+import { getCatalog, origin } from '../catalog.mjs';
+import Site from '../layouts/Site.astro';
+import { articles, faqGroups } from '../editorial.mjs';
+const { categories, products, featured, itemId, buy } = await getCatalog();
+const all = origin + '/AllProducts/';
+---
+<Site title="CNFansSP Catalog">
+    <section class="hero">
+      <div class="intro">
+        <h1>LoveGoBuy<br/><em>Spreadsheet</em></h1>
+        <p data-copy="intro">Find products in the CNFansSP catalog and open the original listing before you buy.</p>
+        <form action={origin + '/search.html'} method="get" role="search">
+          <input type="hidden" name="channelid" value="2" />
+          <input type="search" name="keywords" id="search" aria-label="Search CNFansSP" placeholder="Try jerseys, shoes, or hoodies" required />
+          <button type="submit" data-copy="search">Search</button>
+        </form>
+      </div>
+      {featured && <article class="featured">
+        <a class="feature-image" href={featured.url}><img src={featured.image} alt={featured.title} fetchpriority="high" /></a>
+        <div class="feature-copy">
+          <span class="eyebrow" data-copy="featured">Featured listing</span>
+          <h2><a href={featured.url}>{featured.title}</a></h2>
+          {itemId && <p>ID {itemId}</p>}
+          {buy && <a href={buy} rel="nofollow" class="buy" data-copy="buy">Buy on LoveGoBuy</a>}
+        </div>
+      </article>}
+    </section>
+    <section id="categories">
+      <div class="section-head"><h2 data-copy="categories">Categories</h2><a href="/categories/" data-local data-copy="allCategories">View all categories</a></div>
+      <div class="categories">{categories.map(({url,title}) => <a href={url} data-category={title}>{title}</a>)}</div>
+    </section>
+    <section id="catalog">
+      <div class="section-head"><h2 data-copy="catalog">Catalog</h2><a href={all} data-copy="all">View full catalog</a></div>
+      <div class="grid">
+        {products.map((product) => <a class="card" href={product.url}><img src={product.image} alt="" loading="lazy" /><span>{product.title}</span></a>)}
+      </div>
+      {!products.length && <p><a href={all} data-copy="all">View full catalog</a></p>}
+    </section>
+    <section id="help">
+      <div class="section-head"><h2 data-copy="faq">FAQ</h2><a href="/faq/" data-local data-copy="allFaq">View all FAQs</a></div>
+      <div class="editorial-cards" lang="en">
+        {faqGroups[0][1].slice(0, 3).map(([question, answer], index) => <a class="editorial-card" href={`/faq/#q-1-${index + 1}`} data-local><strong>{question}</strong><span>{answer}</span></a>)}
+      </div>
+    </section>
+    <section id="guides">
+      <div class="section-head"><h2 data-copy="guides">Guides</h2><a href="/guides/" data-local data-copy="allGuides">View all guides</a></div>
+      <div class="editorial-cards" lang="en">
+        {articles.slice(0, 3).map((entry) => <a class="editorial-card" href={`/guides/${entry.slug}/`} data-local><strong>{entry.title}</strong><span>{entry.description}</span></a>)}
+      </div>
+    </section>
+</Site>
