@@ -1,0 +1,34 @@
+---
+import Header from "../components/Header.astro";
+import { guides, faqs } from "../editorial.js";
+import {main,load,categories,products} from "../catalog.js";
+const jersey = await load('/AllProducts/6667.html');
+const sampleImage = jersey.match(/data-src="(\/uploads\/[^"]+)" alt="Jersey-60"/)?.[1];
+const buy = jersey.match(/href="(https:\/\/www\.sugargoo\.com\/[^"]+)"[^>]*class="platform-option"/)?.[1];
+if (!sampleImage || !buy || products.length !== 8 || !categories.length || !jersey.includes('ID:7632511460')) throw new Error('CNFansSP catalog markup changed');
+---
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href={new URL(Astro.url.pathname, "https://sugargoofindslist.click")} /><title>Sugargoo Spreadsheet</title><link rel="icon" href="https://www.sugargoo.com/favicon.ico"></head>
+<body>
+<Header/>
+<main>
+<section class="hero">
+<div><p class="source">CNFansSP / SUGARGOO</p><h1>Sugargoo<br/><em>Spreadsheet.</em></h1><p class="intro" data-ui="intro">Browse products from CNFansSP and open the original listings.</p>
+<form action={main+'/search.html'}><input type="hidden" name="channelid" value="2"><input name="keywords" aria-label="Search products" placeholder="Search by product name" required><button data-ui="search">Search</button></form>
+</div>
+<article class="featured"><a href={main+'/AllProducts/6667.html'}><img src={main+sampleImage} alt="Jersey-60"><strong>Jersey-60</strong></a><small>Weidian · 7632511460</small><a class="button" href={buy} data-ui="buy">Open in Sugargoo</a></article>
+</section>
+<section id="categories"><h2 data-ui="categories">Categories</h2><div class="chips">{categories.map(([,path,name])=><a href={main+path}>{name}</a>)}</div></section>
+<section id="catalog"><div class="section-head"><h2 data-ui="catalog">Catalog</h2><a href={main+'/AllProducts/'} data-ui="all">View all on CNFansSP</a></div>
+<div class="grid">{products.map(([,path,photo,name,price])=><a class="card" href={main+path}><img src={main+photo} alt="" loading="lazy"><strong>{name}</strong><span>¥{price}</span></a>)}</div></section>
+<section class="editorial" lang="en">
+<div><h2 data-ui="latestFaq">Latest questions</h2><div class="editorial-list">{faqs[2][2].slice(-3).reverse().map(([question],i)=><a data-local class="card" href={'/faq/#shipping-'+(8-i)}>{question}</a>)}</div></div>
+<div><h2 data-ui="latestGuides">Latest guides</h2><div class="editorial-list">{guides.slice(0,3).map(guide=><a data-local class="card" href={'/guides/'+guide.slug+'/'}>{guide.title}</a>)}</div></div>
+</section></main>
+<footer><a href={main}>CNFansSP</a><span data-ui="footer">Independent product directory</span></footer>
+
+<style>
+:global(*){box-sizing:border-box} :global(body){margin:0;background:#f1f4ee;color:#192521;font:16px system-ui,sans-serif} a{color:inherit;text-decoration:none} a:hover{text-decoration:underline} main,footer{width:min(1216px,calc(100% - 48px));margin:auto}select,input,button{font:inherit}select{padding:9px;border:1px solid #c7d0c8;border-radius:6px;background:#fff}.button,button{background:#dbff87;color:#182919;border:0;padding:11px 16px;border-radius:7px;font-weight:700;display:inline-block;cursor:pointer}.hero{margin-top:28px;background:#173c32;color:#fff;border-radius:20px;padding:clamp(24px,5vw,65px);display:grid;grid-template-columns:1fr minmax(180px,285px);align-items:center;gap:32px}.source{color:#dbff87;font-size:.85rem;font-weight:700;letter-spacing:.12em}h1{font-size:clamp(2.5rem,7vw,6rem);line-height:.93;letter-spacing:-.065em;margin:14px 0 20px}em{font-style:normal;color:#dbff87}.intro{color:#e0eee7;max-width:38ch}form{display:flex;gap:7px;max-width:510px;background:white;border-radius:9px;padding:5px;margin-top:24px}input{min-width:0;width:100%;padding:9px;border:0;border-radius:5px}.featured{border-radius:12px;background:#f8fbf5;color:#192521;padding:12px;display:grid;gap:10px}.featured img{width:100%;height:190px;object-fit:contain;background:white;border-radius:7px}.featured strong{display:block;margin-top:7px}.featured .button{text-align:center}.featured small{color:#47524a}section{margin-bottom:34px}h2{font-size:1.75rem;margin:0 0 14px}.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.section-head a,footer a{text-decoration:underline}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips a{background:#fff;border:1px solid #d8e0d7;border-radius:25px;padding:8px 13px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{display:flex;flex-direction:column;gap:7px;background:#fff;padding:11px;border-radius:12px}.card img{width:100%;aspect-ratio:1.26;object-fit:contain;background:#f7f8f5;border-radius:7px}.card span{margin-top:auto;color:#215541;font-weight:700}footer{border-top:1px solid #d8e0d7;display:flex;gap:14px;padding:18px 0 30px;color:#354e41}@media(max-width:620px){main,footer{width:calc(100% - 28px)}.hero{grid-template-columns:1fr;gap:16px;margin-top:14px}.featured img{height:120px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head{align-items:start}}
+.editorial{display:grid;grid-template-columns:1fr 1fr;gap:14px}.editorial-list{display:grid;gap:8px}.editorial-list a{border:1px solid #d8e0d7}.editorial h2{line-height:1.1}@media(max-width:520px){.editorial h2{font-size:1.15rem}.editorial-list a{font-size:.875rem}.grid{gap:8px}.card img{aspect-ratio:1.6}.card{padding:8px}.hero{padding:18px}.chips a{padding:5px 9px;font-size:.875rem}}
+</style>
+</body></html>
