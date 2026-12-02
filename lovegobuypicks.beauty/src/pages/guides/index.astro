@@ -1,0 +1,12 @@
+---
+import Site from '../../layouts/Site.astro';
+import { articles } from '../../editorial.mjs';
+---
+<Site title="Guides" contentLanguage="en" description="LoveGoBuy guides covering ordering, QC photos, shipping costs, tracking, and returns.">
+  <section class="subpage reading">
+    <h1 data-copy="guides">Guides</h1>
+    <ul class="guide-list">
+      {articles.map((entry) => <li><a href={`/guides/${entry.slug}/`} data-local><strong>{entry.title}</strong><span>{entry.description}</span></a></li>)}
+    </ul>
+  </section>
+</Site>

@@ -1,0 +1,32 @@
+---
+import Site from '../layouts/Site.astro';
+import { faqGroups, sources } from '../editorial.mjs';
+---
+<Site title="FAQ" contentLanguage="en" description="Answers about CNFansSP links, ordering on LoveGoBuy, warehouse QC, shipping and tracking.">
+  <section class="subpage reading">
+    <h1 data-copy="faq">FAQ</h1>
+    {faqGroups.map(([group, entries], groupIndex) => (
+      <section class="faq-group">
+        <h2>{group}</h2>
+        {entries.map(([question, answer], index) => (
+          <details id={`q-${groupIndex + 1}-${index + 1}`}>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </section>
+    ))}
+    <aside class="references">
+      <h2>Sources</h2>
+      <ul>{['example', 'buy', 'costs', 'storage', 'consolidation', 'estimate', 'aftersales'].map((key) => <li><a href={sources[key][1]}>{sources[key][0]}</a></li>)}</ul>
+    </aside>
+  </section>
+  <script>
+    function showQuestion() {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target instanceof HTMLDetailsElement) target.open = true;
+    }
+    showQuestion();
+    window.addEventListener('hashchange', showQuestion);
+  </script>
+</Site>
