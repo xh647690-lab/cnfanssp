@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lovegobuyqc.shop/sitemap.xml
