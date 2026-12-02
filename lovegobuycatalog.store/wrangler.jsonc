@@ -1,3 +1,4 @@
+// Workers Builds publishes the Astro output using npx wrangler deploy.
 {
   "name": "lovegobuycatalog-store",
   "compatibility_date": "2026-12-02",
