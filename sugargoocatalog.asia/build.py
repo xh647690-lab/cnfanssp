@@ -9,7 +9,7 @@ from urllib.parse import urljoin
 
 BASE = "https://www.cnfanssp.com"
 SITE = "https://sugargoocatalog.asia"
-MEASUREMENT_ID = environ.get("GA4_MEASUREMENT_ID", "")
+MEASUREMENT_ID = environ.get("GA4_MEASUREMENT_ID", "G-CXNY0CD6QK")
 if MEASUREMENT_ID and not re.fullmatch(r"G-[A-Z0-9]+", MEASUREMENT_ID):
     raise ValueError("Invalid GA4 measurement ID")
 DETAIL = "/AllProducts/6667.html"
