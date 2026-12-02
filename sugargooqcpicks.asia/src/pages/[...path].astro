@@ -1,0 +1,144 @@
+---
+import { origin, listing, sample, seller, registration, purchase, categories, products } from '../catalog.mjs';
+import { languages, copy } from '../i18n.mjs';
+import { articles, faqGroups, latestQuestions, sources } from '../editorial.mjs';
+import '../style.css';
+
+export function getStaticPaths() {
+  return Object.keys(languages).flatMap(lang => ['', 'categories', 'faq', 'guides', ...articles.map(item => 'guides/' + item.slug)].map(section => ({
+    params: { path: [lang === 'en' ? '' : lang, section].filter(Boolean).join('/') || undefined },
+    props: {lang, section}
+  })));
+}
+
+const {lang, section} = Astro.props;
+const [home, catNav, faq, register, title, intro, hint, search, browse, catalog, all, example, view, buy, original, regQ, regA, buyQ, buyA, credit] = copy[lang];
+const selectedArticle = articles.find(item => section === 'guides/' + item.slug);
+const labels = {
+  en: ['Buying guides', 'Latest FAQ', 'Latest guides', 'Sources', 'Guide and FAQ content is in English', 'Language'],
+  zh: ['购物指南', '最新常见问题', '最新购物指南', '资料来源', '指南和常见问题正文为英文', '语言'],
+  es: ['Guías de compra', 'Preguntas recientes', 'Guías recientes', 'Fuentes', 'Las guías y las respuestas están en inglés', 'Idioma'],
+  fr: ['Guides d’achat', 'Questions récentes', 'Guides récents', 'Sources', 'Les guides et les réponses sont en anglais', 'Langue']
+};
+const [guides, recentFaq, recentGuides, references, languageNote, language] = labels[lang];
+const pageTitle = selectedArticle?.title ?? ({faq, categories: catNav, guides}[section] ?? title);
+const pathFor = (locale, page = '') => '/' + [locale === 'en' ? '' : locale, page].filter(Boolean).map(segment => segment + '/').join('');
+const categoryLabels = {
+  zh: ['鞋类','卫衣','T 恤','夹克','裤装 / 短裤','帽饰','配饰','短款套装','电子产品','其他','球衣'],
+  es: ['Calzado','Sudaderas','Camisetas','Chaquetas','Pantalones','Gorras','Accesorios','Conjuntos','Electrónica','Otros','Camisetas deportivas'],
+  fr: ['Chaussures','Sweats','T-shirts','Vestes','Pantalons','Casquettes','Accessoires','Ensembles','Électronique','Autres','Maillots']
+};
+const categoryPaths = ['/shoes/','/hoodies-sweaters/','/t-shirts/','/jackets/','/pants-shorts/','/headwear/','/accessories/','/short-sets/','/electronics/','/other-stuff/','/jersey/'];
+---
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-Hans' : lang}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href={new URL(pathFor(lang, section), Astro.site)} />
+  <title>{pageTitle}{section && ' · Sugargoo Catalog'}</title>
+  <link rel="icon" type="image/png" href="/favicon.ico">
+  <meta name="description" content={selectedArticle?.description ?? intro}>
+  {Object.keys(languages).map(locale => <link rel="alternate" hreflang={locale === 'zh' ? 'zh-Hans' : locale} href={new URL(pathFor(locale, section), Astro.site)} />)}
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href={pathFor(lang)}><img src="/sugargoo-logo.png" alt="Sugargoo" width="126" height="39"><span>Catalog</span></a>
+    <nav aria-label={title}>
+      <a href={pathFor(lang)} aria-current={!section ? 'page' : undefined}>{home}</a>
+      <a href={pathFor(lang,'categories')} aria-current={section === 'categories' ? 'page' : undefined}>{catNav}</a>
+      <a href={pathFor(lang,'faq')} aria-current={section === 'faq' ? 'page' : undefined}>{faq}</a>
+      <a href={pathFor(lang,'guides')} aria-current={section.startsWith('guides') ? 'page' : undefined}>{guides}</a>
+    </nav>
+    <div class="tools">
+      <details class="languages">
+        <summary aria-label={language + ' · ' + languages[lang]}>{languages[lang]}</summary>
+        <div>{Object.entries(languages).map(([locale, name]) => <a lang={locale} href={pathFor(locale, section)} aria-current={locale === lang ? 'true' : undefined}>{name}</a>)}</div>
+      </details>
+      <a class="button" href={registration}>{register}</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+{!section && <section class="hero">
+  <h1>{title}</h1><p>{intro}</p>
+  <form role="search" action={origin + '/search.html'} method="get">
+    <input type="hidden" name="channelid" value="2">
+    <input type="search" name="keywords" placeholder={hint} aria-label={hint} required>
+    <button class="button">{search}</button>
+  </form>
+</section>}
+{(!section || section === 'categories') && <section class="block">
+  {section ? <h1>{browse}</h1> : <h2>{browse}</h2>}
+  <div class="chips">{categories.map(item => <a href={item.href}>{categoryLabels[lang]?.[categoryPaths.indexOf(new URL(item.href).pathname)] ?? item.label}</a>)}</div>
+</section>}
+{!section && <>
+  <section class="block">
+    <div class="section-heading"><h2>{catalog}</h2><a href={listing}>{all}</a></div>
+    <div class="grid">{products.map((product,i) => <a class="card" href={product.href}>
+      <img src={product.image} alt="" loading={i < 4 ? 'eager' : 'lazy'} referrerpolicy="no-referrer">
+      <div class="card-body"><h3>{product.name}</h3>{product.price && <strong>¥{product.price}</strong>}</div>
+    </a>)}</div>
+  </section>
+  <section class="block sample">
+    <div><h2>{example}</h2><a href={sample}>Jersey-60 · 7632511460</a></div>
+    <div class="sample-links"><a href={sample}>{view}</a><a href={seller}>{original}</a><a class="button" href={purchase}>{buy}</a></div>
+  </section>
+</>}
+{!section && <div class="editorial">
+  <section class="block">
+    <div class="section-heading"><h2>{recentFaq}</h2><a href={pathFor(lang,'faq')}>{faq}</a></div>
+    <ul class="editorial-cards" lang="en">{latestQuestions.map(item => <li><a href={pathFor(lang,'faq') + '#' + item.id}>{item.title}</a></li>)}</ul>
+  </section>
+  <section class="block">
+    <div class="section-heading"><h2>{recentGuides}</h2><a href={pathFor(lang,'guides')}>{guides}</a></div>
+    <ul class="editorial-cards" lang="en">{articles.slice(0,3).map(item => <li><a href={pathFor(lang,'guides/' + item.slug)}>{item.title}</a></li>)}</ul>
+  </section>
+</div>}
+{section === 'faq' && <section class="block faq">
+  <h1>{faq}</h1>
+  {lang !== 'en' && <p class="language-note">{languageNote}</p>}
+  <div lang="en">{faqGroups.map(group => <section class="faq-group">
+    <h2>{group.title}</h2>
+    {group.items.map(item => <details id={item.id}>
+      <summary>{item.title}</summary>
+      <p>{item.answer}</p>
+      <a class="source-link" href={sources[item.ref][1]}>{sources[item.ref][0]}</a>
+    </details>)}
+  </section>)}</div>
+</section>}
+{section === 'guides' && <section class="block guide-index">
+  <h1>{guides}</h1>
+  {lang !== 'en' && <p class="language-note">{languageNote}</p>}
+  <ul lang="en" class="guide-list">{articles.map(item => <li><a href={pathFor(lang,'guides/' + item.slug)}>
+    <h2>{item.title}</h2><p>{item.description}</p>
+  </a></li>)}</ul>
+</section>}
+{selectedArticle && <div class="block article-shell">
+  <a href={pathFor(lang,'guides')}>{guides}</a>
+  {lang !== 'en' && <p class="language-note">{languageNote}</p>}
+  <article lang="en" class="guide">
+    <h1>{selectedArticle.title}</h1>
+    <p class="article-intro">{selectedArticle.description}</p>
+    {selectedArticle.sections.map(([heading, paragraph]) => <section><h2>{heading}</h2><p>{paragraph}</p></section>)}
+  </article>
+  <section class="guide-sources"><h2>{references}</h2>
+    <ul lang="en">{selectedArticle.refs.map(ref => <li><a href={sources[ref][1]}>{sources[ref][0]}</a></li>)}</ul>
+  </section>
+</div>}
+</main>
+<footer><div class="wrap">{credit}</div></footer>
+{section === 'faq' && <script>
+  function showQuestion() {
+    const question = document.getElementById(location.hash.slice(1));
+    if (question instanceof HTMLDetailsElement) {
+      question.open = true;
+      question.scrollIntoView({block: 'nearest'});
+    }
+  }
+  showQuestion();
+  window.addEventListener('hashchange', showQuestion);
+</script>}
+</body>
+</html>
