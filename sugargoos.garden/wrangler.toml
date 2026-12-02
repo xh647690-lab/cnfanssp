@@ -1,0 +1,4 @@
+name = "sugargoos-garden"
+main = "worker.mjs"
+compatibility_date = "2026-12-02"
+routes = [{ pattern = "sugargoos.garden", custom_domain = true }]
