@@ -1,0 +1,41 @@
+---
+import { catalogUrl, origin, registration } from '../catalog.mjs';
+import "../site.css";
+import { copy, languages, pageUrl, readingCopy } from '../languages.mjs';
+const { lang, path = '', title, description } = Astro.props;
+const [home, catalog, categories, signUp, , , , , , , , footer, , language] = copy[lang];
+const { faq, guides } = readingCopy[lang];
+const nav = [[home, pageUrl(lang)], [catalog, catalogUrl], [categories, pageUrl(lang, 'categories')], [faq, pageUrl(lang, 'faq')], [guides, pageUrl(lang, 'guides')]];
+---
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-Hans' : lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <meta name="description" content={description} />
+  <link rel="icon" type="image/png" href="/brand/favicon.png" />
+  <title>{title}</title>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" aria-label={'Sugargoo Spreadsheet · ' + home} href={pageUrl(lang)}><img src="/brand/sugargoo.png" alt="Sugargoo" width="480" height="148" /></a>
+    <nav aria-label={catalog}>
+      {nav.map(([label, url]) => <a href={url} aria-current={url === Astro.url.pathname ? 'page' : undefined}>{label}</a>)}
+    </nav>
+    <div class="actions">
+      <details class="language">
+        <summary aria-label={language + ': ' + languages[lang]}>{languages[lang]}</summary>
+        <div class="menu">
+          {Object.entries(languages).map(([code, name]) => <a href={pageUrl(code, path)} lang={code === 'zh' ? 'zh-Hans' : code} hreflang={code === 'zh' ? 'zh-Hans' : code} aria-current={code === lang ? 'page' : undefined}>{name}</a>)}
+        </div>
+      </details>
+      <a class="button signup" href={registration}>{signUp}</a>
+    </div>
+  </div>
+</header>
+<slot />
+<footer><div class="wrap">{footer} <a href={origin}>CNFansSP</a></div></footer>
+</body>
+</html>

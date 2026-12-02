@@ -1,0 +1,63 @@
+---
+import { catalog, origin, catalogUrl } from '../catalog.mjs';
+import { copy, pageUrl, readingCopy, categoryTitle } from '../languages.mjs';
+import { faqs, latestGuides } from '../guides.mjs';
+import SiteLayout from './SiteLayout.astro';
+const { lang } = Astro.props;
+const [, , categoriesLabel, , description, searchLabel, search, browse, latest, detail, buy, , itemIdLabel, , hint] = copy[lang];
+const { categories, products } = await catalog();
+const reading = readingCopy[lang];
+const [[faqSlug, , newestQuestions]] = faqs;
+---
+<SiteLayout lang={lang} title="Sugargoo Spreadsheet" description={description}>
+<main class="wrap">
+  <section class="hero">
+    <h1>Sugargoo<br />Spreadsheet</h1>
+    <p>{description}</p>
+    <form action={origin + '/search.html'} method="get" role="search">
+      <input type="hidden" name="channelid" value="2" />
+      <input type="search" name="keywords" aria-label={searchLabel} placeholder={hint} required />
+      <button class="button" type="submit">{search}</button>
+    </form>
+  </section>
+  <section id="categories" class="categories">
+    <h2>{categoriesLabel}</h2>
+    <div class="chips">
+      {categories.map(category => <a href={category.url}>{categoryTitle(lang, category.title)}</a>)}
+    </div>
+  </section>
+  <section class="products">
+    <div class="section-head"><h2>{latest}</h2><a href={catalogUrl}>{browse}</a></div>
+    <div class="grid">
+      {products.map(product => (
+        <article>
+          <a class="photo" href={product.url} aria-label={product.title}>
+            <img src={product.image} alt={product.title} loading="lazy" referrerpolicy="no-referrer" width="360" height="300" />
+          </a>
+          <div class="product-content">
+            <h3 lang="en"><a href={product.url}>{product.title}</a></h3>
+            <p class="price">¥{product.price}</p>
+            {product.itemId && <p class="item-id">{itemIdLabel} {product.itemId}</p>}
+            <a class="detail" href={product.url}>{detail}</a>
+            {product.buy && <a class="detail purchase" href={product.buy} rel="nofollow">{buy}</a>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="home-reading">
+    <div>
+      <div class="section-head"><h2>{reading.latestFaq}</h2><a href={pageUrl(lang, 'faq')}>{reading.allFaq}</a></div>
+      <div class="reading-cards">
+        {newestQuestions.slice(0, 3).map(([question], index) => <a lang="en" href={pageUrl(lang, 'faq/' + faqSlug) + '#question-' + (index + 1)}>{question}</a>)}
+      </div>
+    </div>
+    <div>
+      <div class="section-head"><h2>{reading.latestGuides}</h2><a href={pageUrl(lang, 'guides')}>{reading.allGuides}</a></div>
+      <div class="reading-cards">
+        {latestGuides.map(guide => <a lang="en" href={pageUrl(lang, 'guides/' + guide.slug)}>{guide.title}</a>)}
+      </div>
+    </div>
+  </section>
+</main>
+</SiteLayout>

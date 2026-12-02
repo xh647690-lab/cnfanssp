@@ -1,0 +1,99 @@
+
+  :root { font-family: system-ui, sans-serif; color: #152821; background: #f6f8f4; font-synthesis: none; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .wrap { width: min(1192px, calc(100% - 48px)); margin-inline: auto; }
+  .site-header { background: white; border-bottom: 1px solid #dbe5dd; }
+  .bar, nav, .actions { display: flex; align-items: center; gap: 24px; }
+  .bar { justify-content: space-between; min-height: 72px; }
+  .brand img { width: 139px; height: auto; display: block; aspect-ratio: 480 / 148; }
+  nav { color: #374f43; }
+  .actions { gap: 12px; }
+  .button { display: inline-flex; align-items: center; justify-content: center; padding: 11px 16px; border: 0; border-radius: 9px; background: #c9f686; color: #142d23; font: inherit; font-weight: 740; cursor: pointer; white-space: nowrap; }
+  .button:hover { background: #b8e979; text-decoration: none; }
+  .language { position: relative; }
+  summary { padding: 8px; cursor: pointer; white-space: nowrap; }
+  .menu { position: absolute; z-index: 2; right: 0; top: calc(100% + 8px); min-width: 150px; border: 1px solid #dbe5dd; border-radius: 12px; padding: 6px; background: white; box-shadow: 0 12px 32px #15282118; }
+  .menu a { display: block; padding: 8px 12px; border-radius: 6px; white-space: nowrap; }
+  .menu a[aria-current] { background: #e7f3dc; }
+  .hero { margin-top: 30px; border-radius: 26px; padding: clamp(28px, 6vw, 76px); color: white; background: radial-gradient(ellipse at 92% 15%, #35644a, transparent 67%), #183a2d; }
+  h1, h2, h3, p { margin: 0; }
+  .hero h1 { font-size: clamp(2.9rem, 8vw, 6.2rem); line-height: .96; letter-spacing: -.065em; font-weight: 810; }
+  .hero p { max-width: 530px; margin-top: 24px; line-height: 1.55; color: #e5ede7; }
+  .hero form { display: flex; gap: 8px; max-width: 565px; background: white; border-radius: 12px; padding: 6px; margin-top: 25px; }
+  .hero input { flex: 1; width: 0; color: #152821; border: 0; border-radius: 6px; font: inherit; padding: 10px; background: transparent; }
+  .categories, .products { margin-top: 34px; }
+  h2 { letter-spacing: -.035em; font-size: clamp(1.35rem, 3vw, 2rem); }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .chips a { padding: 8px 13px; background: white; border: 1px solid #dbe5dd; border-radius: 100px; font-size: .875rem; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+  .section-head a, .detail { color: #245c3e; font-weight: 680; }
+  .grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+  .grid article { overflow: hidden; background: white; border: 1px solid #dbe5dd; border-radius: 16px; }
+  .photo { display: block; background: #edf1eb; }
+  .photo img { display: block; width: 100%; height: auto; aspect-ratio: 6 / 5; object-fit: contain; }
+  .product-content { padding: 14px; }
+  h3 { font-size: 1.05rem; }
+  .price { margin-top: 5px; }
+  .detail, .item-id { display: block; font-size: .875rem; margin-top: 7px; }
+  .item-id { color: #495b50; }
+  .purchase { text-decoration: underline; }
+  footer { border-top: 1px solid #dbe5dd; margin-top: 42px; padding-block: 22px; color: #495b50; font-size: .875rem; }
+  footer a { text-decoration: underline; }
+  @media (max-width: 760px) {
+    .wrap { width: calc(100% - 28px); }
+    .bar { flex-wrap: wrap; gap: 10px 12px; padding-block: 10px; }
+    nav { order: 3; width: 100%; gap: 12px; flex-wrap: wrap; padding-block: 3px; font-size: .875rem; }
+    .brand img { width: 108px; }
+    .hero { margin-top: 16px; border-radius: 18px; }
+    .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+    .section-head a { font-size: .875rem; text-align: right; }
+    .actions { gap: 4px; font-size: .875rem; }
+  }
+
+
+nav a[aria-current="page"] { color: #155234; font-weight: 750; }
+.home-reading { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 36px; }
+.reading-cards { display: grid; gap: 8px; }
+.reading-cards a, .category-list a {
+  display: block;
+  border: 1px solid #dbe5dd;
+  background: white;
+  padding: 12px 14px;
+  border-radius: 9px;
+  font-weight: 650;
+}
+.inner-page { max-width: 880px; margin-top: clamp(24px, 6vw, 65px); }
+.inner-page h1 { font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1.05; letter-spacing: -.055em; overflow-wrap: anywhere; }
+.page-intro { margin-top: 13px; line-height: 1.55; color: #435a4c; }
+.reading-note { font-size: .875rem; margin-top: 6px; color: #435a4c; }
+.back-link { display: inline-block; color: #245c3e; font-weight: 700; margin-bottom: 13px; }
+.category-list, .guides-list { padding: 0; list-style: none; margin: 20px 0 0; }
+.category-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.faq-overview { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+.faq-overview section { padding: 14px; border: 1px solid #dbe5dd; background: white; border-radius: 12px; }
+.inner-page h2 { font-size: 1.15rem; letter-spacing: -.02em; }
+.inner-page h2 a { color: #245c3e; }
+.faq-overview ul, .source-box ul { padding-left: 1.15em; margin: 8px 0 0; }
+.faq-overview li { margin-top: 4px; line-height: 1.35; }
+.guides-list li { border-bottom: 1px solid #dbe5dd; padding: 12px 0; }
+.guides-list p, .answers p, .guide p { line-height: 1.55; margin-top: 5px; }
+.answers, .guide { max-width: 690px; }
+.answers section, .guide section { padding-block: 14px; border-bottom: 1px solid #dbe5dd; scroll-margin-top: 16px; }
+.answers .back-link { margin-top: 14px; }
+.source-box { padding: 13px; background: #e9f1e9; border-radius: 10px; margin-top: 16px; }
+.source-box a { color: #245c3e; text-decoration: underline; }
+
+@media (max-width: 760px) {
+  .home-reading, .faq-overview { grid-template-columns: 1fr; }
+  .category-list { gap: 8px; }
+  .category-list a { padding: 9px 10px; }
+  .home-reading { margin-top: 24px; }
+  .products { margin-top: 24px; }
+  .photo img { aspect-ratio: 4 / 3; }
+  .product-content { padding: 9px; }
+  .faq-overview section { padding: 11px; }
+  .faq-overview li { font-size: .9375rem; }
+}

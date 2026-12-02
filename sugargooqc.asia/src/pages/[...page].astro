@@ -1,0 +1,71 @@
+---
+import SiteLayout from '../components/SiteLayout.astro';
+import { catalog } from '../catalog.mjs';
+import { categoryTitle, copy, languages, pageUrl, readingCopy } from '../languages.mjs';
+import { faqs, guides } from '../guides.mjs';
+
+export function getStaticPaths() {
+  const pages = [
+    ...['categories', 'faq', 'guides'].map(kind => ({ kind, path: kind })),
+    ...faqs.map(topic => ({ kind: 'topic', path: 'faq/' + topic[0], topic })),
+    ...guides.map(guide => ({ kind: 'article', path: 'guides/' + guide.slug, guide }))
+  ];
+  return Object.keys(languages).flatMap(lang => pages.map(page => ({
+    params: { page: pageUrl(lang, page.path).slice(1, -1) },
+    props: { lang, ...page }
+  })));
+}
+
+const { lang, kind, path, topic, guide } = Astro.props;
+const reading = readingCopy[lang];
+const [, , categoryLabel] = copy[lang];
+const categories = kind === 'categories' ? (await catalog()).categories : [];
+const title = ({ categories: categoryLabel, faq: reading.faq, guides: reading.guides, topic: topic?.[1], article: guide?.title })[kind];
+const description = ({ categories: reading.categoryIntro, faq: reading.faqIntro, guides: reading.guidesIntro, topic: reading.faqIntro, article: guide?.description })[kind];
+---
+<SiteLayout lang={lang} path={path} title={title + ' | Sugargoo Spreadsheet'} description={description}>
+  <main class="wrap inner-page">
+    {(topic || guide) && <a class="back-link" href={pageUrl(lang, topic ? 'faq' : 'guides')}>{topic ? reading.allFaq : reading.allGuides}</a>}
+    <h1 lang={topic || guide ? 'en' : undefined}>{title}</h1>
+    <p class="page-intro" lang={guide ? 'en' : undefined}>{description}</p>
+    {kind !== 'categories' && reading.note && <p class="reading-note">{reading.note}</p>}
+
+    {kind === 'categories' && <ul class="category-list">
+      {categories.map(category => <li><a href={category.url}>{categoryTitle(lang, category.title)}</a></li>)}
+    </ul>}
+
+    {kind === 'faq' && <div class="faq-overview" lang="en">
+      {faqs.map(([slug, heading, questions]) => <section>
+        <h2><a href={pageUrl(lang, 'faq/' + slug)}>{heading}</a></h2>
+        <ul>{questions.map(([question], index) => <li><a href={pageUrl(lang, 'faq/' + slug) + '#question-' + (index + 1)}>{question}</a></li>)}</ul>
+      </section>)}
+    </div>}
+
+    {topic && <div class="answers" lang="en">
+      {topic[2].map(([question, answer], index) => <section id={'question-' + (index + 1)}>
+        <h2>{question}</h2><p>{answer}</p>
+      </section>)}
+      <a class="back-link" href={pageUrl(lang, 'guides/' + topic[3].slug)}>{topic[3].title}</a>
+    </div>}
+
+    {kind === 'guides' && <ul class="guides-list" lang="en">
+      {guides.map(entry => <li>
+        <h2><a href={pageUrl(lang, 'guides/' + entry.slug)}>{entry.title}</a></h2>
+        <p>{entry.description}</p>
+      </li>)}
+    </ul>}
+
+    {guide && <article class="guide">
+      <div lang="en">
+        {guide.sections.map(([heading, paragraph]) => <section><h2>{heading}</h2><p>{paragraph}</p></section>)}
+      </div>
+      <aside class="source-box">
+        <h2>{reading.sources}</h2>
+        <ul>
+          <li><a href={guide.source}>{reading.source}</a></li>
+          {guide.extra && <li><a href={guide.extra}>{reading.extra}</a></li>}
+        </ul>
+      </aside>
+    </article>}
+  </main>
+</SiteLayout>
