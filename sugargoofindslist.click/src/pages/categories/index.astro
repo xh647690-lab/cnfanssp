@@ -1,0 +1,7 @@
+---
+import Layout from '../../components/EditorialPage.astro';
+import { main, categories } from '../../catalog.js';
+---
+<Layout title="Product categories" description="Choose a category to open its catalog on CNFansSP." active="categories">
+<div class="tabs">{categories.map(([,path,name])=><a href={main+path}>{name}</a>)}</div>
+</Layout>

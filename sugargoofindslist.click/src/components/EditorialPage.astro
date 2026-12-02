@@ -1,0 +1,9 @@
+---
+import Header from './Header.astro';
+const {title, description, active} = Astro.props;
+---
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href={new URL(Astro.url.pathname, "https://sugargoofindslist.click")} /><title>{title} | Sugargoo Spreadsheet</title><meta name="description" content={description}><link rel="icon" href="https://www.sugargoo.com/favicon.ico"></head>
+<body><Header active={active}/><main lang="en"><a data-local data-ui="home" href="/">Home</a><h1>{title}</h1><p class="intro">{description}</p><slot/></main></body></html>
+<style is:global>
+*{box-sizing:border-box}body{margin:0;background:#f1f4ee;color:#192521;font:16px/1.55 system-ui,sans-serif}main{width:min(850px,calc(100% - 32px));margin:24px auto 44px}h1{font-size:clamp(2rem,5.5vw,3.25rem);line-height:1.05;letter-spacing:-.04em;margin:12px 0}h2{line-height:1.2;font-size:1.3rem}a{color:#215541}p{margin:10px 0 16px}.intro{color:#365147}.entry{background:#fff;border:1px solid #d8e0d7;border-radius:10px;padding:12px 14px;margin:8px 0}.entry h2{margin:0 0 4px}.entry p{margin:4px 0}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs a{padding:5px 9px;border-radius:6px;background:#fff}details summary{cursor:pointer;font-weight:650}details p{margin-bottom:0}
+</style>

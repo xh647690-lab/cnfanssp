@@ -1,0 +1,7 @@
+---
+import Layout from '../../components/EditorialPage.astro';
+import {guides} from '../../editorial.js';
+---
+<Layout title="Sugargoo buying guides" description="From copying your first seller link to checking warehouse photos and comparing shipping routes." active="guides">
+{guides.map(guide=><article class="entry"><h2><a data-local href={'/guides/'+guide.slug+'/'}>{guide.title}</a></h2><p>{guide.description}</p></article>)}
+</Layout>

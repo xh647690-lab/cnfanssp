@@ -1,0 +1,52 @@
+---
+const { active = 'home' } = Astro.props;
+const links = [['home','/'],['catalog','/catalog/'],['categories','/categories/'],['faq','/faq/'],['guides','/guides/']];
+---
+<header class="site-header"><div class="site-bar">
+<a class="site-brand" href="/" aria-label="Sugargoo Spreadsheet"><img src="https://www.sugargoo.com/assets/logo-2-black-59f3c1ae.png" alt="Sugargoo" width="115" height="32"></a>
+<nav aria-label="Main navigation">{links.map(([key,href])=><a data-local data-ui={key} href={href} aria-current={active === key ? 'page' : undefined}>{({home:'Home',catalog:'Catalog',categories:'Categories',faq:'FAQ',guides:'Buying guides'})[key]}</a>)}</nav>
+<select aria-label="Language"><option value="en">English EN</option><option value="zh">简体中文 ZH</option><option value="es">Español ES</option><option value="de">Deutsch DE</option><option value="fr">Français FR</option></select>
+<a class="signup" href="https://www.sugargoo.com/" data-ui="register">Sign up</a>
+</div></header>
+<script>
+const labels = {
+en:['Home','Catalog','Categories','FAQ','Buying guides','Sign up','Browse products from CNFansSP and open the original listings.','Search','Open in Sugargoo','View all on CNFansSP','Independent product directory','Search by product name','Latest questions','Latest guides'],
+zh:['首页','商品目录','商品分类','常见问题','购买指南','注册','浏览 CNFansSP 的商品并打开原始详情。','搜索','用 Sugargoo 打开','在 CNFansSP 查看全部','独立商品目录','按商品名称搜索','最新问题','最新指南'],
+es:['Inicio','Catálogo','Categorías','Preguntas frecuentes','Guías de compra','Registrarse','Explora productos de CNFansSP y abre sus fichas originales.','Buscar','Abrir en Sugargoo','Ver todo en CNFansSP','Directorio independiente','Buscar por nombre','Últimas preguntas','Últimas guías'],
+de:['Startseite','Katalog','Kategorien','Häufige Fragen','Kaufratgeber','Registrieren','Durchsuche Produkte von CNFansSP und öffne die Originalangebote.','Suchen','In Sugargoo öffnen','Alle auf CNFansSP ansehen','Unabhängiges Produktverzeichnis','Nach Produktname suchen','Neue Fragen','Neue Ratgeber'],
+fr:['Accueil','Catalogue','Catégories','Questions fréquentes','Guides d’achat','S’inscrire','Parcourez les produits de CNFansSP et ouvrez les annonces originales.','Rechercher','Ouvrir dans Sugargoo','Tout voir sur CNFansSP','Catalogue indépendant','Rechercher par nom','Dernières questions','Derniers guides']
+};
+const keys = ['home','catalog','categories','faq','guides','register','intro','search','buy','all','footer','placeholder','latestFaq','latestGuides'];
+const select = document.querySelector<HTMLSelectElement>('.site-bar select')!;
+function render() {
+  const value = new URL(location.href).searchParams.get('lang');
+  const lang = value && Object.hasOwn(labels,value) ? value as keyof typeof labels : 'en';
+  select.value = lang;
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+  document.querySelectorAll<HTMLElement>('[data-ui]').forEach(el => {
+    const label = labels[lang][keys.indexOf(el.dataset.ui!)];
+    if (label) el.textContent = label;
+  });
+  const search = document.querySelector<HTMLInputElement>('input[name=keywords]');
+  if (search) {
+    search.placeholder = labels[lang][11];
+    search.setAttribute('aria-label', labels[lang][11]);
+  }
+  document.querySelectorAll<HTMLAnchorElement>('a[data-local]').forEach(link => {
+    const url = new URL(link.href);
+    if (lang === 'en') url.searchParams.delete('lang');
+    else url.searchParams.set('lang',lang);
+    link.href = url.href;
+  });
+}
+render();
+select.addEventListener('change', () => {
+  const url = new URL(location.href);
+  url.searchParams.set('lang',select.value);
+  history.replaceState(null,'',url);
+  render();
+});
+</script>
+<style>
+.site-header{background:#fcfdf9;border-bottom:1px solid #d8e0d7}.site-bar{width:min(1216px,calc(100% - 32px));margin:auto;display:flex;align-items:center;gap:18px;min-height:70px}.site-brand{margin-right:auto}.site-brand img{display:block;object-fit:contain}.site-bar nav{display:flex;align-items:center;gap:15px}.site-bar a{color:#192521;text-decoration:none}.site-bar nav a:hover,.site-bar nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}.site-bar select{font:inherit;max-width:130px;padding:8px;border:1px solid #c7d0c8;border-radius:6px;background:white}.signup{background:#dbff87;border-radius:7px;padding:9px 12px;font-weight:700;white-space:nowrap}@media(max-width:810px){.site-bar{flex-wrap:wrap;gap:9px;padding:8px 0}.site-bar nav{order:4;width:100%;overflow-x:auto;white-space:nowrap;padding:4px 0}.site-bar select{font-size:.86rem;max-width:109px}.signup{font-size:.86rem}}
+</style>

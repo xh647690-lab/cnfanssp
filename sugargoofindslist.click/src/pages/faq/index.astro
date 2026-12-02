@@ -1,0 +1,12 @@
+---
+import Layout from '../../components/EditorialPage.astro';
+import {faqs} from '../../editorial.js';
+---
+<Layout title="Sugargoo FAQ" description="Answers about product links, orders, warehouse photos and parcels." active="faq">
+<nav class="tabs" aria-label="FAQ topics">{faqs.map(([id,title])=><a href={'#'+id}>{title}</a>)}</nav>
+{faqs.map(([id,title,items])=><section id={id}><h2>{title}</h2>{items.map(([question,answer],i)=><details class="entry" id={id+'-'+(i+1)}><summary>{question}</summary><p>{answer}</p></details>)}</section>)}
+<script>
+function reveal(){ const item = document.getElementById(location.hash.slice(1)); if(item instanceof HTMLDetailsElement) item.open = true; }
+reveal(); addEventListener('hashchange',reveal);
+</script>
+</Layout>

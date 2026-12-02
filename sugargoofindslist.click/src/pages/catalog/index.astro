@@ -1,0 +1,12 @@
+---
+import Layout from '../../components/EditorialPage.astro';
+import { main, products } from '../../catalog.js';
+---
+<Layout title="Sugargoo catalog" description="Browse listings from CNFansSP." active="catalog">
+<form action={main+'/search.html'}><input type="hidden" name="channelid" value="2"><input name="keywords" aria-label="Search by product name" placeholder="Search by product name" required> <button data-ui="search">Search</button></form>
+<div class="tiles">{products.map(([,path,photo,name,price])=><a class="entry" href={main+path}><img src={main+photo} alt="" loading="lazy"><strong>{name}</strong><span>¥{price}</span></a>)}</div>
+<a href={main+'/AllProducts/'} data-ui="all">View all on CNFansSP</a>
+</Layout>
+<style>
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.tiles a{display:grid;gap:4px}.tiles img{width:100%;height:100px;object-fit:contain}.tiles span{color:#192521}@media(max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
