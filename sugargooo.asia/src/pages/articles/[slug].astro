@@ -1,0 +1,12 @@
+---
+import Guide from '../../Guide.astro';
+import {guides} from '../../guides.mjs';
+export function getStaticPaths(){return guides.map(([slug,...guide])=>({params:{slug},props:{guide}}));}
+const [title,...content]=Astro.props.guide;
+const source=content.pop();
+---
+<Guide title={title} description={content[0].split('|')[1]}>
+<article>{content.map(item=>{const [heading,body]=item.split('|'); return <section><h2>{heading}</h2><p>{body}</p></section>;})}
+<p><a href={source}>Sugargoo official guide</a></p></article>
+<p><a href="/articles/">All buying guides</a></p>
+</Guide>

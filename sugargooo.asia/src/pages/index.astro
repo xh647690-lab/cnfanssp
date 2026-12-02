@@ -1,0 +1,56 @@
+---
+import {faq, guides} from '../guides.mjs';
+import {origin, categories, products} from '../catalog.mjs';
+const buy = 'https://www.sugargoo.com/#/home/productDetail?productLink=' + encodeURIComponent('https://weidian.com/item.html?itemID=7632511460');
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><link rel="icon" href="https://www.sugargoo.com/favicon.ico"/><link rel="canonical" href={new URL(Astro.url.pathname, "https://sugargooo.asia").href}/><title>Sugargoo Spreadsheet</title></head>
+<body>
+<header><div class="bar"><a class="brand" href="/"><img src="https://www.sugargoo.com/assets/logo-2-black-59f3c1ae.png" alt="Sugargoo"/><span>Spreadsheet</span></a><nav><a href="#categories" data-t="categories">Categories</a><a href="#catalog" data-t="catalog">Catalog</a><a href="/faq/">FAQ</a><a href="/articles/" data-t="guides">Guides</a></nav><select aria-label="Language"><option value="en">English</option><option value="zh">简体中文</option><option value="es">Español</option></select><a class="button account" href="https://www.sugargoo.com/" data-t="account">Register on Sugargoo</a></div></header>
+<main>
+<section class="hero"><div class="hero-inner"><h1>Sugargoo<br/>Spreadsheet</h1><p data-t="intro">Browse the CNFansSP catalog and open original listings.</p><form action={origin + '/search.html'}><input type="hidden" name="channelid" value="2"/><input type="search" name="keywords" aria-label="Search CNFansSP" placeholder="Search by product name" required/><button data-t="search">Search</button></form></div></section>
+<section id="categories"><h2 data-t="categories">Categories</h2><div class="chips">{categories.map(({path,name}) => <a href={origin + path} data-category={name}>{name}</a>)}</div></section>
+<section id="catalog"><div class="heading"><h2 data-t="catalog">Catalog</h2><a href={origin + '/AllProducts/'} data-t="all">View all on CNFansSP</a></div><div class="grid">{products.map(({path,image,name,price}) => <a class="card" href={origin + path}><img src={origin + image} alt={name} loading="lazy" referrerpolicy="no-referrer"/><div><strong>{name}</strong><span>¥{price}</span></div></a>)}</div></section>
+<section class="sample"><div><h2>Jersey-60</h2><p>Weidian · 7632511460</p></div><div class="chips"><a href={origin + '/AllProducts/6667.html'} data-t="detail">CNFansSP details</a><a href={buy} data-t="buy">Open in Sugargoo</a></div></section>
+<section class="resources"><div><h2>FAQ</h2>{faq.slice(-3).reverse().map(([question])=><a href="/faq/?group=2">{question}</a>)}</div><div><h2 data-t="guides">Guides</h2>{guides.slice(-3).reverse().map(([slug,title])=><a href={'/articles/'+slug+'/'}>{title}</a>)}</div></section>
+</main><footer><a href={origin}>CNFansSP</a><span data-t="footer">Independent product directory</span></footer>
+<script>
+const languages = {
+ en: ['Categories','Catalog','Register on Sugargoo','Browse the CNFansSP catalog and open original listings.','Search','View all on CNFansSP','CNFansSP details','Open in Sugargoo','Independent product directory','Search by product name'],
+ zh: ['商品分类','商品目录','前往 Sugargoo 注册','浏览 CNFansSP 商品目录，打开原始商品详情。','搜索','在 CNFansSP 查看全部','CNFansSP 商品详情','在 Sugargoo 打开','独立商品目录','按商品名搜索'],
+ es: ['Categorías','Catálogo','Registrarse en Sugargoo','Explora el catálogo de CNFansSP y abre las fichas originales.','Buscar','Ver todo en CNFansSP','Ficha en CNFansSP','Abrir en Sugargoo','Directorio independiente','Buscar por nombre']
+};
+const categoryNames = ['Shoes','Sweatshirts','T-Shirts','Jackets','Pants/Shorts','Headwear','Accessories','Short Sets','Electronics','Other Stuff','Jersey'];
+const categoryTranslations = {
+ zh:['鞋类','卫衣','T 恤','外套','裤装','帽子','配饰','短装套装','电子产品','其他','球衣'],
+ es:['Calzado','Sudaderas','Camisetas','Chaquetas','Pantalones y shorts','Gorras y sombreros','Accesorios','Conjuntos cortos','Electrónica','Otros','Camisetas deportivas']
+};
+const keys = ['categories','catalog','account','intro','search','all','detail','buy','footer'];
+const picker = document.querySelector('select');
+const query = new URL(location.href);
+function apply(lang) {
+  const words = languages[lang] || languages.en;
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+  for (const element of document.querySelectorAll('[data-t]')) element.textContent = element.dataset.t === 'guides' ? ({en:'Guides',zh:'购买指南',es:'Guías'}[lang]) : words[keys.indexOf(element.dataset.t)];
+  for (const element of document.querySelectorAll('[data-category]')) {
+    const name = element.dataset.category;
+    element.textContent = categoryTranslations[lang]?.[categoryNames.indexOf(name)] || name;
+  }
+  const search = document.querySelector('input[type=search]');
+  search.placeholder = words[9];
+  search.setAttribute('aria-label', words[9]);
+}
+const requested = query.searchParams.get('lang');
+picker.value = Object.hasOwn(languages, requested) ? requested : 'en';
+apply(picker.value);
+picker.addEventListener('change', () => {
+  query.searchParams.set('lang', picker.value);
+  history.replaceState(null, '', query);
+  apply(picker.value);
+});
+</script>
+<style is:global>
+:root{font-family:system-ui,sans-serif;color:#182722;background:#f6f7f3}*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}header{background:white;border-bottom:1px solid #e0e6dc}main,.bar,footer{max-width:1180px;margin:auto;padding-inline:24px}.bar,nav,footer,.heading,.sample{display:flex;align-items:center;gap:20px;justify-content:space-between}.bar{min-height:72px}.brand{font-weight:900;font-size:21px}.brand span{font-size:14px;color:#52725d;margin-left:8px}nav{margin-left:auto}select,input,button{font:inherit}select{padding:9px;background:white;border:1px solid #aebeb1;border-radius:8px}.button,button{background:#bbed64;color:#183122;border:0;border-radius:10px;padding:12px 16px;font-weight:750;cursor:pointer}.hero{margin-top:30px;border-radius:24px;background:#16392e;color:white;padding:clamp(26px,6vw,76px);background-image:radial-gradient(ellipse at 95% 0%,#41654a,transparent 60%)}h1{font-size:clamp(42px,8vw,94px);line-height:.94;letter-spacing:-.07em;margin:0}p{line-height:1.5}.hero p{color:#dee9d9;margin:22px 0}.hero form{display:flex;background:white;border-radius:12px;padding:5px;max-width:600px;gap:5px}.hero input{border:0;padding:10px;min-width:0;flex:1;border-radius:8px}section{margin-bottom:34px}h2{font-size:27px;margin:0 0 14px;letter-spacing:-.04em}.heading a{color:#31563d}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips a{padding:8px 13px;border:1px solid #cdd9cb;background:white;border-radius:99px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{overflow:hidden;border-radius:14px;background:white;border:1px solid #dce3d9}.card img{width:100%;aspect-ratio:4/3;display:block;object-fit:contain;background:#edf0e8}.card div{display:grid;gap:5px;padding:12px}.card span{color:#31563d}.sample{background:#e7efdf;padding:20px;border-radius:14px}.sample h2,.sample p{margin:0}footer{border-top:1px solid #dce3d9;padding-block:16px;color:#526659}@media(max-width:700px){.bar{flex-wrap:wrap;gap:10px;padding-block:12px}nav{margin-left:0;order:2;width:100%;justify-content:start}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sample{align-items:flex-start;flex-direction:column}.brand span{display:none}.account{padding:7px 10px;font-size:14px}.hero{margin-top:16px}main,.bar,footer{padding-inline:14px}}
+.brand img{width:106px;height:auto;vertical-align:middle}.resources{display:grid;grid-template-columns:1fr 1fr;gap:12px}.resources div{background:white;padding:14px;border-radius:12px}.resources a{display:block;padding:6px 0;color:#245b40}@media(max-width:700px){nav{flex-wrap:wrap;gap:12px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.card div{padding:7px;font-size:14px}.resources{grid-template-columns:1fr}}
+</style>
+</body></html>

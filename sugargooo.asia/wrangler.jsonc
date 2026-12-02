@@ -1,0 +1,6 @@
+{
+  "name": "sugargooo-asia",
+  "compatibility_date": "2026-12-02",
+  "assets": { "directory": "./dist" },
+  "routes": [{ "pattern": "sugargooo.asia", "custom_domain": true }]
+}

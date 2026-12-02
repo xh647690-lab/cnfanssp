@@ -1,0 +1,7 @@
+---
+import Guide from '../../Guide.astro';
+import {guides} from '../../guides.mjs';
+---
+<Guide title="Sugargoo Buying Guides" description="Ten guides to spreadsheets, Weidian links, QC photos and international shipping.">
+{guides.map(([slug,title])=><a class="row" href={'/articles/'+slug+'/'}>{title}</a>)}
+</Guide>

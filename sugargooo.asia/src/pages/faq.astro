@@ -1,0 +1,20 @@
+---
+import Guide from '../Guide.astro';
+import {faq, official, orders} from '../guides.mjs';
+const groups = [faq.slice(0,8),faq.slice(8,16),faq.slice(16)];
+---
+<Guide title="Sugargoo FAQ" description="Questions about product links, warehouse QC, shipping and returns.">
+<p>Product links, warehouse photos and parcel questions.</p>
+<div class="labels"><button data-group="0" aria-current="true">Catalog &amp; links</button><button data-group="1">Buying &amp; QC</button><button data-group="2">Shipping &amp; support</button></div>
+{groups.map((group,index)=><section data-panel={index} hidden={index!==0}>{group.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</section>)}
+<p><a href={official}>Sugargoo buying guide</a> · <a href={orders}>Sugargoo order process</a></p>
+<script>
+const buttons = document.querySelectorAll('[data-group]');
+const panels = document.querySelectorAll('[data-panel]');
+function show(index: number) {
+  panels.forEach((panel,i) => { (panel as HTMLElement).hidden = i !== index; });
+  buttons.forEach((item,i) => item.setAttribute('aria-current', String(i === index)));
+}
+for (const [index,button] of [...buttons].entries()) button.addEventListener('click', () => show(index));
+if (new URLSearchParams(location.search).get('group') === '2') show(2);
+</script></Guide>
