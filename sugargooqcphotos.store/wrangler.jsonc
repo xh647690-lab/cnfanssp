@@ -1,0 +1,6 @@
+{
+  "name": "sugargooqcphotos-store",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "routes": [{"pattern":"sugargooqcphotos.store","custom_domain":true}]
+}
