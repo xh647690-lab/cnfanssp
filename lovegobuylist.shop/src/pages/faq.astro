@@ -1,0 +1,12 @@
+---
+import Editorial from '../Editorial.astro';
+import {faq} from '../editorial';
+---
+<Editorial title="LoveGoBuy FAQ" intro="Answers about CNFansSP search, Weidian links, warehouse QC and international shipping.">
+ {faq.map(([question, answer], i) => <details name="faq" id={'question-'+(i+1)}><summary>{question}</summary><p>{answer}</p></details>)}
+ <p class="sources"><a href="https://www.lovegobuy.com/">LoveGoBuy</a><a href="https://www.cnfanssp.com/AllProducts/6667.html">CNFansSP sample listing</a><a href="/guides/">Related buying guides</a></p>
+</Editorial>
+<script>
+const selected = document.getElementById(location.hash.slice(1));
+if (selected instanceof HTMLDetailsElement) selected.open = true;
+</script>

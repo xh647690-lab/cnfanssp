@@ -1,0 +1,7 @@
+---
+import Editorial from '../../Editorial.astro';
+import {guides} from '../../editorial';
+---
+<Editorial title="LoveGoBuy Guides" intro="Practical walkthroughs for finding products, checking warehouse photos and shipping parcels.">
+ {guides.map(guide => <article class="guide-card"><a href={'/guides/'+guide.slug+'/'}>{guide.title}</a><p>{guide.intro}</p></article>)}
+</Editorial>

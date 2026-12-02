@@ -1,0 +1,73 @@
+---
+import { faq, guides } from '../editorial';
+const origin = 'https://www.cnfanssp.com';
+const brand = origin + '/template/moban/pc/static/images/lovegobuy.webp';
+const response = await fetch(origin + '/', { signal: AbortSignal.timeout(20000) });
+if (!response.ok) throw new Error('CNFansSP returned ' + response.status);
+const html = await response.text();
+const products = [...html.matchAll(/href="(\/AllProducts\/\d+\.html)" class="product-image">\s*<img[^>]+data-src="([^"]+)" alt="([^"]+)"/g)].slice(0, 8);
+const categories = [...html.matchAll(/href="(https:\/\/www\.cnfanssp\.com\/[^"]+)" class="category-item[^"]*">[\s\S]*?<h3>([^<]+)<\/h3>/g)];
+if (!products.length || !categories.length) throw new Error('Could not read CNFansSP catalog');
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="canonical" href={new URL(Astro.url.pathname, "https://lovegobuylist.shop").href}/>
+<link rel="icon" type="image/webp" href={brand}/>
+<title>LoveGoBuy Spreadsheet</title>
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="/"><img class="brand-icon" src={brand} width="34" height="34" alt=""/>LoveGoBuy <span>Spreadsheet</span></a><nav><a href="#catalog" data-t="catalog">Catalog</a><a href="#categories" data-t="categories">Categories</a><a href="/faq/">FAQ</a><a href="/guides/" data-t="guides">Guides</a></nav><select aria-label="Language"><option value="en">English</option><option value="zh">简体中文</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option></select></div></header>
+<main>
+<section class="hero">
+<p class="source">CNFansSP / LoveGoBuy</p>
+<h1>LoveGoBuy<br/>Spreadsheet</h1>
+<p data-t="intro">Browse CNFansSP finds and open the original listings before buying.</p>
+<form action={origin + '/search.html'}><input type="hidden" name="channelid" value="2"/><input name="keywords" required aria-label="Search products" placeholder="Search products on CNFansSP"/><button data-t="search">Search</button></form>
+<a class="signup" href="https://www.lovegobuy.com/" data-t="join">Register on LoveGoBuy</a>
+</section>
+<section id="categories"><h2 data-t="categories">Categories</h2><div class="pills">{categories.map(([,url,label])=><a href={url}>{label}</a>)}</div></section>
+<section id="catalog"><div class="heading"><h2 data-t="latest">Latest finds</h2><a href={origin + '/AllProducts/'} data-t="all">Browse full catalog</a></div><div class="grid">{products.map(([,path,image,name])=><article><a href={origin+path}><img src={new URL(image,origin).href} alt={name} loading="lazy"/><h3>{name}</h3></a>{path.endsWith('/6667.html') && <a class="buy" href="https://www.lovegobuy.com/product?id=7632511460&shop_type=weidian" data-t="buy">Buy on LoveGoBuy</a>}</article>)}</div></section>
+<div class="editorial">
+<section><div class="heading"><h2>FAQ</h2><a href="/faq/" data-t="allFaq">All questions</a></div><div class="cards">{faq.slice(-3).reverse().map(([title], index) => <a href={'/faq/#question-' + (faq.length-index)}>{title}</a>)}</div></section>
+<section><div class="heading"><h2 data-t="guides">Guides</h2><a href="/guides/" data-t="allGuides">All guides</a></div><div class="cards">{guides.slice(-3).reverse().map(guide => <a href={'/guides/'+guide.slug+'/'}>{guide.title}</a>)}</div></section>
+</div>
+</main>
+<footer><a href={origin}>CNFansSP</a><span data-t="footer">Independent product directory</span></footer>
+<script>
+const keys = ['catalog','categories','intro','search','join','latest','all','buy','footer','guides','allFaq','allGuides'];
+const messages = {
+en:['Catalog','Categories','Browse CNFansSP finds and open the original listings before buying.','Search','Register on LoveGoBuy','Latest finds','Browse full catalog','Buy on LoveGoBuy','Independent product directory','Guides','All questions','All guides'],
+zh:['商品目录','分类','浏览 CNFansSP 商品，购买前查看原始详情。','搜索','注册 LoveGoBuy','最新商品','查看全部商品','前往 LoveGoBuy 购买','独立商品目录','购物指南','查看全部问题','查看全部指南'],
+es:['Catálogo','Categorías','Explora los productos de CNFansSP y consulta las fichas originales.','Buscar','Registrarse en LoveGoBuy','Últimos productos','Ver todo el catálogo','Comprar en LoveGoBuy','Directorio independiente','Guías','Todas las preguntas','Todas las guías'],
+fr:['Catalogue','Catégories','Parcourez les produits CNFansSP et consultez les fiches originales.','Rechercher','S’inscrire sur LoveGoBuy','Derniers produits','Voir tout le catalogue','Acheter sur LoveGoBuy','Annuaire indépendant','Guides','Toutes les questions','Tous les guides'],
+de:['Katalog','Kategorien','Entdecke Produkte auf CNFansSP und öffne die Originalangebote.','Suchen','Bei LoveGoBuy registrieren','Neueste Produkte','Zum vollständigen Katalog','Bei LoveGoBuy kaufen','Unabhängiges Produktverzeichnis','Ratgeber','Alle Fragen','Alle Ratgeber']
+};
+const selector = document.querySelector('select');
+function render(lang: keyof typeof messages) {
+ document.documentElement.lang = lang;
+ selector.value = lang;
+ document.querySelectorAll<HTMLElement>('[data-t]').forEach(element => {
+  element.textContent = messages[lang][keys.indexOf(element.dataset.t)];
+ });
+ document.querySelector('input[name=keywords]').placeholder = messages[lang][3] + ' · CNFansSP';
+}
+const requested = new URL(location.href).searchParams.get('lang') ?? localStorage.getItem('lg113-language');
+render(Object.hasOwn(messages, requested ?? '') ? requested as keyof typeof messages : 'en');
+selector.addEventListener('change', () => {
+ const url = new URL(location.href);
+ url.searchParams.set('lang', selector.value);
+ localStorage.setItem('lg113-language', selector.value);
+ history.replaceState(null, '', url);
+ render(selector.value as keyof typeof messages);
+});
+</script>
+<style is:global>
+*{box-sizing:border-box}body{margin:0;background:#f6f4fa;color:#211432;font:16px/1.5 system-ui,sans-serif}a{color:inherit;text-decoration:none}header{background:white;border-bottom:1px solid #e8e1ef}.bar,main,footer{max-width:1160px;margin:auto;padding-inline:24px}.bar{min-height:72px;display:flex;align-items:center;gap:24px}.brand{font-size:20px;font-weight:850}.brand span{color:#6336ad}nav{margin-left:auto;display:flex;gap:23px}select,input,button{font:inherit}select{padding:8px;border:1px solid #ded6e9;border-radius:8px;background:white;color:inherit}.hero{margin-top:24px;border-radius:24px;background:radial-gradient(ellipse at 86% 5%,#7542ac 0%,transparent 65%),#241637;color:white;padding:clamp(25px,6vw,68px)}.source{color:#e0c3ff;font-weight:650;margin:0}h1{font-size:clamp(45px,9vw,96px);letter-spacing:-.07em;line-height:.94;margin:18px 0}h2{margin:0 0 16px;font-size:26px}form{display:flex;max-width:580px;margin:26px 0 14px;gap:8px}input{min-width:0;flex:1;border:0;border-radius:8px;padding:11px 14px}button,.buy{border:0;background:#e5ff9a;color:#211432;border-radius:8px;padding:10px 16px;font-weight:720;cursor:pointer}.signup{text-decoration:underline}section{margin-bottom:29px}.pills{display:flex;gap:8px;flex-wrap:wrap}.pills a{background:white;border:1px solid #e4daed;border-radius:20px;padding:7px 13px}.heading{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.heading a{color:#6336ad;text-decoration:underline}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}article{background:white;border:1px solid #e4daed;border-radius:14px;padding:10px;overflow:hidden}img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#f1edf5;border-radius:8px}h3{font-size:16px;margin:8px 2px}.buy{display:inline-block;font-size:14px}footer{display:flex;justify-content:space-between;gap:10px;padding-block:24px;color:#544663}@media(max-width:620px){.bar,main,footer{padding-inline:14px}.bar{gap:10px;justify-content:space-between}.brand span{display:none}nav{margin-left:0;gap:9px;font-size:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{margin-top:14px}}
+.brand{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.brand-icon{display:block;width:34px;height:34px;aspect-ratio:auto;border-radius:8px}.editorial{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.cards{display:grid;gap:8px}.cards a{background:white;border:1px solid #e4daed;border-radius:10px;padding:9px 12px;font-weight:650}
+@media(max-width:700px){.bar{flex-wrap:wrap;gap:6px;min-height:unset;padding-block:8px}.bar nav{order:3;width:100%;justify-content:space-between;margin:0;padding:4px 0}.editorial{grid-template-columns:1fr;gap:0}.editorial section{margin-bottom:18px}}
+</style>
+</body>
+</html>

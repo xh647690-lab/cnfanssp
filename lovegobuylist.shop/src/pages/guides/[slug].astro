@@ -1,0 +1,14 @@
+---
+import Editorial from '../../Editorial.astro';
+import {guides} from '../../editorial';
+export function getStaticPaths() {
+ return guides.map(guide => ({params:{slug:guide.slug},props:{guide}}));
+}
+const {guide} = Astro.props;
+---
+<Editorial title={guide.title} intro={guide.intro}>
+ {guide.sections.map(([heading,body]) => <section><h2>{heading}</h2><p>{body}</p></section>)}
+ <h2>Sources</h2>
+ <div class="sources">{guide.sources.map(url => <a href={url}>{new URL(url).hostname.replace(/^www\./,'')}</a>)}</div>
+ <p><a href="/guides/">All guides</a></p>
+</Editorial>
