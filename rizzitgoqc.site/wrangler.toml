@@ -3,3 +3,6 @@ main = "index.js"
 compatibility_date = "2026-12-03"
 workers_dev = false
 routes = [{pattern = "rizzitgoqc.site", custom_domain = true}]
+
+[vars]
+GA4_MEASUREMENT_ID = "G-6VMCSE0NQ5"
