@@ -2,5 +2,14 @@
   "name": "rizzitgoqc-asia",
   "main": "worker.js",
   "compatibility_date": "2026-12-03",
-  "routes": [{ "pattern": "rizzitgoqc.asia", "custom_domain": true }]
+  "routes": [
+    {
+      "pattern": "rizzitgoqc.asia",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "GA4_MEASUREMENT_ID": "G-39HR9P4WCM",
+    "BING_VERIFICATION": "A966D427AFCEEEC4068828D9F541400A"
+  }
 }
