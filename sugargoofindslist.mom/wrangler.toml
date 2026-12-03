@@ -1,0 +1,9 @@
+name = "sugargoofindslist-mom"
+main = "index.js"
+compatibility_date = "2026-12-03"
+workers_dev = true
+
+[vars]
+GA4_MEASUREMENT_ID = ""
+GSC_VERIFICATION = ""
+BING_VERIFICATION = ""
