@@ -1,0 +1,7 @@
+name = "sugargooofinds-mom"
+main = "index.js"
+compatibility_date = "2026-12-03"
+
+[[routes]]
+pattern = "sugargooofinds.mom"
+custom_domain = true
