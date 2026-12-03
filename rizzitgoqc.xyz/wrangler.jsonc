@@ -1,0 +1,8 @@
+{
+  "name": "rizzitgoqc-xyz",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-03",
+  "routes": [
+    { "pattern": "rizzitgoqc.xyz", "custom_domain": true }
+  ]
+}
