@@ -1,0 +1,11 @@
+name = "rizzitgosheet-icu"
+main = "dist/server/index.js"
+compatibility_date = "2026-12-03"
+workers_dev = false
+
+[build]
+command = "sh scripts/build.sh"
+
+[[routes]]
+pattern = "rizzitgosheet.icu"
+custom_domain = true
