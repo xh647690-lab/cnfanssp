@@ -6,3 +6,6 @@ routes = [{ pattern = "sugargooqc.mom", custom_domain = true }]
 
 [build]
 command = "bash scripts/build.sh"
+
+[vars]
+GA4_MEASUREMENT_ID = "G-09V3F2LR6M"
