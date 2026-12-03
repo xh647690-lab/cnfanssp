@@ -6,7 +6,7 @@ from subprocess import check_output
 
 origin = 'https://www.cnfanssp.com/'
 def read(path):
-    return check_output(["curl", "--fail", "--silent", "--show-error", "--location", "--max-time", "25", urljoin(origin, path)], text=True)
+    return check_output(["curl", "--fail", "--silent", "--show-error", "--location", "--retry", "2", "--max-time", "25", urljoin(origin, path)], text=True)
 def url(path):
     return html.escape(urljoin(origin, html.unescape(path)), quote=True)
 
@@ -16,11 +16,12 @@ products = re.findall(r'<a href="([^"]+)" class="product-image">\s*<img[^>]+data
 assert len(categories) >= 8 and len(products) >= 12
 category_html = ''.join(f'<a href="{url(href)}">{html.escape(html.unescape(name))}</a>' for href,name in categories)
 cards = ''.join(f'<a class="card" href="{url(href)}"><img src="{url(image)}" alt="{html.escape(html.unescape(name))}" loading="lazy"><div><strong>{html.escape(html.unescape(name))}</strong><span>¥{html.escape(price.strip())}</span></div></a>' for href,image,name,price in products[:12])
-example = next(product for product in products if product[0] == '/AllProducts/6667.html')
-detail = read(example[0])
+example_path = '/AllProducts/6667.html'
+detail = read(example_path)
+example_image = re.search(r'<meta property="og:image" content="([^"]+)"', detail).group(1)
 buy = re.search(r'href="(https://www\.sugargoo\.com/[^"]+7632511460[^"]*)"', detail).group(1)
 template = Path('index.html').read_text()
-for key,value in {'CATEGORIES':category_html,'CARDS':cards,'IMAGE':url(example[1]),'DETAIL':url(example[0]),'BUY':html.escape(html.unescape(buy))}.items():
+for key,value in {'CATEGORIES':category_html,'CARDS':cards,'IMAGE':url(example_image),'DETAIL':url(example_path),'BUY':html.escape(html.unescape(buy))}.items():
     template = template.replace('{{'+key+'}}',value)
 Path('dist').mkdir(exist_ok=True)
 
