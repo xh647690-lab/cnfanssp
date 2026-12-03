@@ -3,6 +3,12 @@
   "main": "worker/index.js",
   "compatibility_date": "2026-12-03",
   "routes": [
-    { "pattern": "rizzitgoqc.xyz", "custom_domain": true }
-  ]
+    {
+      "pattern": "rizzitgoqc.xyz",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "GA_MEASUREMENT_ID": "G-9LE8PSYZKF"
+  }
 }
