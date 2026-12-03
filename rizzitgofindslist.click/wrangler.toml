@@ -1,0 +1,4 @@
+name = "rizzitgofindslist-click"
+main = "index.mjs"
+compatibility_date = "2026-12-03"
+routes = [{ pattern = "rizzitgofindslist.click", custom_domain = true }]
