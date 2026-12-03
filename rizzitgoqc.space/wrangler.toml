@@ -1,0 +1,8 @@
+name = "rizzitgoqc-space"
+main = "index.js"
+compatibility_date = "2026-12-03"
+workers_dev = true
+routes = [{ pattern = "rizzitgoqc.space", custom_domain = true }]
+
+[vars]
+GA4_MEASUREMENT_ID = ""
