@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://rizzitgo-catalog.asia/guides/rizzitgo-warehouse/">
+<link rel="icon" href="/favicon.png"><title>From order to warehouse: check progress before shipping | RizzitGO Spreadsheet</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#182325;background:#f5f6f1;--teal:#133d36;--lime:#dffc78}
+*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #16894d;outline-offset:3px}header{background:#fff;border-bottom:1px solid #dde5df}header>div,main,footer{max-width:1220px;margin:auto;padding-inline:28px}header>div{min-height:74px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:12px}nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}select,input,button{font:inherit}select{padding:9px;border:1px solid #bacac2;border-radius:8px;background:white}.brand{font-size:24px;font-weight:900;letter-spacing:-.07em}.brand b{color:#24734f}.hero{margin-top:32px;display:grid;grid-template-columns:1.5fr 1fr;background:var(--teal);color:white;border-radius:24px;overflow:hidden}.intro{padding:clamp(24px,5vw,62px);align-self:center}h1{font-size:clamp(38px,6vw,78px);line-height:.98;letter-spacing:-.07em;margin:0 0 20px}p{line-height:1.55}form{display:flex;gap:8px;margin:25px 0 18px}input{width:100%;min-width:0;border:0;border-radius:9px;padding:13px}button,.action{border:0;border-radius:9px;padding:12px 15px;background:var(--lime);color:#172923;font-weight:750;cursor:pointer}.feature{color:#1b3128;background:#e8eee5;display:grid;align-content:center;padding:22px;gap:8px}.feature img{width:100%;height:min(34vw,340px);min-height:200px;object-fit:contain;background:#fff;border-radius:14px}.feature strong{font-size:22px}.feature small{font-size:14px}section{margin:34px 0}h2{font-size:29px;letter-spacing:-.045em;margin:0 0 16px}.categories{display:flex;flex-wrap:wrap;gap:8px}.categories a{background:white;border:1px solid #d9e2d8;border-radius:100px;padding:10px 15px}.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{display:grid;gap:7px;padding:10px;background:white;border:1px solid #dae2da;border-radius:14px}.card img{width:100%;aspect-ratio:1.25;object-fit:contain;background:#f1f3ee;border-radius:9px}.card strong,.card span{padding-inline:5px}.card span,footer{color:#445752}.card span{font-size:14px}footer{padding-block:20px 35px;border-top:1px solid #d9e2d8}@media(max-width:720px){header>div,main,footer{padding-inline:16px}header>div,nav{gap:12px}.hero{grid-template-columns:1fr;margin-top:16px}.feature img{height:220px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.brand img{display:block;max-width:118px;height:auto}
+.reading{max-width:850px;margin:32px auto 45px}
+.reading h1{font-size:clamp(32px,5vw,54px);line-height:1.1;letter-spacing:-.055em}
+.reading p{line-height:1.65}.reading article a,.reading .sources a{text-decoration:underline}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile,details{background:white;border:1px solid #dae2da;border-radius:12px;padding:12px}
+.tile{display:block;font-weight:650}.tile:hover,summary:hover{background:#edf3e7}
+details+details{margin-top:5px}summary{cursor:pointer;font-weight:650}
+details p{margin:8px 0 0}.sources{font-size:.9rem}
+@media(max-width:720px){.tiles{grid-template-columns:1fr}.reading{margin-top:22px}.tile,details{padding:9px 11px}nav{font-size:14px}.card img{aspect-ratio:1.6}}
+</style>
+</head>
+<body>
+<header><div><a href="/" class="brand" data-local aria-label="RizzitGO home"><img src="/rizzitgo-logo.png" alt="RizzitGO" width="118" height="33"></a><nav><a data-local href="/catalog/" data-t="catalog">Catalog</a><a data-local href="/categories/" data-t="categories">Categories</a><a href="https://rizzitgo.com/" data-t="signup">Sign up on RizzitGO</a><a data-local href="/faq/">FAQ</a><a data-local href="/guides/" data-t="guides">Guides</a><select id="language" aria-label="Language"><option value="en">English EN</option><option value="zh">简体中文 ZH</option><option value="es">Español ES</option><option value="de">Deutsch DE</option><option value="fr">Français FR</option><option value="pt">Português PT</option></select></nav></div></header>
+<main><div class="reading" lang="en"><h1>From order to warehouse: check progress before shipping</h1><p>Keep your order reference and check the order status after payment. Merchant processing, domestic transit and warehouse receipt are separate stages, so check the status shown against the stage you expect.</p><p>When a product reaches the warehouse, match the stored item and available inspection photos to your order. If several items arrive separately, check each one before selecting the parcel contents.</p><p>Review eligible services in the warehouse area. Confirm the address, the selected route and the final charges when you submit the international parcel.</p><p class="sources"><a href="https://rizzitgo.com/how-it-work/">RizzitGO buying guide</a></p></div></main>
+<footer><span data-t="source">Product data and photos</span> · <a href="https://www.cnfanssp.com/">CNFansSP</a></footer>
+<script>
+const language = document.querySelector('#language');
+const search = document.querySelector('#search');
+const strings = {
+  en: ['Catalog','Categories','Sign up on RizzitGO','Browse products from CNFansSP by keyword or category.','Search','Search products','Browse all products','Latest products','View on CNFansSP','Product data and photos'],
+  zh: ['商品目录','分类','前往 RizzitGO 注册','按关键词或分类浏览 CNFansSP 商品。','搜索','搜索商品','浏览全部商品','最新商品','在 CNFansSP 查看','商品数据及图片'],
+  es: ['Catálogo','Categorías','Registrarse en RizzitGO','Explora los productos de CNFansSP por palabra clave o categoría.','Buscar','Buscar productos','Ver todos los productos','Últimos productos','Ver en CNFansSP','Datos y fotos de los productos']
+};
+strings.de = ['Katalog','Kategorien','Bei RizzitGO registrieren','Produkte auf CNFansSP nach Stichwort oder Kategorie durchsuchen.','Suchen','Produkte suchen','Alle Produkte ansehen','Neue Produkte','Auf CNFansSP ansehen','Produktdaten und Fotos'];
+strings.fr = ['Catalogue','Catégories','Créer un compte RizzitGO','Parcourez les produits CNFansSP par mot-clé ou catégorie.','Rechercher','Rechercher des produits','Voir tous les produits','Nouveaux produits','Voir sur CNFansSP','Données et photos des produits'];
+strings.pt = ['Catálogo','Categorias','Criar conta na RizzitGO','Explore os produtos do CNFansSP por palavra-chave ou categoria.','Buscar','Buscar produtos','Ver todos os produtos','Produtos recentes','Ver no CNFansSP','Dados e fotos dos produtos'];
+const guideLabel = {en:'Guides', zh:'购物指南', es:'Guías', de:'Ratgeber', fr:'Guides', pt:'Guias'};
+const keys = ['catalog','categories','signup','intro','search','placeholder','all','latest','details','source'];
+function applyLanguage(code) {
+  const labels = Object.fromEntries(keys.map((key, index) => [key, strings[code][index]]));
+  document.documentElement.lang = code;
+  labels.guides = guideLabel[code];
+  if (search) {
+    search.placeholder = labels.placeholder;
+    search.setAttribute('aria-label', labels.placeholder);
+  }
+  document.querySelectorAll('[data-local]').forEach(link => {
+    const url = new URL(link.href);
+    if (code === 'en') url.searchParams.delete('lang');
+    else url.searchParams.set('lang', code);
+    link.href = url.href;
+  });
+  document.querySelectorAll('[data-t]').forEach(element => {
+    element.textContent = labels[element.dataset.t];
+  });
+}
+function openLinkedQuestion() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.tagName === 'DETAILS') target.open = true;
+}
+window.addEventListener('hashchange', openLinkedQuestion);
+openLinkedQuestion();
+const requested = new URL(location.href).searchParams.get('lang');
+language.value = Object.hasOwn(strings, requested) ? requested : 'en';
+applyLanguage(language.value);
+language.addEventListener('change', () => {
+  const url = new URL(location.href);
+  url.searchParams.set('lang', language.value);
+  history.replaceState(null, '', url);
+  applyLanguage(language.value);
+});
+</script>
+</body>
+</html>

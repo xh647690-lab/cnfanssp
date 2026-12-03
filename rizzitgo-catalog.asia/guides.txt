@@ -1,0 +1,49 @@
+rizzitgo-spreadsheet|RizzitGO spreadsheet: how to find and verify listings|spreadsheet
+Start with a product name or item number. Use the category page when you are comparing styles, and use an identifier when you already know your seller. Open two or three listings and check whether their photos actually show the same model.
+On the CNFansSP details page, record the marketplace, seller link, item ID and displayed price. A card is a useful shortlist entry. Your actual quote comes from the selected variant and checkout screen.
+For a repeatable check, open Jersey-60 in the catalog. The directory page ends in 6667.html and displays Weidian item 7632511460. Keep both identifiers with your shortlist so you can return to the right page.
+---
+rizzitgo-weidian-link|How to open a Weidian link in RizzitGO|links
+Copy the original Weidian product URL from the catalog detail page. Check the itemID parameter before you share it or paste it into the agent search. A shop homepage and a product page lead to different places.
+With Jersey-60, the original URL is https://weidian.com/item.html?itemID=7632511460. When the agent returns a listing, compare its title, seller and available choices with the original.
+If the result takes you to a generic page, try the original link in the official search box. If the item cannot be resolved, verify that the merchant listing is still active before trying another listing.
+---
+rizzitgo-taobao-1688|Taobao and 1688 links: check the exact variant|links
+Open the original item page and save its URL before switching to RizzitGO. When several styles share a gallery, write down the color, size and quantity you intend to order.
+On a wholesale listing, look for the minimum order and any quantity tiers. Use the quantity you actually plan to buy when comparing the agent quote. A range printed on a listing can include unrelated variants.
+If translated option names are ambiguous, match the thumbnail or seller option code. Compare your final selection with the order summary before you pay.
+---
+rizzitgo-qc-photos|RizzitGO QC photos: what to check at the warehouse|qc
+Start with the order summary. Check that the photographed color, size labels and number of units match the variant you chose. For clothing, compare the seller’s measurements with a similar garment you already own.
+Look for visible damage, missing parts and differences between the reference listing and photographed item. Save the photo and identify the area of concern if you contact support.
+A buyer’s archived QC image can help you understand a listing. Use the warehouse photos for your own order when deciding whether to ship that parcel.
+---
+rizzitgo-shipping-calculator|RizzitGO shipping estimates: weight, size and destination|shipping
+Collect the destination country, parcel weight and dimensions before comparing shipping options. An estimate based on unboxed products can change once the warehouse packs them.
+Where a route uses volumetric weight, check its stated formula and billing rules. Compare quotes with the same dimensions and weight, including any optional charges you choose.
+Recheck the route and total once the shipment is ready. Delivery ranges and restrictions can depend on the route, season and contents of the parcel.
+---
+rizzitgo-order-cost|What an order costs: item price, local delivery and parcel shipping|shipping
+Start your comparison with the exact selected variant and quantity. Note the domestic delivery line in the item order, then record the international parcel quote separately.
+List any optional packing, insurance, payment fees or applicable import costs separately. Read the checkout currency so that totals from different tabs use a comparable exchange basis.
+For several items, compare the finished parcel estimate with separate shipments. Consolidation can change both the dimensions and which shipping routes are available.
+---
+rizzitgo-registration|RizzitGO registration: verify the domain and referral link|official
+Open rizzitgo.com and start from its current account entry. Verify the site address before entering your contact information. Follow the verification steps shown for your chosen sign-up method.
+If you intend to use an invitation, confirm who supplied it and whether an offer appears in the official account interface. Read its eligibility, expiry and spending conditions before including it in any budget.
+Once your account is ready, keep the original seller URL and agent order reference together. They help identify the correct listing if you later need support.
+---
+rizzitgo-warehouse|From order to warehouse: check progress before shipping|official
+Keep your order reference and check the order status after payment. Merchant processing, domestic transit and warehouse receipt are separate stages, so check the status shown against the stage you expect.
+When a product reaches the warehouse, match the stored item and available inspection photos to your order. If several items arrive separately, check each one before selecting the parcel contents.
+Review eligible services in the warehouse area. Confirm the address, the selected route and the final charges when you submit the international parcel.
+---
+rizzitgo-returns|Wrong size or color in QC: how to prepare a support request|qc
+Take a screenshot of the selected variant and attach the warehouse photo showing the discrepancy. Include the order reference, item link and a short description of what you expected.
+Check the current seller and agent terms promptly. Ask which return or exchange options apply to your order, along with any deadline or domestic postage charge.
+Keep a copy of the support reply and revisit the warehouse status before authorizing shipment. This is especially helpful when multiple similar products share a parcel.
+---
+rizzitgo-broken-links|RizzitGO product link not loading: a checklist|links
+Open the directory detail page first and follow its original marketplace link. Watch for an expired listing, a shop-only link or a redirect to a generic landing page.
+Compare the marketplace and item identifier with your saved link. Copying the numeric directory page ID into an external agent route can open an unrelated result.
+Retry from the agent’s official search box using the original product URL. If you find a replacement listing, compare seller, model and variant before deciding whether it meets your original shortlist.

@@ -1,0 +1,24 @@
+What is a RizzitGO spreadsheet?|A catalog of items to compare before visiting the seller or agent. This preview uses CNFansSP for catalog data.
+Where does catalog search go?|It submits your query to the CNFansSP product search page.
+Can I search for Jersey-60?|Yes. Search for Jersey-60 by name, or open its featured catalog card.
+What does ID 7632511460 identify?|It is the Weidian item ID shown on CNFansSP for Jersey-60.
+Is 6667 the same product identifier?|6667 identifies the CNFansSP detail page. The corresponding Weidian item ID is 7632511460.
+Where do category buttons go?|Each category card opens its corresponding CNFansSP category page.
+Where do the product photos come from?|The preview loads image URLs from the CNFansSP catalog.
+How do I open the original seller listing?|On the CNFansSP detail page, select the marketplace link listed under Buy Link.
+How do I sign up for RizzitGO?|Open the official RizzitGO site and choose its current account registration option.
+Do I need an invitation?|Check the official registration form for current requirements and optional invitations.
+How do I share a Weidian item?|Copy the item page URL with its itemID parameter and verify it opens the intended product.
+How do I search with a Taobao link?|Copy the original item URL and paste it into RizzitGO’s search field.
+What should I check on a 1688 listing?|Check the selected variant, quantity tier and any minimum order quantity.
+Why might the checkout price differ?|Options, quantity, local delivery and currency can affect the current quote.
+What are QC photos?|They are inspection images associated with a warehouse item. Use your own order photos to review what arrived.
+What should I check in QC photos?|Compare the color, size labels, quantity and visible condition with your order.
+What if the QC photos show the wrong item?|Contact support promptly with the order reference, selected option and photo.
+Where do I see warehouse items?|The official buying guide directs shoppers to the warehouse section of their account.
+How do I compare shipping quotes?|Use the same destination, packed weight and dimensions, and check the route’s billing rules.
+What is volumetric weight?|It is a dimension-based billing measure used by some routes. Verify the formula for your selected route.
+Can I put several items in one parcel?|Check the warehouse shipment interface for eligible items and compare the resulting route and price.
+Why does a purchase link open the homepage?|Check the original marketplace URL and try it in the agent’s search box. Also confirm the original listing is still available.
+How do I check a coupon?|Review the terms shown in the official account, including eligibility, expiry and minimum spend.
+What changes when I choose another language?|The preview navigation and controls switch languages. Original catalog names and English guide text keep their source wording.
