@@ -1,0 +1,29 @@
+Catalog and links
+What is the Sugargoo Spreadsheet?|Use it to browse the CNFansSP catalog and identify listings to review before using a buying agent.
+Where do product photos come from?|The featured image is served by CNFansSP. Open the main-site detail page to review the product gallery.
+Where does search go?|Search sends your keywords to CNFansSP. If a short term returns too many matches, add a garment type or model name.
+Do category tiles open real category pages?|Yes. The category tiles link to the matching categories on CNFansSP.
+What does ID7632511460 mean?|It is the original Weidian item ID for Jersey-60. Its CNFansSP detail page has the separate page number 6667.
+What if a seller link no longer opens?|Retrieve it from the current CNFansSP detail page and check the original marketplace. Verify seller, item ID and variant before moving to a replacement listing.
+
+Account and buying
+Where do I create a Sugargoo account?|Open the official Sugargoo homepage, use the account menu, and choose Register on the sign-in page.
+How do I import a Weidian product?|Copy the complete original product URL and paste it into Sugargoo search. Confirm the displayed item and option before ordering.
+Can I paste Taobao or 1688 links?|Sugargoo accepts links from these marketplaces. Check quantity requirements on the seller page, particularly for 1688.
+What if Sugargoo cannot import the link?|Check the original page for availability and confirm that you copied the full item URL. Ask Sugargoo support about currently supported options if it still fails.
+How do I check clothing size?|Compare seller garment measurements against a similar garment you own. Make sure both charts use the same units and measurement points.
+Does the listed item price include international shipping?|Budget for the item, any seller-to-warehouse shipping, and the international parcel separately. Check the actual totals at each checkout.
+
+QC and warehouse
+What are Sugargoo QC photos?|They are warehouse inspection photos tied to an order. Compare the visible item, selected variation and included pieces against that order.
+Can QC photos prove authenticity or performance?|Photos help check visible details. Authentication and functional testing require evidence beyond photographs.
+Can I request a closer photo or measurement?|Check your warehouse order for available photo options. Specify a detail such as the hem label or a flat chest measurement.
+What should I do if the wrong size arrives?|Keep the item in the warehouse and contact support through the order. Include the selected size and a photo of the received label.
+How long can I keep items in the warehouse?|Check each item's displayed storage deadline and current extension options before waiting to combine parcels.
+
+Shipping and tracking
+What do I need for a shipping estimate?|Prepare the destination, packed weight, parcel dimensions and item types. Compare routes using the same inputs.
+What is rehearsal shipping?|It lets you request packing measurements before choosing the final parcel route. Use the resulting weight and dimensions to recalculate.
+Can I combine warehouse orders?|Check which items are eligible for one parcel. Compare the final dimensions, shipping restrictions and storage deadlines before combining.
+Why is my item marked delivered but missing from the warehouse list?|Seller tracking may show warehouse delivery before check-in is complete. Use the domestic tracking number and order reference when contacting support.
+Where do I check international tracking?|Open the submitted parcel, copy its tracking number and use the assigned carrier. Keep it distinct from the domestic seller tracking number.
