@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sugargoo Spreadsheet</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#142719;background:#f7f8f4;--green:#173e2a;--lime:#daf785}*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}header,main,footer{max-width:1184px;margin:auto;padding-inline:24px}header{display:flex;min-height:76px;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:12px}.brand{font-weight:850;letter-spacing:-.04em;font-size:1.4rem}.brand span{color:#427446}nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}select,button,input{font:inherit}select{padding:8px;border:1px solid #cbd6c9;border-radius:9px;background:white;color:inherit}.hero{background:var(--green);color:white;border-radius:28px;display:grid;grid-template-columns:1.15fr .85fr;overflow:hidden}.intro{padding:clamp(25px,5vw,65px);align-self:center}.intro p{color:#d4e3d5;max-width:36ch;margin-bottom:24px}h1{font-size:clamp(2.4rem,6vw,5rem);line-height:.99;letter-spacing:-.075em;margin:0}h2{font-size:clamp(1.6rem,3vw,2.35rem);letter-spacing:-.05em;margin:0}.search{display:flex;gap:6px;background:white;padding:6px;border-radius:12px}.search input{min-width:0;flex:1;border:0;padding:10px;color:#142719;background:white}.button,button{display:inline-block;border:0;border-radius:8px;padding:10px 15px;font-weight:750;color:#142719;background:var(--lime);cursor:pointer}.feature{margin:16px;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#eff1e8;border-radius:18px;overflow:hidden;color:#142719}.feature img{display:block;width:100%;height:100%;max-height:360px;object-fit:contain;aspect-ratio:1.4}.caption{background:white;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px}.caption small{display:block;color:#4e624f}.section{margin-block:36px}.section-head{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-bottom:16px}.section-head a{font-weight:700;text-decoration:underline}.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.categories a{background:white;border:1px solid #dee6db;border-radius:13px;padding:16px;font-weight:700}.categories a:hover{background:#e9f4df}.links{display:flex;gap:12px;flex-wrap:wrap}.links a{border:1px solid #cbd6c9;background:white}footer{padding-block:22px;border-top:1px solid #dee6db;color:#4e624f}a:focus-visible,select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #769d3d;outline-offset:3px}@media(max-width:740px){header,main,footer{padding-inline:16px}.hero{grid-template-columns:1fr}.categories{grid-template-columns:repeat(2,1fr)}.feature img{max-height:255px}.intro{padding-bottom:10px}nav{gap:12px}}
+</style>
+<header>
+<a class="brand" href="?" lang="en">Sugargoo<span> Spreadsheet</span></a>
+<nav>
+<a href="#categories" data-i="categories">Categories</a>
+<a href="https://www.cnfanssp.com/AllProducts/" data-i="catalog">Full catalog</a>
+<label><select aria-label="Language" id="language"><option value="en">English</option><option value="zh-CN">简体中文</option><option value="es">Español</option></select></label>
+</nav>
+</header>
+<main>
+<section class="hero">
+<div class="intro">
+<h1>Sugargoo<br>Spreadsheet</h1>
+<p data-i="intro">Search the CNFansSP catalog, browse categories, and open the original product details.</p>
+<form class="search" action="https://www.cnfanssp.com/search.html" method="get">
+<input type="hidden" name="channelid" value="2">
+<input type="search" name="keywords" id="keywords" aria-label="Search products" placeholder="Try Jersey or sneakers" required>
+<button data-i="search">Search</button>
+</form>
+</div>
+<a class="feature" href="https://www.cnfanssp.com/AllProducts/6667.html">
+<img src="https://www.cnfanssp.com/uploads/allimg/20260430/1-26043021142K50.jpg" alt="Jersey-60">
+<div class="caption"><div><strong>Jersey-60</strong><small>ID7632511460</small></div><strong data-i="details">View details</strong></div>
+</a>
+</section>
+<section class="section" id="categories">
+<div class="section-head"><h2 data-i="categories">Categories</h2><a href="https://www.cnfanssp.com/AllProducts/" data-i="catalog">Full catalog</a></div>
+<div class="categories">
+<a href="https://www.cnfanssp.com/search.html?channelid=2&amp;keywords=Shoes" data-i="shoes">Shoes</a>
+<a href="https://www.cnfanssp.com/search.html?channelid=2&amp;keywords=Sweatshirt" data-i="sweatshirts">Sweatshirts</a>
+<a href="https://www.cnfanssp.com/search.html?channelid=2&amp;keywords=T-shirt" data-i="tees">T-shirts</a>
+<a href="https://www.cnfanssp.com/search.html?channelid=2&amp;keywords=Jacket" data-i="jackets">Jackets</a>
+<a href="https://www.cnfanssp.com/search.html?channelid=2&amp;keywords=Pants" data-i="pants">Pants</a>
+<a href="https://www.cnfanssp.com/search.html?channelid=2&amp;keywords=Jersey" data-i="jerseys">Jerseys</a>
+<a href="https://www.cnfanssp.com/search.html?channelid=2&amp;keywords=Bag" data-i="bags">Bags</a>
+<a href="https://www.cnfanssp.com/search.html?channelid=2&amp;keywords=Hat" data-i="hats">Headwear</a>
+</div>
+</section>
+<section class="section links" aria-label="Sugargoo">
+<a class="button" href="https://www.sugargoo.com/" data-i="register">Register on Sugargoo</a>
+<a class="button" href="https://weidian.com/item.html?itemID=7632511460" data-i="seller">Original seller listing</a>
+</section>
+</main>
+<footer><span data-i="source">Catalog source</span> <a href="https://www.cnfanssp.com/">CNFansSP</a></footer>
+<script>
+const translations = {
+  'zh-CN': {categories:'商品分类',catalog:'全部商品',intro:'在 CNFansSP 搜索商品、按分类浏览，并打开主站商品详情。',search:'搜索',details:'查看详情',shoes:'鞋子',sweatshirts:'卫衣',tees:'T 恤',jackets:'夹克',pants:'裤装',jerseys:'球衣',bags:'包袋',hats:'帽饰',register:'前往 Sugargoo 注册',seller:'查看卖家原链接',source:'商品数据来源',placeholder:'试试 Jersey 或 sneakers',label:'搜索商品'},
+  es: {categories:'Categorías',catalog:'Catálogo completo',intro:'Busca en CNFansSP, explora las categorías y consulta las fichas originales.',search:'Buscar',details:'Ver detalles',shoes:'Calzado',sweatshirts:'Sudaderas',tees:'Camisetas',jackets:'Chaquetas',pants:'Pantalones',jerseys:'Camisetas deportivas',bags:'Bolsos',hats:'Gorras y sombreros',register:'Registrarse en Sugargoo',seller:'Ver anuncio del vendedor',source:'Fuente del catálogo',placeholder:'Prueba Jersey o sneakers',label:'Buscar productos'}
+};
+const picker = document.querySelector('#language');
+const search = document.querySelector('#keywords');
+const nodes = Array.from(document.querySelectorAll('[data-i]'),node=>[node,node.textContent]);
+function setLanguage(locale) {
+  const copy = translations[locale] || {};
+  picker.value = translations[locale] ? locale : 'en';
+  document.documentElement.lang = picker.value;
+  for (const [node,english] of nodes) node.textContent = copy[node.dataset.i] || english;
+  search.placeholder = copy.placeholder || 'Try Jersey or sneakers';
+  search.setAttribute('aria-label',copy.label || 'Search products');
+}
+setLanguage(new URL(location.href).searchParams.get('lang'));
+picker.addEventListener('change',()=>{
+  const url = new URL(location.href);
+  url.searchParams.set('lang',picker.value);
+  history.replaceState(null,'',url);
+  setLanguage(picker.value);
+});
+</script>
+</html>
