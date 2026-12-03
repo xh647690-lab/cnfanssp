@@ -1,9 +1,11 @@
 from html import escape
 from pathlib import Path
 import re
+from xml.etree.ElementTree import Element, SubElement, ElementTree
 
 source = Path('src')
 output = Path('dist')
+origin = 'https://sugargooosheet.icu'
 home = (source / 'home.html').read_text()
 logo = 'https://www.sugargoo.com/assets/logo-2-black-59f3c1ae.png'
 icon = 'https://www.sugargoo.com/favicon.ico'
@@ -60,7 +62,9 @@ for entry in (source / 'guides.txt').read_text().strip().split('\n\n'):
 def write(path, content):
     file = output / path / 'index.html'
     file.parent.mkdir(parents=True, exist_ok=True)
-    file.write_text(content)
+    address = origin + '/' + (path.strip('/') + '/' if path else '')
+    canonical = f'<link rel="canonical" href="{escape(address)}">'
+    file.write_text(content.replace('<title>', canonical + '\n<title>', 1), encoding='utf-8')
 
 def page(path, title, body, description):
     opening, footer = re.split(r'<main>.*?</main>', home, maxsplit=1, flags=re.S)
@@ -109,9 +113,6 @@ latest += recent('Latest guides','recentGuides',[(title,f'/articles/{slug}/')
           for slug,title,*_ in reversed(guides[-3:])],'/articles/','Guides')
 write('',home.replace('</main>',latest+'</main>'))
 
-from xml.etree.ElementTree import Element, SubElement, ElementTree
-
-origin = 'https://sugargooosheet.icu'
 sitemap = Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
 for page_path in sorted(output.rglob('index.html')):
     route = page_path.parent.relative_to(output).parts
