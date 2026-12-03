@@ -1,0 +1,6 @@
+{
+  "name": "sugargooopicks-beauty",
+  "main": "index.js",
+  "compatibility_date": "2026-12-03",
+  "routes": [{ "pattern": "sugargooopicks.beauty", "custom_domain": true }]
+}
