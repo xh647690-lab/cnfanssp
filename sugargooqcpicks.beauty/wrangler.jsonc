@@ -1,0 +1,10 @@
+{
+  "name": "sugargooqcpicks-beauty",
+  "main": "index.js",
+  "compatibility_date": "2026-12-03",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "sugargooqcpicks.beauty", "custom_domain": true }
+  ]
+}
