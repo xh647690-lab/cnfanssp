@@ -5,4 +5,5 @@ workers_dev = true
 routes = [{ pattern = "rizzitgoqc.space", custom_domain = true }]
 
 [vars]
-GA4_MEASUREMENT_ID = ""
+GA4_MEASUREMENT_ID = "G-9D2DQ4NY86"
+BING_VERIFICATION = "A966D427AFCEEEC4068828D9F541400A"
