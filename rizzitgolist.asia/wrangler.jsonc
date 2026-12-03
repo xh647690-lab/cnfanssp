@@ -1,0 +1,13 @@
+{
+  "name": "rizzitgolist-asia",
+  "compatibility_date": "2026-12-03",
+  "assets": {
+    "directory": "./public"
+  },
+  "routes": [
+    {
+      "pattern": "rizzitgolist.asia",
+      "custom_domain": true
+    }
+  ]
+}
