@@ -1,0 +1,10 @@
+---
+import Layout from '../components/Layout.astro';
+import { categories } from '../catalog';
+---
+<Layout page="categories" title="Categories | Sugargoo Spreadsheet">
+  <main class="wrap interior">
+    <h1 data-t="categories">Categories</h1>
+    <div class="category-grid">{categories.map(({href,key,label}) => <a href={href} data-t={key}>{label}</a>)}</div>
+  </main>
+</Layout>

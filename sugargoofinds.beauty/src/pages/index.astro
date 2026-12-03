@@ -1,0 +1,51 @@
+---
+import Layout from '../components/Layout.astro';
+import { detail, search, channel, categories, products, title, image, id, purchase } from '../catalog';
+import { faq, guides } from '../editorial';
+---
+<Layout page="home">
+<main class="wrap">
+  <section class="hero">
+    <div class="intro">
+      <h1>Sugargoo<br /><span>Spreadsheet</span></h1>
+      <p data-t="intro">Browse products from CNFansSP and open listings directly in the source catalog.</p>
+      <form action={search} method="get" role="search">
+        <input type="hidden" name="channelid" value={channel} />
+        <label class="sr-only" for="product-search" data-t="placeholder">Search CNFansSP products</label>
+        <input id="product-search" name="keywords" type="search" placeholder="Search CNFansSP products" required />
+        <button class="button" type="submit" data-t="search">Search</button>
+      </form>
+      <a class="browse" href="/catalog/" data-local data-t="browse">Browse the catalog</a>
+    </div>
+    <article class="featured">
+      <a class="feature-image" href={detail}><img src={image} alt={title} fetchpriority="high" /></a>
+      <div class="feature-body">
+        <div><h2>{title}</h2><span class="item-id">ID {id}</span></div>
+        <div class="feature-actions"><a href={detail} data-t="details">Details</a><a class="button" href={purchase} data-t="buy">Buy with Sugargoo</a></div>
+      </div>
+    </article>
+  </section>
+  <section class="section" id="categories">
+    <div class="section-title"><h2 data-t="categories">Categories</h2><a data-local data-t="seeAll" href="/categories/">View all</a></div>
+    <div class="categories">{categories.filter(({key}) => key !== 'allproducts').map(({href,label,key}) => <a href={href} data-t={key}>{label}</a>)}</div>
+  </section>
+  <section class="section" id="catalog">
+    <div class="section-title"><h2 data-t="catalog">Catalog</h2><a href="/catalog/" data-local data-t="all">View all products</a></div>
+    <div class="products">{products.slice(0, 8).map(({title,href,image,price}) =>
+      <a class="product" href={href}>
+        <img src={image} alt="" loading="lazy" />
+        <div><h3>{title}</h3>{price && <span class="price">¥{price}</span>}</div>
+      </a>)}</div>
+  </section>
+  <div class="home-reading">
+    <section class="section">
+      <div class="section-title"><h2 data-t="recentFaq">Latest FAQs</h2><a data-local data-t="seeAll" href="/faq/">View all</a></div>
+      <div class="reading-cards" lang="en">{faq.slice(-3).reverse().map(([question],index) => <a data-local href={`/faq/?p=4#question-${faq.length-index}`}>{question}</a>)}</div>
+    </section>
+    <section class="section">
+      <div class="section-title"><h2 data-t="recentGuides">Latest guides</h2><a data-local data-t="seeAll" href="/guides/">View all</a></div>
+      <div class="reading-cards" lang="en">{guides.slice(-3).reverse().map(([slug,title]) => <a data-local href={`/guides/${slug}/`}>{title}</a>)}</div>
+    </section>
+  </div>
+</main>
+</Layout>

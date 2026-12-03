@@ -1,0 +1,90 @@
+---
+import './base.css';
+const {title = 'Sugargoo Spreadsheet', description = 'Browse CNFansSP products and Sugargoo buying guides.', page = ''} = Astro.props;
+const pages = [['/','home','Home'],['/catalog/','catalog','Catalog'],['/categories/','categories','Categories'],['/faq/','faq','FAQ'],['/guides/','guides','Guides']];
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+<meta name="theme-color" content="#121c18" />
+<meta name="description" content={description} />
+<link rel="icon" type="image/x-icon" href="/brand/favicon.ico" />
+<title>{title}</title>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="/" data-local aria-label="Sugargoo Spreadsheet"><img src="/brand/sugargoo.png" alt="Sugargoo" /><small>Spreadsheet</small></a>
+    <nav aria-label="Main navigation">{pages.map(([href,key,label]) => <a href={href} aria-current={page === key ? 'page' : undefined} data-local data-t={key}>{label}</a>)}</nav>
+    <div class="header-actions">
+      <label><span class="sr-only" data-t="language">Language</span><select id="language"><option value="en">English</option><option value="zh">简体中文</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option></select></label>
+      <a class="button outline" href="https://www.sugargoo.com/" data-t="register">Register</a>
+    </div>
+  </div>
+</header>
+<slot />
+<footer><div class="wrap"><span data-t="independent">Independent catalog</span><a href="https://www.cnfanssp.com/">CNFansSP</a></div></footer>
+<script>
+const labels: Record<string,string[]> = {
+  language:['Language','语言','Sprache','Idioma','Langue'],
+  home:['Home','首页','Startseite','Inicio','Accueil'],
+  guides:['Guides','购物指南','Ratgeber','Guías','Guides'],
+  recentFaq:['Latest FAQs','最新常见问题','Neue Fragen','Preguntas recientes','Questions récentes'],
+  recentGuides:['Latest guides','最新指南','Neue Ratgeber','Guías recientes','Guides récents'],
+  seeAll:['View all','查看全部','Alle ansehen','Ver todo','Tout voir'],
+  categories:['Categories','分类','Kategorien','Categorías','Catégories'],
+  catalog:['Catalog','商品目录','Katalog','Catálogo','Catalogue'],
+  allproducts:['All products','全部商品','Alle Produkte','Todos los productos','Tous les produits'],
+  register:['Register','注册','Registrieren','Registrarse','S’inscrire'],
+  intro:['Browse products from CNFansSP and open listings directly in the source catalog.','浏览 CNFansSP 商品，直接打开主站详情。','Durchsuche Produkte von CNFansSP und öffne die Einträge im Originalkatalog.','Explora productos de CNFansSP y abre las fichas en el catálogo de origen.','Parcourez les produits CNFansSP et ouvrez les fiches dans le catalogue source.'],
+  placeholder:['Search CNFansSP products','搜索 CNFansSP 商品','CNFansSP-Produkte suchen','Buscar productos en CNFansSP','Rechercher sur CNFansSP'],
+  search:['Search','搜索','Suchen','Buscar','Rechercher'],
+  browse:['Browse the catalog','浏览商品目录','Katalog durchsuchen','Explorar el catálogo','Parcourir le catalogue'],
+  details:['Details','详情','Details','Detalles','Détails'],
+  buy:['Buy with Sugargoo','用 Sugargoo 购买','Mit Sugargoo kaufen','Comprar con Sugargoo','Acheter avec Sugargoo'],
+  all:['View all products','查看全部商品','Alle Produkte','Ver todos los productos','Voir tous les produits'],
+  shoes:['Shoes','鞋类','Schuhe','Calzado','Chaussures'],
+  'hoodies-sweaters':['Sweatshirts','卫衣','Sweatshirts','Sudaderas','Sweat-shirts'],
+  't-shirts':['T-Shirts','T 恤','T-Shirts','Camisetas','T-shirts'],
+  jackets:['Jackets','夹克','Jacken','Chaquetas','Vestes'],
+  'pants-shorts':['Pants / Shorts','裤装','Hosen / Shorts','Pantalones / Shorts','Pantalons / Shorts'],
+  headwear:['Headwear','帽饰','Kopfbedeckungen','Gorras y sombreros','Couvre-chefs'],
+  accessories:['Accessories','配饰','Accessoires','Accesorios','Accessoires'],
+  'short-sets':['Short Sets','短裤套装','Shorts-Sets','Conjuntos cortos','Ensembles shorts'],
+  electronics:['Electronics','电子产品','Elektronik','Electrónica','Électronique'],
+  'other-stuff':['Other Stuff','其他','Sonstiges','Otros','Divers'],
+  jersey:['Jerseys','球衣','Trikots','Camisetas deportivas','Maillots'],
+  independent:['Independent catalog','独立商品目录','Unabhängige Katalogvorschau','Vista previa de catálogo independiente','Aperçu du catalogue indépendant']
+};
+const languages = ['en','zh','de','es','fr'];
+const picker = document.querySelector<HTMLSelectElement>('#language')!;
+const searchInput = document.querySelector<HTMLInputElement>('#product-search')!;
+function translate(lang: string) {
+  const index = Math.max(0,languages.indexOf(lang));
+  document.documentElement.lang = languages[index];
+  picker.value = languages[index];
+  for (const node of document.querySelectorAll<HTMLElement>('[data-t]')) {
+    const value = labels[node.dataset.t ?? '']?.[index];
+    if (value) node.textContent = value;
+  }
+  if (searchInput) searchInput.placeholder = labels.placeholder[index];
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-local]')) {
+    const url = new URL(link.href);
+    if (index === 0) url.searchParams.delete('lang');
+    else url.searchParams.set('lang', languages[index]);
+    link.href = url.href;
+  }
+}
+translate(new URL(location.href).searchParams.get('lang') ?? 'en');
+picker.addEventListener('change', () => {
+  const url = new URL(location.href);
+  url.searchParams.set('lang', picker.value);
+  history.replaceState(null, '', url);
+  translate(picker.value);
+});
+</script>
+</body>
+</html>

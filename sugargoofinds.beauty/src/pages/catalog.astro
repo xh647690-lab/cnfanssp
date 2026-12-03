@@ -1,0 +1,17 @@
+---
+import Layout from '../components/Layout.astro';
+import { search, channel, products, directory } from '../catalog';
+---
+<Layout page="catalog" title="Product Catalog | Sugargoo Spreadsheet">
+  <main class="wrap interior">
+    <h1 data-t="catalog">Catalog</h1>
+    <form class="compact-search" action={search} role="search">
+      <input name="channelid" type="hidden" value={channel} />
+      <label class="sr-only" for="product-search" data-t="placeholder">Search CNFansSP products</label>
+      <input name="keywords" type="search" id="product-search" placeholder="Search CNFansSP products" required />
+      <button class="button" data-t="search">Search</button>
+    </form>
+    <div class="products mobile-list">{products.map(({title,href,image,price}) => <a class="product" href={href}><img src={image} alt="" loading="lazy" /><div><h2>{title}</h2>{price && <span class="price">¥{price}</span>}</div></a>)}</div>
+    <a class="button outline end-link" href={directory} data-t="all">View all products</a>
+  </main>
+</Layout>

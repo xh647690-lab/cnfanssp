@@ -1,0 +1,19 @@
+---
+import Layout from '../../components/Layout.astro';
+import { guides } from '../../editorial';
+export function getStaticPaths() {
+  return guides.map(guide => ({params:{slug:guide[0]}, props:{guide}}));
+}
+const {guide} = Astro.props;
+const [,title,description,source,sections,secondary] = guide;
+---
+<Layout page="guides" title={title} description={description}>
+  <main class="wrap interior reading" lang="en">
+    <a href="/guides/" data-local class="source">All Sugargoo guides</a>
+    <article>
+      <h1>{title}</h1><p class="lead">{description}</p>
+      {sections.map(([heading,body]) => <section><h2>{heading}</h2><p>{body}</p></section>)}
+      <div class="article-sources"><a class="source" href={source}>Source guide</a>{secondary && <a class="source" href={secondary}>CNFansSP sample listing</a>}</div>
+    </article>
+  </main>
+</Layout>

@@ -1,0 +1,10 @@
+---
+import Layout from '../../components/Layout.astro';
+import { guides } from '../../editorial';
+---
+<Layout page="guides" title="Sugargoo Buying Guides" description="Practical guides to importing seller links, warehouse photos, freight estimates, parcel tracking, and returns.">
+  <main class="wrap interior" lang="en">
+    <h1>Sugargoo guides</h1>
+    <div class="guide-grid">{guides.map(([slug,title,description]) => <a data-local href={`/guides/${slug}/`}><h2>{title}</h2><p>{description}</p></a>)}</div>
+  </main>
+</Layout>

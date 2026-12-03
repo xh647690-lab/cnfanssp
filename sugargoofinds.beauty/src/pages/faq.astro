@@ -1,0 +1,46 @@
+---
+import Layout from '../components/Layout.astro';
+import { faq } from '../editorial';
+const pageSize = 6;
+const groups = Array.from({length: Math.ceil(faq.length / pageSize)}, (_,i) => faq.slice(i * pageSize, (i+1) * pageSize));
+---
+<Layout page="faq" title="Sugargoo Spreadsheet FAQ" description="Answers about Sugargoo product links, CNFansSP, warehouse QC, shipping, and refunds.">
+  <main class="wrap interior reading" lang="en">
+    <h1>Sugargoo FAQ</h1>
+    {groups.map((group,i) => <section data-faq-page={i+1} hidden={i !== 0} aria-label={`Questions ${i*pageSize+1}–${i*pageSize+group.length}`}>
+      {group.map(([question,answer,source],j) => <details id={`question-${i*pageSize+j+1}`} name="faq">
+        <summary>{question}</summary><div><p>{answer}</p><a class="source" href={source}>Source</a></div>
+      </details>)}
+    </section>)}
+    <nav class="pagination" aria-label="FAQ pages">
+      {groups.map((_,i) => <button type="button" data-faq-button={i+1} aria-label={`FAQ page ${i+1}`} aria-current={i === 0 ? 'page' : undefined}>{i+1}</button>)}
+    </nav>
+    <noscript><style>[data-faq-page][hidden]{display:block}.pagination{display:none}</style></noscript>
+  </main>
+</Layout>
+<script>
+  const pages = [...document.querySelectorAll<HTMLElement>('[data-faq-page]')];
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-faq-button]')];
+  function show(page: number) {
+    pages.forEach((node,index) => { node.hidden = page !== index+1; });
+    buttons.forEach((node,index) => {
+      if (page === index+1) node.setAttribute('aria-current','page');
+      else node.removeAttribute('aria-current');
+    });
+  }
+  const selected = document.getElementById(location.hash.slice(1));
+  const selectionPage = selected?.closest<HTMLElement>('[data-faq-page]')?.dataset.faqPage;
+  const requested = Number(selectionPage ?? new URL(location.href).searchParams.get('p'));
+  show(requested >= 1 && requested <= pages.length ? requested : 1);
+  if (selected instanceof HTMLDetailsElement) {
+    selected.open = true;
+    selected.scrollIntoView();
+  }
+  buttons.forEach((button,index) => button.addEventListener('click', () => {
+    const url = new URL(location.href);
+    url.searchParams.set('p', String(index+1));
+    url.hash = '';
+    history.replaceState(null,'',url);
+    show(index + 1);
+  }));
+</script>
