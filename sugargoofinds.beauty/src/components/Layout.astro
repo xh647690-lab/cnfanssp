@@ -13,6 +13,19 @@ const pages = [['/','home','Home'],['/catalog/','catalog','Catalog'],['/categori
 <meta name="description" content={description} />
 <link rel="icon" type="image/x-icon" href="/brand/favicon.ico" />
 <title>{title}</title>
+<script is:inline>
+  if (location.hostname === 'sugargoofinds.beauty') {
+    const measurementId = 'G-3JS2VEXRQX';
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', measurementId);
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+    document.head.append(tag);
+  }
+</script>
 </head>
 <body>
 <header class="site-header">
