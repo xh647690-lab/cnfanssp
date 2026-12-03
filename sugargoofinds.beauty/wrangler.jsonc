@@ -1,5 +1,15 @@
 {
   "name": "sugargoofinds-beauty",
   "compatibility_date": "2026-12-03",
-  "assets": { "directory": "./dist", "html_handling": "force-trailing-slash", "not_found_handling": "404-page" }
+  "routes": [
+    {
+      "pattern": "sugargoofinds.beauty",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page"
+  }
 }
