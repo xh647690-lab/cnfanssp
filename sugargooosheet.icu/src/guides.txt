@@ -1,0 +1,49 @@
+spreadsheet|How to use a Sugargoo spreadsheet|Build a shortlist from CNFansSP and verify the original listings.|https://www.sugargoos.com/spreadsheet-searches/
+Start with an item type such as jersey or shoes. Open a category when browsing broadly, or enter a model or product name when you already know what you want. Keep two or three candidate links so you can compare the actual offers.
+Open the CNFansSP detail page and copy the marketplace link. A catalog URL and a marketplace item URL serve different purposes. For Jersey-60, the catalog path ends in 6667.html while the Weidian item is 7632511460. Save the original marketplace link alongside the listing name.
+For each candidate, record the seller, selected variant, measurements and current price in one row. Reopen that same URL before purchase. Pay attention to whether the displayed price is for the option you intend to order or a different default variant.
+
+first-order|How to buy on Sugargoo for the first time|Follow an item from seller listing to warehouse and parcel.|https://blog.sugargoo.com/how-does-ordering-from-sugargoo-work-learn-how-to-buy-from-china-step-by-step/
+Start on the official Sugargoo site and use the Register tab. Open the original seller page first so you know which size, color and quantity you intend to submit. Paste the original URL into the Sugargoo search box and compare the result with that page.
+Review the product selection and the first payment total. Save the option name or seller size chart where you can find it later. When the seller ships, use the order number to check domestic delivery and subsequent warehouse intake.
+Once the item is in the warehouse, review the QC photos before submitting an international parcel. Check the selected items, parcel destination and route before paying. Keep the international parcel reference with your order records so you can distinguish the two tracking stages.
+
+weidian-taobao|How to import Weidian and Taobao links|Preserve the seller URL and verify the selected listing.|https://blog.sugargoo.com/how-to-use-weidian-link-sugargoo-superbuy-acbuy-mulebuy-oopbuy/
+On Weidian, open the full item page and use the marketplace share control to copy its address. For Taobao, open the copied share link until you can identify the item page. Compare the page title, seller and product identifier before passing the link to the agent.
+Paste the complete seller URL into Sugargoo. If the imported page shows a range of prices or a default option, explicitly select your size and color and recheck the displayed total. A successful import only tells you the listing could be opened.
+If the agent cannot load the page, reopen the seller URL directly. A deleted listing, a different variant or a link copied from a seller homepage can look like an import problem. Contact Sugargoo about supported ordering options if the seller page still works.
+
+link-ids|Sugargoo product links and item IDs|Trace a catalog link back to the same seller listing.|https://www.cnfanssp.com/AllProducts/6667.html
+The Jersey-60 detail page gives a concrete example. CNFansSP stores the product under page 6667 while the source Weidian link uses itemID=7632511460. Keep both identifiers together with the source marketplace.
+When moving between spreadsheets and shopping agents, start with the original marketplace link if possible. An agent's URL can wrap that address inside a parameter. Preserve the item ID and marketplace when checking the new destination.
+If you land on a seller homepage or a different listing, compare the product identifier before looking at photos. Shared sellers can use the same images for several options. Record the size and variant separately because opening the listing won't necessarily select either one.
+
+size-chart|How to read a Sugargoo size chart|Compare measurements from the seller with garments you already own.|https://sugargoo-sheet.rest/articles
+Lay a well-fitting garment flat and use the same measurement method as the seller. A flat chest width of 54 cm corresponds to about 108 cm around the garment, provided both sides are measured consistently. Body measurements and garment measurements also answer different questions.
+Choose which measurements you need before looking at the size label. For a hoodie, compare chest width, length and sleeve method. If a chart measures from the center of the collar instead of the shoulder, reproduce that method on your own garment.
+Save the relevant chart and selected option when ordering. If the received item looks inconsistent, ask for a photo with the tape placed on the same measurement points. Compare units and placement before deciding whether to request a return.
+
+qc-photos|Sugargoo QC photos worth checking before shipping|Use the order record to review labels, measurements and visible condition.|https://blog.sugargoo.com/sugargoo-qc-service-quality-check-guide/
+Start with the photos attached to your actual warehouse order. Check the size tag, selected color, quantity and any included accessories. A reference picture from the seller helps you compare design, while the order-linked photos show what reached the warehouse.
+Check the areas most likely to affect your decision. For a jersey, ask for a clear view of the back if a player name or number matters. If size is the concern, request the measurement that could change your decision rather than a generic extra photo.
+Document any mismatch before submitting the parcel. Keep the seller option, warehouse photo and a description of the difference together. Photos can help establish a visible issue, but some material or functional claims need additional evidence.
+
+warehouse|Sugargoo warehouse storage and parcel consolidation|Plan around item deadlines and the parcel you can actually ship.|https://blog.sugargoo.com/how-does-ordering-from-sugargoo-work-learn-how-to-buy-from-china-step-by-step/
+Review the warehouse list item by item. Record whether each product has arrived, whether its photos have been reviewed, and the current storage deadline. If an item needs an exchange, leave it out of parcel planning until the status is resolved.
+Consolidating can combine eligible products into one parcel, but the box dimensions and available routes may change. Compare a shipment with your ready items against one with the waiting items included. Consider items that require special handling when checking routes.
+Before final submission, check the exact warehouse inventory selected, delivery address and packing options. If a seller is delayed, compare shipping the ready items now with the cost and time of extending storage.
+
+shipping-calculator|How to use the Sugargoo shipping calculator|Compare routes with the same packed weight and dimensions.|https://sugargoo-spreadsheets.com/
+Use your actual destination and the best available packed weight and dimensions. Include the carton and retained packaging in your estimate. When exact measurements are unavailable, compare a smaller and larger plausible parcel to see how sensitive the quote is.
+Some routes use volumetric weight or round up in weight increments. Compare eligible lines with identical inputs and inspect the route rules before comparing prices. A low result for a lighter parcel is a poor comparison if it uses a different carton size.
+Use the displayed quote as a planning figure and revisit it once the parcel is packed. Compare the final payable total, packing options and any available protection at checkout. Keep domestic shipping and product costs in separate rows so you can see what changed.
+
+rehearsal-shipping|When Sugargoo rehearsal shipping helps|Decide when exact packing measurements are worth obtaining.|https://blog.sugargoo.com/how-does-ordering-from-sugargoo-work-learn-how-to-buy-from-china-step-by-step/
+Consider rehearsal when the parcel is bulky, near a route size threshold or sensitive to packing decisions. Choose the warehouse items you actually plan to ship and specify which packaging should remain because it protects a fragile item or matters to you.
+When the packed weight and dimensions are available, rerun your route comparison with those inputs. Check whether the routes you were comparing still accept the parcel. If removing a carton changes the estimate, weigh the savings against the protection that carton provides.
+Use the rehearsal result for that specific set of items and packing instructions. Adding another item or changing the packaging may change the measurements, so confirm the values in the final parcel submission before paying.
+
+tracking|How to read Sugargoo parcel tracking|Identify whether an update concerns the seller shipment or the international parcel.|https://blog.sugargoo.com/how-to-track-your-package-shipping-status-transit-nodes-and-delivery-time-estimates/
+The first leg runs from the seller to the warehouse. Its domestic tracking can show delivery before the order appears as checked in. Compare the carrier event and the warehouse order status when you need to find out which step is pending.
+After submitting an international parcel, record the tracking number assigned to that parcel and the carrier shown in its details. A label creation event and a carrier scan describe different stages. Compare dated scans for the same number when reading a delay.
+If an event is unclear, gather the parcel reference, carrier, last event and date before contacting support. Keep your street address and any label with personal details out of public tracking posts.
