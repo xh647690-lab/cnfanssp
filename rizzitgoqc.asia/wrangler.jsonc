@@ -1,0 +1,6 @@
+{
+  "name": "rizzitgoqc-asia",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-03",
+  "routes": [{ "pattern": "rizzitgoqc.asia", "custom_domain": true }]
+}
