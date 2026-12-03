@@ -9,6 +9,9 @@ export default {
     }
     if (!Object.hasOwn(pages,path)) return new Response('Not found', {status:404});
     const type = path.endsWith('.xml') ? 'application/xml' : path.endsWith('.txt') ? 'text/plain' : 'text/html';
-    return new Response(request.method === 'HEAD' ? null : pages[path], {headers:{'Content-Type':type+'; charset=utf-8'}});
+    const tag = '<script async src="https://www.googletagmanager.com/gtag/js?id=G-RHD0XZD9P8"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-RHD0XZD9P8");</script>';
+    const html = type === 'text/html' && url.hostname === 'sugargoofinds.mom' ? pages[path].replace('<meta charset="utf-8">', '<meta charset="utf-8">'+tag+'<meta name="msvalidate.01" content="A966D427AFCEEEC4068828D9F541400A">') : pages[path];
+    const body = type === 'text/html' ? html.replace('<meta charset="utf-8">', '<head><meta charset="utf-8">').replace('</style>', '</style></head><body>').replace('</html>', '</body></html>') : html;
+    return new Response(request.method === 'HEAD' ? null : body, {headers:{'Content-Type':type+'; charset=utf-8'}});
   }
 };
