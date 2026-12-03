@@ -3,3 +3,7 @@ main = "src/index.js"
 compatibility_date = "2026-12-03"
 workers_dev = false
 routes = [{ pattern = "rizzitgoqc.online", custom_domain = true }]
+
+[vars]
+GA_MEASUREMENT_ID = "G-RXF0TBHLCE"
+BING_VERIFICATION = "A966D427AFCEEEC4068828D9F541400A"
