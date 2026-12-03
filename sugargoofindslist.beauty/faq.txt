@@ -1,0 +1,24 @@
+What is the Sugargoo spreadsheet?|A catalog interface for locating products on CNFansSP and opening seller or Sugargoo links.
+Where do the photos come from?|Product pictures are loaded from the URLs supplied by CNFansSP.
+Where does product search go?|It opens the matching keyword search on CNFansSP.
+Where do category links go?|Each category opens the corresponding CNFansSP category page.
+What does ID7632511460 identify?|It is the Weidian seller listing for Jersey-60. Its CNFansSP detail path uses 6667.
+How do I register?|Open the official Sugargoo homepage, open sign-in, then select Register and verify your email.
+How do I use a Weidian link?|Paste the complete original item URL in Sugargoo and compare the imported listing with the seller page.
+Can I use a Taobao product link?|Yes. Paste the full item URL and check the variation you intend to order.
+How do I read a 1688 price?|Check the quantity tier and minimum order quantity for the chosen option.
+What if the product link fails?|Check that the seller page still opens and use the original product URL. Ask Sugargoo if a restriction appears.
+When should I use a DIY order?|When Sugargoo offers it after an unrecognized import, provide the original link and precise options.
+How should I check sizing?|Compare the seller’s garment measurements with those of a similar item that fits.
+When can I review QC photos?|Look for the inspection photos after the item arrives at the warehouse.
+What should I check in QC photos?|Compare the visible color, labels, quantity and condition with the chosen variant.
+Can I request an extra inspection photo?|Check the options on your order and specify the detail or measurement you need.
+How do I estimate shipping?|Use the destination, estimated packed weight, dimensions and item category in the shipping calculator.
+What is volumetric weight?|A carrier may use the space a package occupies to determine its billable weight.
+What is rehearsal shipping?|It is a pre-shipment packing simulation used to obtain packed measurements.
+Where do I track a parcel?|Open the parcel record in Sugargoo and use the tracking number for its route.
+How do I report a mismatched item?|Start with the order record and include the selected variant and the QC photo showing the problem.
+When will a warehouse item expire?|Check the remaining storage time displayed for that item and the current extension options.
+Can I ship multiple orders together?|Select eligible warehouse items in the packing flow and compare route limits and the resulting estimate.
+Why is parcel shipping charged separately?|The item order and the international parcel are separate steps. Check the parcel quote before dispatch.
+How do I compare a price with the seller page?|Check that the same color, size and quantity are selected on both pages.

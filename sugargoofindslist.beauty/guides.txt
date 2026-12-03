@@ -1,0 +1,40 @@
+spreadsheet|How to use the Sugargoo spreadsheet|https://blog.sugargoo.com/how-does-ordering-from-sugargoo-work-learn-how-to-buy-from-china-step-by-step/
+Start with a product name such as Jersey or browse the categories. Open the CNFansSP detail page to compare the listing photo, price and seller link. A spreadsheet entry is a starting point for finding the seller’s current listing.
+For Jersey-60, the catalog page ends in 6667.html and the seller link uses Weidian item ID 7632511460. Use the full seller URL when importing it so Sugargoo can identify the marketplace as well as the item.
+Before submitting the order, compare the imported photo and variant with the seller page. A listing price can vary by size, color or configuration, and the international parcel is arranged separately.
+weidian|How to open a Weidian link in Sugargoo|https://blog.sugargoo.com/start-here/how-to-shop-from-china/
+On the CNFansSP product page, find the Weidian link under Buy Link and copy the complete address. For Jersey-60, that address includes itemID=7632511460. Open it first to see the seller’s product.
+Paste the original seller URL into Sugargoo search or choose Sugargoo in the catalog’s purchase-platform menu. Compare the photos, seller and selectable options with the original marketplace page.
+If the import fails, first verify that the seller page still loads. Try the original URL instead of a shortened share link. If the platform displays a restriction, check with Sugargoo before proceeding.
+taobao-1688|Taobao and 1688 links on Sugargoo|https://blog.sugargoo.com/how-to-find-products-from-taobao-and-1688-using-sugargoo/
+Copy a full product-page address and paste it into Sugargoo. A shop homepage or a results page can contain several listings, so use the link for the individual product.
+For Taobao, check the selected variant against the seller’s photos and measurements. For 1688, also check the minimum order quantity and whether the quoted price applies at your intended quantity.
+When Sugargoo offers DIY Order for an unrecognized link, preserve the source URL and specify the exact options and quantity. Verify the details that Sugargoo displays before submitting.
+qc-photos|Sugargoo QC photos and warehouse inspection|https://blog.sugargoo.com/sugargoo-qc-service-quality-check-guide/
+Review the inspection photos once the item reaches the warehouse. Compare visible color, labels, quantity and condition against the selected variant and the seller’s listing.
+If a detail is out of frame, request a closer photo or a measurement through the options available on the order. Name the angle or measurement point you need so you can resolve the question before packing.
+Photographs can document visible condition and dimensions. If the photos show a mismatch, save the relevant image and order reference and contact support promptly.
+shipping-calculator|How to estimate Sugargoo shipping costs|https://blog.sugargoo.com/estimate-international-shipping-costs-sugargoo/
+Start with the delivery country, estimated packed weight, dimensions and item category. Compare available routes using the same inputs so differences in the estimates are easier to interpret.
+Check the route’s billable-weight method. A light but bulky parcel can cost more than its scale weight suggests when the carrier uses volumetric weight.
+Recalculate with the warehouse’s packed measurements before paying. Keep item cost, domestic delivery and international shipping separate so you can see what changed.
+rehearsal-shipping|Sugargoo rehearsal shipping and packing|https://blog.sugargoo.com/sugargoo-pre-shipment-package-simulation-guide/
+Use rehearsal shipping when packed dimensions may affect your route or price. Select the items you plan to ship together and enter the destination in Sugargoo’s packing workflow.
+Choose packing preferences before requesting measurements. Keeping protective packaging can make sense for fragile items, while removing boxes may save space for items that need less protection.
+Use the reported packed weight and dimensions to compare routes again. Check any packing fees and confirm the final parcel contents before arranging dispatch.
+tracking|How to track a Sugargoo parcel|https://blog.sugargoo.com/how-to-track-your-package-shipping-status-transit-nodes-and-delivery-time-estimates/
+Open the parcel in your account and record its tracking number and shipping route. Warehouse order status and international parcel tracking refer to different stages.
+During transit, note the last scan, its date and the carrier. Compare the information in your account with the route’s tracking provider and, when available, the destination carrier.
+If the route’s normal update window has passed, contact support with the parcel number and last scan. Include any delivery exception shown by the carrier.
+returns|Sugargoo returns and refunds|https://blog.sugargoo.com/sugargoo-returns-refunds-guide/
+Start from the order record and identify the reason for the request. For a mismatch, include the selected variant, seller listing and the warehouse photo that shows the issue.
+Check whether the item is still at the warehouse and what the seller allows. Ask which return charges apply and what response or approval is required before arranging international delivery.
+Follow the request status in the same order. Once approved, confirm the refund amount, any deductions and where the balance will be credited.
+warehouse|Sugargoo warehouse storage and parcel planning|https://blog.sugargoo.com/how-long-does-sugargoo-keep-items-in-the-warehouse/
+Check the remaining storage time on each item in your account. Items that arrived on different dates can have different deadlines, even when you plan to ship them together.
+Review inspection photos and resolve missing items before deciding which orders to combine. Compare a single shipment with smaller parcels using the destination and route limits.
+If an item is approaching its deadline, check the extension options or arrange shipment in time. Use the current terms displayed for that item when making the decision.
+first-order|Sugargoo account setup and first order checklist|https://blog.sugargoo.com/how-to-create-a-sugargoo-account/
+Open the official Sugargoo website and choose Register from the sign-in flow. Complete the email verification, then check that you can access your account and order records.
+For your first item, keep the seller URL, selected variant and quantity together. After importing the link, compare the visible listing details and review the order total before payment.
+Once the item arrives at the warehouse, review the QC photos. Confirm the delivery address and shipping route when you submit the international parcel.

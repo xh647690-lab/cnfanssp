@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Sugargoo Spreadsheet</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f2;color:#182b23;font:16px system-ui,sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}header{background:white;border-bottom:1px solid #e3e8df}.wrap{max-width:1140px;margin:auto;padding:0 24px}nav{display:flex;align-items:center;gap:24px;min-height:70px;flex-wrap:wrap}.brand{font-weight:850;font-size:20px;margin-right:auto}select,input,button{font:inherit}select{background:white;border:1px solid #cbd4ca;border-radius:8px;padding:8px}.hero{margin-top:26px;background:#173a30;color:white;border-radius:22px;display:grid;grid-template-columns:1.5fr 1fr;overflow:hidden}.intro{padding:44px}.intro h1{font-size:clamp(38px,6vw,68px);line-height:1;letter-spacing:-.065em;margin:0 0 18px;max-width:560px}.intro p{color:#d6e7d9}.hero figure{margin:0;background:#e8eddf;color:#182b23;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:18px}.hero figure img{width:100%;height:240px;object-fit:contain}.hero figcaption{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;padding:10px}.hero figcaption a{text-decoration:underline}.search{display:flex;max-width:490px;margin:24px 0 16px;gap:8px}.search input{min-width:0;flex:1;border:0;border-radius:9px;padding:11px}.btn,button{display:inline-block;border:0;border-radius:9px;background:#dbf399;color:#182b23;font-weight:750;padding:11px 14px;cursor:pointer}.section{margin:32px 0}.section h2{font-size:28px;letter-spacing:-.035em}.categories{display:flex;gap:8px;flex-wrap:wrap}.categories a{background:white;border:1px solid #dce4d9;border-radius:24px;padding:8px 13px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.section-title a{text-decoration:underline}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:white;border:1px solid #e3e8df;border-radius:14px;overflow:hidden}.card img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#edf0e8}.card div{padding:13px;display:flex;justify-content:space-between;gap:6px}.card span{color:#367250}footer{border-top:1px solid #dce4d9;padding:20px 0;color:#486052}@media(max-width:720px){.wrap{padding:0 14px}nav{gap:10px;padding:12px 0}.brand{width:100%}.intro{padding:26px}.hero{grid-template-columns:1fr}.hero figure img{height:170px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header><div class="wrap"><nav><a class="brand" href="./">Sugargoo Spreadsheet</a><a data-i="categories" href="#categories">Categories</a><a data-i="products" href="#products">Products</a><select aria-label="Language"><option value="en">English</option><option value="zh">简体中文</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option></select></nav></div></header>
+<main class="wrap">
+<section class="hero"><div class="intro"><h1>Sugargoo Spreadsheet</h1><p data-i="intro">Browse the CNFansSP catalog and open seller listings through Sugargoo.</p>
+<form class="search" action="https://www.cnfanssp.com/search.html"><input type="hidden" name="channelid" value="2"><input name="keywords" type="search" required placeholder="Search by product name" aria-label="Search by product name"><button data-i="search">Search</button></form>
+<a class="btn" href="https://www.sugargoo.com/" data-i="register">Register on Sugargoo</a></div>
+<figure><a href="{{DETAIL}}"><img src="{{IMAGE}}" alt="Jersey-60"></a><figcaption><a href="{{DETAIL}}">Jersey-60 · ID7632511460</a><a href="{{BUY}}" data-i="buy">Open in Sugargoo</a></figcaption></figure></section>
+<section class="section" id="categories"><h2 data-i="categories">Categories</h2><div class="categories">{{CATEGORIES}}</div></section>
+<section class="section" id="products"><div class="section-title"><h2 data-i="latest">Latest products</h2><a href="https://www.cnfanssp.com/AllProducts/" data-i="all">View all products</a></div><div class="grid">{{CARDS}}</div></section>
+</main><footer><div class="wrap"><span data-i="source">Catalog source</span> · <a href="https://www.cnfanssp.com/">CNFansSP</a></div></footer>
+<script>
+const translations = {
+en:['Categories','Products','Browse the CNFansSP catalog and open seller listings through Sugargoo.','Search','Register on Sugargoo','Open in Sugargoo','Latest products','View all products','Catalog source','Search by product name'],
+zh:['商品分类','商品','浏览 CNFansSP 商品目录，并通过 Sugargoo 打开购买页面。','搜索','注册 Sugargoo','在 Sugargoo 打开','最新商品','查看全部商品','目录来源','按商品名称搜索'],
+de:['Kategorien','Produkte','Durchsuche den CNFansSP-Katalog und öffne Angebote über Sugargoo.','Suchen','Bei Sugargoo registrieren','In Sugargoo öffnen','Neueste Produkte','Alle Produkte ansehen','Katalogquelle','Nach Produktnamen suchen'],
+es:['Categorías','Productos','Explora el catálogo de CNFansSP y abre los anuncios en Sugargoo.','Buscar','Registrarse en Sugargoo','Abrir en Sugargoo','Últimos productos','Ver todos los productos','Fuente del catálogo','Buscar por nombre'],
+fr:['Catégories','Produits','Parcourez le catalogue CNFansSP et ouvrez les annonces via Sugargoo.','Rechercher','Créer un compte Sugargoo','Ouvrir dans Sugargoo','Derniers produits','Voir tous les produits','Source du catalogue','Rechercher par nom']
+};
+const keys=['categories','products','intro','search','register','buy','latest','all','source'];
+const select=document.querySelector('select');
+const search=document.querySelector('input[type=search]');
+function setLanguage(language){
+const words=translations[language];
+if(!words)return;
+document.documentElement.lang=language;
+select.value=language;
+document.querySelectorAll('[data-i]').forEach(node=>node.textContent=words[keys.indexOf(node.dataset.i)]);
+search.placeholder=words[9];
+search.setAttribute('aria-label',words[9]);
+}
+const url=new URL(location.href);
+setLanguage(url.searchParams.get('lang')||'en');
+select.addEventListener('change',()=>{setLanguage(select.value);url.searchParams.set('lang',select.value);history.replaceState(null,'',url);});
+</script>
+</html>
