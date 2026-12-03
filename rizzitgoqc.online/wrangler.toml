@@ -1,0 +1,5 @@
+name = "rizzitgoqc-online"
+main = "src/index.js"
+compatibility_date = "2026-12-03"
+workers_dev = false
+routes = [{ pattern = "rizzitgoqc.online", custom_domain = true }]
