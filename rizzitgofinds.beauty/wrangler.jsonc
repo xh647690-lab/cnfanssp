@@ -1,0 +1,12 @@
+{
+  "name": "rizzitgofinds-beauty",
+  "main": "index.mjs",
+  "compatibility_date": "2026-12-04",
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "rizzitgofinds.beauty",
+      "custom_domain": true
+    }
+  ]
+}
