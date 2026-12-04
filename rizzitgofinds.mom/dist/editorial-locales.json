@@ -1,0 +1,1382 @@
+{
+  "en": {
+    "faq": [
+      [
+        "What is the RizzitGO spreadsheet?",
+        "It is a browsable product directory using CNFansSP listings. Search or use categories to open the original catalog."
+      ],
+      [
+        "Who handles payment and shipping?",
+        "RizzitGO handles orders placed through its service. The catalog sends you to the relevant listing or marketplace."
+      ],
+      [
+        "Where does the catalog data come from?",
+        "Product titles, images, displayed prices and category links are read from CNFansSP."
+      ],
+      [
+        "How do I search for a product?",
+        "Enter a short product name and submit the search. The results open on CNFansSP."
+      ],
+      [
+        "How do I use a marketplace item ID?",
+        "When available, use the marketplace link on the CNFansSP detail page to confirm the ID and the product."
+      ],
+      [
+        "How do I browse by category?",
+        "Open Categories in the navigation and select the category you want to browse on CNFansSP."
+      ],
+      [
+        "What is item 7632511460?",
+        "CNFansSP lists the Weidian item as Jersey-60. Check the seller’s options and the current price before ordering."
+      ],
+      [
+        "Where should I register?",
+        "Use the Register link to open RizzitGO. Account details belong on the official platform."
+      ],
+      [
+        "Do I need an invite code?",
+        "Check the registration form for its current requirements and any eligible offers."
+      ],
+      [
+        "How do I import a Taobao link?",
+        "Copy the actual item URL and paste it into the RizzitGO search box. Confirm that the imported listing matches."
+      ],
+      [
+        "Can I use a 1688 link?",
+        "RizzitGO documents searching by 1688 links. Check the listing for minimum order quantities before paying."
+      ],
+      [
+        "How do I verify a Weidian link?",
+        "Compare the itemID in the seller URL with the listing on CNFansSP and the selected item on RizzitGO."
+      ],
+      [
+        "How do I choose a size?",
+        "Read the size chart for the selected variant and compare measurements against a garment that fits."
+      ],
+      [
+        "Why might the listed price change?",
+        "Sellers can change variant prices and availability. Check the amount for your selected options at checkout."
+      ],
+      [
+        "When are QC photos available?",
+        "RizzitGO documents warehouse inspection after receipt. Check the item in your warehouse account for the photos."
+      ],
+      [
+        "What should I check in QC photos?",
+        "Look for the requested size and color, verify the quantity, and inspect visible defects or missing parts."
+      ],
+      [
+        "What if QC shows the wrong variant?",
+        "Keep the warehouse item unshipped and contact support with the order number, selected variant and affected photos."
+      ],
+      [
+        "Can I consolidate items?",
+        "RizzitGO describes shipping stored purchases together. Check each item’s warehouse deadline and the parcel route limits."
+      ],
+      [
+        "How do I compare parcel routes?",
+        "Use the same destination, weight, dimensions and product types for every estimate you compare."
+      ],
+      [
+        "Where do I track a parcel?",
+        "Open the package details in RizzitGO and look for View Tracking after the parcel has shipped."
+      ],
+      [
+        "What if a tracking scan stops updating?",
+        "Check the latest date and carrier status, then contact support with your package and tracking numbers if needed."
+      ],
+      [
+        "Can I return an item?",
+        "Ask support to confirm seller eligibility, deadlines and charges before sending an item internationally."
+      ]
+    ],
+    "guides": [
+      [
+        "rizzitgo-spreadsheet",
+        "RizzitGO spreadsheet guide: from CNFansSP to a verified seller link",
+        "Build a shortlist you can reopen at checkout, even when two products use the same photos.",
+        [
+          [
+            "Find comparable listings",
+            "Search CNFansSP for Jersey, then narrow by cut, sleeve length or material. Open the seller source for each result and record the seller, marketplace, item ID and exact option. Treat repeated images as a reason to compare the source links."
+          ],
+          [
+            "Keep both references",
+            "Jersey-60 appears at /AllProducts/6667.html on CNFansSP with Weidian ID 7632511460. Save the catalog page for the product context and the original marketplace URL for import. For two listings with the same title, compare the marketplace and ID together."
+          ],
+          [
+            "Decide what to reopen",
+            "Keep a one-line record for each item: source URL, seller variant label, quantity and current item price. Reopen the seller offer before paying. If the option is missing, ask for confirmation or start a new shortlist entry for the substitute."
+          ]
+        ]
+      ],
+      [
+        "buying-cost",
+        "Compare product and parcel costs",
+        "Record the item price and domestic shipping for the chosen variant.",
+        [
+          [
+            "Estimate the international leg",
+            "Use the warehouse parcel measurements to obtain a freight quote."
+          ],
+          [
+            "Review the full amount",
+            "Include optional services and destination charges where applicable. Check the live checkout breakdown before paying."
+          ]
+        ]
+      ],
+      [
+        "weidian-item-id",
+        "Weidian to RizzitGO: verify the itemID before buying",
+        "Use the marketplace number to confirm where the link lands and recover a broken import.",
+        [
+          [
+            "Read the original URL",
+            "Open the Weidian link from the CNFansSP detail. In the Jersey-60 example the Weidian itemID is 7632511460, while 6667 identifies the catalog page. Copy the seller URL in full."
+          ],
+          [
+            "Compare the loaded offer",
+            "In the shopping agent, compare the title, variant images and current price with Weidian. If the direct link lands on the homepage, paste the original seller link into the agent’s search and confirm the resulting seller and option."
+          ],
+          [
+            "Handle missing offers",
+            "If the source itself has disappeared, ask the seller or support about availability. For a replacement record its own itemID and verify the option from scratch."
+          ]
+        ]
+      ],
+      [
+        "taobao-links",
+        "Taobao links on RizzitGO: size charts, colours and bundles",
+        "Use the seller’s variant label and size table to avoid ordering the wrong configuration.",
+        [
+          [
+            "Copy the final listing link",
+            "If you were sent a short share link, open it and copy the final item page. Separate seller promotions, accessory options and the product you are actually ordering."
+          ],
+          [
+            "Check the relevant measurements",
+            "Lay a similar garment flat and compare the same points in the seller table. For example, a flat chest width of 54 cm is about 108 cm around when doubled. Confirm whether the chart reports a flat width or a circumference before comparing."
+          ],
+          [
+            "Save the exact selection",
+            "Keep the seller’s original variant label beside a screenshot and the quantity. If two sizes share a translated label, ask support to confirm the source label and size before you pay."
+          ]
+        ]
+      ],
+      [
+        "1688-minimum-order",
+        "1688 via RizzitGO: minimum quantities and tier prices",
+        "Compare the payable total for the quantity the seller will actually accept.",
+        [
+          [
+            "Read the threshold",
+            "Check whether the minimum applies to the full order, to each colour or to each size. A listing may also price a pack instead of one piece. Verify the unit before recording the quote."
+          ],
+          [
+            "Calculate a comparable total",
+            "Illustration: four pieces at ¥20 plus ¥12 domestic freight cost ¥92, or ¥23 per piece before international shipping. Compare against any seller with a smaller minimum using total outlay as well as unit cost."
+          ],
+          [
+            "Verify the order form",
+            "Import the original 1688 link and try the actual quantity and combination. If you require mixed variants or a count of every unit at QC, confirm whether the seller and warehouse can accommodate that before ordering."
+          ]
+        ]
+      ],
+      [
+        "qc-photos",
+        "RizzitGO QC photos: what to check before shipping",
+        "Use the warehouse photos to make a clear keep, clarify or return decision.",
+        [
+          [
+            "Match the parcel contents to the order",
+            "Start with the label, requested colour and number of pieces. For a set, check each piece separately. A seller image shows the selected design, while the warehouse image shows the item actually received."
+          ],
+          [
+            "Separate uncertainty from a visible discrepancy",
+            "Lighting can affect colour. Ask for a neutral-light photo if shade matters. For a broken zipper or missing accessory, save the exact photo and specify the defect. For a sizing issue, request the measurement along the same points as the seller chart."
+          ],
+          [
+            "Create a support record",
+            "Include order number, requested option, received option and a numbered list of photos. Wait for a reply before adding a disputed item to an international package."
+          ]
+        ]
+      ],
+      [
+        "shipping-estimate",
+        "RizzitGO shipping estimate: compare the same packed parcel",
+        "Compare quotes on the same inputs and check what changed when the final parcel is measured.",
+        [
+          [
+            "Enter comparable inputs",
+            "Use the same destination, postcode, packed weight, box dimensions and item types on every line. Record each quote with its date and list any extra service included."
+          ],
+          [
+            "Evaluate billable weight",
+            "Illustration only: with a divisor of 6,000, a 40 × 30 × 30 cm box has a volumetric weight of 6 kg. If it weighs 4 kg on the scale, a route billing the higher value uses 6 kg before rounding. Use the actual divisor and rule shown for your route."
+          ],
+          [
+            "Recheck the packed quote",
+            "Compare the route’s base charge, rounding, optional cover and item restrictions. If the final estimate increases, first compare the new dimensions and billable weight before choosing another line."
+          ]
+        ]
+      ],
+      [
+        "warehouse-consolidation",
+        "RizzitGO warehouse consolidation: one parcel or two?",
+        "Compare package combinations using the same products and destination.",
+        [
+          [
+            "Make a warehouse inventory",
+            "For each item note its storage deadline, expected packed size and any pending QC issue. Separate a bulky carton or restricted item in your comparison so it does not distort the options for the rest."
+          ],
+          [
+            "Compare complete scenarios",
+            "Price one combined box and two smaller boxes using all the items in each scenario. Include the base charge for both smaller boxes and compare each route’s size limits. The lower combined weight can still cost more if the route bills volume."
+          ],
+          [
+            "Verify before confirming",
+            "Check the packing list, address and parcel options. List the order numbers in each parcel so partial deliveries or tracking changes are easy to reconcile."
+          ]
+        ]
+      ],
+      [
+        "parcel-tracking",
+        "RizzitGO tracking: when a parcel status stops updating",
+        "Identify the latest physical scan before deciding what to ask support.",
+        [
+          [
+            "Record the current event",
+            "Open parcel details and note parcel ID, carrier, tracking number, latest event and date. If the report shows label creation, check for a later carrier acceptance event before treating the package as in transit."
+          ],
+          [
+            "Compare carrier and agent records",
+            "Use the carrier link in the tracking details when shown. After a handoff, compare both tracking numbers if provided. For a held item, read whether the status asks for address information, documents or another action."
+          ],
+          [
+            "Report the specific gap",
+            "Send the latest scan and when it appeared, the route and both reference numbers. If it says delivered but you did not receive it, ask for delivery evidence and capture the exact final event."
+          ]
+        ]
+      ],
+      [
+        "seller-size",
+        "Compare seller measurements before ordering",
+        "Use the chart for the exact listing and measure a similar garment you already own.",
+        [
+          [
+            "Measure consistently",
+            "For a jersey, compare chest width and body length with the same units and measurement method."
+          ],
+          [
+            "Confirm the variant",
+            "Record the exact size label. If the chart is unclear, ask the seller before ordering."
+          ]
+        ]
+      ]
+    ]
+  },
+  "zh": {
+    "faq": [
+      [
+        "RizzitGO 商品目录是什么？",
+        "它汇集 CNFansSP 商品。按名称搜索或按分类浏览即可打开主站。"
+      ],
+      [
+        "谁处理付款和配送？",
+        "通过 RizzitGO 提交的订单由该平台处理。"
+      ],
+      [
+        "商品信息来自哪里？",
+        "标题、图片、参考价和分类链接来自 CNFansSP。"
+      ],
+      [
+        "怎样找商品？",
+        "输入简短的商品名，提交后在 CNFansSP 查看结果。"
+      ],
+      [
+        "怎样核对商品编号？",
+        "在主站详情打开原卖家链接，核对平台和商品编号。"
+      ],
+      [
+        "怎样按分类浏览？",
+        "打开导航里的商品分类，选择要看的类目。"
+      ],
+      [
+        "7632511460 是什么？",
+        "这是 Jersey-60 的微店编号。下单前核对卖家选项和现价。"
+      ],
+      [
+        "在哪里注册？",
+        "使用页头注册按钮前往 RizzitGO 官网。"
+      ],
+      [
+        "需要邀请码吗？",
+        "以注册页面当时列出的要求和活动为准。"
+      ],
+      [
+        "怎样导入淘宝链接？",
+        "复制商品原链接到 RizzitGO 搜索栏，再核对打开的商品。"
+      ],
+      [
+        "能用 1688 链接吗？",
+        "可以尝试用商品链接搜索。先查看最低起订量。"
+      ],
+      [
+        "怎样核对微店链接？",
+        "对照卖家 URL 中的 itemID、主站详情和下单页面。"
+      ],
+      [
+        "怎样选尺码？",
+        "用合身衣物的实测尺寸对照该款商品的尺码表。"
+      ],
+      [
+        "为什么标价会变？",
+        "不同规格可能采用不同价格，库存和报价也会变动。以结账页为准。"
+      ],
+      [
+        "什么时候能看质检照片？",
+        "商品入库并完成检查后，查看仓库里的对应条目。"
+      ],
+      [
+        "质检照片要看什么？",
+        "核对颜色、尺码标签、件数和可见瑕疵。"
+      ],
+      [
+        "质检发现发错规格怎么办？",
+        "先留在仓库，再把订单号、所选规格和照片发给客服。"
+      ],
+      [
+        "能把几件商品合箱吗？",
+        "可以比较合箱方案。先查各件的存储期限和线路限额。"
+      ],
+      [
+        "怎样比较运费？",
+        "统一目的地、重量、尺寸和货品类型后再比价。"
+      ],
+      [
+        "在哪里查物流？",
+        "发货后打开包裹详情中的物流追踪。"
+      ],
+      [
+        "物流没有更新怎么办？",
+        "核对最后一条扫描的时间和承运商，必要时带单号问客服。"
+      ],
+      [
+        "可以退货吗？",
+        "国际发货前请客服确认卖家能否退货、截止时间以及费用。"
+      ]
+    ],
+    "guides": [
+      [
+        "rizzitgo-spreadsheet",
+        "RizzitGO 商品目录实战：从 CNFansSP 到卖家原链接",
+        "建立一份结账时还能重新核对的候选清单，避免被重复图片误导。",
+        [
+          [
+            "缩小搜索范围",
+            "先在 CNFansSP 搜 Jersey，再按版型、袖长或材质缩小范围。逐个打开卖家链接，记下店铺、平台、商品编号和规格。遇到同图商品，优先比对卖家链接。"
+          ],
+          [
+            "保存两条链接",
+            "Jersey-60 的主站路径是 /AllProducts/6667.html，微店商品编号是 7632511460。保存主站详情用于复查商品，同时保留卖家原链接用于导入。遇到同名商品，一起核对平台和编号。"
+          ],
+          [
+            "结账前复核",
+            "每件商品保留一行记录：卖家链接、原规格名、数量、当前单价。付款前重新打开商品；规格消失时先确认，换卖家就建立新记录。"
+          ]
+        ]
+      ],
+      [
+        "buying-cost",
+        "比较商品与包裹的费用",
+        "记录所选规格的货款和国内运费。",
+        [
+          [
+            "估算国际运费",
+            "用仓库提供的包裹尺寸和重量查询报价。"
+          ],
+          [
+            "核对总金额",
+            "把选购服务和适用的目的地费用算进去，付款前以结账明细为准。"
+          ]
+        ]
+      ],
+      [
+        "weidian-item-id",
+        "微店链接导入 RizzitGO：先核对 itemID",
+        "用卖家商品编号确认导入结果，定位链接跳错页面的问题。",
+        [
+          [
+            "识别原链接",
+            "从 CNFansSP 详情打开微店商家链接。Jersey-60 的微店 itemID 是 7632511460，6667 是主站目录编号。导入时复制完整卖家链接。"
+          ],
+          [
+            "对照导入结果",
+            "核对微店与代购页面的标题、规格图和当前价格。如果直达链接跳到首页，把完整微店链接粘到站内搜索，再核对卖家和所选规格。"
+          ],
+          [
+            "商品找不到时",
+            "先确认原链接能否访问，再请卖家或客服查库存。换链接时重新记录 itemID 和规格，避免沿用旧记录。"
+          ]
+        ]
+      ],
+      [
+        "taobao-links",
+        "RizzitGO 导入淘宝链接：尺码表、颜色与套装核对",
+        "结合卖家原规格名和尺码表，减少选错配置。",
+        [
+          [
+            "复制最终商品链接",
+            "先打开分享短链接，再复制落地的商品页。确认所选的是主商品、配件还是组合装。"
+          ],
+          [
+            "按相同口径量尺寸",
+            "拿一件合身衣物平铺，对照卖家尺码表的同一位置。比如胸宽平量 54 厘米，乘二约是 108 厘米胸围。先确认表里写的是平铺宽度还是周长。"
+          ],
+          [
+            "保存原规格",
+            "保存卖家原规格文字、选项截图和件数。两个选项翻译出来一样时，请客服用原规格和尺码确认后再付款。"
+          ]
+        ]
+      ],
+      [
+        "1688-minimum-order",
+        "通过 RizzitGO 买 1688：起订量和阶梯价格",
+        "按卖家实际接受的数量核算总支出。",
+        [
+          [
+            "先判断起订口径",
+            "核对最低件数按整单、颜色还是尺码计算。有的报价单位是一包，先确认每包件数。"
+          ],
+          [
+            "算同口径总价",
+            "示例：4 件每件 20 元，国内运费 12 元，共 92 元，国际运费前平均每件 23 元。比较其他卖家时，同看单件成本和最少要付多少钱。"
+          ],
+          [
+            "在下单页验证",
+            "导入原链接，填入实际要买的数量及规格组合。若需要混色、混码或入仓逐件清点，先确认卖家与仓库是否支持。"
+          ]
+        ]
+      ],
+      [
+        "qc-photos",
+        "RizzitGO 质检照片怎么看：国际发货前的复核流程",
+        "按照片证据判断能否发货、需补拍还是应联系售后。",
+        [
+          [
+            "先核对订购内容",
+            "按订单检查尺码标、颜色和件数；套装要分件看。商品图用于辨认款式，入仓照片用于核对实际收到的货。"
+          ],
+          [
+            "区分照片不清和实物不符",
+            "色差可能来自灯光，颜色重要时请补拍自然光照片。拉链断裂或少配件时，保存具体照片并指出位置。尺寸争议则按卖家尺码表的同一测点请仓库补量。"
+          ],
+          [
+            "整理售后证据",
+            "把订单号、订购规格、收到的规格、照片编号写在同一条消息里。等回复后再决定是否把争议商品加入国际包裹。"
+          ]
+        ]
+      ],
+      [
+        "shipping-estimate",
+        "RizzitGO 运费估算：用同一个打包包裹比较线路",
+        "用统一输入比较运费，并核对打包后报价为何变化。",
+        [
+          [
+            "统一输入条件",
+            "每条线路都用相同目的地、邮编、打包重量、箱子尺寸和货物种类。记下报价时间及包含的增值服务。"
+          ],
+          [
+            "算清计费重量",
+            "例：假设线路除数为 6000，40 × 30 × 30 厘米的箱子体积重量是 6 公斤。实重 4 公斤时，若该线路按较大值计费，则进位前按 6 公斤算。实际除数和计费方式以线路规则为准。"
+          ],
+          [
+            "对照最终报价",
+            "核对首重或基础费用、进位规则、可选保障和品类限制。最终报价上涨时，先找出箱子尺寸和计费重量是否变化，再决定是否换线。"
+          ]
+        ]
+      ],
+      [
+        "warehouse-consolidation",
+        "RizzitGO 仓库合箱：一个大包还是两个小包？",
+        "用同一批商品和同一个目的地比较包裹组合。",
+        [
+          [
+            "先盘点仓库",
+            "记下各件到期日、预计打包尺寸、待处理质检事项。把大包装或受线路限制的商品单独列出，分别试算。"
+          ],
+          [
+            "比较完整方案",
+            "用同一批物品估算一个大箱与两个小箱。分箱要加总两段基础费用，并分别核对尺寸上限。总实重更低时，按体积计费仍可能更贵。"
+          ],
+          [
+            "提交前核对",
+            "检查装箱清单、收件地址及所选服务。每箱保留订单号明细，便于核对分批到件或物流变更。"
+          ]
+        ]
+      ],
+      [
+        "parcel-tracking",
+        "RizzitGO 物流追踪：状态没更新时怎么处理",
+        "先确认最后一条物理扫描，再决定具体要问客服什么。",
+        [
+          [
+            "记录最新事件",
+            "从包裹详情记录包裹号、承运商、运单号、最后事件和日期。状态仅显示创建面单时，先看承运商有无揽收记录。"
+          ],
+          [
+            "对照承运商和代购记录",
+            "有承运商链接就查看原始轨迹。转交尾程后如提供两组号码，分别核对。显示暂扣时先看是否要求补地址、补材料或另行操作。"
+          ],
+          [
+            "描述具体缺口",
+            "向客服提供线路、包裹号、运单号、最后扫描及日期。显示签收但没收到，就请查投递凭证并保存最终物流事件。"
+          ]
+        ]
+      ],
+      [
+        "seller-size",
+        "下单前核对卖家尺码",
+        "打开该商品的尺码表，再量一件你已有的同类衣服。",
+        [
+          [
+            "统一测量方法",
+            "对比球衣胸宽和衣长时，使用相同的单位与测量方法。"
+          ],
+          [
+            "确认所选规格",
+            "记下商品页的确切尺码。尺码表有歧义时，先向卖家确认。"
+          ]
+        ]
+      ]
+    ]
+  },
+  "de": {
+    "faq": [
+      [
+        "Was ist die RizzitGO-Produktliste?",
+        "Sie führt zu Angeboten auf CNFansSP und lässt sich nach Begriff oder Kategorie durchsuchen."
+      ],
+      [
+        "Wer wickelt Zahlung und Versand ab?",
+        "Bestellungen, die du über RizzitGO aufgibst, laufen über RizzitGO."
+      ],
+      [
+        "Woher stammen die Produktdaten?",
+        "Titel, Bilder, Preisangaben und Kategorielinks stammen von CNFansSP."
+      ],
+      [
+        "Wie suche ich nach einem Artikel?",
+        "Gib einen kurzen Produktnamen ein. Die Treffer öffnen sich auf CNFansSP."
+      ],
+      [
+        "Wie prüfe ich eine Artikelnummer?",
+        "Öffne den Verkäuferlink auf der Detailseite und vergleiche Marktplatz und Nummer."
+      ],
+      [
+        "Wie suche ich nach Kategorien?",
+        "Wähle im Navigationsmenü die gewünschte Produktkategorie."
+      ],
+      [
+        "Was ist Artikel 7632511460?",
+        "Das ist die Weidian-Nummer von Jersey-60. Prüfe Optionen und aktuellen Preis beim Verkäufer."
+      ],
+      [
+        "Wo registriere ich mich?",
+        "Der Registrierungslink im Kopfbereich führt zu RizzitGO."
+      ],
+      [
+        "Brauche ich einen Einladungscode?",
+        "Maßgeblich sind die aktuellen Angaben im Registrierungsformular."
+      ],
+      [
+        "Wie importiere ich einen Taobao-Link?",
+        "Füge die vollständige Artikeladresse bei RizzitGO ein und kontrolliere das Ergebnis."
+      ],
+      [
+        "Kann ich 1688-Links verwenden?",
+        "Versuche die Suche mit dem Artikellink und prüfe anschließend die Mindestmenge."
+      ],
+      [
+        "Wie prüfe ich einen Weidian-Link?",
+        "Vergleiche die itemID im Verkäuferlink mit der CNFansSP- und der Bestellseite."
+      ],
+      [
+        "Wie finde ich die passende Größe?",
+        "Vergleiche die Größentabelle mit den Maßen eines passenden Kleidungsstücks."
+      ],
+      [
+        "Warum ändert sich der Preis?",
+        "Varianten und Verfügbarkeit können sich ändern. Prüfe den Betrag vor dem Bezahlen."
+      ],
+      [
+        "Wann erscheinen Prüffotos?",
+        "Öffne nach Eingangsprüfung den entsprechenden Eintrag im Lager."
+      ],
+      [
+        "Was prüfe ich auf den Fotos?",
+        "Kontrolliere Farbe, Größenetikett, Stückzahl und sichtbare Mängel."
+      ],
+      [
+        "Was tun bei einer falschen Variante?",
+        "Belasse den Artikel im Lager und sende Bestellnummer, Variante und Fotos an den Support."
+      ],
+      [
+        "Kann ich Artikel zusammen verschicken?",
+        "Vergleiche Sammelpakete und prüfe Lagerfristen sowie Versandlimits."
+      ],
+      [
+        "Wie vergleiche ich Versandkosten?",
+        "Verwende jeweils dasselbe Ziel, Gewicht, dieselben Maße und Warenarten."
+      ],
+      [
+        "Wo finde ich die Sendungsverfolgung?",
+        "Öffne nach dem Versand die Verfolgung in den Paketdetails."
+      ],
+      [
+        "Was tun, wenn die Verfolgung stillsteht?",
+        "Prüfe das letzte Ereignis und frage bei Bedarf mit Paket- und Sendungsnummer nach."
+      ],
+      [
+        "Ist eine Rückgabe möglich?",
+        "Kläre Frist, Bedingungen und Kosten vor dem Auslandsversand mit dem Support."
+      ]
+    ],
+    "guides": [
+      [
+        "rizzitgo-spreadsheet",
+        "RizzitGO-Produktliste: vom Katalog zum Verkäuferlink",
+        "Lege eine Merkliste an, die sich vor dem Kauf eindeutig überprüfen lässt.",
+        [
+          [
+            "Treffer eingrenzen",
+            "Suche auf CNFansSP nach Jersey und grenze nach Schnitt, Ärmellänge oder Material ein. Notiere pro Angebot Verkäufer, Marktplatz, Artikelnummer und Variante. Identische Bilder allein identifizieren kein Angebot."
+          ],
+          [
+            "Zwei Adressen sichern",
+            "Jersey-60 steht auf CNFansSP unter /AllProducts/6667.html und hat bei Weidian die Nummer 7632511460. Bewahre den Katalogeintrag und den ursprünglichen Verkäuferlink auf."
+          ],
+          [
+            "Vor dem Bezahlen prüfen",
+            "Halte Verkäuferlink, Variantenbezeichnung, Stückzahl und aktuellen Preis fest. Ist die Option nicht mehr sichtbar, frage nach oder lege für das Ersatzangebot einen neuen Eintrag an."
+          ]
+        ]
+      ],
+      [
+        "buying-cost",
+        "Artikel- und Paketkosten vergleichen",
+        "Notiere den Artikelpreis und den Inlandsversand für die gewählte Variante.",
+        [
+          [
+            "Internationalen Versand schätzen",
+            "Hole ein Angebot anhand der im Lager gemessenen Paketmaße und des Gewichts ein."
+          ],
+          [
+            "Gesamtbetrag prüfen",
+            "Berücksichtige Zusatzleistungen und gegebenenfalls Gebühren am Zielort. Prüfe die Aufschlüsselung vor der Zahlung."
+          ]
+        ]
+      ],
+      [
+        "weidian-item-id",
+        "Weidian-Link in RizzitGO: die itemID verifizieren",
+        "Prüfe anhand der Nummer, ob der Import das richtige Verkäuferangebot geöffnet hat.",
+        [
+          [
+            "Originaladresse lesen",
+            "Öffne den Weidian-Link im Katalog. Bei Jersey-60 lautet die itemID 7632511460, die Katalogseite hat die Nummer 6667. Kopiere die vollständige Verkäuferadresse."
+          ],
+          [
+            "Import abgleichen",
+            "Vergleiche Titel, Variantenbilder und Preis. Landest du auf der Startseite, füge den ursprünglichen Link in die Suche ein und prüfe Händler und Option erneut."
+          ],
+          [
+            "Fehlende Angebote behandeln",
+            "Ist auch die Originalseite weg, frage nach der Verfügbarkeit. Prüfe bei einem Ersatzangebot dessen eigene itemID und Variante."
+          ]
+        ]
+      ],
+      [
+        "taobao-links",
+        "Taobao in RizzitGO: Größe, Farbe und Sets prüfen",
+        "Nutze die Originalbezeichnung und die Größentabelle des Verkäufers.",
+        [
+          [
+            "Endgültige Artikeladresse kopieren",
+            "Öffne einen Kurzlink zuerst und kopiere die vollständige Adresse. Prüfe, ob du den Hauptartikel, Zubehör oder ein Set ausgewählt hast."
+          ],
+          [
+            "Richtig messen",
+            "Vergleiche dieselben Messpunkte an einem passenden Kleidungsstück. Eine flache Brustbreite von 54 cm entspricht verdoppelt ungefähr 108 cm Umfang. Prüfe, welche Messart die Tabelle verwendet."
+          ],
+          [
+            "Auswahl dokumentieren",
+            "Speichere die Originalbezeichnung, ein Bild der Auswahl und die Menge. Bei gleicher Übersetzung mehrerer Varianten frage vor dem Bezahlen nach der Originalbezeichnung."
+          ]
+        ]
+      ],
+      [
+        "1688-minimum-order",
+        "1688 mit RizzitGO: Mindestmenge und Staffelpreise",
+        "Vergleiche die Gesamtkosten für die Menge, die der Händler annimmt.",
+        [
+          [
+            "Mindestmenge lesen",
+            "Prüfe, ob die Mindestmenge pro Bestellung, Farbe oder Größe gilt. Kläre außerdem, ob der Preis je Stück oder Packung angegeben ist."
+          ],
+          [
+            "Gesamtbetrag berechnen",
+            "Beispiel: Vier Stück zu 20 Yuan plus 12 Yuan Inlandsversand ergeben 92 Yuan, also 23 Yuan pro Stück vor dem Auslandsversand. Vergleiche sowohl Gesamt- als auch Stückpreis."
+          ],
+          [
+            "Bestellkombination prüfen",
+            "Importiere den Original-Link und probiere die tatsächlichen Größen und Mengen aus. Lass gemischte Varianten oder eine Einzelzählung im Lager vorher bestätigen."
+          ]
+        ]
+      ],
+      [
+        "qc-photos",
+        "RizzitGO-Prüffotos: Kontrolle vor dem Versand",
+        "Entscheide anhand der Fotos, ob der Artikel versandbereit ist, Klärung braucht oder zurückgehen soll.",
+        [
+          [
+            "Mit der Bestellung abgleichen",
+            "Prüfe Etikett, Farbe und Stückzahl. Bei einem Set kontrolliere jedes Teil. Verkäuferbilder zeigen die gewählte Ausführung, Lagerfotos die empfangene Ware."
+          ],
+          [
+            "Unklarheiten gezielt klären",
+            "Licht verändert Farbtöne. Bitte bei Bedarf um ein neutrales Foto. Bei einem defekten Reißverschluss markiere die Stelle. Verwende bei einer Größenfrage dieselben Messpunkte wie die Händlertabelle."
+          ],
+          [
+            "Belege für den Support sammeln",
+            "Schicke Bestellnummer, bestellte und erhaltene Variante sowie nummerierte Fotos. Versende den strittigen Artikel erst nach Klärung."
+          ]
+        ]
+      ],
+      [
+        "shipping-estimate",
+        "RizzitGO-Versandkosten: dasselbe Paket vergleichen",
+        "Vergleiche Angebote mit identischen Angaben und prüfe Änderungen nach dem Packen.",
+        [
+          [
+            "Gleiche Eingaben verwenden",
+            "Nutze dasselbe Ziel, dieselbe Postleitzahl, dieselben Packmaße, Gewichte und Warenarten. Notiere Datum und Zusatzleistungen."
+          ],
+          [
+            "Abrechnungsgewicht prüfen",
+            "Beispiel: Mit dem Divisor 6.000 ergeben 40 × 30 × 30 cm ein Volumengewicht von 6 kg. Wiegt das Paket 4 kg und gilt der höhere Wert, sind es vor Rundung 6 kg. Entscheidend sind die Regeln der gewählten Route."
+          ],
+          [
+            "Endpreis kontrollieren",
+            "Prüfe Grundpreis, Rundung, optionale Absicherung und Beschränkungen. Vergleiche bei einer Erhöhung zunächst die neuen Maße und das Abrechnungsgewicht."
+          ]
+        ]
+      ],
+      [
+        "warehouse-consolidation",
+        "RizzitGO-Lager: ein Sammelpaket oder zwei Einzelpakete?",
+        "Vergleiche vollständige Versandvarianten mit denselben Artikeln und demselben Ziel.",
+        [
+          [
+            "Lagerbestand erfassen",
+            "Notiere Lagerfrist, Packgröße und offene Prüfprobleme. Rechne sperrige oder eingeschränkte Artikel separat durch."
+          ],
+          [
+            "Beide Szenarien vollständig berechnen",
+            "Vergleiche ein großes Paket mit zwei kleinen. Berücksichtige beide Grundgebühren und die Routengrenzen. Weniger tatsächliches Gewicht kann durch Volumenabrechnung trotzdem teurer werden."
+          ],
+          [
+            "Packliste prüfen",
+            "Kontrolliere Inhalt, Adresse und Zusatzoptionen. Vermerke, welche Bestellnummern in jedem Paket liegen."
+          ]
+        ]
+      ],
+      [
+        "parcel-tracking",
+        "RizzitGO-Sendungsverfolgung: wenn ein Status stehen bleibt",
+        "Unterscheide das letzte physische Ereignis von der elektronischen Ankündigung.",
+        [
+          [
+            "Ereignis festhalten",
+            "Notiere Paket-ID, Dienstleister, Sendungsnummer, letzten Status und Datum. Ein erstelltes Etikett lässt sich erst mit einem späteren Annahmescan als Übergabe bestätigen."
+          ],
+          [
+            "Verläufe vergleichen",
+            "Öffne bei Bedarf den Link zum Zusteller. Nach einer Übergabe vergleiche beide Nummern, falls vorhanden. Prüfe bei einem zurückgehaltenen Paket, ob Angaben oder Dokumente fehlen."
+          ],
+          [
+            "Konkrete Anfrage stellen",
+            "Schicke Route, Referenzen und den letzten Scan mit Datum. Bei angeblicher Zustellung ohne Empfang bitte um einen Zustellnachweis."
+          ]
+        ]
+      ],
+      [
+        "seller-size",
+        "Verkäufermaße vor der Bestellung vergleichen",
+        "Öffne die Größentabelle des konkreten Angebots und miss ein ähnliches Kleidungsstück.",
+        [
+          [
+            "Einheitlich messen",
+            "Vergleiche bei einem Trikot Brustbreite und Länge mit derselben Einheit und Messmethode."
+          ],
+          [
+            "Variante bestätigen",
+            "Notiere die genaue Größenangabe. Frage bei einer unklaren Tabelle vor dem Kauf nach."
+          ]
+        ]
+      ]
+    ]
+  },
+  "fr": {
+    "faq": [
+      [
+        "Qu’est-ce que le catalogue RizzitGO ?",
+        "Il répertorie des articles de CNFansSP à retrouver par mot-clé ou catégorie."
+      ],
+      [
+        "Qui gère le paiement et la livraison ?",
+        "RizzitGO traite les commandes passées sur sa plateforme."
+      ],
+      [
+        "D’où viennent les données produit ?",
+        "Les titres, photos, prix affichés et catégories proviennent de CNFansSP."
+      ],
+      [
+        "Comment trouver un article ?",
+        "Saisissez son nom. Les résultats s’ouvrent sur CNFansSP."
+      ],
+      [
+        "Comment contrôler un identifiant produit ?",
+        "Ouvrez le lien du vendeur et vérifiez la plateforme et le numéro."
+      ],
+      [
+        "Comment parcourir les catégories ?",
+        "Ouvrez la rubrique des catégories et sélectionnez celle qui vous intéresse."
+      ],
+      [
+        "À quoi correspond le numéro 7632511460 ?",
+        "C’est la référence Weidian de Jersey-60. Vérifiez les options et le prix actuel."
+      ],
+      [
+        "Où créer un compte ?",
+        "Le bouton d’inscription en haut de page mène au site RizzitGO."
+      ],
+      [
+        "Faut-il un code d’invitation ?",
+        "Consultez les conditions et les offres affichées lors de l’inscription."
+      ],
+      [
+        "Comment importer un lien Taobao ?",
+        "Collez l’adresse complète dans la recherche RizzitGO et vérifiez l’article chargé."
+      ],
+      [
+        "Les liens 1688 fonctionnent-ils ?",
+        "Essayez la recherche avec le lien de l’article, puis vérifiez la quantité minimale."
+      ],
+      [
+        "Comment contrôler un lien Weidian ?",
+        "Comparez le paramètre itemID du vendeur avec la fiche CNFansSP et la commande."
+      ],
+      [
+        "Comment choisir la taille ?",
+        "Comparez le guide des tailles aux mesures d’un vêtement qui vous va."
+      ],
+      [
+        "Pourquoi le prix peut-il changer ?",
+        "Le prix dépend notamment de la variante et du stock. Vérifiez le total avant de payer."
+      ],
+      [
+        "Quand les photos de contrôle sont-elles disponibles ?",
+        "Après le contrôle en entrepôt, ouvrez la fiche de l’article reçu."
+      ],
+      [
+        "Que vérifier sur les photos ?",
+        "Regardez la couleur, l’étiquette de taille, la quantité et les défauts visibles."
+      ],
+      [
+        "Que faire si la variante reçue est mauvaise ?",
+        "Gardez l’article en entrepôt et envoyez au support la référence, la variante et les photos."
+      ],
+      [
+        "Peut-on regrouper des articles ?",
+        "Comparez les colis groupés et vérifiez les délais de stockage et les limites des lignes."
+      ],
+      [
+        "Comment comparer les frais de port ?",
+        "Gardez la destination, le poids, les dimensions et le type d’articles identiques."
+      ],
+      [
+        "Où suivre un colis ?",
+        "Une fois le colis expédié, ouvrez le suivi depuis ses détails."
+      ],
+      [
+        "Que faire si le suivi ne bouge plus ?",
+        "Contrôlez le dernier événement et contactez le support avec les références si nécessaire."
+      ],
+      [
+        "Peut-on retourner un article ?",
+        "Demandez au support les délais, les conditions et les frais avant l’envoi international."
+      ]
+    ],
+    "guides": [
+      [
+        "rizzitgo-spreadsheet",
+        "Catalogue RizzitGO : retrouver la fiche du vendeur depuis CNFansSP",
+        "Créez une sélection que vous pourrez vérifier avant de payer, même si plusieurs offres partagent les mêmes photos.",
+        [
+          [
+            "Affiner les résultats",
+            "Cherchez Jersey sur CNFansSP, puis précisez la coupe, la longueur des manches ou la matière. Notez le vendeur, la plateforme, la référence et la variante de chaque offre."
+          ],
+          [
+            "Conserver deux liens",
+            "La fiche CNFansSP de Jersey-60 est /AllProducts/6667.html. Sa référence Weidian est 7632511460. Gardez la fiche du catalogue pour le contexte et le lien vendeur pour l’importation."
+          ],
+          [
+            "Recontrôler avant le paiement",
+            "Pour chaque offre, conservez l’adresse du vendeur, le libellé exact de la variante, la quantité et le prix courant. Si la variante disparaît, demandez confirmation ou créez une nouvelle ligne pour le produit de remplacement."
+          ]
+        ]
+      ],
+      [
+        "buying-cost",
+        "Comparer les coûts du produit et du colis",
+        "Notez le prix du produit et le transport intérieur pour la variante choisie.",
+        [
+          [
+            "Estimer le trajet international",
+            "Demandez un devis avec les dimensions et le poids mesurés en entrepôt."
+          ],
+          [
+            "Vérifier le total",
+            "Incluez les services optionnels et les éventuels frais à destination. Vérifiez le détail avant de payer."
+          ]
+        ]
+      ],
+      [
+        "weidian-item-id",
+        "Importer un lien Weidian dans RizzitGO : vérifier l’itemID",
+        "Utilisez le numéro du vendeur pour savoir si l’importation ouvre le bon article.",
+        [
+          [
+            "Lire le lien d’origine",
+            "Ouvrez Weidian depuis la fiche CNFansSP. Pour Jersey-60, l’itemID est 7632511460 et le numéro de fiche du catalogue est 6667. Copiez l’adresse vendeur complète."
+          ],
+          [
+            "Comparer le résultat",
+            "Vérifiez titre, photos de variantes et prix. Si le raccourci ouvre l’accueil de l’agent, collez le lien vendeur dans sa recherche et vérifiez le vendeur et l’option chargés."
+          ],
+          [
+            "Traiter un lien indisponible",
+            "Si la fiche d’origine a disparu, demandez sa disponibilité. Pour toute offre de remplacement, relevez son propre itemID et vérifiez la variante."
+          ]
+        ]
+      ],
+      [
+        "taobao-links",
+        "Liens Taobao dans RizzitGO : tailles, couleurs et lots",
+        "Appuyez-vous sur le libellé d’origine et le tableau des tailles du vendeur.",
+        [
+          [
+            "Copier la destination du lien",
+            "Ouvrez un lien partagé raccourci et copiez la fiche finale. Vérifiez si l’option correspond à l’article principal, à un accessoire ou à un lot."
+          ],
+          [
+            "Comparer les bons points de mesure",
+            "Posez à plat un vêtement qui vous va. Une largeur de poitrine de 54 cm à plat correspond à environ 108 cm de tour. Vérifiez la convention du tableau avant la comparaison."
+          ],
+          [
+            "Garder la sélection exacte",
+            "Notez le libellé vendeur, la quantité et une capture de l’option. Demandez confirmation avant de payer si deux choix ont la même traduction."
+          ]
+        ]
+      ],
+      [
+        "1688-minimum-order",
+        "Acheter sur 1688 via RizzitGO : minimum et tarifs dégressifs",
+        "Comparez le coût de la quantité réellement acceptée par le vendeur.",
+        [
+          [
+            "Lire le seuil",
+            "Vérifiez si le minimum vaut pour la commande, la couleur ou la taille. Déterminez aussi si le prix est indiqué par pièce ou par lot."
+          ],
+          [
+            "Calculer le montant comparable",
+            "Exemple : quatre pièces à 20 yuans et 12 yuans de port intérieur coûtent 92 yuans, soit 23 yuans par pièce avant le transport international. Comparez total et prix unitaire."
+          ],
+          [
+            "Tester la combinaison",
+            "Importez le lien d’origine et saisissez les quantités réelles. Confirmez les couleurs mélangées ou le comptage individuel en entrepôt avant de commander."
+          ]
+        ]
+      ],
+      [
+        "qc-photos",
+        "Photos QC RizzitGO : contrôle avant expédition",
+        "Décidez à partir des photos s’il faut expédier, demander une précision ou envisager un retour.",
+        [
+          [
+            "Comparer avec la commande",
+            "Vérifiez étiquette, couleur et quantité. Contrôlez chaque pièce d’un ensemble. La photo du vendeur aide à identifier le modèle, celle de l’entrepôt montre l’article reçu."
+          ],
+          [
+            "Lever les doutes ciblés",
+            "L’éclairage modifie les couleurs. Demandez une photo en lumière neutre si nécessaire. Pour un défaut de fermeture, signalez la zone précise. Pour la taille, demandez les mêmes points de mesure que ceux du vendeur."
+          ],
+          [
+            "Constituer le dossier",
+            "Communiquez le numéro de commande, les variantes commandée et reçue et les photos numérotées. Attendez la réponse avant d’expédier l’article contesté."
+          ]
+        ]
+      ],
+      [
+        "shipping-estimate",
+        "Estimation RizzitGO : comparer les tarifs pour le même colis",
+        "Utilisez les mêmes données et comparez de nouveau après la mesure finale du carton.",
+        [
+          [
+            "Saisir des données identiques",
+            "Gardez destination, code postal, poids emballé, dimensions et catégories d’articles identiques. Notez la date et les services compris."
+          ],
+          [
+            "Contrôler le poids facturable",
+            "Exemple : avec un diviseur de 6 000, 40 × 30 × 30 cm correspondent à 6 kg volumétriques. Pour 4 kg pesés sur une ligne qui retient le poids le plus élevé, le calcul part de 6 kg avant arrondi. Vérifiez la règle applicable."
+          ],
+          [
+            "Relire le devis final",
+            "Comparez base tarifaire, arrondi, couverture et restrictions. Si le tarif augmente, vérifiez les nouvelles dimensions et le poids facturé."
+          ]
+        ]
+      ],
+      [
+        "warehouse-consolidation",
+        "Entrepôt RizzitGO : un colis groupé ou deux colis ?",
+        "Comparez des scénarios complets avec les mêmes articles et la même destination.",
+        [
+          [
+            "Inventorier les articles",
+            "Notez la fin du stockage, le volume estimé et les contrôles en attente. Évaluez à part un article encombrant ou soumis à restriction."
+          ],
+          [
+            "Calculer les deux scénarios",
+            "Chiffrez une grande boîte puis deux petites. Comptez les deux frais fixes et les limites de chaque ligne. Un poids réel inférieur peut rester plus cher si le volume sert de base."
+          ],
+          [
+            "Vérifier le contenu final",
+            "Contrôlez liste de colisage, adresse et options. Notez dans quel colis se trouve chaque commande."
+          ]
+        ]
+      ],
+      [
+        "parcel-tracking",
+        "Suivi RizzitGO : que faire si le statut ne change plus ?",
+        "Identifiez le dernier scan physique avant de contacter le support.",
+        [
+          [
+            "Relever le dernier événement",
+            "Notez identifiant du colis, transporteur, numéro de suivi, événement et date. Une étiquette créée demande un scan ultérieur pour confirmer la prise en charge."
+          ],
+          [
+            "Comparer les deux suivis",
+            "Consultez le lien du transporteur s’il est disponible. En cas de relais, comparez les deux numéros éventuels. Pour un colis retenu, vérifiez si une adresse ou un document est demandé."
+          ],
+          [
+            "Signaler le problème précis",
+            "Envoyez la ligne, les références et le dernier scan daté. Si le colis est indiqué livré mais manque, demandez la preuve de livraison."
+          ]
+        ]
+      ],
+      [
+        "seller-size",
+        "Comparer les mesures avant de commander",
+        "Consultez le tableau de la fiche exacte et mesurez un vêtement similaire.",
+        [
+          [
+            "Mesurer de la même façon",
+            "Pour un maillot, comparez la largeur de poitrine et la longueur avec les mêmes unités et la même méthode."
+          ],
+          [
+            "Confirmer la variante",
+            "Notez la taille exacte. Si le tableau est ambigu, demandez au vendeur avant de commander."
+          ]
+        ]
+      ]
+    ]
+  },
+  "es": {
+    "faq": [
+      [
+        "¿Qué es el catálogo de RizzitGO?",
+        "Reúne artículos de CNFansSP que puedes consultar por palabra clave o categoría."
+      ],
+      [
+        "¿Quién gestiona el pago y el envío?",
+        "RizzitGO tramita los pedidos realizados en su plataforma."
+      ],
+      [
+        "¿De dónde salen los datos de los artículos?",
+        "Los títulos, fotos, precios mostrados y enlaces de categoría vienen de CNFansSP."
+      ],
+      [
+        "¿Cómo busco un producto?",
+        "Escribe un nombre breve. Los resultados se abren en CNFansSP."
+      ],
+      [
+        "¿Cómo compruebo un identificador de producto?",
+        "Abre el enlace del vendedor y verifica la plataforma y el número."
+      ],
+      [
+        "¿Cómo navego por categorías?",
+        "Abre el menú de categorías y elige el tipo de producto."
+      ],
+      [
+        "¿Qué es el artículo 7632511460?",
+        "Es el número de Weidian de Jersey-60. Revisa las opciones y el precio actual."
+      ],
+      [
+        "¿Dónde me registro?",
+        "El botón de registro de la cabecera abre el sitio oficial de RizzitGO."
+      ],
+      [
+        "¿Necesito código de invitación?",
+        "Consulta los requisitos y las ofertas que muestre el formulario de registro."
+      ],
+      [
+        "¿Cómo importo un enlace de Taobao?",
+        "Pega la dirección completa en RizzitGO y revisa qué producto se abre."
+      ],
+      [
+        "¿Puedo usar enlaces de 1688?",
+        "Prueba con el enlace del artículo y comprueba la cantidad mínima."
+      ],
+      [
+        "¿Cómo compruebo un enlace de Weidian?",
+        "Compara el parámetro itemID con la ficha de CNFansSP y la página de pedido."
+      ],
+      [
+        "¿Cómo elijo la talla?",
+        "Compara la tabla de tallas con las medidas de una prenda que te quede bien."
+      ],
+      [
+        "¿Por qué puede cambiar el precio?",
+        "El importe depende de la variante y del stock. Revísalo antes de pagar."
+      ],
+      [
+        "¿Cuándo aparecen las fotos de control?",
+        "Tras la revisión en almacén, abre la ficha del artículo recibido."
+      ],
+      [
+        "¿Qué debo revisar en las fotos?",
+        "Comprueba el color, la etiqueta de talla, la cantidad y los defectos visibles."
+      ],
+      [
+        "¿Qué hago si ha llegado la variante equivocada?",
+        "Deja el producto en el almacén y facilita al soporte el número de pedido, la variante y las fotos."
+      ],
+      [
+        "¿Puedo enviar varios artículos juntos?",
+        "Compara paquetes agrupados y comprueba los plazos de almacén y los límites del envío."
+      ],
+      [
+        "¿Cómo comparo el coste de envío?",
+        "Usa el mismo destino, peso, dimensiones y tipo de artículos en cada presupuesto."
+      ],
+      [
+        "¿Dónde sigo el paquete?",
+        "Tras la expedición, abre el seguimiento desde los detalles del paquete."
+      ],
+      [
+        "¿Qué hago si el seguimiento no se actualiza?",
+        "Comprueba el último evento y consulta al soporte con ambos números de referencia."
+      ],
+      [
+        "¿Puedo devolver un artículo?",
+        "Pregunta al soporte por los requisitos, el plazo y los gastos antes del envío internacional."
+      ]
+    ],
+    "guides": [
+      [
+        "rizzitgo-spreadsheet",
+        "Catálogo RizzitGO: de CNFansSP al enlace del vendedor",
+        "Crea una lista que puedas comprobar antes de pagar, incluso si varias ofertas comparten fotos.",
+        [
+          [
+            "Acota la búsqueda",
+            "Busca Jersey en CNFansSP y filtra por corte, manga o material. Anota vendedor, plataforma, identificador y variante por separado. Las fotos idénticas merecen comprobar el enlace de origen."
+          ],
+          [
+            "Guarda ambas referencias",
+            "Jersey-60 figura en /AllProducts/6667.html de CNFansSP y en Weidian tiene el ID 7632511460. Conserva la ficha de catálogo y el enlace original para importarlo."
+          ],
+          [
+            "Comprueba la oferta antes de pagar",
+            "Registra el enlace, la etiqueta exacta de la variante, las unidades y el precio actual. Si falta la opción, pide confirmación o añade el sustituto como una oferta nueva."
+          ]
+        ]
+      ],
+      [
+        "buying-cost",
+        "Compara el coste del producto y del paquete",
+        "Anota el precio del artículo y el envío nacional para la variante elegida.",
+        [
+          [
+            "Estima el trayecto internacional",
+            "Solicita una cotización con las medidas y el peso del paquete en el almacén."
+          ],
+          [
+            "Revisa el total",
+            "Incluye servicios opcionales y cargos de destino aplicables. Comprueba el desglose antes de pagar."
+          ]
+        ]
+      ],
+      [
+        "weidian-item-id",
+        "Enlaces Weidian en RizzitGO: verifica el itemID",
+        "Comprueba con el número del vendedor que has abierto la oferta correcta.",
+        [
+          [
+            "Lee el enlace original",
+            "Abre Weidian desde la ficha de CNFansSP. En Jersey-60, el itemID es 7632511460 y 6667 corresponde al catálogo. Copia la dirección completa del vendedor."
+          ],
+          [
+            "Contrasta el resultado",
+            "Compara título, imágenes de variantes y precio. Si el acceso directo abre el inicio, pega la URL del vendedor en el buscador y confirma vendedor y opción."
+          ],
+          [
+            "Resuelve ofertas ausentes",
+            "Si tampoco abre la ficha de origen, consulta disponibilidad. Si cambias de oferta, verifica su nuevo identificador y la variante."
+          ]
+        ]
+      ],
+      [
+        "taobao-links",
+        "Enlaces Taobao en RizzitGO: tallas, colores y lotes",
+        "Utiliza la etiqueta original y la tabla del vendedor para evitar variantes equivocadas.",
+        [
+          [
+            "Copia la URL final",
+            "Abre primero el enlace corto y copia la ficha de destino. Comprueba si has seleccionado el artículo principal, un accesorio o un lote."
+          ],
+          [
+            "Compara las mismas medidas",
+            "Mide en plano una prenda que te quede bien. Una anchura de pecho de 54 cm equivale aproximadamente a 108 cm de contorno al duplicarla. Verifica qué mide la tabla."
+          ],
+          [
+            "Guarda la selección exacta",
+            "Conserva etiqueta original, captura y cantidad. Si dos opciones tienen la misma traducción, pide confirmación del nombre original antes de pagar."
+          ]
+        ]
+      ],
+      [
+        "1688-minimum-order",
+        "Comprar en 1688 con RizzitGO: mínimos y precios por tramo",
+        "Compara el total para la cantidad que el vendedor acepta de verdad.",
+        [
+          [
+            "Lee el umbral",
+            "Comprueba si el mínimo se aplica al pedido, al color o a la talla. Verifica si el importe es por unidad o por paquete."
+          ],
+          [
+            "Calcula un total comparable",
+            "Ejemplo: cuatro unidades a 20 yuanes más 12 de envío local cuestan 92 yuanes, 23 por unidad antes del envío internacional. Compara importe total y coste unitario."
+          ],
+          [
+            "Prueba la combinación",
+            "Importa el enlace original e introduce las variantes y cantidades reales. Si necesitas mezclar opciones o contar cada pieza en almacén, consulta antes de pedir."
+          ]
+        ]
+      ],
+      [
+        "qc-photos",
+        "Fotos QC de RizzitGO: control antes de enviar",
+        "Decide con las fotos si puedes enviar el artículo o si debes aclarar algo o pedir una devolución.",
+        [
+          [
+            "Contrasta con el pedido",
+            "Revisa etiqueta, color y cantidad. Si es un conjunto, comprueba cada pieza. La foto de almacén muestra el artículo recibido."
+          ],
+          [
+            "Aclara el detalle concreto",
+            "La iluminación influye en el color. Pide una foto con luz neutra si importa el tono. Si hay una cremallera rota, identifica la zona. Para dudas de talla, usa los puntos de la tabla del vendedor."
+          ],
+          [
+            "Prepara las pruebas",
+            "Envía número de pedido, variante pedida, variante recibida y fotografías numeradas. Espera la respuesta antes de enviar la pieza en disputa."
+          ]
+        ]
+      ],
+      [
+        "shipping-estimate",
+        "Presupuesto RizzitGO: compara el mismo paquete embalado",
+        "Usa datos equivalentes y revisa qué cambia cuando el almacén mide la caja final.",
+        [
+          [
+            "Introduce los mismos datos",
+            "Mantén destino, código postal, peso, dimensiones y tipo de producto. Anota la fecha y los servicios incluidos."
+          ],
+          [
+            "Comprueba el peso facturable",
+            "Ejemplo: con divisor 6000, una caja de 40 × 30 × 30 cm tiene 6 kg volumétricos. Si pesa 4 kg y la línea cobra el valor mayor, se parte de 6 kg antes del redondeo. Consulta la fórmula de tu línea."
+          ],
+          [
+            "Revisa el importe final",
+            "Comprueba tarifa base, redondeo, cobertura y restricciones. Si sube el coste, compara primero las dimensiones y el peso facturable."
+          ]
+        ]
+      ],
+      [
+        "warehouse-consolidation",
+        "Almacén de RizzitGO: ¿un paquete agrupado o dos?",
+        "Compara escenarios completos para los mismos artículos y destino.",
+        [
+          [
+            "Haz un inventario",
+            "Anota plazo de almacén, volumen previsto e incidencias de control. Calcula por separado cualquier artículo voluminoso o con restricciones."
+          ],
+          [
+            "Compara todos los costes",
+            "Presupuesta una caja grande y dos pequeñas. Suma las dos tarifas base y revisa los límites de cada línea. Un peso real menor puede resultar más caro si se factura por volumen."
+          ],
+          [
+            "Revisa el contenido",
+            "Comprueba la lista de embalaje, dirección y servicios. Guarda los números de pedido que contiene cada paquete."
+          ]
+        ]
+      ],
+      [
+        "parcel-tracking",
+        "Seguimiento de RizzitGO: qué hacer si se estanca",
+        "Identifica el último escaneo físico antes de escribir al soporte.",
+        [
+          [
+            "Anota el último evento",
+            "Guarda identificador del paquete, transportista, número de seguimiento, evento y fecha. La creación de etiqueta requiere un evento posterior para confirmar la recogida."
+          ],
+          [
+            "Compara ambos historiales",
+            "Abre el enlace del transportista si aparece. Tras un traspaso, busca los dos números si se muestran. Si el paquete está retenido, verifica si piden dirección, documentos u otra acción."
+          ],
+          [
+            "Explica el problema concreto",
+            "Envía ruta, referencias y último escaneo fechado. Si consta como entregado y no lo recibiste, pide un justificante de entrega."
+          ]
+        ]
+      ],
+      [
+        "seller-size",
+        "Compara las medidas antes de pedir",
+        "Consulta la tabla de la ficha exacta y mide una prenda similar que ya tengas.",
+        [
+          [
+            "Usa el mismo método",
+            "Para una camiseta deportiva, compara el ancho de pecho y el largo con la misma unidad y el mismo método."
+          ],
+          [
+            "Confirma la variante",
+            "Apunta la talla exacta. Si la tabla es ambigua, consulta al vendedor antes del pedido."
+          ]
+        ]
+      ]
+    ]
+  }
+}
