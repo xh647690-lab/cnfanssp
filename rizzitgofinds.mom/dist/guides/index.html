@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://rizzitgofinds.mom/guides/"><link rel="icon" href="https://rizzitgo.com/favicon.png"><title>RizzitGO guides</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#152039;font:16px/1.5 system-ui,sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}header{background:white;border-bottom:1px solid #dce2eb}.bar,main,footer{max-width:1180px;margin:auto;padding:20px 24px}.bar{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.brand{font-size:23px;font-weight:900;letter-spacing:-.07em;color:#142878}nav,.chips,.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}select,input,button{font:inherit;border-radius:9px;border:1px solid #c9d2e3;padding:10px 12px}button,.button{background:#335bf4;color:white;padding:10px 15px;border-radius:9px;border:0;font-weight:700;cursor:pointer}.hero{border-radius:22px;background:#131e46;color:white;display:grid;grid-template-columns:1.55fr 1fr;overflow:hidden;margin-top:14px}.intro{padding:clamp(26px,5vw,68px)}h1{font-size:clamp(41px,6vw,76px);line-height:.98;letter-spacing:-.078em;margin:0 0 20px}.intro p{color:#d7e0ff}form{display:flex;gap:8px;margin-top:26px}input{width:100%;min-width:0}.feature{background:#253976;display:grid;padding:24px;align-content:center;gap:12px}.feature img{width:100%;height:230px;object-fit:contain;background:#fff;border-radius:12px}.chips a{background:white;border:1px solid #dce2eb;border-radius:999px;padding:7px 14px}section{margin:36px 0}h2{font-size:27px;letter-spacing:-.035em}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{border:1px solid #dce2eb;background:white;border-radius:14px;overflow:hidden}.card img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff}.card span{display:block;padding:4px 14px 12px}.card strong{display:block;padding:6px 14px}.card small,footer{color:#4b5670} @media(max-width:740px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.feature img{height:165px}.bar,main{padding:14px}.intro{padding:26px}}
+
+.brand img{display:block;height:auto;max-width:132px}.editorial{max-width:780px}.editorial h1{font-size:clamp(32px,6vw,54px);margin:20px 0}.editorial details{border-bottom:1px solid #dae1ed;padding:10px 0}.editorial summary{cursor:pointer;font-weight:650}.editorial article{background:white;padding:22px;border-radius:14px}.editorial a,.home-editorial a{color:#2544b8}.home-editorial ul,.guide-list{padding-left:20px}.home-editorial li,.guide-list li{margin:8px 0}.home-editorial ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;list-style:none;padding:0}.home-editorial li{background:white;border:1px solid #dce2eb;border-radius:12px;padding:14px;margin:0}.pages{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.pages a{padding:4px 8px;border-radius:8px;background:white}
+</style>
+<header><div class="bar"><a class="brand" href="/"><img src="https://cdn.rizzitgoo.com/commons/logo.png" width="132" alt="RizzitGO"></a><nav><a href="/products/" data-key="products">Products</a><a href="/categories/" data-key="categories">Categories</a><a href="/faq/">FAQ</a><a href="/guides/">Guides</a><select id="language" aria-label="Language"><option value="en">English</option><option value="zh">简体中文</option><option value="es">Español</option><option value="de">Deutsch</option><option value="fr">Français</option></select><a class="button" href="https://rizzitgo.com/" data-key="signup">Register on RizzitGO</a></nav></div></header>
+<main><div class="editorial"><h1>RizzitGO guides</h1><ol class="guide-list"><li><a href="/guides/spreadsheet/">Build a shortlist from CNFansSP</a></li><li><a href="/guides/weidian/">Open a Weidian item with RizzitGO</a></li><li><a href="/guides/taobao/">Import a Taobao or Tmall listing</a></li><li><a href="/guides/1688/">Check 1688 listing and quantity</a></li><li><a href="/guides/qc/">Review warehouse QC photos</a></li><li><a href="/guides/shipping/">Estimate international shipping</a></li><li><a href="/guides/warehouse/">Review items before creating a parcel</a></li><li><a href="/guides/size/">Compare seller measurements before ordering</a></li><li><a href="/guides/tracking/">Follow domestic orders and international parcels</a></li><li><a href="/guides/cost/">Compare product cost with parcel cost</a></li></ol></div></main><footer>Catalog source · CNFansSP</footer>
+<script src="/catalog.js"></script>
+<script>
+const keys=['products','categories','signup','intro','search','details','buy','all'];
+const copy={
+ en:['Products','Categories','Register on RizzitGO','Browse CNFansSP listings and open the original product details.','Search','View details','Open on RizzitGO','Browse all products on CNFansSP'],
+ zh:['商品','分类','注册 RizzitGO','浏览 CNFansSP 商品并打开主站详情。','搜索','查看详情','在 RizzitGO 打开','查看 CNFansSP 全部商品'],
+ es:['Productos','Categorías','Registrarse en RizzitGO','Explora el catálogo de CNFansSP y abre la ficha original.','Buscar','Ver detalles','Abrir en RizzitGO','Ver todos los productos en CNFansSP'],
+ de:['Produkte','Kategorien','Bei RizzitGO registrieren','Durchsuche den CNFansSP-Katalog und öffne die Originaldetails.','Suchen','Details ansehen','Auf RizzitGO öffnen','Alle Produkte auf CNFansSP ansehen'],
+ fr:['Produits','Catégories','S’inscrire sur RizzitGO','Explorez le catalogue CNFansSP et ouvrez la fiche d’origine.','Rechercher','Voir les détails','Ouvrir sur RizzitGO','Voir tous les produits sur CNFansSP']
+};
+const language=document.querySelector('#language');
+function translate(lang){
+ document.documentElement.lang=lang;
+ for(const element of document.querySelectorAll('[data-key]')) element.textContent=copy[lang][keys.indexOf(element.dataset.key)];
+ const search=document.querySelector('input');
+ search.placeholder=copy[lang][4];
+ search.setAttribute('aria-label',copy[lang][4]);
+}
+const requested=new URL(location.href).searchParams.get('lang');
+language.value=Object.hasOwn(copy,requested)?requested:'en';
+translate(language.value);
+language.addEventListener('change',()=>{
+ const url=new URL(location.href);
+ url.searchParams.set('lang',language.value);
+ history.replaceState(null,'',url);
+ translate(language.value);
+ syncLanguageLinks();
+});
+function syncLanguageLinks(){
+ for(const link of document.querySelectorAll('a[href^="/"]')){
+  const target=new URL(link.href);
+  target.searchParams.set('lang',language.value);
+  link.href=target.href;
+ }
+}
+syncLanguageLinks();
+const targetQuestion = document.getElementById(location.hash.slice(1));
+if(targetQuestion instanceof HTMLDetailsElement) targetQuestion.open = true;
+const featured = document.querySelector('#featured');
+if(featured) featured.src=catalog.products[0][1];
+if(document.querySelector('#chips')) for(const [url,name] of catalog.categories){
+ const link=document.createElement('a');
+ link.href=new URL(url,'https://www.cnfanssp.com');
+ link.textContent=name;
+ document.querySelector('#chips').append(link);
+}
+if(document.querySelector('#grid')) for(const [name,src,url,price] of catalog.products.slice(0, Number(document.querySelector('#grid').dataset.limit) || 12)){
+ const link=document.createElement('a');
+ link.href=url;
+ link.className='card';
+ const img=new Image();
+ img.src=src;
+ img.loading='lazy';
+ img.alt=name;
+ const title=document.createElement('strong');
+ title.textContent=name;
+ link.append(img,title);
+ if(price){
+  const amount=document.createElement('span');
+  amount.textContent='¥'+price;
+  link.append(amount);
+ }
+ document.querySelector('#grid').append(link);
+}
+</script></html>
