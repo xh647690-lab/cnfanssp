@@ -2,3 +2,7 @@ name = "joyagooselect-site"
 main = "worker.js"
 compatibility_date = "2026-12-04"
 workers_dev = true
+
+[[routes]]
+pattern = "joyagooselect.site"
+custom_domain = true
