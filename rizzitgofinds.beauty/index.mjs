@@ -1,8 +1,8 @@
-import {faq, guides} from './content.mjs';
+import {faq as englishFaq, guides as englishGuides} from './content.mjs';
 const origin = 'https://www.cnfanssp.com';
 const canonical = 'https://rizzitgofinds.beauty';
 const catalog = origin + '/AllProducts/';
-const recentGuides = ['parcel-tracking', 'qc-photos', 'shipping-cost'].map(slug => guides.find(guide => guide[0] === slug));
+import {faq as localizedFaq, guides as localizedGuides, chromeText, categories as categoryLabels} from './locales.mjs';
 const languages = {
   en:['Catalog','Categories','Sign up','Find your next pick.','Browse the CNFansSP catalog for your RizzitGO shopping list.','Try jerseys, sneakers or jackets','Search','From the catalog','View all products','Catalog temporarily unavailable.','Sample product'],
   zh:['商品目录','分类','注册','找到你的下一件好物。','浏览 CNFansSP 商品目录，整理你的 RizzitGO 购物清单。','试试球衣、运动鞋或夹克','搜索','主站商品','查看全部商品','商品暂时无法加载。','样例商品'],
@@ -24,27 +24,30 @@ export default {
       return new Response('User-agent: *\nAllow: /\nSitemap: ' + canonical + '/sitemap.xml\n', {headers:{'content-type':'text/plain; charset=utf-8'}});
     }
     if (url.pathname === '/sitemap.xml') {
-      const routes = ['/', '/catalog', '/categories', '/faq', '/guides', ...guides.map(([slug])=>'/guides/'+slug)];
+      const routes = ['/', '/catalog', '/categories', '/faq', '/guides', ...englishGuides.map(([slug])=>'/guides/'+slug)];
       const locations = codes.flatMap(code=>routes.map(path=>'<url><loc>'+canonical+(code==='en'?'':'/'+code)+path+'</loc></url>'));
       return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+locations.join('')+'</urlset>', {headers:{'content-type':'application/xml; charset=utf-8'}});
     }
     const segments = url.pathname.split('/').filter(Boolean);
     const prefix = codes.includes(segments[0]) ? segments.shift() : null;
     const route = '/' + segments.join('/');
+    const lang = prefix ?? (Object.hasOwn(languages, url.searchParams.get('lang')) ? url.searchParams.get('lang') : 'en');
+    const faq = localizedFaq[lang] ?? englishFaq;
+    const guides = localizedGuides[lang] ?? englishGuides;
+    const recentGuides = ['parcel-tracking', 'qc-photos', 'shipping-cost'].map(slug => guides.find(guide => guide[0] === slug));
+    const [siteTitle, faqLabel, languageLabel,,, howItWorks] = chromeText[lang];
     const guide = guides.find(([slug]) => route === '/guides/' + slug);
     const isHome = route === '/';
     const isCatalog = isHome || ['/catalog','/categories'].includes(route);
     if (!isCatalog && !guide && !['/faq','/guides'].includes(route)) return new Response(null,{status:404});
-    const requested = prefix ?? url.searchParams.get('lang');
-    const lang = Object.hasOwn(languages, requested) ? requested : 'en';
     const homeLabel = ({en:'Home',zh:'首页',es:'Inicio',de:'Start',fr:'Accueil'})[lang];
     const [nav, categories, register, headline, intro, placeholder, search, picks, all, unavailable, sample] = languages[lang];
     const local = (path, locale = lang) => (locale === 'en' ? '' : '/' + locale) + path;
     const guidesLabel = ({en:'Articles',zh:'SEO 文章',es:'Artículos',de:'Artikel',fr:'Articles'})[lang];
-    const heading = guide?.[1] ?? ({'/faq':'RizzitGO FAQ','/guides':guidesLabel,'/catalog':nav,'/categories':categories})[route] ?? 'RizzitGO Spreadsheet';
+    const heading = guide?.[1] ?? ({'/faq':faqLabel,'/guides':guidesLabel,'/catalog':nav,'/categories':categories})[route] ?? siteTitle;
     const renderGuide = ([slug,title]) => `<a class="tile" href="${local('/guides/'+slug)}">${escape(title)}</a>`;
     const renderFaq = ([question,answer],index) => `<details name="faq" id="faq-${index+1}"><summary>${escape(question)}</summary><p>${escape(answer)}</p></details>`;
-    const sources = '<p class="sources"><a href="https://rizzitgo.com/how-it-work/">RizzitGO · How it works</a> · <a href="https://www.cnfanssp.com/AllProducts/6667.html">CNFansSP · Jersey-60</a></p>';
+    const sources = `<p class="sources"><a href="https://rizzitgo.com/how-it-work/">RizzitGO · ${escape(howItWorks)}</a> · <a href="https://www.cnfanssp.com/AllProducts/6667.html">CNFansSP · Jersey-60</a></p>`;
     let cards = '', chips = '';
     if (isCatalog) try {
       const response = await fetch(catalog,{signal:AbortSignal.timeout(10000)});
@@ -54,11 +57,11 @@ export default {
         try { return (JSON.parse(data).itemListElement ?? []).filter(entry => entry.item?.image && entry.url); } catch { return []; }
       });
       cards = lists.slice(0,isHome ? 6 : 10).map(({url,item}) => `<a class="card" href="${sourceUrl(url)}"><img loading="lazy" src="${sourceUrl(item.image)}" alt=""><div><h3>${escape(item.name.trim())}</h3><span>${escape(item.offers.price)} ${escape(item.offers.priceCurrency ?? '')}</span></div></a>`).join('');
-      chips = [...html.matchAll(/class="filter-btn[^"]*" onclick="window\.location\.href='([^']+)'">\s*<span class="btn-text">([^<]+)<\/span>/g)].slice(1).map(([,path,label]) => `<a href="${sourceUrl(path)}">${escape(label)}</a>`).join('');
+      chips = [...html.matchAll(/class="filter-btn[^"]*" onclick="window\.location\.href='([^']+)'">\s*<span class="btn-text">([^<]+)<\/span>/g)].slice(1).map(([,path,label]) => `<a href="${sourceUrl(path)}">${escape(categoryLabels[lang]?.[label.trim()] ?? label)}</a>`).join('');
     } catch (error) { console.error(error.message); }
-    const homeCards = `<section><div class="head"><h2>FAQ</h2><a href="${local('/faq')}">FAQ</a></div><div class="tiles">${faq.slice(0,3).map(([question],i)=>`<a class="tile" href="${local('/faq')}#faq-${i+1}">${escape(question)}</a>`).join('')}</div></section><section><div class="head"><h2>${guidesLabel}</h2><a href="${local('/guides')}">${guidesLabel}</a></div><div class="tiles">${recentGuides.map(renderGuide).join('')}</div></section>`;
-    const article = guide ? `<article lang="en"><h1>${escape(heading)}</h1>${guide.slice(2).map(p=>`<p>${escape(p)}</p>`).join('')}${sources}</article>` : '';
-    const editorial = route === '/faq' ? `<section lang="en"><h1>${heading}</h1>${faq.map(renderFaq).join('')}${sources}</section>` : route === '/guides' ? `<section><h1>${heading}</h1><div lang="en" class="tiles">${[...recentGuides, ...guides.filter(guide => !recentGuides.includes(guide))].map(renderGuide).join('')}</div></section>` : article;
+    const homeCards = `<section><div class="head"><h2>${faqLabel}</h2><a href="${local('/faq')}">${faqLabel}</a></div><div class="tiles">${faq.slice(0,3).map(([question],i)=>`<a class="tile" href="${local('/faq')}#faq-${i+1}">${escape(question)}</a>`).join('')}</div></section><section><div class="head"><h2>${guidesLabel}</h2><a href="${local('/guides')}">${guidesLabel}</a></div><div class="tiles">${recentGuides.map(renderGuide).join('')}</div></section>`;
+    const article = guide ? `<article><h1>${escape(heading)}</h1>${guide.slice(2).map(p=>`<p>${escape(p)}</p>`).join('')}${sources}</article>` : '';
+    const editorial = route === '/faq' ? `<section><h1>${heading}</h1>${faq.map(renderFaq).join('')}${sources}</section>` : route === '/guides' ? `<section><h1>${heading}</h1><div class="tiles">${[...recentGuides, ...guides.filter(guide => !recentGuides.includes(guide))].map(renderGuide).join('')}</div></section>` : article;
     return new Response(`<!doctype html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="${canonical}${local(route)}"><title>${escape(heading)}</title>${/^[A-Fa-f0-9]{32}$/.test(env.BING_VERIFICATION ?? "") ? `<meta name="msvalidate.01" content="${env.BING_VERIFICATION}">` : ""}${/^[A-Za-z0-9_-]+$/.test(env.GOOGLE_SITE_VERIFICATION ?? "") ? `<meta name="google-site-verification" content="${env.GOOGLE_SITE_VERIFICATION}">` : ""}<link rel="icon" href="https://rizzitgo.com/favicon.png">${codes.map(code=>`<link rel="alternate" hreflang="${code}" href="${escape(new URL(local(route,code),canonical).href)}">`).join('')}
 ${/^G-[A-Z0-9]+$/.test(env.GA_MEASUREMENT_ID ?? '') ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${env.GA_MEASUREMENT_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${env.GA_MEASUREMENT_ID}');</script>` : ''}
 <style>
@@ -73,7 +76,7 @@ body{background:#f3f5fa;color:#14213c}
 .card:hover,.tile:hover,.chipset a:hover{border-color:#2949cc}
 @media(max-width:520px){.wrap{width:calc(100% - 24px)}.hero{padding:24px!important}}
 </style>
-<header><div class="wrap bar"><a class="brand" href="${local('/')}"><img src="https://cdn.rizzitgoo.com/commons/logo.png" alt="RizzitGO"></a><nav aria-label="Main"><a href="${local('/')}">${homeLabel}</a><a href="${local('/catalog')}">${nav}</a><a href="${local('/categories')}">${categories}</a><a href="${local('/faq')}">FAQ</a><a href="${local('/guides')}">${guidesLabel}</a></nav><div class="actions"><select aria-label="Language / 语言" onchange="location.href=this.value">${Object.entries({en:'English',zh:'简体中文',es:'Español',de:'Deutsch',fr:'Français'}).map(([code,name])=>`<option value="${local(route,code)}" ${code===lang?'selected':''}>${name} ${code.toUpperCase()}</option>`).join('')}</select><a class="button" href="https://rizzitgo.com/">${register}</a></div></div></header>
+<header><div class="wrap bar"><a class="brand" href="${local('/')}"><img src="https://cdn.rizzitgoo.com/commons/logo.png" alt="RizzitGO"></a><nav aria-label="Main"><a href="${local('/')}">${homeLabel}</a><a href="${local('/catalog')}">${nav}</a><a href="${local('/categories')}">${categories}</a><a href="${local('/faq')}">${faqLabel}</a><a href="${local('/guides')}">${guidesLabel}</a></nav><div class="actions"><select aria-label="${languageLabel}" onchange="location.href=this.value">${Object.entries({en:'English',zh:'简体中文',es:'Español',de:'Deutsch',fr:'Français'}).map(([code,name])=>`<option value="${local(route,code)}" ${code===lang?'selected':''}>${name} ${code.toUpperCase()}</option>`).join('')}</select><a class="button" href="https://rizzitgo.com/">${register}</a></div></div></header>
 <main class="wrap">${isHome ? `<section class="hero"><h1>${headline}</h1><p>${intro}</p><form class="search" action="${origin}/search.html"><input type="hidden" name="channelid" value="2"><input aria-label="${search}" name="keywords" required placeholder="${placeholder}"><button>${search}</button></form></section>` : ''}
 ${isHome || route === '/categories' ? `<section id="categories"><h2>${categories}</h2><div class="chipset">${chips || `<a href="${catalog}">${all}</a>`}</div></section>` : ''}
 ${isHome || route === '/catalog' ? `<section id="catalog"><div class="head"><h2>${picks}</h2><a href="${catalog}">${all}</a></div><div class="grid">${cards || `<p>${unavailable}</p>`}</div></section>` : ''}${isHome ? homeCards : editorial}</main>
