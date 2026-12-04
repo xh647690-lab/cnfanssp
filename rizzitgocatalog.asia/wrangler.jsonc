@@ -1,3 +1,4 @@
+// Production deployment for rizzitgocatalog.asia
 {
   "name": "rizzitgocatalog-asia",
   "main": "index.mjs",
