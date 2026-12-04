@@ -1,4 +1,6 @@
-import {faq, guides} from './editorial.js';
+import {faq as englishFaq} from './editorial.js';
+import { localizedFaq } from './faq-locales.js';
+import { localizedGuides } from './guides-locales.js';
 
 const site = 'https://rizzitgoqc.xyz';
 const main = 'https://www.cnfanssp.com';
@@ -67,7 +69,7 @@ const css = `
 @media(max-width:680px){nav,main,footer{width:calc(100% - 28px)}nav{gap:13px;min-height:62px}nav>a[href="#categories"]{display:none}.hero{margin-top:16px;padding:30px 17px;border-radius:16px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards .card:nth-child(n+7){display:none}.heading h2{font-size:1.3rem}}
 `;
 
-const pageRoutes = ['', 'spreadsheet', 'categories', 'faq', 'guides', ...guides.map(([slug]) => 'guides/' + slug)];
+const pageRoutes = ['', 'spreadsheet', 'categories', 'faq', 'guides', ...localizedGuides.en.map(([slug]) => 'guides/' + slug)];
 
 function pagePath(lang, route) {
   return lang === 'en' && !route ? '/' : '/' + lang + '/' + (route ? route + '/' : '');
@@ -90,11 +92,34 @@ function sitemap() {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join('')}</urlset>`;
 }
 
+const translatedCategories = {
+  zh: ['鞋类','卫衣与毛衣','T 恤','夹克','裤装与短裤','帽饰','配饰','球衣','电子产品','其他商品'],
+  de: ['Schuhe','Hoodies und Pullover','T-Shirts','Jacken','Hosen und Shorts','Kopfbedeckungen','Accessoires','Trikots','Elektronik','Sonstiges'],
+  fr: ['Chaussures','Sweats et pulls','T-shirts','Vestes','Pantalons et shorts','Couvre-chefs','Accessoires','Maillots','Électronique','Autres articles'],
+  es: ['Calzado','Sudaderas y jerséis','Camisetas','Chaquetas','Pantalones y shorts','Gorras y sombreros','Accesorios','Camisetas deportivas','Electrónica','Otros artículos']
+};
+const categoryPaths = ['shoes','hoodies-sweaters','t-shirts','jackets','pants-shorts','headwear','accessories','jersey','electronics','other-stuff'];
+const referenceLabels = {
+  en: ['Sources','RizzitGO buying and warehouse guide','RizzitGO product and order documentation','CNFansSP product example','RizzitGO freight calculator'],
+  zh: ['参考资料','RizzitGO 官方下单及入仓指南','RizzitGO 商品和订单文档','CNFansSP 商品示例','RizzitGO 运费估算工具'],
+  de: ['Quellen','RizzitGO-Anleitung zu Einkauf und Lager','RizzitGO-Dokumentation zu Artikeln und Bestellungen','Artikelbeispiel auf CNFansSP','RizzitGO-Versandrechner'],
+  fr: ['Sources','Guide RizzitGO sur l’achat et l’entrepôt','Documentation RizzitGO sur les articles et commandes','Exemple de fiche CNFansSP','Calculateur de transport RizzitGO'],
+  es: ['Fuentes','Guía de compras y almacén de RizzitGO','Documentación de productos y pedidos de RizzitGO','Ejemplo de artículo en CNFansSP','Calculadora de envío de RizzitGO']
+};
+const referenceUrls = ['https://rizzitgo.com/how-it-work/','https://docs.rizzitgo.com/guide/en',product,'https://rizzitgo.com/freight-calculator'];
+const referencesByTopic = {
+  'rizzitgo-spreadsheet':[2,1], 'how-to-buy-on-rizzitgo':[0], 'weidian-item-id':[2,1], 'taobao-links':[0,1],
+  '1688-minimum-order':[0,1], 'qc-photos':[0,1], 'shipping-estimate':[3,0], 'warehouse-consolidation':[0,3],
+  'parcel-tracking':[0,1], 'returns-and-exchanges':[0]
+};
+
 function render(lang, route, data, env, publicSite) {
+  const guides = localizedGuides[lang];
+  const faq = localizedFaq[lang] ?? englishFaq;
   const [,title,intro,placeholder,search,categories,latest,full,signup,details,buyLabel,fallback,lookup] = copy[lang];
   const [home, spreadsheet, questions, buyingGuides, viewAll, language] = labels[lang];
   const base = `/${lang}/`;
-  const list = data.categories.map(c => `<a href="${escape(c.url)}">${escape(c.name.trim())}</a>`).join('');
+  const list = data.categories.map(c => `<a href="${escape(c.url)}">${escape(translatedCategories[lang]?.[categoryPaths.indexOf(new URL(c.url).pathname.toLowerCase().split("/").filter(Boolean)[0])] ?? c.name.trim())}</a>`).join('');
   const cards = data.items.slice(0,12).map(item => `<a class="card" href="${escape(item.url)}"><img src="${escape(item.image)}" alt="" loading="lazy" referrerpolicy="no-referrer"><strong>${escape(item.name)}</strong></a>`).join('');
   const locales = Object.entries(copy).map(([code,[name]]) => `<li><a href="/${code}/${route ? route + '/' : ''}" lang="${code}" hreflang="${code}" ${code === lang ? 'aria-current="page"' : ''}>${name} <span>${code.toUpperCase()}</span></a></li>`).join('');
   const searchBox = `<form action="${main}/search.html" method="get"><input type="hidden" name="channelid" value="2"><input type="search" name="keywords" aria-label="${placeholder}" placeholder="${placeholder}" required><button>${search}</button></form>`;
@@ -106,23 +131,25 @@ function render(lang, route, data, env, publicSite) {
     .map(({q,a,index}) => `<a class="entry" href="${base}faq/#q-${index}"><strong>${q}</strong><span>${a}</span></a>`).join('');
   const guideCard = ([slug,heading,description]) => `<a class="entry" href="${base}guides/${slug}/"><strong>${heading}</strong><span>${description}</span></a>`;
   const newestGuides = guides.slice(-3).reverse().map(guideCard).join('');
-  const sources = `<aside class="references"><strong>Sources</strong><a href="https://rizzitgo.com/how-it-work/">RizzitGO How It Works</a><a href="https://docs.rizzitgo.com/guide/en">RizzitGO product and order documentation</a><a href="${product}">CNFansSP product example</a></aside>`;
-  const article = guides.find(([slug]) => route === 'guides/' + slug);
+  const article = guides.find(([slug]) => route === "guides/" + slug);
+  const referenceIds = referencesByTopic[article?.[0]] ?? [0,1,2];
+  const sourceLabels = referenceLabels[lang];
+  const sources = `<aside class="references"><strong>${sourceLabels[0]}</strong>${referenceIds.map(i => `<a href="${escape(referenceUrls[i])}">${sourceLabels[i+1]}</a>`).join('')}</aside>`;
   const pages = {
     spreadsheet: `<section class="page"><h1>${spreadsheet}</h1>${searchBox}${sectionTitle(latest, main + '/AllProducts/', full)}${productGrid}${lookupPanel}</section>`,
     categories: `<section class="page"><h1>${categories}</h1>${categoryStrip}<p><a class="button" href="${main}/AllProducts/">${full}</a></p></section>`,
-    faq: `<section class="page"><h1>${questions}</h1><div lang="en" class="accordion">${faq.map(([q,a],i) => `<details id="q-${i+1}" name="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}${sources}</div></section>`,
-    guides: `<section class="page"><h1>${buyingGuides}</h1><div class="guide-grid" lang="en">${guides.map(guideCard).join('')}</div></section>`
+    faq: `<section class="page"><h1>${questions}</h1><div class="accordion">${faq.map(([q,a],i) => `<details id="q-${i+1}" name="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}${sources}</div></section>`,
+    guides: `<section class="page"><h1>${buyingGuides}</h1><div class="guide-grid">${guides.map(guideCard).join('')}</div></section>`
   };
-  const articlePage = article && `<article class="page article" lang="en"><a href="${base}guides/">${buyingGuides}</a><h1>${article[1]}</h1><p class="intro">${article[2]}</p>${article[3].map(([heading,body]) => `<section><h2>${heading}</h2><p>${body}</p></section>`).join('')}${sources}</article>`;
+  const articlePage = article && `<article class="page article"><a href="${base}guides/">${buyingGuides}</a><h1>${article[1]}</h1><p class="intro">${article[2]}</p>${article[3].map(([heading,body]) => `<section><h2>${heading}</h2><p>${body}</p></section>`).join('')}${sources}</article>`;
   const homepage = `<section class="hero"><h1>${title}</h1><p>${intro}</p>${searchBox}</section>
   <section class="section">${sectionTitle(categories,base+'categories/',viewAll)}${categoryStrip}</section>
   <section class="section">${sectionTitle(latest,base+'spreadsheet/',full)}${productGrid}</section>
   ${lookupPanel}
-  <section class="editorial"><div>${sectionTitle(questions,base+'faq/',viewAll)}<div lang="en">${newestFaq}</div></div><div>${sectionTitle(buyingGuides,base+'guides/',viewAll)}<div lang="en">${newestGuides}</div></div></section>`;
-  const pageTitle = article?.[1] ?? ({spreadsheet,categories,faq:questions,guides:buyingGuides}[route] || 'RizzitGO Spreadsheet');
+  <section class="editorial"><div>${sectionTitle(questions,base+'faq/',viewAll)}<div>${newestFaq}</div></div><div>${sectionTitle(buyingGuides,base+'guides/',viewAll)}<div>${newestGuides}</div></div></section>`;
+  const pageTitle = article?.[1] ?? ({spreadsheet,categories,faq:questions,guides:buyingGuides}[route] || `RizzitGO · ${spreadsheet}`);
   const navLinks = [[home,''],[spreadsheet,'spreadsheet'],[categories,'categories'],[questions,'faq'],[buyingGuides,'guides']].map(([label,path]) => `<a href="${base}${path ? path + '/' : ''}" ${path === route ? 'aria-current="page"' : ''}>${label}</a>`).join('');
-  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${seoHead(lang,route,env,publicSite)}<meta name="description" content="${escape(article?.[2] ?? intro)}"><title>${escape(pageTitle)}${route ? ' | RizzitGO Spreadsheet' : ''}</title><link rel="icon" href="${favicon}"><style>${css}${pagesCss}</style></head><body>
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${seoHead(lang,route,env,publicSite)}<meta name="description" content="${escape(article?.[2] ?? intro)}"><title>${escape(pageTitle)}${route ? ' | RizzitGO' : ''}</title><link rel="icon" href="${favicon}"><style>${css}${pagesCss}</style></head><body>
   <header><nav><a href="${base}" class="brand" aria-label="RizzitGO"><img src="${logo}" alt="RizzitGO"></a><div class="navigation">${navLinks}</div><details class="language"><summary aria-label="${language}">${copy[lang][0]} <span>${lang.toUpperCase()}</span></summary><ul>${locales}</ul></details><a class="button" href="${official}/">${signup}</a></nav></header>
   <main>${articlePage || pages[route] || homepage}</main>
   <footer><a href="${main}/">CNFansSP</a> · <a href="${official}/">RizzitGO</a></footer>
