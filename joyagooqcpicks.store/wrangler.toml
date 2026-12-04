@@ -1,0 +1,8 @@
+name = "joyagooqcpicks-store"
+main = "site.mjs"
+compatibility_date = "2026-12-04"
+workers_dev = false
+routes = [{ pattern = "joyagooqcpicks.store", custom_domain = true }]
+
+[vars]
+GA4_MEASUREMENT_ID = ""

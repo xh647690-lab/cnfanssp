@@ -1,0 +1,21 @@
+export const baseLocales = {
+  en: ['English', 'Catalogue', 'Categories', 'Register', 'JoyaGoo Spreadsheet', 'Find products for your next order', 'Search the CNFansSP catalogue or browse by category.', 'Try shoes, jerseys or a product ID', 'Search', 'From the catalogue', 'View details', 'View all products', 'Buy on JoyaGoo', 'Independent catalogue · Product data from CNFansSP', 'The catalogue is temporarily unavailable. Open CNFansSP to continue.', 'Language', 'Product spotlight'],
+  zh: ['简体中文', '商品目录', '商品分类', '注册', 'JoyaGoo 商品清单', '查找下一单想买的商品', '在 CNFansSP 搜索商品，或按分类浏览。', '试试球鞋、球衣或商品 ID', '搜索', '目录精选', '查看详情', '查看全部商品', '在 JoyaGoo 购买', '独立商品目录 · 商品数据来自 CNFansSP', '商品目录暂时无法加载，请打开 CNFansSP 继续浏览。', '语言', '推荐商品'],
+  de: ['Deutsch', 'Katalog', 'Kategorien', 'Registrieren', 'JoyaGoo-Produktliste', 'Finde Produkte für deine nächste Bestellung', 'Durchsuche den CNFansSP-Katalog oder stöbere nach Kategorie.', 'Schuhe, Trikots oder Produkt-ID', 'Suchen', 'Aus dem Katalog', 'Details ansehen', 'Alle Produkte ansehen', 'Bei JoyaGoo kaufen', 'Unabhängiger Katalog · Produktdaten von CNFansSP', 'Der Katalog ist vorübergehend nicht verfügbar. Öffne CNFansSP.', 'Sprache', 'Im Fokus'],
+  es: ['Español', 'Catálogo', 'Categorías', 'Registrarse', 'Lista de JoyaGoo', 'Encuentra productos para tu próximo pedido', 'Busca en el catálogo de CNFansSP o explora por categoría.', 'Prueba con zapatos, camisetas o un ID', 'Buscar', 'Del catálogo', 'Ver detalles', 'Ver todos los productos', 'Comprar en JoyaGoo', 'Catálogo independiente · Datos de CNFansSP', 'El catálogo no está disponible temporalmente. Abre CNFansSP.', 'Idioma', 'Producto destacado'],
+  fr: ['Français', 'Catalogue', 'Catégories', 'S’inscrire', 'Liste JoyaGoo', 'Trouvez les produits de votre prochaine commande', 'Recherchez dans CNFansSP ou parcourez les catégories.', 'Chaussures, maillots ou ID produit', 'Rechercher', 'Dans le catalogue', 'Voir les détails', 'Voir tous les produits', 'Acheter sur JoyaGoo', 'Catalogue indépendant · Données de CNFansSP', 'Le catalogue est temporairement indisponible. Ouvrez CNFansSP.', 'Langue', 'Produit à découvrir'],
+};
+export const baseCategories = {
+  en: ['Shoes', 'Sweatshirts', 'T-shirts', 'Jackets', 'Pants & shorts', 'Headwear', 'Accessories', 'Short sets', 'Electronics', 'Other items', 'Jerseys'],
+  zh: ['鞋类', '卫衣', 'T 恤', '夹克', '长裤和短裤', '帽饰', '配饰', '短装套装', '电子产品', '其他商品', '球衣'],
+  de: ['Schuhe', 'Sweatshirts', 'T-Shirts', 'Jacken', 'Hosen & Shorts', 'Kopfbedeckungen', 'Accessoires', 'Kurze Sets', 'Elektronik', 'Sonstiges', 'Trikots'],
+  es: ['Zapatos', 'Sudaderas', 'Camisetas', 'Chaquetas', 'Pantalones y shorts', 'Gorras y sombreros', 'Accesorios', 'Conjuntos cortos', 'Electrónica', 'Otros', 'Camisetas deportivas'],
+  fr: ['Chaussures', 'Sweats', 'T-shirts', 'Vestes', 'Pantalons et shorts', 'Chapeaux et casquettes', 'Accessoires', 'Ensembles courts', 'Électronique', 'Autres', 'Maillots'],
+};
+export const baseEditorLabels = {
+  en: ['FAQ', 'Buying guides', 'Recent questions', 'Latest guides', 'All questions', 'All guides', 'Sources', 'Home', 'Articles are available in English and Simplified Chinese.', 'Catalogue and account', 'Ordering and payment', 'Warehouse and QC', 'Shipping and tracking', 'Page'],
+  zh: ['常见问题', '购物指南', '最新常见问题', '最新购物指南', '查看全部问题', '查看全部指南', '参考资料', '首页', '文章提供英文和简体中文。', '目录与账户', '下单与付款', '仓储与验货', '运输与跟踪', '页'],
+  de: ['Häufige Fragen', 'Kaufratgeber', 'Aktuelle Fragen', 'Neueste Ratgeber', 'Alle Fragen', 'Alle Ratgeber', 'Quellen', 'Startseite', 'Die Inhalte sind auf Englisch und vereinfachtem Chinesisch verfügbar.', 'Katalog und Konto', 'Bestellung und Zahlung', 'Lager und Kontrolle', 'Versand und Sendungsverfolgung', 'Seite'],
+  es: ['Preguntas frecuentes', 'Guías de compra', 'Preguntas recientes', 'Últimas guías', 'Todas las preguntas', 'Todas las guías', 'Fuentes', 'Inicio', 'Los contenidos están disponibles en inglés y chino simplificado.', 'Catálogo y cuenta', 'Pedidos y pago', 'Almacén e inspección', 'Envío y seguimiento', 'Página'],
+  fr: ['Questions fréquentes', 'Guides d’achat', 'Questions récentes', 'Derniers guides', 'Toutes les questions', 'Tous les guides', 'Sources', 'Accueil', 'Les contenus sont disponibles en anglais et en chinois simplifié.', 'Catalogue et compte', 'Commande et paiement', 'Entrepôt et contrôle', 'Livraison et suivi', 'Page'],
+};
