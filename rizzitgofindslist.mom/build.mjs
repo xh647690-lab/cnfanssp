@@ -1,6 +1,31 @@
 import {readFileSync, writeFileSync, mkdirSync, copyFileSync} from 'node:fs'
 const home = readFileSync('home-template.html','utf8')
 const {faq,guides}=JSON.parse(readFileSync('content.json','utf8'))
+const zh = JSON.parse(readFileSync('zh.json', 'utf8'))
+const chinese = new Map([
+ ['RizzitGO Spreadsheet','RizzitGO 商品清单'],
+ ['Catalog','商品目录'],['Categories','分类'],['FAQ','常见问题'],['Guides','购物指南'],
+ ['Finds','好物'],['View the full CNFansSP catalog','查看 CNFansSP 完整目录'],
+ ['Open in RizzitGO','在 RizzitGO 打开'],['View product','查看商品'],
+ ['RizzitGO official buying guide','RizzitGO 官方购买指南'],
+ ['Read the source','查看资料来源'],['All guides','全部指南'],
+ ['Shoes','鞋类'],['Sweatshirts','卫衣'],['T-shirts','T 恤'],['Jackets','夹克'],
+ ['Pants & Shorts','长裤与短裤'],['Headwear','帽饰'],['Accessories','配饰'],
+ ['Short Sets','短款套装'],['Electronics','电子产品'],['Other','其他'],['Jerseys','球衣']
+])
+for (const [i, question] of faq.entries()) {
+ question.forEach((text, j) => chinese.set(text, zh.faq[i][j]))
+}
+for (const [i, guide] of guides.entries()) {
+ for (const [j, text] of guide.slice(1, -1).entries()) {
+   const localized = zh.guides[i][j]
+   if (text.includes('|')) {
+     text.split('|').forEach((part, k) => chinese.set(part, localized.split('|')[k]))
+   } else {
+     chinese.set(text, localized)
+   }
+ }
+}
 const css=home.split('<style>')[1].split('</style>')[0]
 const origin = 'https://rizzitgofindslist.mom'
 const paths = []
@@ -68,10 +93,25 @@ revealQuestion()
 window.addEventListener('hashchange',revealQuestion)
 `
 function page(path,title,body){
+ const localCopy = Object.fromEntries([...chinese].filter(([english]) => english === title || body.includes(esc(english))))
+ const localize = `
+if (lang === 'zh') {
+  const copy = ${JSON.stringify(localCopy).replaceAll('<', '\\u003c')}
+  for (const element of document.querySelectorAll('main h1 span, main h2, main p, main summary, main a')) {
+    const text = element.textContent.trim()
+    if (!element.children.length && Object.hasOwn(copy, text)) element.textContent = copy[text]
+  }
+  for (const element of document.querySelectorAll('main [lang="en"]')) element.lang = 'zh-Hans'
+  const search = document.querySelector('input[type="search"]')
+  if (search) search.setAttribute('aria-label', '搜索 CNFansSP 商品')
+  picker.setAttribute('aria-label', '语言')
+  if (copy[${JSON.stringify(title)}]) document.title = copy[${JSON.stringify(title)}] + ' | RizzitGO 好物'
+}
+`
  paths.push(origin + path)
  const folder='dist'+path
  mkdirSync(folder,{recursive:true})
- writeFileSync(folder+'index.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="'+origin+path+'"><title>'+esc(title)+' | RizzitGO Finds</title><link rel="icon" href="https://rizzitgo.com/favicon.png"><style>'+css+extra+'</style>'+analytics+'</head><body>'+top+'<main class="wrap">'+body+'</main><footer><div class="wrap"><a href="'+host+'/">CNFansSP</a></div></footer><script>'+script+'</script></body></html>')
+ writeFileSync(folder+'index.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="'+origin+path+'"><title>'+esc(title)+' | RizzitGO Finds</title><link rel="icon" href="https://rizzitgo.com/favicon.png"><style>'+css+extra+'</style>'+analytics+'</head><body>'+top+'<main class="wrap">'+body+'</main><footer><div class="wrap"><a href="'+host+'/">CNFansSP</a></div></footer><script>'+script+localize+'</script></body></html>')
 }
 const products=home.match(/<div class="grid">[\s\S]*?<\/div><\/section><\/main>/)[0].replace('</section></main>','')
 const photo=home.match(/https:\/\/www\.cnfanssp\.com\/uploads\/[^"]+/)[0]
