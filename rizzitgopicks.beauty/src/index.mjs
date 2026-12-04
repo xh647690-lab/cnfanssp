@@ -1,4 +1,5 @@
-import { workflow, freight, guideData, questions } from "./editorial.mjs";
+import { localizedFaq, guideLocale, chromeText, catalogText, categoryLabel, productLabel } from "./locales.mjs";
+import { workflow, freight, guideData, questions as englishQuestions } from "./editorial.mjs";
 const site = "https://rizzitgopicks.beauty";
 const origin = "https://cnfanssp.com";
 const detail = origin + "/AllProducts/6667.html";
@@ -90,6 +91,9 @@ function render(lang, path, number, data, guide, measurement) {
   const categoriesLink = route("categories/");
   const productsLink = route("products/");
   const mainLink = origin + "/AllProducts/";
+  const questions = localizedFaq[lang] ?? englishQuestions;
+  const guides = guideData.map(item => guideLocale(item,lang));
+  const c = chromeText[lang];
   const numbers = questions.map((_,i)=>i);
   const lastQuestions = numbers.slice(-3).reverse();
   const faqCard = index => {
@@ -98,32 +102,31 @@ function render(lang, path, number, data, guide, measurement) {
   };
   const faqTeaser = i => `<a class="guide-card" href="${faqLink}?page=${Math.floor(i/6)+1}#question-${i+1}"><strong>${escape(questions[i][0])}</strong></a>`;
   const guideCard = ([slug,title,description], teaser=false) => `<a class="guide-card" href="${guidesLink}${slug}/"><strong>${escape(title)}</strong>${teaser?"":`<small>${escape(description)}</small>`}</a>`;
-  const editorialNotice = lang === "en" ? "" : `<p class="muted">${l[9]}</p>`;
-  const categoryCards = data.categories.map(x => `<a href="${escape(x.url)}">${escape(x.name.trim())}</a>`).join("");
+  const categoryCards = data.categories.map(x => `<a href="${escape(x.url)}">${escape(categoryLabel(x.name.trim(),lang))}</a>`).join("");
   const categoryList = categoryCards ? `<div class="categories">${categoryCards}</div>` : `<p>${t[10]}</p><a href="${mainLink}">${t[3]}</a>`;
-  const productGrid = items => items.length ? `<div class="grid">${items.map(x=>`<article><a href="${escape(x.url)}">${x.image ? `<img src="${escape(x.image)}" alt="" loading="lazy">` : ""}<h3>${escape(x.name.trim())}</h3><span>${t[8]}</span></a></article>`).join("")}</div>` : `<p>${t[10]}</p>`;
+  const productGrid = items => items.length ? `<div class="grid">${items.map(x=>`<article><a href="${escape(x.url)}">${x.image ? `<img src="${escape(x.image)}" alt="" loading="lazy">` : ""}<h3>${escape(productLabel(x.name.trim(),lang))}</h3><span>${t[8]}</span></a></article>`).join("")}</div>` : `<p>${t[10]}</p>`;
   const search = `<form class="search" action="${origin}/index.php"><input type="hidden" name="m" value="home"><input type="hidden" name="c" value="Search"><input type="hidden" name="a" value="lists"><input name="keywords" aria-label="${t[6]}" placeholder="${t[6]}" required><button>${t[7]}</button></form>`;
   const heading = (title,url,label) => `<div class="heading"><h2>${title}</h2><a href="${url}">${label}</a></div>`;
-  let title = "RizzitGO Spreadsheet";
+  let title = c[0];
   let description = words[lang][5];
   let content;
   if (guide) {
-    const [,name,summary,sections,source] = guide;
+    const [,name,summary,sections,source] = guideLocale(guide,lang);
     title = name;
     description = summary;
-    content = `<main class="reading"><h1 lang="en">${escape(name)}</h1>${editorialNotice}<div lang="en"><p>${escape(summary)}</p>
+    content = `<main class="reading"><h1>${escape(name)}</h1><div><p>${escape(summary)}</p>
       ${sections.map(([h,p])=>`<section><h2>${escape(h)}</h2><p>${escape(p)}</p></section>`).join("")}</div>
       <p>${l[7]} · <a href="${escape(source)}">${escape(new URL(source).hostname)}</a> · <a href="${workflow}">RizzitGO</a></p>
       <p><a href="${guidesLink}">${l[4]}</a></p></main>`;
   } else if (path === "faq/") {
     title = l[1];
-    description = "Answers about RizzitGO product links, warehouse QC, shipping and returns.";
-    content = `<main class="reading"><h1>${title}</h1>${editorialNotice}<div lang="en" class="guide-list">${numbers.slice((number-1)*6,number*6).map(faqCard).join("")}</div>
-      ${pagination(faqLink,number,Math.ceil(questions.length/6),l)}<p><a href="${workflow}">RizzitGO · How it works</a> · <a href="${freight}">Freight calculator</a></p></main>`;
+    description = questions[0][1];
+    content = `<main class="reading"><h1>${title}</h1><div class="guide-list">${numbers.slice((number-1)*6,number*6).map(faqCard).join("")}</div>
+      ${pagination(faqLink,number,Math.ceil(questions.length/6),l)}<p><a href="${workflow}">RizzitGO · ${c[5]}</a> · <a href="${freight}">${catalogText[lang][0]}</a></p></main>`;
   } else if (path === "guides/") {
     title = l[2];
-    description = "RizzitGO guides for listing research, buying, QC photos, freight, tracking and returns.";
-    content = `<main class="reading"><h1>${title}</h1>${editorialNotice}<div lang="en" class="guide-list">${guideData.slice((number-1)*5,number*5).map(item=>guideCard(item)).join("")}</div>${pagination(guidesLink,number,2,l)}</main>`;
+    description = guides[0][2];
+    content = `<main class="reading"><h1>${title}</h1><div class="guide-list">${guides.slice((number-1)*5,number*5).map(item=>guideCard(item)).join("")}</div>${pagination(guidesLink,number,2,l)}</main>`;
   } else if (path === "categories/") {
     title = words[lang][0];
     content = `<main class="reading"><h1>${t[0]}</h1>${categoryList}</main>`;
@@ -135,20 +138,20 @@ function render(lang, path, number, data, guide, measurement) {
     content = `<main><section class="hero"><h1>${t[4]}</h1><p>${t[5]}</p>${search}<div class="sample"><a href="${detail}">ID7632511460 · ${t[8]}</a><a href="${agent}">${l[10]}</a></div></section>
       <section class="section">${heading(t[0],categoriesLink,t[0])}${categoryList}</section>
       <section class="section">${heading(t[1],productsLink,t[3])}${productGrid(data.products.slice(0,6))}</section>
-      <section class="section editorial"><div>${heading(l[1],faqLink,l[3])}<div lang="en" class="guide-list">${lastQuestions.map(faqTeaser).join("")}</div></div>
-      <div>${heading(l[2],guidesLink,l[4])}<div lang="en" class="guide-list">${guideData.slice(0,3).map(item=>guideCard(item,true)).join("")}</div></div></section></main>`;
+      <section class="section editorial"><div>${heading(l[1],faqLink,l[3])}<div class="guide-list">${lastQuestions.map(faqTeaser).join("")}</div></div>
+      <div>${heading(l[2],guidesLink,l[4])}<div class="guide-list">${guides.slice(0,3).map(item=>guideCard(item,true)).join("")}</div></div></section></main>`;
   }
   const nav = [["",l[0]],["categories/",t[0]],["products/",t[3]],["faq/",l[1]],["guides/",l[2]]];
   const alternate = code => localized(code,path)+(number>1?"?page="+number:"");
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <link rel="canonical" href="${site}${alternate(lang)}">${Object.keys(languages).map(code=> `<link rel="alternate" hreflang="${code}" href="${site}${alternate(code)}">`).join("")}
-    ${measurement ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${measurement}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${measurement}');</script>` : ""}<meta name="description" content="${escape(description)}"><title>${escape(title)}${path?" | RizzitGO Spreadsheet":""}</title>
+    ${measurement ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${measurement}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${measurement}');</script>` : ""}<meta name="description" content="${escape(description)}"><title>${escape(title)}${path?" | "+c[0]:""}</title>
     <link rel="icon" type="image/png" href="${agent}favicon.png"><style>${styles}${extraStyles}</style></head><body>
     <header><nav><a href="${route("")}" class="brand"><img src="${logo}" width="1980" height="1080" alt="RizzitGO"></a>
     <div class="navlinks">${nav.map(([url,label])=>`<a href="${route(url)}"${url===path?' aria-current="page"':""}>${label}</a>`).join("")}</div>
-    <select aria-label="Language" onchange="location.assign(this.value)">${Object.entries(languages).map(([code,label])=>`<option value="${alternate(code)}" ${code===lang?"selected":""}>${label} · ${code.toUpperCase()}</option>`).join("")}</select>
+    <select aria-label="${c[2]}" onchange="location.assign(this.value)">${Object.entries(languages).map(([code,label])=>`<option value="${alternate(code)}" ${code===lang?"selected":""}>${label} · ${code.toUpperCase()}</option>`).join("")}</select>
     <a class="button" href="${agent}">${t[2]}</a></nav></header>
-    ${content}<footer><a href="${origin}">CNFansSP</a> · RizzitGO Catalog</footer>
+    ${content}<footer><a href="${origin}">CNFansSP</a> · RizzitGO ${catalogText[lang][1]}</footer>
     <script>function showQuestion(){var target=document.getElementById(location.hash.slice(1));if(target instanceof HTMLDetailsElement)target.open=true}showQuestion();addEventListener('hashchange',showQuestion)</script></body></html>`;
 }
 
@@ -169,7 +172,7 @@ export default {
     if (!guide && !["","faq/","guides/","categories/","products/"].includes(path)) return new Response("Not found",{status:404});
     const previousLocale = url.searchParams.get("lang");
     if (previousLocale && Object.hasOwn(words,previousLocale)) return Response.redirect(new URL(localized(previousLocale,path),url),302);
-    const pages = path==="faq/" ? Math.ceil(questions.length/6) : ["guides/","products/"].includes(path) ? 2 : 1;
+    const pages = path==="faq/" ? Math.ceil((localizedFaq[lang] ?? englishQuestions).length/6) : ["guides/","products/"].includes(path) ? 2 : 1;
     const requestedPage = Number(url.searchParams.get("page")) || 1;
     const number = Math.min(pages,Math.max(1,Math.floor(requestedPage)));
     const empty = {categories:[],products:[]};
