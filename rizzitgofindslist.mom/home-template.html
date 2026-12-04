@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>RizzitGO Finds</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f0;color:#182b24;font:16px system-ui,sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1200px;margin:auto;padding:0 24px}header{background:#fff;border-bottom:1px solid #dce5db}header .wrap{min-height:72px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding-block:12px}.brand{font-size:22px;font-weight:900;letter-spacing:-.04em;margin-right:auto}nav{display:flex;gap:22px}select,.button,button{font:inherit;border:1px solid #c4d3c8;border-radius:8px;padding:10px 14px;background:white;color:#182b24}button,.button{cursor:pointer;font-weight:700}.accent{background:#d9f978;border-color:#d9f978}.hero{margin:26px 0 0;background:#123c30;color:white;border-radius:20px;display:grid;grid-template-columns:1.4fr 1fr;overflow:hidden}.intro{padding:clamp(26px,6vw,74px)}h1{font-size:clamp(44px,6vw,90px);line-height:.95;letter-spacing:-.07em;margin:0 0 24px}h1 span{color:#d9f978}p{line-height:1.55}.hero p{color:#e0ebe4}.hero img{width:100%;height:100%;max-height:465px;object-fit:cover}.hero>a{min-height:0;background:#244d3e}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.actions a{color:#182b24}section{margin:34px 0}h2{font-size:30px;letter-spacing:-.04em;margin:0 0 14px}.rail{display:flex;gap:8px;flex-wrap:wrap}.rail a{padding:10px 16px;background:#fff;border:1px solid #dae4da;border-radius:100px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:#fff;border:1px solid #dae4da;border-radius:14px;overflow:hidden}.card img{display:block;width:100%;aspect-ratio:1.85;object-fit:contain;background:#e8eee6}.card div{padding:16px}.card h3{margin:0 0 6px}.card small{display:block;margin-bottom:12px}footer{border-top:1px solid #dae4da;padding:22px 0 28px}@media(max-width:650px){.wrap{padding-inline:15px}header .wrap{gap:12px}nav{order:3;width:100%}.hero{grid-template-columns:1fr}.hero img{height:235px}.card div{padding:10px}.card small{overflow-wrap:anywhere}}
+</style>
+<header><div class="wrap"><a class="brand" href="./">RizzitGO Finds</a><nav><a href="#catalog" data-i="list">Catalog</a><a href="#categories" data-i="category">Categories</a><a href="https://www.cnfanssp.com/AllProducts/" data-i="search">Search CNFansSP</a></nav><label><select aria-label="Language"><option value="en">English</option><option value="zh">简体中文</option><option value="es">Español</option></select></label><a class="button accent" href="https://rizzitgo.com/" data-i="signup">Sign up</a></div></header>
+<main class="wrap"><div class="hero"><div class="intro"><h1>RizzitGO <span>Finds</span></h1><p data-i="intro">Browse the CNFansSP catalog, view the original listing and open the item in RizzitGO.</p><div class="actions"><a class="button accent" href="#catalog" data-i="browse">Browse catalog</a><a class="button" href="https://www.cnfanssp.com/AllProducts/" data-i="search">Search CNFansSP</a></div></div><a href="https://www.cnfanssp.com/AllProducts/6667.html"><img alt="Jersey-60" src="https://www.cnfanssp.com/uploads/allimg/20260430/1-26043021142K50.jpg"></a></div>
+<section id="categories"><h2 data-i="category">Categories</h2><div class="rail"><a href="https://www.cnfanssp.com/AllProducts/" data-i="all">All categories on CNFansSP</a><a href="#catalog" data-i="jerseys">Jerseys in this preview</a></div></section>
+<section id="catalog"><h2 data-i="list">Catalog</h2><div class="grid">
+<article class="card"><a href="https://www.cnfanssp.com/AllProducts/6667.html"><img alt="Jersey-60" src="https://www.cnfanssp.com/uploads/allimg/20260430/1-26043021142K50.jpg"></a><div><h3><a href="https://www.cnfanssp.com/AllProducts/6667.html">Jersey-60</a></h3><small>¥99 · ID7632511460</small><a href="https://rizzitgo.com/detail-page/?goodsId=7632511460&amp;source=3" data-i="buy">Open in RizzitGO</a></div></article>
+<article class="card"><a href="https://www.cnfanssp.com/AllProducts/6666.html"><img alt="Jersey-59" src="https://www.cnfanssp.com/uploads/allimg/20260430/1-260430211425539.jpg"></a><div><h3>Jersey-59</h3><small>¥99</small><a href="https://www.cnfanssp.com/AllProducts/6666.html" data-i="detail">View product</a></div></article>
+</div></section></main>
+<footer><div class="wrap"><a href="https://www.cnfanssp.com/">CNFansSP</a></div></footer>
+<script>
+const translations = {
+  en: ['Catalog','Categories','Search CNFansSP','Sign up','Browse the CNFansSP catalog, view the original listing and open the item in RizzitGO.','Browse catalog','All categories on CNFansSP','Jerseys in this preview','Open in RizzitGO','View product'],
+  zh: ['商品目录','分类','去 CNFansSP 搜索','注册','浏览 CNFansSP 商品目录，查看原始商品，并前往 RizzitGO。','浏览商品','在 CNFansSP 查看全部分类','预览中的球衣','在 RizzitGO 打开','查看商品'],
+  es: ['Catálogo','Categorías','Buscar en CNFansSP','Registrarse','Explora el catálogo de CNFansSP, consulta la ficha original y abre el producto en RizzitGO.','Ver catálogo','Todas las categorías en CNFansSP','Camisetas de la vista previa','Abrir en RizzitGO','Ver producto']
+}
+const keys = ['list','category','search','signup','intro','browse','all','jerseys','buy','detail']
+const select = document.querySelector('select')
+function setLanguage(language) {
+  const copy = translations[language] || translations.en
+  select.value = translations[language] ? language : 'en'
+  document.documentElement.lang = select.value === 'zh' ? 'zh-Hans' : select.value
+  document.querySelectorAll('[data-i]').forEach(element => {
+    element.textContent = copy[keys.indexOf(element.dataset.i)]
+  })
+}
+setLanguage(new URL(location.href).searchParams.get('lang'))
+select.addEventListener('change', () => {
+  setLanguage(select.value)
+  const url = new URL(location.href)
+  url.searchParams.set('lang', select.value)
+  history.replaceState(null, '', url)
+})
+</script>
+</html>
