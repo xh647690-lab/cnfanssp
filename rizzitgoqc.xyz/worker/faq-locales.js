@@ -99,3 +99,36 @@ es: `¿Qué es el catálogo de RizzitGO?|Reúne artículos de CNFansSP que puede
 export const localizedFaq = Object.fromEntries(Object.entries(rows).map(([lang, lines]) => [
   lang, lines.split('\n').map(line => line.split('|'))
 ]));
+
+const researchedQuestions = {
+  en: `Why does my RizzitGO Weidian link open the homepage?|Open the seller link first and check the itemID. Paste the complete seller URL into RizzitGO search and compare the item and variant that load. For Jersey-60, the Weidian itemID is 7632511460.
+Are RizzitGO QC photos available before I order?|The warehouse photos for your own order appear after receipt and inspection. When you find older QC photos, verify the seller, item ID and variant. Ask for an additional photo if the received item’s label or measurement is unclear.
+Why is the final RizzitGO shipping fee higher than the calculator?|Compare the measured parcel dimensions and chargeable weight against your estimate. Check the chosen route’s billing method, rounding and optional services. The warehouse measurement and route determine the final quote.
+Can a RizzitGO coupon apply to international shipping?|Check the coupon’s scope, threshold and expiry in your account. Compare the final eligible checkout totals with the same route and parcel before relying on the discount.
+What does label created mean in RizzitGO tracking?|A tracking number has been generated. Check for the carrier’s first acceptance scan to confirm handover, and report the last dated event with your parcel number if tracking stalls.`,
+  zh: `为什么 RizzitGO 的微店链接打开的是首页？|先打开卖家原链接核对 itemID，再把完整的卖家网址粘到 RizzitGO 搜索栏，检查导入的商品和规格。Jersey-60 的微店 itemID 是 7632511460。
+在 RizzitGO 下单前能看质检照片吗？|你这笔订单的照片要等商品入仓并完成检查。看到往期照片时，先对照卖家、商品编号和规格。自己的商品到仓后，如果标签或尺寸看不清，可以要求补拍。
+为什么 RizzitGO 实际运费比计算器估算高？|先对照打包后的实测尺寸和计费重量，再查所选线路的计费方式、进位规则和附加服务。以仓库测量和最终选择的线路报价为准。
+RizzitGO 优惠券能抵国际运费吗？|在账户里核对券的适用范围、门槛和有效期。用同一条线路和同一个包裹比较结账总额，确认折扣确实适用。
+RizzitGO 物流显示已创建面单，包裹发了吗？|这表示生成了运单号。看承运商有没有第一条揽收扫描，再确认包裹是否已交接。如果后续一直没更新，把最后一条带日期的记录和包裹号一起发给客服。`,
+  de: `Warum öffnet mein Weidian-Link nur die RizzitGO-Startseite?|Prüfe die itemID beim Verkäufer und füge seine vollständige Artikeladresse in die RizzitGO-Suche ein. Vergleiche Artikel und Variante. Für Jersey-60 lautet die itemID 7632511460.
+Sind RizzitGO-Prüffotos vor dem Kauf verfügbar?|Die Fotos deiner Bestellung entstehen nach Eingang und Prüfung im Lager. Vergleiche bei älteren Prüffotos Verkäufer, Artikelnummer und Variante. Bitte bei einem unklaren Etikett oder Maß um ein weiteres Foto.
+Warum weicht das endgültige RizzitGO-Porto vom Rechner ab?|Vergleiche gemessene Packmaße und Abrechnungsgewicht mit der Schätzung. Prüfe Abrechnungsart, Rundung und Zusatzleistungen der Route. Maßgeblich sind die Lagermessung und gewählte Route.
+Gilt ein RizzitGO-Gutschein für den internationalen Versand?|Prüfe Geltungsbereich, Mindestbetrag und Ablaufdatum im Konto. Vergleiche den Endbetrag für dieselbe Route und dasselbe Paket.
+Was bedeutet ein erstelltes Versandetikett in der RizzitGO-Sendungsverfolgung?|Die Sendungsnummer wurde erzeugt. Der erste Annahmescan bestätigt die Übergabe. Melde bei Stillstand das letzte datierte Ereignis und die Paketnummer.`,
+  fr: `Pourquoi mon lien Weidian ouvre-t-il l’accueil de RizzitGO ?|Vérifiez l’itemID chez le vendeur et collez l’adresse complète dans la recherche RizzitGO. Comparez l’article et la variante chargés. Pour Jersey-60, l’itemID est 7632511460.
+Peut-on voir des photos QC RizzitGO avant de commander ?|Les photos de votre commande sont prises après réception et contrôle en entrepôt. Vérifiez le vendeur, la référence et la variante des anciennes photos. Demandez une photo supplémentaire si une étiquette ou une mesure reste floue.
+Pourquoi le prix final du transport RizzitGO diffère-t-il du calculateur ?|Comparez les dimensions mesurées et le poids facturable à l’estimation. Vérifiez le mode de calcul, l’arrondi et les options de la ligne. Le devis final dépend des mesures de l’entrepôt et de la ligne retenue.
+Un coupon RizzitGO peut-il couvrir le transport international ?|Vérifiez dans votre compte le périmètre, le seuil et la date d’expiration. Comparez le total final pour le même colis et la même ligne.
+Que signifie « étiquette créée » dans le suivi RizzitGO ?|Un numéro de suivi a été généré. Cherchez le premier scan de prise en charge du transporteur. En cas de blocage, signalez le dernier événement daté et le numéro de colis.`,
+  es: `¿Por qué el enlace de Weidian abre el inicio de RizzitGO?|Verifica el itemID de la ficha original y pega la URL completa en el buscador de RizzitGO. Compara el producto y la variante. El itemID de Jersey-60 es 7632511460.
+¿Puedo ver fotos QC de RizzitGO antes de comprar?|Las fotos de tu pedido aparecen tras recibirlo y revisarlo en el almacén. Si consultas fotos antiguas, comprueba vendedor, ID y variante. Pide otra foto si una etiqueta o medida no se distingue.
+¿Por qué el envío final de RizzitGO difiere de la calculadora?|Compara las dimensiones medidas y el peso facturable con la estimación. Revisa método de cálculo, redondeo y extras de la línea. El importe final depende de la medición en almacén y de la línea elegida.
+¿Un cupón de RizzitGO sirve para el envío internacional?|Comprueba el uso, el importe mínimo y la fecha de caducidad en tu cuenta. Compara el total final para el mismo paquete y la misma línea.
+¿Qué significa etiqueta creada en el seguimiento de RizzitGO?|Se ha generado un número de seguimiento. El primer escaneo de aceptación del transportista confirma la entrega al transportista. Si no se actualiza, comunica el último evento con fecha y el número de paquete.`
+};
+
+const topicSlugs = ['weidian-item-id','qc-photos','shipping-estimate','shipping-estimate','parcel-tracking'];
+export const buyerFaq = Object.fromEntries(Object.entries(researchedQuestions).map(([lang, lines]) => [
+  lang, lines.split('\n').map((line, index) => [...line.split('|'), topicSlugs[index]])
+]));

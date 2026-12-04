@@ -1,5 +1,5 @@
 import {faq as englishFaq} from './editorial.js';
-import { localizedFaq } from './faq-locales.js';
+import { localizedFaq, buyerFaq } from './faq-locales.js';
 import { localizedGuides } from './guides-locales.js';
 
 const site = 'https://rizzitgoqc.xyz';
@@ -115,7 +115,7 @@ const referencesByTopic = {
 
 function render(lang, route, data, env, publicSite) {
   const guides = localizedGuides[lang];
-  const faq = localizedFaq[lang] ?? englishFaq;
+  const faq = [...(localizedFaq[lang] ?? englishFaq), ...buyerFaq[lang]];
   const [,title,intro,placeholder,search,categories,latest,full,signup,details,buyLabel,fallback,lookup] = copy[lang];
   const [home, spreadsheet, questions, buyingGuides, viewAll, language] = labels[lang];
   const base = `/${lang}/`;
@@ -138,7 +138,7 @@ function render(lang, route, data, env, publicSite) {
   const pages = {
     spreadsheet: `<section class="page"><h1>${spreadsheet}</h1>${searchBox}${sectionTitle(latest, main + '/AllProducts/', full)}${productGrid}${lookupPanel}</section>`,
     categories: `<section class="page"><h1>${categories}</h1>${categoryStrip}<p><a class="button" href="${main}/AllProducts/">${full}</a></p></section>`,
-    faq: `<section class="page"><h1>${questions}</h1><div class="accordion">${faq.map(([q,a],i) => `<details id="q-${i+1}" name="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}${sources}</div></section>`,
+    faq: `<section class="page"><h1>${questions}</h1><div class="accordion">${faq.map(([q,a,slug],i) => `<details id="q-${i+1}" name="faq"><summary>${q}</summary><p>${a}</p>${slug ? `<p><a href="${base}guides/${slug}/">${guides.find(([id]) => id === slug)[1]}</a></p>` : ""}</details>`).join('')}${sources}</div></section>`,
     guides: `<section class="page"><h1>${buyingGuides}</h1><div class="guide-grid">${guides.map(guideCard).join('')}</div></section>`
   };
   const articlePage = article && `<article class="page article"><a href="${base}guides/">${buyingGuides}</a><h1>${article[1]}</h1><p class="intro">${article[2]}</p>${article[3].map(([heading,body]) => `<section><h2>${heading}</h2><p>${body}</p></section>`).join('')}${sources}</article>`;
