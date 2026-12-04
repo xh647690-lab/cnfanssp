@@ -1,0 +1,6 @@
+{
+  "name": "rizzitgoqc-lol",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-12-04",
+  "routes": [{"pattern":"rizzitgoqc.lol","custom_domain":true}]
+}
