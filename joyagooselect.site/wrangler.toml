@@ -6,3 +6,6 @@ workers_dev = true
 [[routes]]
 pattern = "joyagooselect.site"
 custom_domain = true
+
+[vars]
+GA4_MEASUREMENT_ID = "G-T5MR5QFK34"
