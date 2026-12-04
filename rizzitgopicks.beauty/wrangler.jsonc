@@ -1,0 +1,7 @@
+{
+  "name": "rizzitgopicks-beauty",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-12-04",
+  "workers_dev": false,
+  "routes": [{"pattern": "rizzitgopicks.beauty", "custom_domain": true}]
+}
