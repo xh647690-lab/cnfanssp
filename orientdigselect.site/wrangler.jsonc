@@ -1,5 +1,8 @@
 {
   "name": "orientdigselect-site",
   "main": "src/index.js",
-  "compatibility_date": "2026-12-05"
+  "compatibility_date": "2026-12-05",
+  "vars": {
+    "GA_MEASUREMENT_ID": "G-LGQGC7S3BZ"
+  }
 }
