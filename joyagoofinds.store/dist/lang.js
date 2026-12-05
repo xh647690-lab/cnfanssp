@@ -145,3 +145,7 @@ if (location.hostname === 'joyagoofinds.store') {
   script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
   document.head.appendChild(script);
 }
+
+if (location.hostname === 'joyagoofinds.store') {
+  window.gtag = function () { window.dataLayer.push(arguments); };
+}
