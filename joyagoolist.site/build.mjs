@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { gunzipSync } from 'node:zlib';
+import { localizePage } from './localize.mjs';
 
 const archive = [
   'H4sIAAAAAAACA+y9aXcjx5Eu/Fdq5HNH8kWTKBT27lb7Yt/3HdZ8KFQlqgq1ohZsOjpHskb22JZn7OvtvZ55xyPPeJvxIo0sqyVZ8jmX1leK+gvzqrV8un/h',
@@ -1561,7 +1562,10 @@ const archive = [
 const assets = JSON.parse(gunzipSync(Buffer.from(archive, 'base64')));
 for (const [path, content] of Object.entries(assets)) {
   mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, path.endsWith('.png') ? Buffer.from(content, 'base64') : content);
+  const output = path.endsWith('.png')
+    ? Buffer.from(content, 'base64')
+    : localizePage(path, content, assets);
+  writeFileSync(path, output);
 }
 writeFileSync("worker.js", "export default {\n  async fetch(request, env) {\n    const response = await env.ASSETS.fetch(request);\n    const measurementId = env.GA4_ID;\n    if (!/^G-[A-Z0-9]+$/.test(measurementId ?? \"\") ||\n        !response.headers.get(\"content-type\")?.startsWith(\"text/html\")) {\n      return response;\n    }\n    return new HTMLRewriter().on(\"head\", {\n      element(head) {\n        head.append(`<script async src=\"https://www.googletagmanager.com/gtag/js?id=${measurementId}\"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${measurementId}');</script>`, { html: true });\n      }\n    }).transform(response);\n  }\n};\n");
 writeFileSync("wrangler.jsonc", "{\n  \"name\": \"joyagoolist-site\",\n  \"main\": \"worker.js\",\n  \"compatibility_date\": \"2026-12-05\",\n  \"assets\": {\n    \"directory\": \"./public\",\n    \"binding\": \"ASSETS\",\n    \"html_handling\": \"force-trailing-slash\",\n    \"run_worker_first\": true\n  }\n}\n");
