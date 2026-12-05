@@ -1,0 +1,8 @@
+{
+  "name": "orientdigstyle-store",
+  "main": "index.js",
+  "compatibility_date": "2026-12-05",
+  "workers_dev": true,
+  "preview_urls": false,
+  "routes": [{ "pattern": "orientdigstyle.store", "custom_domain": true }]
+}
