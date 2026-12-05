@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="icon" href="/favicon.png" type="image/png">
+<!--DESCRIPTION-->
+<title>JoyaGoo Spreadsheet</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#20271e;background:#f7f7f1;--lime:#dafa75;--ink:#1e2a1c;--line:#dfe1d6}*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button,input,select{font:inherit}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #568522;outline-offset:3px}.wrap{width:min(1240px,calc(100% - 64px));margin:auto}header{background:#fdfdf8;border-bottom:1px solid var(--line)}.bar{min-height:78px;display:flex;align-items:center;gap:26px}.brand{font-size:24px;font-weight:900;letter-spacing:-.06em;white-space:nowrap}.brand span{color:#4b692e}.nav{display:flex;gap:20px;margin-left:auto;align-items:center}select,.pill,.button{border:1px solid var(--line);border-radius:9px;padding:10px 15px;background:#fff;color:var(--ink)}.button{display:inline-block;font-weight:750}.primary{background:var(--lime);border-color:var(--lime)}.hero{display:grid;grid-template-columns:1.35fr 1fr;margin-top:28px;border-radius:22px;overflow:hidden;background:var(--ink);color:#fff;min-height:400px}.intro{padding:clamp(26px,5vw,68px);align-self:center}.source{color:var(--lime);font-size:.86rem;font-weight:700;letter-spacing:.08em}.intro h1{font-size:clamp(2.6rem,6vw,5.25rem);line-height:.99;letter-spacing:-.075em;margin:16px 0 20px;overflow-wrap:anywhere}.intro p{color:#e2ead9;margin:0 0 24px;max-width:36ch}.search{display:flex;gap:6px;background:white;padding:5px;border-radius:11px;max-width:520px}.search input[type=search]{width:100%;min-width:0;border:0;padding:8px 12px;background:white}.search button{cursor:pointer}.feature{padding:18px;display:grid;min-width:0}.feature-inner{background:#ecf2dc;color:var(--ink);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}.feature img{width:100%;height:clamp(230px,28vw,360px);object-fit:contain;display:block;background:#e9eeda}.feature-info{padding:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.feature-info strong{font-size:1.2rem}.feature-info small{display:block}.section{margin-top:38px}.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:15px;margin-bottom:14px}h2{margin:0;font-size:clamp(1.5rem,3vw,2.2rem);letter-spacing:-.055em}.categories{display:flex;gap:8px;flex-wrap:wrap}.pill:hover{background:#ebf2da}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.card{display:block;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:white}.card img,.card-media{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;background:#eeefe7}.card-info{padding:13px 15px}.card-info strong{display:block}.card-info span{color:#3f6228;font-weight:750}.status{margin:0;color:#51604b}.status[hidden]{display:none}footer{margin-top:46px;padding:22px 0;border-top:1px solid var(--line);font-size:.9rem}
+@media(max-width:850px){.wrap{width:calc(100% - 32px)}.bar{gap:9px;flex-wrap:wrap;padding:10px 0}.nav{gap:8px}.nav > a:first-child{display:none}.hero{grid-template-columns:1fr}.feature{padding-top:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.bar select{max-width:105px}.bar .button{padding:8px}.brand{font-size:20px}.intro{padding:24px 17px}.feature{padding-inline:12px}.search button{padding-inline:8px}.grid{gap:9px}}
+
+.brand img{display:block;width:112px;height:auto}.bar{gap:18px}.nav{margin:0;gap:15px;flex-wrap:wrap}.actions{margin-left:auto;display:flex;align-items:center;gap:8px}.actions select{max-width:145px}.inside{max-width:760px;margin:34px auto 0}.inside h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.13;letter-spacing:-.05em;margin:0 0 18px}.inside h2{font-size:1.13rem;letter-spacing:-.017em}.inside article section{margin-top:21px}.inside article p{margin:6px 0}.inside .deck{font-size:1.09rem;color:#475941}.refs{margin-top:17px}.refs ul{padding-left:20px;margin:5px 0}.refs a,.notice a{text-decoration:underline;text-underline-offset:2px}.notice{color:#485a42;background:#ebf1e1;padding:9px 12px;border-radius:8px}.topic-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.topic-nav .pill{font-size:.9rem}.topic-nav [aria-current=page]{background:#dafa75;border-color:#b8d663}.inside details{border:1px solid var(--line);border-radius:9px;background:#fff;padding:10px 13px;margin:8px 0;scroll-margin-top:12px}.inside summary{cursor:pointer;font-weight:700}.inside details p{margin:7px 0}.inside details .refs{margin-top:8px}.article-list{list-style:none;padding:0;margin:0}.article-list li+li{border-top:1px solid var(--line)}.article-list a{display:grid;gap:2px;padding:9px 0}.article-list span{font-size:.9rem;color:#4b6041}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tile{display:block;padding:16px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:680}.section-head>a{flex-shrink:0}.inside .status[hidden]{display:none}
+@media(max-width:850px){.bar .nav>a:first-child{display:inline}.nav{order:3;width:100%;justify-content:space-between;gap:6px}.nav a{font-size:.9rem;padding:3px 0}.inside{margin-top:24px}}
+@media(max-width:500px){.tiles{grid-template-columns:1fr;gap:6px}.tile{padding:10px 12px}.inside h1{font-size:1.85rem}.topic-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.topic-nav .pill{padding:7px 9px}.inside article section{margin-top:15px}.article-list a{padding:7px 0}.article-list span{line-height:1.33}}
+
+.locale{position:relative;font-size:.9rem}.locale summary{cursor:pointer;list-style:none;border:1px solid var(--line);border-radius:9px;background:white;padding:10px;white-space:nowrap}.locale summary::-webkit-details-marker{display:none}.locale summary::after{content:'⌄';margin-left:7px}.locale small{color:#526047;font-size:.73rem}.locale-list{position:absolute;z-index:5;right:0;top:calc(100% + 8px);width:min(490px,calc(100vw - 36px));padding:8px;max-height:65vh;overflow:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 9px 30px #1e2a1c22}.locale-list a{padding:6px;border-radius:5px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px}.locale-list a[aria-current=page]{background:var(--lime);font-weight:750}.locale-list a:hover{background:#eef3e5}@media(max-width:600px){.locale-list{position:fixed;right:16px;top:66px;grid-template-columns:repeat(2,minmax(0,1fr))}.locale summary{padding:8px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="<!--BRAND-URL-->"><img src="/brand-logo.svg" width="112" height="33" alt="JoyaGoo"></a><nav class="nav"><!--NAV--></nav><div class="actions"><!--LOCALE-PICKER--><a class="button primary" href="https://joyagoo.com/register/" data-t="3">Register</a></div></div></header>
+<main class="wrap">
+<!--CONTENT-->
+<div id="home-content" <!--HOME-CLASS-->>
+<section class="hero">
+<div class="intro"><a class="source" href="https://www.cnfanssp.com/">CNFansSP</a>
+<h1 data-t="0">JoyaGoo Spreadsheet</h1>
+<p data-t="1">Browse the CNFansSP catalog and open the featured product on JoyaGoo.</p>
+<form class="search" action="https://www.cnfanssp.com/search.html" method="get">
+<input type="hidden" name="channelid" value="2">
+<input type="search" name="keywords" required aria-label="Search products" placeholder="Search products">
+<button class="button primary" data-t="4">Search</button>
+</form></div>
+<div class="feature"><div class="feature-inner" id="featured">
+<div class="feature-info"><a href="https://www.cnfanssp.com/AllProducts/6667.html"><strong data-t="7">Product details</strong><small>ID 7632511460</small></a><a class="button primary" href="https://joyagoo.com/product?id=7632511460&amp;platform=WEIDIAN" data-t="6">Buy on JoyaGoo</a></div>
+</div></div>
+</section>
+<section class="section" id="categories"><div class="section-head"><h2 data-t="2">Categories</h2></div><div class="categories" id="category-list"></div></section>
+<section class="section"><div class="section-head"><h2 data-t="5">Browse products</h2><a href="https://www.cnfanssp.com/AllProducts/" data-t="8">View all</a></div><p class="status" role="status" id="status" data-t="9">Loading products…</p><div class="grid" id="products"></div></section>
+<!--EXTRA-->
+</div>
+</main>
+<footer><div class="wrap"><a href="https://www.cnfanssp.com/">CNFansSP</a> · <a href="https://joyagoo.com/">JoyaGoo</a></div></footer>
+<script type="module">
+const base = 'https://www.cnfanssp.com';
+
+const categoryLabels = <!--CATEGORY-LABELS-->;
+const status = document.querySelector('#category-status, #status');
+const categoryList = document.querySelector('#category-directory, #category-list');
+const locale = document.querySelector('.locale');
+locale.addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (link && location.hash) link.hash = location.hash;
+});
+locale.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    locale.open = false;
+    locale.querySelector('summary').focus();
+  }
+});
+const element = (tag, className, text) => Object.assign(document.createElement(tag), {className, textContent: text ?? ''});
+function image(product) {
+  if (!product.image) return element('div', 'card-media');
+  const img = element('img', 'card-media');
+  img.src = product.image;
+  img.alt = product.name;
+  img.loading = 'lazy';
+  img.addEventListener('error', () => img.replaceWith(element('div', 'card-media')), {once:true});
+  return img;
+}
+async function renderCatalog() {
+  const response = await fetch('/catalog.json');
+  if (!response.ok) throw Error('Catalog unavailable');
+  const {featured, categories, products} = await response.json();
+  for (const category of categories) {
+    const link = element('a', 'pill', categoryLabels[category.name] ?? category.name);
+    link.href = category.url;
+    categoryList.append(link);
+  }
+  if (featured && !document.querySelector('#featured').closest('[hidden]')) {
+    const title = document.querySelector('.feature-info strong');
+    title.removeAttribute('data-t');
+    title.textContent = featured.name;
+    if (featured.image) document.querySelector('#featured').prepend(image(featured));
+  }
+  if (!document.querySelector('#products').closest('[hidden]')) for (const product of products) {
+    const link = element('a','card');
+    link.href = product.url;
+    const info = element('div','card-info');
+    info.append(element('strong','',product.name), element('span','',product.price ? '¥' + product.price : ''));
+    link.append(image(product), info);
+    document.querySelector('#products').append(link);
+  }
+  if (!products.length) throw Error('Empty catalog');
+  status.hidden = true;
+}
+const faqTarget = document.getElementById(location.hash.slice(1));
+if (faqTarget instanceof HTMLDetailsElement) faqTarget.open = true;
+if (location.pathname === '/' || /^\/categories\/?$/.test(location.pathname)) renderCatalog().catch(() => {
+  status.textContent = <!--CATALOG-ERROR-->;
+  if (!categoryList.children.length) {
+    const link = element('a','pill','CNFansSP');
+    link.href = base + '/AllProducts/';
+    categoryList.append(link);
+  }
+});
+</script>
+</body>
+</html>
