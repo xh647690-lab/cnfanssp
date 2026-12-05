@@ -131,3 +131,17 @@ function openLinkedQuestion() {
 }
 openLinkedQuestion();
 window.addEventListener('hashchange', openLinkedQuestion);
+
+
+// Keep this measurement stream scoped to the production domain.
+if (location.hostname === 'joyagoofinds.store') {
+  const measurementId = 'G-Q61LXDJEDF';
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', measurementId);
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+  document.head.appendChild(script);
+}
