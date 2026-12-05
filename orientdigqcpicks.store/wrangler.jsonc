@@ -1,0 +1,6 @@
+{
+  "name": "orientdigqcpicks-store",
+  "main": "index.js",
+  "compatibility_date": "2026-12-05",
+  "workers_dev": false
+}

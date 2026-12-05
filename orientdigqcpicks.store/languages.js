@@ -1,0 +1,46 @@
+// Native language name, catalog, categories, sign up, search, recent, details, buy, retry, guides.
+export const extra = {
+ it:'Italiano|Catalogo|Categorie|Registrati|Cerca|Ultimi arrivi|Dettagli|Acquista su OrientDig|Riprova|Guide',
+ pl:'Polski|Katalog|Kategorie|Zarejestruj się|Szukaj|Najnowsze|Szczegóły|Kup w OrientDig|Spróbuj ponownie|Poradniki',
+ pt:'Português|Catálogo|Categorias|Criar conta|Pesquisar|Adicionados recentemente|Detalhes|Comprar no OrientDig|Tentar novamente|Guias',
+ ro:'Română|Catalog|Categorii|Înregistrare|Caută|Adăugate recent|Detalii|Cumpără pe OrientDig|Încearcă din nou|Ghiduri',
+ sv:'Svenska|Katalog|Kategorier|Skapa konto|Sök|Senast tillagda|Detaljer|Köp på OrientDig|Försök igen|Guider',
+ nl:'Nederlands|Catalogus|Categorieën|Registreren|Zoeken|Recent toegevoegd|Details|Koop op OrientDig|Opnieuw proberen|Gidsen',
+ da:'Dansk|Katalog|Kategorier|Opret konto|Søg|Senest tilføjet|Detaljer|Køb på OrientDig|Prøv igen|Guides',
+ fi:'Suomi|Luettelo|Kategoriat|Rekisteröidy|Hae|Uusimmat|Tiedot|Osta OrientDigissä|Yritä uudelleen|Oppaat',
+ el:'Ελληνικά|Κατάλογος|Κατηγορίες|Εγγραφή|Αναζήτηση|Πρόσφατες προσθήκες|Λεπτομέρειες|Αγορά στο OrientDig|Δοκιμάστε ξανά|Οδηγοί',
+ cs:'Čeština|Katalog|Kategorie|Registrace|Hledat|Nedávno přidané|Podrobnosti|Koupit na OrientDig|Zkusit znovu|Průvodci',
+ hu:'Magyar|Katalógus|Kategóriák|Regisztráció|Keresés|Nemrég hozzáadva|Részletek|Vásárlás az OrientDigen|Újrapróbálás|Útmutatók',
+ bg:'Български|Каталог|Категории|Регистрация|Търсене|Наскоро добавени|Подробности|Купете в OrientDig|Опитайте отново|Ръководства',
+ sk:'Slovenčina|Katalóg|Kategórie|Registrácia|Hľadať|Nedávno pridané|Podrobnosti|Kúpiť na OrientDig|Skúsiť znova|Sprievodcovia',
+ hr:'Hrvatski|Katalog|Kategorije|Registracija|Pretraži|Nedavno dodano|Pojedinosti|Kupi na OrientDigu|Pokušaj ponovno|Vodiči',
+ sl:'Slovenščina|Katalog|Kategorije|Registracija|Išči|Nedavno dodano|Podrobnosti|Kupi na OrientDigu|Poskusi znova|Vodniki',
+ lt:'Lietuvių|Katalogas|Kategorijos|Registracija|Ieškoti|Neseniai pridėta|Išsamiau|Pirkti per OrientDig|Bandyti dar kartą|Vadovai',
+ lv:'Latviešu|Katalogs|Kategorijas|Reģistrācija|Meklēt|Nesen pievienots|Informācija|Pirkt OrientDig|Mēģināt vēlreiz|Ceļveži',
+ et:'Eesti|Kataloog|Kategooriad|Registreeru|Otsi|Hiljuti lisatud|Üksikasjad|Osta OrientDigis|Proovi uuesti|Juhendid',
+ ga:'Gaeilge|Catalóg|Catagóirí|Cláraigh|Cuardaigh|Curtha leis le déanaí|Sonraí|Ceannaigh ar OrientDig|Bain triail eile as|Treoracha',
+ mt:'Malti|Katalgu|Kategoriji|Irreġistra|Fittex|Miżjuda reċentement|Dettalji|Ixtri minn OrientDig|Erġa’ pprova|Gwidi'
+};
+const labels = {
+it:'Scarpe|Felpe e maglioni|Magliette|Giacche|Pantaloni e shorts|Copricapi|Accessori|Maglie sportive|Elettronica|Altro',
+pl:'Buty|Bluzy i swetry|Koszulki|Kurtki|Spodnie i szorty|Nakrycia głowy|Akcesoria|Koszulki sportowe|Elektronika|Inne',
+pt:'Calçado|Camisolas e moletons|Camisetas|Casacos|Calças e calções|Chapéus|Acessórios|Camisolas desportivas|Eletrónica|Outros',
+ro:'Încălțăminte|Hanorace și pulovere|Tricouri|Jachete|Pantaloni și șorturi|Articole pentru cap|Accesorii|Tricouri sportive|Electronice|Altele',
+sv:'Skor|Huvtröjor och tröjor|T-shirts|Jackor|Byxor och shorts|Huvudbonader|Accessoarer|Matchtröjor|Elektronik|Övrigt',
+nl:'Schoenen|Hoodies en truien|T-shirts|Jassen|Broeken en shorts|Hoofddeksels|Accessoires|Sportshirts|Elektronica|Overig',
+da:'Sko|Hættetrøjer og trøjer|T-shirts|Jakker|Bukser og shorts|Hovedbeklædning|Tilbehør|Sportstrøjer|Elektronik|Andet',
+fi:'Kengät|Hupparit ja neuleet|T-paidat|Takit|Housut ja shortsit|Päähineet|Asusteet|Pelipaidat|Elektroniikka|Muut',
+el:'Παπούτσια|Φούτερ και πουλόβερ|Μπλουζάκια|Μπουφάν|Παντελόνια και σορτς|Καπέλα|Αξεσουάρ|Αθλητικές φανέλες|Ηλεκτρονικά|Άλλα',
+cs:'Obuv|Mikiny a svetry|Trička|Bundy|Kalhoty a kraťasy|Pokrývky hlavy|Doplňky|Dresy|Elektronika|Ostatní',
+hu:'Cipők|Kapucnis felsők és pulóverek|Pólók|Dzsekik|Nadrágok és rövidnadrágok|Fejfedők|Kiegészítők|Sportmezek|Elektronika|Egyéb',
+bg:'Обувки|Суичъри и пуловери|Тениски|Якета|Панталони и шорти|Шапки|Аксесоари|Спортни фланелки|Електроника|Други',
+sk:'Obuv|Mikiny a svetre|Tričká|Bundy|Nohavice a šortky|Pokrývky hlavy|Doplnky|Dresy|Elektronika|Ostatné',
+hr:'Obuća|Majice s kapuljačom i puloveri|Majice|Jakne|Hlače i kratke hlače|Pokrivala za glavu|Dodaci|Dresovi|Elektronika|Ostalo',
+sl:'Obutev|Puloverji in jopice s kapuco|Majice|Jakne|Hlače in kratke hlače|Pokrivala|Dodatki|Dresi|Elektronika|Drugo',
+lt:'Avalynė|Džemperiai ir megztiniai|Marškinėliai|Striukės|Kelnės ir šortai|Galvos apdangalai|Aksesuarai|Sportiniai marškinėliai|Elektronika|Kita',
+lv:'Apavi|Džemperi un kapučjakas|T krekli|Jakas|Bikses un šorti|Galvassegas|Aksesuāri|Sporta krekli|Elektronika|Citi',
+et:'Jalanõud|Pusad ja kampsunid|T-särgid|Joped|Püksid ja lühikesed püksid|Peakatted|Aksessuaarid|Spordisärgid|Elektroonika|Muu',
+ga:'Bróga|Geansaithe agus cochaillíní|T-léinte|Seaicéid|Brístí agus brístí gearra|Ceannbhearta|Oiriúintí|Geansaithe spóirt|Leictreonaic|Eile',
+mt:'Żraben|Ġersijiet u flokkijiet bil-barnuża|Flokkijiet|Ġkieket|Qliezet u xorts|Kpiepel|Aċċessorji|Flokkijiet sportivi|Elettronika|Oħrajn'
+};
+export const localizedCategories = Object.fromEntries(Object.entries(labels).map(([key,value])=>[key,value.split('|')]));
