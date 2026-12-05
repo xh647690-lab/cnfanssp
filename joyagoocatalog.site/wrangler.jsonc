@@ -8,5 +8,8 @@
       "pattern": "joyagoocatalog.site",
       "custom_domain": true
     }
-  ]
+  ],
+  "vars": {
+    "GA_MEASUREMENT_ID": "G-SZJZSWCRED"
+  }
 }
