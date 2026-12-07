@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://orientdiglist.store/sitemap.xml

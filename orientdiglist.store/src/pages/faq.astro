@@ -1,0 +1,19 @@
+---
+import Site from '../layouts/Site.astro';
+import {faq,sources} from '../editorial';
+---
+<Site title="OrientDig FAQ" description="OrientDig answers for Weidian links, QC photos, warehouse storage, returns and shipping.">
+<div class="page">
+<div class="breadcrumbs"><a href="/" data-t="home">Home</a></div>
+<h1 data-t="faq">FAQ</h1>
+<section>{faq.map(([id,question,answer,key]) => <details class="faq-item" id={id}><summary data-copy={'faq-'+id+'-q'}>{question}</summary><p data-copy={'faq-'+id+'-a'}>{answer}</p><p><a class="reference" href={sources[key]} data-t="source">Source</a></p></details>)}</section>
+</div>
+<script>
+function openQuestion() {
+  const item = document.getElementById(location.hash.slice(1));
+  if (item instanceof HTMLDetailsElement) { item.open = true; item.scrollIntoView(); }
+}
+openQuestion();
+window.addEventListener('hashchange',openQuestion);
+</script>
+</Site>

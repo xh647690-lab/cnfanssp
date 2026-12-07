@@ -1,0 +1,10 @@
+---
+import Site from '../../layouts/Site.astro';
+import {articles} from '../../editorial';
+---
+<Site title="OrientDig Guides" description="OrientDig guides for spreadsheet search, Weidian ordering, QC, returns, and shipping.">
+<div class="page"><div class="breadcrumbs"><a href="/" data-t="home">Home</a></div>
+<h1 data-t="guides">Guides</h1>
+<ol class="guide-list">{articles.map(([slug,title]) => <li><a href={'/guides/'+slug+'/'} data-copy={'guide-'+slug}>{title}</a></li>)}</ol>
+</div>
+</Site>

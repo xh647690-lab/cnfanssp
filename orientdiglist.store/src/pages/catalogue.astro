@@ -1,0 +1,6 @@
+---
+import Site from '../layouts/Site.astro';
+import {source,catalogue,products,buyLink} from '../catalogue';
+---
+<Site title="OrientDig Catalogue"><div class="compact"><div class="breadcrumbs"><a href="/" data-t="home">Home</a></div><div class="section-title"><h1 data-t="catalogue">Catalogue</h1><a href={catalogue} data-t="all">View all products</a></div>
+<div class="products">{products.slice(0,8).map((product,index) => <article><a href={source + product.path}><img src={product.image} alt={product.title} data-product-alt={product.title} loading="lazy"/></a><div class="info"><h3 data-product={product.title}>{product.title}</h3><strong>¥{product.price}</strong><a class="details" href={source + product.path} data-t="details">View details</a>{index === 0 && <a class="buy" href={buyLink} data-t="buy">Buy on OrientDig</a>}</div></article>)}</div></div></Site>

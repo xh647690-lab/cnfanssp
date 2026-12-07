@@ -1,0 +1,82 @@
+---
+import {labels} from '../languages';
+import './site.css';
+const {title='OrientDig Spreadsheet', description='Browse CNFansSP product listings with OrientDig.'} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="canonical" href={new URL(Astro.url.pathname,"https://orientdiglist.store").href}/><link rel="icon" type="image/png" href="/orientdig-icon.png"/><meta name="description" content={description}/><title>{title}</title></head>
+<body>
+<header><div class="bar"><a class="brand" href="/" aria-label="OrientDig"><img src="/orientdig-logo.svg" alt="OrientDig" width="142" height="31"/></a><nav><a href="/categories/" data-t="categories">Categories</a><a href="/catalogue/" data-t="catalogue">Catalogue</a><a href="/faq/" data-t="faq">FAQ</a><a href="/guides/" data-t="guides">Guides</a></nav><select id="language" aria-label="Language">{Object.keys(labels).map(code => <option value={code}>{new Intl.DisplayNames([code], {type:'language'}).of(code)}</option>)}</select><a class="register" href="https://orientdig.com/register" data-t="register">Register</a></div></header>
+<main><slot/></main><footer><span>OrientDig <span data-t="spreadsheet">Spreadsheet</span></span><a href="https://www.cnfanssp.com">CNFansSP</a></footer>
+<script>
+const keys = 'categories catalogue register spreadsheet intro searchHint search browse shoes sweats shirts jackets pants accessories electronics jerseys all details buy faq guides home source'.split(' ');
+import {labels, navigation} from '../languages';
+const select = document.querySelector<HTMLSelectElement>('#language')!;
+const copy = Array.from(document.querySelectorAll<HTMLElement>('[data-copy]'), el => ({
+  el, key: el.dataset.copy!, original: el.textContent ?? '',
+}));
+const originalTitle = document.title;
+const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+const originalDescription = description?.content ?? '';
+const translations = new Map<string, Record<string,string>>();
+let active = 'en';
+let revision = 0;
+
+const productKeys: Record<string,string> = {
+  jersey:'jerseys', electronics:'electronics', sweatshirts:'sweats', shoes:'shoes',
+  shorts:'shorts', 'pants/shorts':'pants', 'other stuff':'other',
+};
+function productLabel(original: string, strings: Record<string,string>, lang: string) {
+  const match = original.trim().match(/^(.+?)(-\d+)$/);
+  if (lang === 'en' || !match) return original;
+  const key = productKeys[match[1].toLowerCase()];
+  return key && strings[key] ? strings[key] + match[2] : original;
+}
+
+async function apply(requested: string) {
+  const lang = Object.hasOwn(labels, requested) ? requested : 'en';
+  const current = ++revision;
+  let editorial = translations.get(lang) ?? {};
+  try {
+    if (lang !== 'en' && !translations.has(lang)) {
+      const response = await fetch('/i18n/' + lang + '.json');
+      if (!response.ok) throw new Error('Translation unavailable');
+      editorial = await response.json();
+      if (copy.some(({key}) => !editorial[key])) throw new Error('Translation incomplete');
+      translations.set(lang, editorial);
+    }
+  } catch {
+    if (current === revision) select.value = active;
+    return;
+  }
+  if (current !== revision) return;
+  const interfaceText = labels[lang].split('|').concat(navigation[lang]);
+  const strings = {...editorial, ...Object.fromEntries(keys.map((key, i) => [key, interfaceText[i]]))};
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+  select.value = lang;
+  select.setAttribute('aria-label', editorial.language ?? 'Language');
+  for (const el of document.querySelectorAll<HTMLElement>('[data-t]')) el.textContent = strings[el.dataset.t!];
+  for (const {el, key, original} of copy) el.textContent = editorial[key] ?? original;
+  for (const input of document.querySelectorAll<HTMLInputElement>('[data-placeholder]')) {
+    input.placeholder = strings[input.dataset.placeholder!];
+    input.setAttribute('aria-label', input.placeholder);
+  }
+  for (const el of document.querySelectorAll<HTMLElement>('[data-product]')) {
+    el.textContent = productLabel(el.dataset.product!,strings,lang);
+  }
+  for (const image of document.querySelectorAll<HTMLImageElement>('[data-product-alt]')) {
+    image.alt = productLabel(image.dataset.productAlt!,strings,lang);
+  }
+  const heading = document.querySelector('h1');
+  document.title = lang === 'en' ? originalTitle : heading?.querySelector('[data-t]')
+    ? 'OrientDig ' + strings.spreadsheet : heading?.textContent?.trim() || originalTitle;
+  if (description) description.content = lang === 'en' ? originalDescription : editorial.description;
+  active = lang;
+  try { localStorage.setItem('orientdig-language',lang); } catch {}
+}
+let preferred = 'en';
+try { preferred = localStorage.getItem('orientdig-language') || 'en'; } catch {}
+void apply(preferred);
+select.addEventListener('change', () => void apply(select.value));
+</script>

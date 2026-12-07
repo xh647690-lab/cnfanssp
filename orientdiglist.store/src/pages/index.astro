@@ -1,0 +1,16 @@
+---
+import {source,catalogue,sampleId,buyLink,featured,products,categories} from '../catalogue';
+import Site from '../layouts/Site.astro';
+import {faq, articles} from '../editorial';
+---
+<Site>
+<section class="hero"><div class="hero-copy"><h1>OrientDig<br/><span data-t="spreadsheet">Spreadsheet</span></h1><p data-t="intro">Browse the CNFansSP catalogue and open seller listings through OrientDig.</p>
+<form action={source + '/search.html'} method="get"><input type="hidden" name="channelid" value="2"/><input name="keywords" type="search" required aria-label="Search products" placeholder="Search products" data-placeholder="searchHint"/><button data-t="search">Search</button></form>
+<a class="browse" href="#categories" data-t="browse">Browse categories</a></div>
+<div class="feature"><a href={source + featured.path}><img src={featured.image} alt={featured.title} data-product-alt={featured.title}/></a><div><strong data-product={featured.title}>{featured.title}</strong><small>#{sampleId}</small></div></div></section>
+<section id="categories"><h2 data-t="categories">Categories</h2><div class="categories">{categories.map(([path,label,key]) => <a href={source + path} data-t={key}>{label}</a>)}</div></section>
+<section id="products"><div class="section-title"><h2 data-t="catalogue">Catalogue</h2><a href={catalogue} data-t="all">View all products</a></div><div class="products">{products.map((product,index) => <article><a href={source + product.path}><img src={product.image} alt={product.title} data-product-alt={product.title} loading="lazy"/></a><div class="info"><h3 data-product={product.title}>{product.title}</h3><strong>¥{product.price}</strong><a class="details" href={source + product.path} data-t="details">View details</a>{index === 0 && <a class="buy" href={buyLink} data-t="buy">Buy on OrientDig</a>}</div></article>)}</div></section>
+<div class="recent">
+<section><h2><a href="/faq/" data-t="faq">FAQ</a></h2><div class="editorial-cards">{faq.slice(0,3).map(([slug,question]) => <a data-copy={'faq-'+slug+'-q'} href={'/faq/#'+slug}>{question}</a>)}</div></section>
+<section><h2><a href="/guides/" data-t="guides">Guides</a></h2><div class="editorial-cards">{articles.slice(0,3).map(([slug,title]) => <a data-copy={'guide-'+slug} href={'/guides/'+slug+'/'}>{title}</a>)}</div></section>
+</div></Site>
