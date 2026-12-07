@@ -1,0 +1,12 @@
+---
+import Layout from '../components/Layout.astro';
+import Search from '../components/Search.astro';
+import {origin,categories} from '../data/catalog.js';
+---
+<Layout title="Categories">
+  <section class="page category-page">
+    <h1 data-t="1">Categories</h1>
+    <Search />
+    <div class="categories">{categories.map(({href,name},index) => <a href={origin+href} data-category={index}>{name}</a>)}</div>
+  </section>
+</Layout>

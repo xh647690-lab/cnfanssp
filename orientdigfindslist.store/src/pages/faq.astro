@@ -1,0 +1,32 @@
+---
+import Layout from '../components/Layout.astro';
+import {faq,faqSources} from '../data/editorial.js';
+const groups = [
+  {label:'Order and product links',zh:'下单和商品链接',cut:[3,12]},
+  {label:'Warehouse and QC',zh:'仓库和质检',cut:[12,17]},
+  {label:'Packing, delivery and returns',zh:'合箱、配送及退货',cut:[17,22]}
+];
+---
+<Layout title="FAQ" description="Answers to common questions about OrientDig ordering, warehouse photos, parcel shipping and tracking.">
+  <article class="page">
+    <h1 data-t="11">FAQ</h1>
+    {faq.slice(0,3).map(item => <details class="topic" id={item.id}><summary data-zh={item.zh[0]}>{item.en[0]}</summary><p data-zh={item.zh[1]}>{item.en[1]}</p></details>)}
+    {groups.map(group => <details class="topic topic-group"><summary data-zh={group.zh}>{group.label}</summary>
+      {faq.slice(...group.cut).map(item => <details class="topic" id={item.id}><summary data-zh={item.zh[0]}>{item.en[0]}</summary><p data-zh={item.zh[1]}>{item.en[1]}</p></details>)}
+    </details>)}
+    <details class="topic sources"><summary data-t="13">Sources</summary><ul>{faqSources.map(url => <li><a href={url}>{new URL(url).hostname + new URL(url).pathname}</a></li>)}</ul></details>
+  </article>
+</Layout>
+<style>.topic{margin-bottom:8px}</style>
+<script>
+  function revealQuestion() {
+    const item = document.getElementById(location.hash.slice(1));
+    if (item instanceof HTMLDetailsElement) {
+      const group = item.closest('.topic-group');
+      if (group instanceof HTMLDetailsElement) group.open = true;
+      item.open = true;
+    }
+  }
+  revealQuestion();
+  window.addEventListener('hashchange', revealQuestion);
+</script>

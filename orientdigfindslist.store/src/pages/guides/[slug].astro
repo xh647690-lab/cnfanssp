@@ -1,0 +1,19 @@
+---
+import Layout from '../../components/Layout.astro';
+import {guides} from '../../data/editorial.js';
+export function getStaticPaths() {
+  return guides.map(guide => ({params:{slug:guide.id},props:{guide}}));
+}
+const {guide} = Astro.props;
+const [title,...paragraphs] = guide.en;
+const [titleZh,...paragraphsZh] = guide.zh;
+---
+<Layout title={title} description={paragraphs[0]}>
+  <article class="page">
+    <a class="crumb" href="/guides/" data-t="12">Guides</a>
+    <h1 data-zh={titleZh}>{title}</h1>
+    <div data-editorial>{paragraphs.map((paragraph,index) => <p data-zh={paragraphsZh[index]}>{paragraph}</p>)}</div>
+    <details class="topic sources"><summary data-t="13">Sources</summary><ul>{guide.sources.map(url => <li><a href={url}>{new URL(url).hostname + new URL(url).pathname}</a></li>)}</ul></details>
+    <p><a href="/faq/" data-t="11">FAQ</a></p>
+  </article>
+</Layout>

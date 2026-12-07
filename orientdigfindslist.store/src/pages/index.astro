@@ -1,0 +1,34 @@
+---
+import Layout from '../components/Layout.astro';
+import {origin,feature,products,categories} from '../data/catalog.js';
+import {faq,guides} from '../data/editorial.js';
+---
+<Layout>
+<section class="hero">
+<div class="intro">
+<p class="source">CNFansSP × OrientDig</p>
+<h1 data-t="3">Find your next pick.</h1>
+<p class="lede" data-t="4">Browse the CNFansSP catalog and open your finds in OrientDig.</p>
+<form action={origin + '/search.html'} method="get" role="search">
+<input type="hidden" name="channelid" value="2" />
+<input required name="keywords" placeholder="Search the catalog" aria-label="Search the catalog" data-search />
+<button class="button" data-t="6">Search</button>
+</form>
+</div>
+<aside class="feature">
+<a class="photo" href={origin + feature.href}><img src={origin + feature.image} alt={feature.name} data-product-name={feature.name} /></a>
+<div class="feature-info"><div><strong data-product-name={feature.name}>{feature.name}</strong><small>¥{feature.price} · #7632511460</small></div><a class="button" href="https://orientdig.com/product/?shop_type=weidian&id=7632511460" data-t="7">Open in OrientDig</a></div>
+</aside>
+</section>
+<section id="categories"><h2 data-t="1">Categories</h2><div class="categories">
+{categories.map(({href, name}, index) => <a href={origin + href} data-category={index}>{name}</a>)}
+</div></section>
+<section id="catalog"><div class="section-heading"><h2 data-t="8">Latest products</h2><a href={origin + '/AllProducts/'} data-t="9">View all</a></div>
+<div class="grid">{products.map(({href,image,name,price}) => <a class="card" href={origin+href}><img loading="lazy" src={origin+image} alt={name} data-product-name={name} /><div><strong data-product-name={name}>{name}</strong><span>¥{price}</span></div></a>)}</div></section>
+<div class="content-previews">
+  <div class="section-heading"><h2 data-t="11">FAQ</h2><a href="/faq/" data-t="9">View all</a></div>
+  <div class="preview-cards">{faq.slice(0,3).map(item => <a class="preview-card" href={'/faq/#'+item.id} data-zh={item.zh[0]}>{item.en[0]}</a>)}</div>
+  <div class="section-heading"><h2 data-t="12">Guides</h2><a href="/guides/" data-t="9">View all</a></div>
+  <div class="preview-cards">{guides.slice(0,3).map(item => <a class="preview-card" href={'/guides/'+item.id+'/'} data-zh={item.zh[0]}>{item.en[0]}</a>)}</div>
+</div>
+</Layout>

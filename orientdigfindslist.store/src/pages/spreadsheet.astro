@@ -1,0 +1,13 @@
+---
+import Layout from '../components/Layout.astro';
+import Search from '../components/Search.astro';
+import {origin,products} from '../data/catalog.js';
+---
+<Layout title="Spreadsheet">
+  <section class="page">
+    <h1 data-t="0">Spreadsheet</h1>
+    <Search />
+    <div class="section-heading"><h2 data-t="8">Latest products</h2><a href={origin+'/AllProducts/'} data-t="9">View all</a></div>
+    <div class="grid">{products.map(({href,image,name,price}) => <a class="card" href={origin+href}><img loading="lazy" src={origin+image} alt={name} data-product-name={name} /><div><strong data-product-name={name}>{name}</strong><span>¥{price}</span></div></a>)}</div>
+  </section>
+</Layout>

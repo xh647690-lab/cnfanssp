@@ -1,0 +1,11 @@
+---
+import {origin} from '../data/catalog.js';
+---
+<form class="catalog-search" action={origin + '/search.html'} method="get" role="search">
+  <input type="hidden" name="channelid" value="2" />
+  <input required name="keywords" placeholder="Search the catalog" aria-label="Search the catalog" data-search />
+  <button class="button" data-t="6">Search</button>
+</form>
+<style>
+.catalog-search{display:flex;gap:8px;margin-bottom:15px}.catalog-search input:not([type=hidden]){flex:1;min-width:0;border:1px solid #dce2d8;border-radius:8px;padding:9px 12px}
+</style>

@@ -1,0 +1,10 @@
+---
+import Layout from '../../components/Layout.astro';
+import {guides} from '../../data/editorial.js';
+---
+<Layout title="Guides" description="Practical OrientDig guides covering Weidian links, ordering, warehouse photos, shipping costs, consolidation and tracking.">
+  <section class="page">
+    <h1 data-t="12">Guides</h1>
+    <ul class="list">{guides.map(guide => <li><a href={'/guides/'+guide.id+'/'} data-zh={guide.zh[0]}>{guide.en[0]}</a></li>)}</ul>
+  </section>
+</Layout>
