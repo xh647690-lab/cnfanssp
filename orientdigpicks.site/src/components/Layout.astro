@@ -3,7 +3,16 @@ import {translations,en} from '../translations';
 const {title = 'OrientDig Spreadsheet', description} = Astro.props;
 ---
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><link rel="canonical" href={new URL(Astro.url.pathname, "https://orientdigpicks.site").href}/>{description && <meta name="description" content={description}/>}<link rel="icon" href="/site.ico" type="image/png"/><title>{title}</title></head>
+<html lang="en"><head>
+<meta name="msvalidate.01" content="A966D427AFCEEEC4068828D9F541400A" />
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-F0LHY3HJ1P"></script>
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-F0LHY3HJ1P');
+</script>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><link rel="canonical" href={new URL(Astro.url.pathname, "https://orientdigpicks.site").href}/>{description && <meta name="description" content={description}/>}<link rel="icon" href="/site.ico" type="image/png"/><title>{title}</title></head>
 <body>
 <header><a class="brand" href="/"><img src="/orientdig.svg" alt="OrientDig"/></a><nav><a href="/categories/" data-label="0">{en[0]}</a><a href="/products/" data-label="1">{en[1]}</a><a href="/faq/">FAQ</a><a href="/guides/" data-label="8">{en[8]}</a></nav><select aria-label="Language" id="language">{Object.keys(translations).map(code => <option value={code}>{new Intl.DisplayNames([code],{type:'language'}).of(code)}</option>)}</select><a class="button register" href="https://orientdig.com/register/" data-label="2">{en[2]}</a></header>
 <slot/><footer><a href="https://www.cnfanssp.com">CNFansSP</a></footer>
