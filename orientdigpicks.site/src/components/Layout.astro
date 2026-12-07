@@ -1,0 +1,90 @@
+---
+import {translations,en} from '../translations';
+const {title = 'OrientDig Spreadsheet', description} = Astro.props;
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><link rel="canonical" href={new URL(Astro.url.pathname, "https://orientdigpicks.site").href}/>{description && <meta name="description" content={description}/>}<link rel="icon" href="/site.ico" type="image/png"/><title>{title}</title></head>
+<body>
+<header><a class="brand" href="/"><img src="/orientdig.svg" alt="OrientDig"/></a><nav><a href="/categories/" data-label="0">{en[0]}</a><a href="/products/" data-label="1">{en[1]}</a><a href="/faq/">FAQ</a><a href="/guides/" data-label="8">{en[8]}</a></nav><select aria-label="Language" id="language">{Object.keys(translations).map(code => <option value={code}>{new Intl.DisplayNames([code],{type:'language'}).of(code)}</option>)}</select><a class="button register" href="https://orientdig.com/register/" data-label="2">{en[2]}</a></header>
+<slot/><footer><a href="https://www.cnfanssp.com">CNFansSP</a></footer>
+<script is:inline define:vars={{ translations }}>
+const language = document.getElementById('language');
+const search = document.querySelector('input[type=search]');
+search?.form.addEventListener('submit', () => { search.value = search.value.trim(); });
+document.querySelector('#faq-list')?.addEventListener('toggle', event => {
+  if (event.target.open) {
+    document.querySelectorAll('#faq-list details[open]').forEach(panel => {
+      if (panel !== event.target) panel.open = false;
+    });
+  }
+}, true);
+const visibleText = [];
+const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+while (walker.nextNode()) {
+  const node = walker.currentNode;
+  if (!node.parentElement.closest('script, style, select, [data-label]') && node.data.trim()) {
+    visibleText.push([node, node.data]);
+  }
+}
+const attributes = [...document.querySelectorAll('img[alt], nav[aria-label], meta[name="description"]')]
+  .map(element => {
+    const name = element.matches('img') ? 'alt' : element.matches('meta') ? 'content' : 'aria-label';
+    return [element, name, element.getAttribute(name)];
+  });
+const title = document.title;
+let request = 0;
+async function translate(code) {
+  const current = ++request;
+  language.setAttribute('aria-busy', 'true');
+  try {
+    const dictionary = code === 'en' ? {} : await fetch('/locales/' + code + '.json').then(response => {
+      if (!response.ok) throw new Error('Translation unavailable');
+      return response.json();
+    });
+    if (current !== request) return;
+    const translated = text => dictionary[text.trim()] ?? text.trim();
+    for (const [node, original] of visibleText) {
+      node.data = original.replace(original.trim(), () => translated(original));
+    }
+    for (const [element, name, original] of attributes) {
+      element.setAttribute(name, translated(original));
+    }
+    document.title = translated(title);
+    const labels = translations[code].split('|');
+    document.documentElement.lang = code;
+    document.querySelectorAll('[data-label]').forEach(element => {
+      element.textContent = labels[Number(element.dataset.label)];
+    });
+    if (search) {
+      search.placeholder = labels[3];
+      search.setAttribute('aria-label', labels[3]);
+    }
+    try { localStorage.setItem('orientdig-language',code); } catch {}
+  } catch {
+    if (current === request) language.value = document.documentElement.lang;
+  } finally {
+    if (current === request) language.removeAttribute('aria-busy');
+  }
+}
+try {
+  const saved = localStorage.getItem('orientdig-language');
+  if (Object.hasOwn(translations,saved)) language.value = saved;
+} catch {}
+translate(language.value);
+language.addEventListener('change', () => translate(language.value));
+</script>
+</body></html>
+<style is:global>
+*{box-sizing:border-box}html{scroll-padding-top:90px}body{margin:0;background:#f7f8fb;color:#192143;font:16px system-ui,sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}header{position:sticky;top:0;z-index:2;display:flex;gap:22px;align-items:center;padding:13px max(5vw,18px);background:#fff;border-bottom:1px solid #e3e6f0}.brand{margin-right:auto;font-weight:850;font-size:23px;display:flex;align-items:center;gap:9px}.brand img{width:132px;height:auto;display:block}nav{display:flex;gap:20px}select,input,button{font:inherit}select{max-width:150px;padding:8px;border:1px solid #d9dfea;border-radius:8px;background:white;color:#192143}.button,button{display:inline-block;background:#ffb277;color:#23152a;padding:11px 17px;border:0;border-radius:9px;font-weight:750;cursor:pointer}main{width:min(1200px,92%);margin:28px auto 60px}.hero{background:#24234a;color:white;border-radius:24px;padding:clamp(20px,5vw,60px);display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:32px}.source{color:#ffb277;font-weight:800;letter-spacing:.12em}h1{font-size:clamp(36px,6vw,78px);line-height:.99;letter-spacing:-.057em;margin:0 0 28px}form{display:flex;gap:8px}input{padding:12px;border:0;border-radius:9px;min-width:0;width:100%}.feature{background:#fff;color:#192143;border-radius:15px;overflow:hidden}.feature img{width:100%;height:clamp(160px,23vw,270px);object-fit:contain;background:#eff0f6;display:block}.feature>div,article>div{padding:14px}.feature h2{margin:3px 0 10px}.feature span{color:#585e76;font-size:14px}section+section{margin-top:30px}.chips{display:flex;gap:9px;flex-wrap:wrap}.chips a{padding:9px 13px;background:white;border:1px solid #dce1ee;border-radius:9px}.heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.heading a,.details{color:#524597;text-decoration:underline}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}article{background:white;border:1px solid #e2e5ef;border-radius:12px;overflow:hidden}article img{width:100%;aspect-ratio:1.3;object-fit:contain;background:#edf0f6;display:block}h3{margin:.2em 0}.details{display:block;margin-top:10px}footer{padding:20px 5vw;border-top:1px solid #e2e5ef}@media(max-width:760px){.hero{grid-template-columns:1fr;gap:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}header{gap:8px;flex-wrap:wrap}nav{order:3;width:100%;gap:14px}.register{padding:8px}.brand{font-size:18px}select{max-width:105px}}
+
+nav {flex-wrap:wrap;row-gap:6px}
+.chips a,.details{overflow-wrap:anywhere}
+.content{max-width:760px}.content h1{font-size:clamp(34px,6vw,62px);line-height:1.05;margin:0 0 22px}
+.content h2{font-size:1.23rem;margin-bottom:.35rem}.content p{line-height:1.6;margin:.25rem 0 1.15rem}
+.list,.teasers{display:grid;gap:9px}.teasers{grid-template-columns:repeat(3,minmax(0,1fr))}
+.list a,.teasers a,details{background:#fff;border:1px solid #e2e5ef;border-radius:10px;padding:10px 13px}
+.teasers a{color:#25234a;font-weight:700}.list a{display:block}
+summary{cursor:pointer;font-size:.94rem;font-weight:650}details p{margin-bottom:0!important;padding-top:6px}
+.sources{overflow-wrap:anywhere}.sources a{color:#524597;text-decoration:underline}
+@media(max-width:760px){.teasers{grid-template-columns:1fr}.content{margin-top:20px}.content h1{margin-bottom:15px}.content h2{margin-top:15px}.list a,details{padding:8px 10px}main{margin-bottom:30px}nav{font-size:.9rem;gap:12px}}
+</style>

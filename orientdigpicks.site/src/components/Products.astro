@@ -1,0 +1,7 @@
+---
+import {main,products,currency} from '../catalog';
+import {en} from '../translations';
+const {heading = 'h2', limit = products.length} = Astro.props;
+const Heading = heading;
+---
+<section id="products"><div class="heading"><Heading data-label="1">{en[1]}</Heading><a href={main+'/AllProducts/'} data-label="7">{en[7]}</a></div><div class="grid">{products.slice(0,limit).map(product=><article><a href={main+product.path}><img src={product.image} alt={product.name} loading="lazy"/></a><div><h3>{product.name}</h3><strong>{currency(product.price)}</strong><a class="details" href={main+product.path} data-label="6">{en[6]}</a></div></article>)}</div></section>

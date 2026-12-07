@@ -1,0 +1,28 @@
+export const translations = {
+en:'Categories|Products|Register|Search the catalog|Search|Buy on OrientDig|View details|All products|Guides|Browse all',
+zh:'分类|商品|注册|搜索商品目录|搜索|在 OrientDig 购买|查看详情|全部商品|指南|查看全部',
+de:'Kategorien|Produkte|Registrieren|Katalog durchsuchen|Suchen|Bei OrientDig kaufen|Details ansehen|Alle Produkte|Ratgeber|Alle ansehen',
+es:'Categorías|Productos|Registrarse|Buscar en el catálogo|Buscar|Comprar en OrientDig|Ver detalles|Todos los productos|Guías|Ver todo',
+fr:'Catégories|Produits|S’inscrire|Rechercher dans le catalogue|Rechercher|Acheter sur OrientDig|Voir les détails|Tous les produits|Guides|Tout voir',
+it:'Categorie|Prodotti|Registrati|Cerca nel catalogo|Cerca|Acquista su OrientDig|Vedi dettagli|Tutti i prodotti|Guide|Vedi tutto',
+pt:'Categorias|Produtos|Cadastrar-se|Pesquisar no catálogo|Pesquisar|Comprar na OrientDig|Ver detalhes|Todos os produtos|Guias|Ver todos',
+pl:'Kategorie|Produkty|Zarejestruj się|Przeszukaj katalog|Szukaj|Kup w OrientDig|Zobacz szczegóły|Wszystkie produkty|Poradniki|Zobacz wszystkie',
+nl:'Categorieën|Producten|Registreren|Zoek in de catalogus|Zoeken|Kopen via OrientDig|Bekijk details|Alle producten|Gidsen|Bekijk alles',
+ro:'Categorii|Produse|Înregistrare|Caută în catalog|Caută|Cumpără prin OrientDig|Vezi detalii|Toate produsele|Ghiduri|Vezi tot',
+sv:'Kategorier|Produkter|Registrera dig|Sök i katalogen|Sök|Köp på OrientDig|Visa detaljer|Alla produkter|Guider|Visa alla',
+da:'Kategorier|Produkter|Registrer dig|Søg i kataloget|Søg|Køb på OrientDig|Se detaljer|Alle produkter|Guides|Se alle',
+fi:'Kategoriat|Tuotteet|Rekisteröidy|Hae luettelosta|Hae|Osta OrientDigistä|Katso tiedot|Kaikki tuotteet|Oppaat|Näytä kaikki',
+el:'Κατηγορίες|Προϊόντα|Εγγραφή|Αναζήτηση στον κατάλογο|Αναζήτηση|Αγορά μέσω OrientDig|Λεπτομέρειες|Όλα τα προϊόντα|Οδηγοί|Προβολή όλων',
+cs:'Kategorie|Produkty|Registrace|Hledat v katalogu|Hledat|Koupit přes OrientDig|Zobrazit podrobnosti|Všechny produkty|Návody|Zobrazit vše',
+hu:'Kategóriák|Termékek|Regisztráció|Keresés a katalógusban|Keresés|Vásárlás az OrientDigen|Részletek|Összes termék|Útmutatók|Összes megtekintése',
+bg:'Категории|Продукти|Регистрация|Търсене в каталога|Търси|Купи чрез OrientDig|Виж подробности|Всички продукти|Ръководства|Виж всички',
+sk:'Kategórie|Produkty|Registrácia|Hľadať v katalógu|Hľadať|Kúpiť cez OrientDig|Zobraziť podrobnosti|Všetky produkty|Návody|Zobraziť všetko',
+hr:'Kategorije|Proizvodi|Registracija|Pretraži katalog|Pretraži|Kupi putem OrientDiga|Pogledaj detalje|Svi proizvodi|Vodiči|Pogledaj sve',
+sl:'Kategorije|Izdelki|Registracija|Išči po katalogu|Išči|Kupi prek OrientDig|Prikaži podrobnosti|Vsi izdelki|Vodiči|Prikaži vse',
+lt:'Kategorijos|Prekės|Registruotis|Ieškoti kataloge|Ieškoti|Pirkti per OrientDig|Peržiūrėti informaciją|Visos prekės|Gidai|Peržiūrėti visus',
+lv:'Kategorijas|Preces|Reģistrēties|Meklēt katalogā|Meklēt|Pirkt ar OrientDig|Skatīt detaļas|Visas preces|Ceļveži|Skatīt visu',
+et:'Kategooriad|Tooted|Registreeru|Otsi kataloogist|Otsi|Osta OrientDigi kaudu|Vaata üksikasju|Kõik tooted|Juhendid|Vaata kõiki',
+ja:'カテゴリー|商品|登録|カタログを検索|検索|OrientDigで購入|詳細を見る|すべての商品|ガイド|すべて見る',
+ko:'카테고리|상품|가입|카탈로그 검색|검색|OrientDig에서 구매|상세 보기|전체 상품|가이드|모두 보기'
+};
+export const en = translations.en.split("|");

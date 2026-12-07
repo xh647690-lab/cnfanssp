@@ -1,0 +1,7 @@
+---
+import {categories} from '../catalog';
+import {en} from '../translations';
+const {heading = 'h2'} = Astro.props;
+const Heading = heading;
+---
+<section id="categories"><Heading data-label="0">{en[0]}</Heading><div class="chips">{categories.map(category=><a href={category.url}>{category.label}</a>)}</div></section>

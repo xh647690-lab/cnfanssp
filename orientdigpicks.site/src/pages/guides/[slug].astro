@@ -1,0 +1,23 @@
+---
+import Layout from '../../components/Layout.astro';
+import {articles} from '../../content';
+import {en} from '../../translations';
+export function getStaticPaths() {
+  return articles.map(article=>({params:{slug:article.slug},props:{article}}));
+}
+const {article} = Astro.props;
+const sourceLabel = (url: string) => {
+  const source = new URL(url);
+  if (source.hostname === 'www.cnfanssp.com') return 'CNFansSP · Jersey-60';
+  const label = source.pathname.split('/').filter(Boolean).at(-1)?.replaceAll('-',' ');
+  return label ? source.hostname.replace('mgt.orientdig.com','OrientDig')+' · '+label : 'orientdigwithqc.com · QC spreadsheet';
+};
+---
+<Layout title={article.title} description={article.intro}><main class="content">
+<a href="/guides/" data-label="8">{en[8]}</a>
+<article aria-labelledby="title"><h1 id="title">{article.title}</h1><p>{article.intro}</p>
+{article.sections.map(([heading,paragraph]:string[])=><section><h2>{heading}</h2><p>{paragraph}</p></section>)}
+<ul class="sources">{article.sources.map((url:string)=><li><a href={url}>{sourceLabel(url)}</a></li>)}</ul>
+</article>
+</main></Layout>
+<style>article{margin-top:12px;padding:clamp(13px,4vw,26px)}article section+section{margin-top:0}.sources{padding-left:20px;font-size:.875rem}.sources li+li{margin-top:5px}</style>

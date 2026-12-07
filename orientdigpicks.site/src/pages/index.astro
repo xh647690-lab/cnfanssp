@@ -1,0 +1,17 @@
+---
+import Layout from '../components/Layout.astro';
+import Categories from '../components/Categories.astro';
+import Products from '../components/Products.astro';
+import {main,featured,buy} from '../catalog';
+import {en} from '../translations';
+import {faqs,articles} from '../content';
+---
+<Layout><main id="top">
+<section class="hero"><div><p class="source">CNFansSP</p><h1>OrientDig<br/>Spreadsheet</h1><form id="catalog-search" action={main+'/index.php'}><input type="hidden" name="m" value="home"/><input type="hidden" name="c" value="Search"/><input type="hidden" name="a" value="lists"/><input required name="keywords" type="search" aria-label={en[3]} placeholder={en[3]}/><button data-label="4">{en[4]}</button></form></div>
+<div class="feature"><a href={main+featured.path}><img src={featured.image} alt={featured.name}/></a><div><span>7632511460</span><h2>{featured.name}</h2><a href={buy} class="button" data-label="5">{en[5]}</a></div></div></section>
+<Categories/><Products/>
+<section aria-labelledby="faq-title"><div class="heading"><h2 id="faq-title">FAQ</h2><a href="/faq/" data-label="9">{en[9]}</a></div>
+<div class="teasers">{faqs.slice(0,3).map(([id,question]) => <a href={'/faq/#'+id}>{question}</a>)}</div></section>
+<section aria-labelledby="guides-title"><div class="heading"><h2 id="guides-title" data-label="8">{en[8]}</h2><a href="/guides/" data-label="9">{en[9]}</a></div>
+<div class="teasers">{articles.slice(0,3).map(article => <a href={'/guides/'+article.slug+'/'}>{article.title}</a>)}</div></section>
+</main></Layout>

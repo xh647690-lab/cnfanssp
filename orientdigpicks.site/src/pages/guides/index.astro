@@ -1,0 +1,6 @@
+---
+import Layout from '../../components/Layout.astro';
+import {articles} from '../../content';
+import {en} from '../../translations';
+---
+<Layout title="OrientDig guides | Spreadsheet, QC and shipping"><main class="content"><h1 data-label="8">{en[8]}</h1><div class="list">{articles.map(a=><a href={'/guides/'+a.slug+'/'}>{a.title}</a>)}</div></main></Layout>

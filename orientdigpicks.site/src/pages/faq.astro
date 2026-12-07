@@ -1,0 +1,21 @@
+---
+import Layout from '../components/Layout.astro';
+import {faqs,faqSources} from '../content';
+---
+<Layout title="OrientDig Spreadsheet FAQ"><main class="content">
+<h1>FAQ</h1>
+<div id="faq-list" class="list">{faqs.map(([id,question,answer])=><details id={id} name="orientdig-faq"><summary>{question}</summary><p>{answer}</p></details>)}</div>
+<nav class="sources" aria-label="Sources">{faqSources.map(url=><a href={url}>{url.includes('cnfanssp.com')?'CNFansSP · Jersey-60':new URL(url).pathname.split('/').filter(Boolean).at(-1)?.replaceAll('-',' ')}</a>)}</nav>
+</main></Layout>
+<script>
+function openLinkedAnswer() {
+  const panel = document.getElementById(location.hash.slice(1));
+  if (panel instanceof HTMLDetailsElement) {
+    panel.open = true;
+    panel.scrollIntoView({block:'nearest'});
+  }
+}
+openLinkedAnswer();
+window.addEventListener('hashchange',openLinkedAnswer);
+</script>
+<style>.sources{margin-top:16px;font-size:.875rem;display:flex;gap:6px 14px}</style>
