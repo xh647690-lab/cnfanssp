@@ -1,0 +1,13 @@
+---
+import Layout from '../../components/Layout.astro';
+import EditorialText from '../../components/EditorialText.astro';
+import { guides } from '../../editorial.js';
+---
+<Layout title="OrientDig Guides · Weidian, QC and Shipping" description="Ten researched OrientDig guides covering Weidian product links, QC photos, sizing, international shipping, parcel tracking and warehouse returns.">
+  <main class="wrap inner">
+    <h1 data-copy="guides">Guides</h1>
+    <div class="guide-list">
+      {guides.map(guide => <a class="card-link" href={'/guides/' + guide.slug + '/'}><EditorialText en={guide.en[0]} /><small><EditorialText en={guide.en[1]} /></small></a>)}
+    </div>
+  </main>
+</Layout>
