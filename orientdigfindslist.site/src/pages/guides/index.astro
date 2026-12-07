@@ -1,0 +1,14 @@
+---
+import Layout from '../../components/Layout.astro';
+import { guides } from '../../guides.js';
+---
+<Layout title="OrientDig Guides | Spreadsheet, QC, Shipping and Returns" description="Practical guides for ordering through OrientDig, from checking Weidian links to parcel tracking.">
+  <main class="wrap resource">
+    <h1 data-copy="guides">Guides</h1>
+    <div class="guide-list">
+      {guides.map((entry) => (
+        <a href={`/guides/${entry.slug}/`} data-translate>{entry.en.title}</a>
+      ))}
+    </div>
+  </main>
+</Layout>

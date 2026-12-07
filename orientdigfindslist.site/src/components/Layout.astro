@@ -1,0 +1,54 @@
+---
+import { origin } from '../catalog.js';
+import { copy } from '../languages.js';
+import '../styles.css';
+const { title = 'OrientDig Spreadsheet', description = copy.en.intro } = Astro.props;
+
+const english = copy.en;
+const locales = Object.keys(copy).map((code) => ({
+  code,
+  label: new Intl.DisplayNames([code], {type: 'language'}).of(code),
+}));
+const icon = 'https://orientdig.com/site.ico';
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>
+  <meta name="description" content={description}>
+  <link rel="icon" href={icon}>
+  <title>{title}</title>
+</head>
+<body>
+  <header>
+    <div class="wrap header">
+      <a class="brand" href="/" aria-label="OrientDig Spreadsheet" data-translate-label>
+        <img src="/orientdig-logo.svg" width="155" height="33" alt="OrientDig">
+      </a>
+      <nav aria-label="OrientDig Spreadsheet" data-translate-label>
+        <a href="/categories/" data-copy="categories">{english.categories}</a>
+        <a href="/spreadsheet/" data-copy="latest">{english.latest}</a>
+        <a href="/faq/" data-copy="faq">FAQ</a>
+        <a href="/guides/" data-copy="guides">Guides</a>
+      </nav>
+      <div class="controls">
+        <select id="language" aria-label="Language" data-translate-label disabled>
+          {locales.map(({ code, label }) => <option value={code} lang={code}>{label}</option>)}
+        </select>
+        <a class="button register" href="https://orientdig.com/register" data-copy="register">{english.register}</a>
+      </div>
+    </div>
+  </header>
+
+  <slot />
+  <footer class="wrap footer"><span data-copy="source">{english.source}</span> <a href={origin}>CNFansSP</a></footer>
+
+  <script>
+    import { initializeLanguage } from '../localization.js';
+    initializeLanguage();
+  </script>
+</body>
+</html>

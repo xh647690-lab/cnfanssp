@@ -1,0 +1,25 @@
+---
+import Layout from '../../components/Layout.astro';
+import { catalogUrl, readCatalog } from '../../catalog.js';
+const {hero, products, searchAction, channelId} = await readCatalog();
+---
+<Layout title="OrientDig Spreadsheet | Latest Listings">
+  <main class="wrap resource">
+    <h1 data-copy="latest">Latest listings</h1>
+    <form class="resource-search" action={searchAction} method="get">
+      <input type="hidden" name="channelid" value={channelId}>
+      <input type="search" name="keywords" required placeholder="Search products" aria-label="Search products">
+      <button class="button" type="submit" data-copy="search">Search</button>
+    </form>
+    <div class="guide-list catalog-rows">
+      {[hero, ...products].map(({name, price, image, href}) => (
+        <a href={href}>
+          <img src={image} width="52" height="44" alt="" loading="lazy">
+          <span data-product={name}>{name}</span>
+          <strong>¥{price}</strong>
+        </a>
+      ))}
+    </div>
+    <a class="reference-link" href={catalogUrl} data-copy="all">View all products</a>
+  </main>
+</Layout>

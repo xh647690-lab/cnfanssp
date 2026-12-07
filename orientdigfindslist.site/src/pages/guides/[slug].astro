@@ -1,0 +1,31 @@
+---
+import Layout from '../../components/Layout.astro';
+import { guides } from '../../guides.js';
+import { references } from '../../research.js';
+
+export function getStaticPaths() {
+  return guides.map((entry) => ({params: {slug: entry.slug}, props: {entry}}));
+}
+
+const {entry} = Astro.props;
+const {title, summary, sections} = entry.en;
+---
+<Layout title={`${entry.en.title} | OrientDig Spreadsheet`} description={entry.en.summary}>
+  <main class="wrap resource">
+    <a class="resource-back" href="/guides/" data-copy="allGuides">All guides</a>
+    <article class="guide-body">
+      <h1 data-translate>{title}</h1>
+      <p class="guide-summary" data-translate>{summary}</p>
+      {sections.map(([heading, body]) => (
+        <section><h2 data-translate>{heading}</h2><p data-translate>{body}</p></section>
+      ))}
+    </article>
+    <h2 class="sources-heading" data-copy="sources">Sources</h2>
+    <ul class="sources">
+      {entry.refs.map((key) => {
+        const [label, href] = references[key];
+        return <li><a href={href} data-translate>{label}</a></li>;
+      })}
+    </ul>
+  </main>
+</Layout>

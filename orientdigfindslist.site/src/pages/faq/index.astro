@@ -1,0 +1,31 @@
+---
+import Layout from '../../components/Layout.astro';
+import { faqs } from '../../faq.js';
+import { references } from '../../research.js';
+---
+<Layout title="OrientDig FAQ | Ordering, QC and Shipping" description="Answers to 24 questions about OrientDig product links, warehouse QC, shipping, and orders.">
+  <main class="wrap resource">
+    <h1 data-copy="faq">FAQ</h1>
+    <div class="questions">
+      {faqs.map((entry) => {
+        const [label, url] = references[entry.source];
+        return <details id={entry.id} name="questions">
+          <summary data-translate>{entry.en.question}</summary>
+          <p data-translate>{entry.en.answer}</p>
+          <a class="reference-link" href={url} data-translate>{label}</a>
+        </details>;
+      })}
+    </div>
+  </main>
+  <script>
+    function revealQuestion() {
+      const question = document.getElementById(location.hash.slice(1));
+      if (question instanceof HTMLDetailsElement) {
+        question.open = true;
+        question.scrollIntoView();
+      }
+    }
+    revealQuestion();
+    window.addEventListener('hashchange', revealQuestion);
+  </script>
+</Layout>

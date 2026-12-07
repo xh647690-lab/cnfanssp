@@ -1,0 +1,63 @@
+---
+import Layout from '../components/Layout.astro';
+import ResourceCards from '../components/ResourceCards.astro';
+import { catalogUrl, readCatalog } from '../catalog.js';
+import { copy } from '../languages.js';
+
+const { categories, products, hero, purchase, itemId, searchAction, channelId } = await readCatalog();
+const english = copy.en;
+---
+
+<Layout>
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-content">
+        <h1 data-copy="headline">{english.headline}</h1>
+        <p data-copy="intro">{english.intro}</p>
+        <form action={searchAction} method="get">
+          <input type="hidden" name="channelid" value={channelId}>
+          <input type="search" name="keywords" required placeholder={english.placeholder} aria-label={english.placeholder}>
+          <button class="button" type="submit" data-copy="search">{english.search}</button>
+        </form>
+        <a class="catalog-link" href={catalogUrl} data-copy="all">{english.all}</a>
+      </div>
+      <div class="featured">
+        <a class="feature-image" href={hero.href}><img src={hero.image} alt={hero.name} data-product={hero.name} fetchpriority="high"></a>
+        <div class="featured-info">
+          <p class="eyebrow" data-copy="featured">{english.featured}</p>
+          <h2><a href={hero.href} data-product={hero.name}>{hero.name}</a></h2>
+          <p class="item-id"><span data-copy="id">{english.id}</span> {itemId}</p>
+          <a class="buy" href={purchase} data-copy="buy">{english.buy}</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="categories" class="section">
+      <h2 data-copy="categories">{english.categories}</h2>
+      <div class="categories">
+        {categories.map(({ name, href }) => <a href={href} data-category={name}>{name}</a>)}
+      </div>
+    </section>
+
+    <section id="latest" class="section listing-section">
+      <div class="section-heading">
+        <h2 data-copy="latest">{english.latest}</h2>
+        <a href={catalogUrl} data-copy="all">{english.all}</a>
+      </div>
+      <div class="products">
+        {products.map(({ name, price, image, href }) => (
+          <article class="product">
+            <a class="product-image" href={href}><img src={image} alt={name} data-product={name} loading="lazy"></a>
+            <div class="product-info">
+              <h3><a href={href} data-product={name}>{name}</a></h3>
+              <strong>¥{price}</strong>
+              <a class="details" href={href} data-copy="details">{english.details}</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+    <ResourceCards />
+  </main>
+</Layout>
+

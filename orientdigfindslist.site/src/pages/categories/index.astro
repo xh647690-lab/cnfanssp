@@ -1,0 +1,13 @@
+---
+import Layout from '../../components/Layout.astro';
+import { readCatalog } from '../../catalog.js';
+const {categories} = await readCatalog();
+---
+<Layout title="OrientDig Spreadsheet | Categories">
+  <main class="wrap resource">
+    <h1 data-copy="categories">Categories</h1>
+    <div class="categories">
+      {categories.map(({name, href}) => <a href={href} data-category={name}>{name}</a>)}
+    </div>
+  </main>
+</Layout>

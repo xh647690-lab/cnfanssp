@@ -1,0 +1,16 @@
+---
+import { faqs } from '../faq.js';
+import { guides } from '../guides.js';
+---
+<section class="section">
+  <div class="section-heading"><h2 data-copy="faq">FAQ</h2><a href="/faq/" data-copy="allFaq">All questions</a></div>
+  <div class="resource-cards">
+    {faqs.slice(0, 3).map((entry) => <a href={`/faq/#${entry.id}`} data-translate>{entry.en.question}</a>)}
+  </div>
+</section>
+<section class="section">
+  <div class="section-heading"><h2 data-copy="guides">Guides</h2><a href="/guides/" data-copy="allGuides">All guides</a></div>
+  <div class="resource-cards">
+    {guides.slice(0, 3).map((entry) => <a href={`/guides/${entry.slug}/`} data-translate>{entry.en.title}</a>)}
+  </div>
+</section>
