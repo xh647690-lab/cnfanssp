@@ -1,0 +1,26 @@
+catalog|Användning av katalogen
+Vad är ett OrientDig- kalkylarblad?|Det är en katalog för att hitta säljarlistan. Denna förhandsvisning använder CNFansSP-produkter och leder till OrientDig för beställningar.
+Var kommer produktnamn och bilder ifrån?|CNFansSP tillhandahåller namn på förteckningen, kortfoton och katalogpriser.
+Vart skickar sökfeltet min fråga?|Den öppnar de motsvarande CNFansSP-resultatet med hjälp av de ord du angav.
+Vart går kategorisknapparna?|De öppnar matching-kategorin på CNFansSP. Använd kategorivalmen där för att fortsätta att bläddra.
+Vad identifierar ID 7632511460?|Det är Weidian-nummeret för Jersey-60.
+Kan jag lita på priset på kassan?|Använd den som referens. bekräfta den valda varianten och aktuella avgifterna i orderformuläret.
+links|Länkar och order
+Var ska jag registrera mig?|Använd registreringsknappen för att öppna OrientDig-registreringssidan.
+Hur använder jag en Weidian-länk med OrientDig?|Lämna hela säljare URL i OrientDig. Kontrollera att objekt ID och säljare matchar innan du fortsätter.
+Kan jag använda Taobao eller 1688 länkar?|Använd den fullständiga URL-adressen för marknadsföringen.
+Vad ska jag kolla om en listing inte öppnas?|Öppna den ursprungliga säljarlänken först. Om den fortfarande visar objektet, försök att importera den exakta URL i OrientDig.
+Var ska jag välja storlek och färg?|Välj dem på OrientDig-ordersidan och jämföra dessa alternativ med säljarens listning.
+Vad betyder "Köp" i OrientDig?|Försäljaren har köpt, kolla ordern för lokal leverans till lageret.
+inspection|QC och retur
+Vad är OrientDig QC-bilder?|De visar det föremål som erhålls för inspektion.
+Kan jag be om ett foto med mätningar?|OrientDig beskriver en detaljerad fototjänst. Ange en mätning, till exempel bredden på lågen.
+Hur jämför jag tröjorna?|Mät ett plagg som du äger, jämför sedan samma enheter och mätmetod med säljarens diagram.
+Tänk om lagerbilderna visar fel storlek?|Håll det objektet utanför ditt internationella paket och skicka stöd till foton och det valda beställningsalternativet.
+När kan jag begära en återvändo utan anledning?|I den officiella guiden anges fem dagar från lagring i lager när säljaren garanterar retur och varan är kvalificerad.
+shipping|Förpackning och transport
+Hur beräknar jag OrientDig-sändningen?|Använd estimeringsverktyget med mått av destinationen och paket och jämför sedan de ruter som visas.
+Vad är OrientDig repetitionspaket?|Förvaringscentret förbereder de utvalda varorna och mäter paketet innan du skickar in.
+Varför kan paketdimensionerna påverka anmälan?|En stor paket kan prissättas efter dimensionell vikt beroende på transportören.
+Varför skulle jag kunna se inhemsk och internationell frakt separat?|Inomlandsskipen täcker säljaren till lager och det internationella priset täcker utgående paket.
+Vilket nummer ska jag använda?|Använd försäljare efterföljning före ankomst till lager och ditt paket efter internationell avsändning.

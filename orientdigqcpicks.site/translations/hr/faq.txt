@@ -1,0 +1,26 @@
+catalog|Koristeći katalog
+Što je OrientDig preglednica?|U ovom je katalogu za pronalaženje popisnih prodavača.
+Odakle su imena proizvoda i slike?|CNFansSP pruža imena na listi, fotografije kartica i cijene kataloga.
+Gdje će polje za pretragu poslati moje pitanje?|Otvara odgovarajuće rezultate CNFansSP-a pomoću upuća koje ste upili.
+Gdje se gubi tipka kategorije?|Otvaraju kategoriju za usklađivanje na CNFansSP. Koristite odabir kategorije tamo da biste nastavili pregledati.
+Što identifikuje ID 7632511460?|To je Weidian ID za Jersey-60. CNFansSP koristi 6667 za svoju stranicu detalja.
+Mogu li se osloniti na katalognu cijenu na blagajni?|U uputku potvrdi odabranu varijantu i trenutne naknade.
+links|Povezivanje i redoslijed
+Gdje se registrirati?|Koristite dugme za prijavu za otvaranje stranice za registraciju OrientDig.
+Kako da koristim vezu sa OrientDigom?|Priključite u OrientDig cijeli URL prodavača. Provjerite da li se ID stavke i prodavač udovoljavaju prije nastavka.
+Mogu li koristiti Taobao ili 1688 linkove?|U 1688. provjeri minimalnu količinu i odgovarajuću cijenu.
+Što da provjerim kada se lista ne otvori?|Otvorite originalnu vezu prodavača. Ako se još uvijek prikazuje predmet, pokušajte uvoziti točan URL u OrientDig.
+Gdje da izaberem veličinu i boju?|Izaberite ih na stranici za naručivanje OrientDig i usporedite te opcije s popisom prodavača.
+Što znači "Kupljen" u OrientDig?|Prodavatelj je kupio, provjeri vrijeme za poslanje u skladište.
+inspection|KC i povrat
+Što su OrientDig QC fotografije?|Pokazuju stavku koju ste dobili za inspekciju.
+Mogu li tražiti fotografiju s mjerama?|OrientDig opisuje detaljnu uslugu fotografije.
+Kako da usporedim veličine dresova?|Mjeri odjeću koju posjeduješ, zatim uporedi iste jedinice i metodu mjerenja s grafikonom prodavca.
+Što ako fotografije skladišta pokazuju pogrešnu veličinu?|Držite taj predmet izvan međunarodne pakete i pošaljite podršku s fotografijom i odabranom opcijom narudžbine.
+Kad mogu zatražiti povrat bez razloga?|U službenom vodiču se navodi pet dana od skladištenja kada prodavač jamči povrat i stavku.
+shipping|Špiranje i pakiranje
+Kako proceniti brodovanje OrientDig?|Koristite alat za procjenu s mjerodavnim mjerodavima destinacije i paketa, a zatim uporedite prikazane rute.
+Što je OrientDig probni pakiranje?|U skladištu se pripremaju odabrani predmeti i mjeriti pakiran paket prije nego što pošaljete pošiljku.
+Zašto dimenzije paketa mogu utjecati na citat?|Veliki paket može se cijeniti po dimenzionalnoj težini ovisno o prevozniku.
+Zašto bih mogao vidjeti domaće i međunarodne brodove odvojeno?|Domovinska prijevoza pokriva prodavač do skladišta, a međunarodna ponuda pokriva pošiljku koja ide van.
+Koji broj za praćenje da koristim?|Koristite praćenje prodavača prije dolaska u skladište i broj praćenja paketa nakon međunarodne isporuke.

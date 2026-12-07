@@ -1,0 +1,26 @@
+catalog|Utilizzando il catalogo
+Che cos'è un foglio di calcolo OrientDig?|Si tratta di un catalogo per trovare annunci di venditori.
+Da dove provengono i nomi e le immagini dei prodotti?|Il CNFansSP fornisce i nomi delle liste, le foto delle carte e i prezzi del catalogo.
+Dove la casella di ricerca manda la mia richiesta?|Si aprono i risultati corrispondenti del CNFansSP utilizzando le parole inserite.
+Dove vanno i pulsanti di categoria?|Apriamo la categoria di corrispondenza su CNFansSP. Utilizzare il selettore di categoria per continuare a navigare.
+Cosa identifica l'ID 7632511460?|E' l'ID dell'articolo Weidian per Jersey-60.
+Posso fare affidamento sul prezzo del catalogo alla cassa?|Confirma la variante selezionata e le spese correnti nel modulo di ordine.
+links|Links e ordini
+Dove mi iscrivo?|Utilizzare il pulsante di registrazione per aprire la pagina di registrazione di OrientDig.
+Come faccio a usare un collegamento Weidian con OrientDig?|Inserire l'URL completo del venditore in OrientDig. Controllare che l'ID dell'articolo e il venditore corrispondano prima di continuare.
+Posso usare Taobao o collegamenti 1688?|Usate l'URL completo dell'elenco del mercato.
+Cosa devo controllare quando un annuncio non si apre?|Apri il link originale venditore prima. Se mostra ancora l'articolo, prova ad importare l'URL esatta in OrientDig.
+Dove scegliere la taglia e il colore?|Sceglietele nella pagina di ordinazione di OrientDig e confrontatele con l'elenco del venditore.
+Che cosa significa "acquistato" in OrientDig?|L'acquisto del venditore è stato effettuato.
+inspection|QC e restituzioni
+Che cosa sono le foto di OrientDig QC?|Confronterete l'etichetta, il colore e la condizione con l'ordine.
+Posso chiedere una foto con le misure?|OrientDig descrive un servizio di foto dettagliate.
+Come posso confrontare le taglie della maglietta?|Misura un capo che possiedi, poi confronta le stesse unità e il metodo di misura con il grafico del venditore.
+E se le foto del magazzino mostrassero la dimensione sbagliata?|Tenere l'articolo fuori dal pacchetto internazionale e inviare il supporto della foto e dell'opzione di ordine selezionata.
+Quando posso richiedere un ritorno senza motivo?|La guida ufficiale elenca cinque giorni dal momento in cui il venditore garantisce il ritorno e l'articolo è qualificato.
+shipping|Trasporti e imballaggio
+Come posso valutare la spedizione di OrientDig?|Utilizzare lo strumento di stima con la destinazione e le misure del pacco, quindi confrontare i percorsi mostrati.
+Cos'e' la confezione di prove di OrientDig?|Il magazzino prepara gli articoli selezionati e misura il pacco imballato prima di inviare la spedizione.
+Perché le dimensioni del pacco possono influire sul preventivo?|Un pacchetto voluminoso può essere valutato per peso dimensionale a seconda del vettore.
+Perché dovrei vedere le spedizioni nazionali e internazionali separatamente?|La spedizione nazionale copre il venditore al magazzino e la quotazione internazionale copre il pacco in uscita.
+Quale numero di localizzazione dovrei usare?|Utilizzare il tracciamento del venditore prima dell' arrivo in magazzino e il numero di tracciamento del pacchetto dopo la spedizione internazionale.

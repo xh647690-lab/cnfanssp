@@ -1,0 +1,26 @@
+catalog|Gebruik van de catalogus
+Wat is een OrientDig-schema?|Het is een catalogus voor het vinden van verkoperslijsten.
+Waar komen de productnamen en foto's vandaan?|CNFansSP verstrekt de namen van de notering, de foto's van de kaart en de catalogusprijzen.
+Waar stuurt de zoekruimte mijn vraag?|Het opent de overeenkomstige CNFansSP-resultaten met behulp van de woorden die u hebt ingevoerd.
+Waar gaan de categorie knoppen naartoe?|Ze openen de matching-categorie op CNFansSP. Gebruik de categorie selector om verder te bladeren.
+Wat identificeert ID 7632511460?|Het is de Weidian item ID voor Jersey-60. CNFansSP gebruikt 6667 voor zijn eigen detailpagina.
+Kan ik vertrouwen op de catalogusprijs bij de kassa?|Gebruik het als referentie. Bevestig de geselecteerde variant en de lopende kosten in het bestelformulier.
+links|Links en bestelling
+Waar moet ik me registreren?|Gebruik de aanmeldingsknop om de OrientDig-registratiepagina te openen.
+Hoe gebruik ik een Weidian-link met OrientDig?|Pas de volledige URL van de verkoper in OrientDig. Controleer of de item-ID en de verkoper overeenkomen voordat u verder gaat.
+Kan ik Taobao of 1688-links gebruiken?|Gebruik de volledige marktplaats-URL. Op 1688, check alle minimale hoeveelheid en de toepasselijke prijsniveaus.
+Wat moet ik controleren als een lijst niet geopend wordt?|Open eerst de originele verkoperskakel. Als het nog steeds het item toont, probeer die exacte URL in OrientDig te importeren.
+Waar moet ik maat en kleur kiezen?|Kies ze op de bestelpagina OrientDig en vergelijk deze opties met de lijst van de verkoper.
+Wat betekent "Kopen" in OrientDig?|De verkoper heeft de aankoop gedaan.
+inspection|QC en retour
+Wat zijn OrientDig QC foto's?|Vergelijk het etiket, de kleur en de conditie met uw bestelling.
+Mag ik een foto met metingen?|OrientDig beschrijft een gedetailleerde foto-service.
+Hoe vergelijk ik truien?|Meten van een kledingstuk dat u bezit, dan vergelijken dezelfde eenheden en meetmethode met de kaart van de verkoper.
+Wat als de foto's van het magazijn de verkeerde grootte tonen?|Houd dat item buiten uw internationale pakket en stuur de ondersteuning van de foto en de geselecteerde besteloptie.
+Wanneer kan ik een terugkeer aanvragen zonder reden?|De officiële gids vermeldt vijf dagen vanaf opgeslagen in het magazijn wanneer de verkoper garandeert dat het item terugkomt en in aanmerking komt.
+shipping|Vervoer en verpakking
+Hoe schatte ik de verzending van OrientDig?|Gebruik de schattingstool met de bestemming en de maat van het pakket en vergelijk de aangegeven routes.
+Wat is de OrientDig repetitie verpakking?|Het pakhuis bereidt de geselecteerde artikelen voor en meet het verpakte pakket voordat u de zending stuurt.
+Waarom kunnen de afmetingen van de pakketten de aanmelding beïnvloeden?|Een grootschalige pakket kan worden geprijsd op basis van dimensionaal gewicht, afhankelijk van de vervoerder. Vergelijk de routevoorwaarden met dezelfde inputs.
+Waarom zou ik de binnenlandse en internationale scheepvaart apart kunnen zien?|De binnenlandse verzending dekt de verkoper tot het magazijn.
+Welk nummer moet ik gebruiken?|Gebruik de tracking van de verkoper vóór aankomst in het pakhuis en het trackingnummer van uw pakket na internationale verzending.

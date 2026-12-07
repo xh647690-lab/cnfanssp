@@ -1,0 +1,26 @@
+catalog|Uża l- katalogo
+X' hi l- tabella ta ' tabella OrientDig?|Dan huwa katalogo biex issib lista tal-bejjiegħa. Din il-previżjoni tuża prodotti CNFansSP u twassal għal OrientDig għall-ordnijiet.
+Minn fejn ġejjin l- ismijiet u l- ritratti tal- prodotti?|Il-CNFansSP jipprovdi l-ismijiet tal-lista, il-ritratti tal-karti u l-prezzijiet tal-katalogu.
+Fejn il-kaxxa tat-tfittxija tibgħat il-mistoqsija tiegħi?|Dan jinfetaħ ir-riżultati korrispondenti tal-CNFansSP bl-użu tal-kliem li tkejjel.
+Fejn imorru l- buttuni tal- kategorija?|Huma jiftħu l-kategorija li taqbel fuq CNFansSP. Uża s-selector tal-kategorija hemm biex tkompli t-tfittex.
+X'identifika l- ID 7632511460?|Dan huwa l-ID ta 'l-oġġett Weidian għal Jersey-60. CNFansSP juża 6667 għall-paġna tad-dettall tagħha stess.
+Nista' nafda fuq il-prezz tal-katalogu fil-kaxxa?|Użaha bħala referenza. Ikkonferma l-varjant magħżul u l-imposti kurrenti fil-formola tal-ordni.
+links|Links u ordni
+Fejn niġistra?|Uża l- buttuna ta ' reġistrazzjoni biex tiftaħ il- paġna ta ' reġistrazzjoni ta ' OrientDig.
+Kif nuża link Weidian ma 'OrientDig?|Żomm l- URL sħiħa tal- bejgħ fil- OrientDig. Iċċekkja li l- ID tal- oġġett u l- bejgħ jaqblu qabel ma tkompli.
+Nista' nuża Taobao jew 1688 links?|Uża l-URL sħiħa tal-lista tas-suq. fuq 1688, iċċekkja kwalunkwe kwantità minima u l-livell tal-prezz applikabbli.
+X'għandi nagħmel jekk l- lista ma tiftaħx?|Agħmel l- link oriġinali seller l- ewwel. Jekk xorta turi l- oġġett, ipprova importat dak l- URL eżatt fil OrientDig.
+Fejn nagħżel id- daqs u l- kulur?|Agħżelhom fuq il-paġna ta' ordni OrientDig u qarrba dawk l-għażliet mal-lista tal-bejjiegħ.
+X' tfisser "Purchased" f'OrientDig?|Il-bejgħ mill-bejjiegħ sar. Iċċekkja l-iskeda tat-tim tal-ordni għall-kunsinna lokali għall-maħżen.
+inspection|QC u ritorni
+X'inhuma t- ritratti ta' OrientDig QC?|Jidher l- oġġett li rċevejt għall-ispezzjoni. Qarrba l- etiqueta, il- kulur u l- kundizzjoni mal- ordni attwali tiegħek.
+Nista' nista' nista' nixtieq ritratt b'kejl?|L-OrientDig jiddeskrivi servizz ta' ritratti dettaljati. Spjega kejl, bħal width tal-fratta, fit-talba tiegħek.
+Kif nista' nipparan id-daqs tal-ġerses?|Ikkalkula ħwejjeġ li għandek, imbagħad qarrba l-istess unitajiet u l-metodu ta' kejl mal-karta tal-bejjiegħ.
+X'jiġri jekk il- ritratti tal- magazzin juru d- daqs ħażin?|Żomm dak l- oġġett barra mill- pakkett internazzjonali tiegħek u tibgħat appoġġ il- ritratt u l- għażla ta ' ordni magħżula.
+Meta nista' nitlob ritorn mingħajr raġuni?|Il-gwida uffiċjali tidentifika ħames ijiem minn Imħażen fil-magaż meta l-bejjiegħ jiggarantixxi r-ritorn u l-oġġett jikkwalifika.
+shipping|Is-sjieda u l-imballaġġ
+Kif nista' stma' l- ispejjeż tal-bastimenti ta' OrientDig?|Uża l- għodda tal- stima tagħha mal- destinazzjoni u l- kejl tal- pakkett tiegħek, imbagħad qarrba l- rotot murija.
+X'inhu l- imballaġġ ta ' l- imħatri ta ' OrientDig?|Il- magazzin jipprepara l- oġġetti magħżula u jimmira l- pakkett imballat qabel ma tissottometti l- spediment.
+Għaliex id-dimensjonijiet tal-pakkett jistgħu jaffettwaw il-kwotazzjoni?|Parċel voluminuż jista' jiġi pprezzat skont il-piż dimensjonali skont it-trasportatur. Qarrba t-termini tat-triq bl-istess inputs.
+Għaliex nista' nara l- istimenti domestiċi u internazzjonali b'mod separat?|Il-merkanzija domestika tkopri l-bejjiegħ għall-magazzin.
+X'numru ta' segwitu għandi nżomm?|Uża traċċar tal- bejgħ qabel l- wasla tal- magazzin u n- numru tat- traċċar tal- pakkett tiegħek wara l- ispatta internazzjonali.

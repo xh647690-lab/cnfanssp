@@ -1,0 +1,26 @@
+catalog|Katalogien käyttö
+Mikä on OrientDig- laskentalevy?|Tämä esittely käyttää CNFansSP-tuotteita ja johtaa tilauksiin OrientDig:hen.
+Mistä tuotteiden nimet ja kuvat tulevat?|CNFansSP antaa luetteloiden nimet, korttikuvat ja kataloogit.
+Minne hakukenttä lähettää kyselytäni?|Se avaa vastaavia CNFansSP-tuloksia käyttämällä kirjoittamia sanoja.
+Minne luokkakappaleet menevät?|Se avaa CNFansSP:n vastaavaan luokkaan.
+Mitä ID 7632511460 tunnistaa?|Se on Weidian-luettelo Jersey-60:lle.
+Voinko luottaa kataloogiturhaan?|Käytä sitä viittauksena. Vahvista valittu variantti ja nykyiset maksut tilauksen lomakkeessa.
+links|Linkit ja järjestely
+Missä rekisteröidyn?|Käytä rekisteröintipainiketta OrientDig- rekisteröintisivuston avaamiseksi.
+Miten voin käyttää Weidian-yhteyttä OrientDigin kanssa?|Liitä myyjän URL-osoite OrientDig:een. Tarkista, että kohteen tunnus ja myyjä vastaavat ennen jatkotoiminta.
+Voinko käyttää Taobao- tai 1688-linkkiä?|Käytä markkinatilan koko URL:tä.
+Mitä minun pitäisi tarkistaa, jos lista ei avaudu?|Jos se näyttää edelleen tuotteen, yritä tuoda se tarkka URL OrientDig.
+Missä voin valita koko ja väri?|Valitse ne OrientDig- tilaussivustosta ja vertaa nämä vaihtoehdot myyjän listaukseen.
+Mitä "Ostettu" tarkoittaa OrientDigissä?|Myyjä on ostanut, tarkista tilauksen aikaväli paikalliselle lähetykseen varastoon.
+inspection|KQ ja palautukset
+Mitä OrientDig QC-kuvia?|Näytetään tarkastukseen vastaanotettu esine, vertaillaan merkki, väri ja tila.
+Voinko pyytää kuvaa mittauksista?|OrientDig kuvaa yksityiskohtaista kuvauspalvelua.
+Miten vertailen turkki-pukuja?|Mittauta omaasi vaatteet ja vertaile samat yksiköt ja mittausmenetelmät myyjän kaavioon.
+Entä jos varastossa on väärä koko?|Pidä tuo esine pois kansainvälisestä pakettistäsi ja lähetä tukivalokuva ja valittu tilausvaihtoehto.
+Milloin voin pyytää ilman syytä palautusta?|Virallinen oppa on lueteltu viiden päivän kuluttua varastoon, jolloin myyjä takaa palautuksen ja tuotteen kelpoisuuden.
+shipping|Lähetys ja pakkaus
+Miten arvioisin OrientDig-laivan?|Käytä sen arviointikoneen määräpaikkaanne ja pakettien mittauksiin, ja vertaile sitten esitettyjä reittejä.
+Mitä OrientDig-harjoituksen pakkaus on?|Varasto valmistelee valitut tuotteet ja mittaa pakattu paketti ennen lähetystä.
+Miksi paketin mitat voivat vaikuttaa lainaukseen?|Kylmä paketti voidaan hintaa kuljettajan mukaan ulottuvuuden painon mukaan.
+Miksi katson kotimaista ja kansainvälistä kuljetusta erikseen?|Kotimainen kuljetus kattaa myyjän varastoon ja kansainvälinen tarjous kattaa lähtöpaketin.
+-Mitä jäljitysnumeroa minun pitäisi käyttää?|Käytä myyjän jäljitys ennen varastoon saapumista ja pakettien jäljitysnumero kansainvälisen lähetyksen jälkeen.

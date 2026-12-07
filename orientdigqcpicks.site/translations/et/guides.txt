@@ -1,0 +1,50 @@
+spreadsheet|Kuidas kasutada OrientDig arvutiteheidi|Leia nimekiri, kinnita selle isikus ja hoia originaal müüja link.
+Alusta CNFansSP otsinguaht. Proovige üks toote nimi, siis kategooria, kui nimi on liiga lai. Avage toote üksikasjad ja salvestage müüja URL pealkirja kõrval. lühike pealkiri nagu Jersey-60 aitab teil ainult leida kataloogi rida uuesti.
+Jersey-60 näidis on CNFansSP üksikasjalik number 6667 ja Weidian esemete ID 7632511460. Võrdle müüja link OrientDig toote URL enne hinna võrdlemist.
+Kui nimekiri avatakse, valige kavandatud suurus ja värv ja loe müüja märkused varianti kohta. Kui teine rida tundub odavam, võrrelge täpse varianti ja riigisisese tarnimiskulu.
+https://www.cnfanssp.com/AllProducts/6667.html
+how-to-buy|Kuidas osta OrientDig|Järgige müüja poolt rahvusvahelisele pakkile esitatud tellimust.
+Avage ametlik OrientDig registreerimislehekülg, kasutage siis toote link või lisage originaal müüja URL agendi otsingusse. Võrdle tulemust müüjaleheküljaga ja valige enne ostukäsku loomist täpne varianti ja kogus.
+Vaadake toote hind ja Hiina kodumaine laevandus eraldi reedel, kui see on olemas.
+Kui eseme on varustatud, avage kontrollifotod ja võrdle suuruse, värvi ja koguse. Kui ei ole, võtke ühendust tugiteenindusega, kui eseme on veel laos. Kui kõik sobib, valige pakendi jaoks varustatud esemed ja vaadake saatmise praegust hinnat enne saatmist.
+https://mgt.orientdig.com/help-center/shopping-assistant-guidance/
+weidian|OrientDig Weidian linki konverter juhend|Hoidke kauplemiskoht ja toote ID impordi ajal tervikuna.
+Originaal Weidian aadress sisaldab elementID parametri. Jersey-60 puhul on see 7632511460. Vastav OrientDig aadress kasutab shop_type=weidian koos id=7632511460.
+Kui link on turuplatsi osavõtt, avage see kõigepealt ja kopeerige lõpp müüja URL. Kui OrientDig ei importi otsest linkit, proovige otsingul täielikku Weidian URL-i. Avatage originaalnimekiri eraldi, et näha, kas müüja näitas endiselt toote.
+Enne tellimist võrrelda olemasolevaid võimalusi ja suurusdiagrammi. Eri nimekirjade vahel ilmnevad identsed pildid, nii et ainult pildist vastav näide annab vähe usaldust selles, et teil on sama müüja või varianti. Hoidke oma tellimusmärgid originaal-URL.
+https://www.cnfanssp.com/AllProducts/6667.html
+taobao-1688|Impordi Taobao ja 1688 sideme OrientDigisse|Kasuta originaalseid turuplatsi URL-d ja kontrollige pakkumiste koguseid.
+Avatage originaal Taobao või 1688 nimekiri ja kopeerige kogu toote URL OrientDig. Hoidke URL aadressipaari, kui see on pärit jagatud suunist. Numeriline ID kopeeritud ise kaotab turukontekst.
+1688 puhul kontrolli minimaalset tellimiskogust ja sellele kogusele kehtivat hinda. Kui teete, et olete saanud ühe või mitme toote või ühe toote müügi, siis peate otsima, kas see on teie jaoks vajalik.
+Kui agendilehel on päritolule erinev hind, suurus või kogus, peatu enne makset. Säilitage täpse valiku ekraanid ja kasutage OrientDig-i toetust, et selgitada erinevust.
+https://mgt.orientdig.com/help-center/shopping-assistant-guidance/
+qc-photos|Kuidas kontrollida OrientDig QC fotod|Tee tarkistuslist, et saada täpselt tellitud varianti.
+Alustage tellimuse üksikasjadega. Võrdle suuruse märgistus, valik nime, kogust ja nähtava seisundi teie tellimusega. Müüja pildid näitavad reklaamitud esemet. Teie tellimusega seotud laua pildid annavad teile ülevaate saabunud osast.
+Kui on vaja kasutada ühe mõõdetava kontrolli, kui on vaja midagi sobivat, siis küsi trasi jaoks riietust, mis on laialdatud, ja võrdle seda mõõdet oma riietusega.
+Kui fotod näitavad probleemi, identifitseerige fotod ja konkreetne ebaõnnestumine tugiteeninduse sõnumi. Hoidke see objekt lauda, kui küsite oma valikuvõimalustest.
+https://mgt.orientdig.com/help-center/value-added-services/
+shipping-cost|Hindada OrientDig'i laevandamist enne lähetamist|Võrreldake vedaja hinnangut, kasutades samu pakendi eeldusi.
+Kirjuta sihtkoht ja pakkide teave OrientDig ⁇  hinnangutööriist. Alustage parimaid kättesaadavaid kaalu ja mõõtmeid.
+Võrdle lihtsat kolme reidiga: kaubad, müüja-varustuse ja rahvusvaheline pakettide saatmine. Lisage valikulised ettevalmistamise teenused, kui valitud. Kui võrrelda kompaktpaketti suuremate pakettidega, märkige pakendi muutused hinnangut taga.
+Kui paketti on mõõdetud, kontrollige kulud uuesti. Enne pakettide valikut vaadake läbi selle praegune suurus ja toote piirnormid ning sihtkohta esitatud teave.
+https://mgt.orientdig.com/help-center/logistics-platform-introduction/
+rehearsal-packing|OrientDig proovi pakendamine selgitatud|Kui pakendi hinnang on ebakindel, nõua pakitud mõõtmised.
+Kooskuspakendamine annab teile mõõdet, kui lauda valmib valitud tooteid.
+Otsusta, millised pakendisse kuuluvad varud ja millist pakendit sa tahad hoida. Kasti eemaldamine võib vähendada mahu, kuid võib ka vähendada kaitset. Võrdle lauda tagastatud kaalu ja mõõde sihtkohta kandja piirangutega.
+Kui olete pakitud, siis käi uuesti läbi saatmise hinnang nende väärtustega. Vaadake enne taotluse esitamist ametlikus teenuslehel praeguse proovi hind ja pöördumise. Kui sisu hiljem muudate, ei pruugi varasem mõõte enam kirjeldada lõplikku paketti.
+https://mgt.orientdig.com/help-center/value-added-services/
+order-status|OrientDig tellimusstatused ja mida kontrollida|Erinevad müüja ostmine, siseriiklikud tarnimised ja laudavarud.
+Ostetud tähendab, et OrientDig on ostnud müüja ostust. Laetud (Local) näitab, et müüja saatis vara lauda poole. Saetud näitab lauda saabumist.
+Kui tellimus jääb ostetud, kontrollige, kui kaua müüja ütleb, et see võtab, et saata oma konkreetne varianti.
+Kui sa saadad ühendust tugiteenindusega, saatke tellimuse number, viimane seisund ja kuupäev, mil see on muutunud.
+https://mgt.orientdig.com/help-center/status-of-the-shopping-agent-orders/
+warehouse-returns|taotleda OrientDig'i tagasimakse või vahetamise|Tegutseda, kui vara on varustatud, ja kontrollida müüja õigsust.
+OrientDig kirjeldatud põhjendamatu tagasimakse kategooria puhul kontrollige, kas müüja pakub tagasimakseid ja kas toode vastab müüja tingimustele.
+Kui teete midagi valesti, identifitseerige täpne ebaõnnestumine, näiteks tellimus M ja märgistusel näidatud L suurus. Kasutage oma kontost vastavat taotlusvõimalust.
+Hoidke vara väljaparkist väljaparkist, kuni OrientDig kontrollib müüja. Vaadake taotlusel esitatud kõik riigisiseste laevandus- või teeninduskulud ja küsige üksikasjalikku summat, kui see pole selge.
+https://mgt.orientdig.com/help-center/terms-of-promised-returns-with-no-reasons/
+jersey-sizing|Püksikpükside suurus ja kohandamise kontrollnimekiri|Võrdle nimekirja variant ja mõõta juba omandanud riided.
+Ava oma originaalsel müüja detailil ja otsi suuruse graafikuid, variantide märkmeid ja kohandamisviise. CNFansSP-lehel identifitseeritakse Jersey-60 punkti 7632511460.
+Kui soovite trükkida, kirjuta välja nimi ja number täpselt nii, nagu soovitud, ning kinnita, et müüja saab välja valitud kombinatsiooni pakkuda.
+Kui laua pildid jõuavad, võrrelge märgistust, trükit ja värvi tellimusega. Kui graafik oli kahekehaline, küsige seda, mis näitab asjakohast mõõdet kiudiga. Kontrollige müüja tagasimakse tingimusi enne kohandatud versiooni taotlemist.
+https://www.cnfanssp.com/AllProducts/6667.html

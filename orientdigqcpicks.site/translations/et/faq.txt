@@ -1,0 +1,26 @@
+catalog|Kataloogi kasutamine
+Mis on OrientDig arvutistik?|See on müüjate nimekirja leidmiseks mõeldud kataloog.
+Kust toodete nimed ja pildid tulevad?|CNFansSP annab nimed, kaardi pildid ja kataloogimäärad.
+Kuhu otsingukontor minu päringu saatma läheb?|See avab vastavad CNFansSP tulemused, kasutades sisestatud sõnu.
+Kuhu kategooria nupud lähevad?|Nad avaksid CNFansSP-i vastav kategooria.
+Mida ID 7632511460 tunnistab?|See on Jersey-60-i Weidiani ID. CNFansSP kasutab 6667 oma üksikasjalikel lehekülgedel.
+Kas ma võin loota kassaga kataloogihinnale?|Kasuta seda viiteina.
+links|Seadmed ja tellimine
+Kus ma registreerun?|Kasuta registreerumisnähtit, et avada OrientDig registreerimislehekülg.
+Kuidas ma saan kasutada Weidiani sidet OrientDigiga?|Lige müüja URL-i Orienti Digis. Kontrollige, kas toote ID ja müüja vastavad enne jätkamist.
+Kas ma saan kasutada Taobao või 1688 sidemeid?|Kasutage turuplatsi täielikku nimekirja URL-d. 1688. aastal, kontrollige minimaalset kogust ja kohaldatavat hinda.
+Mida ma peaksin kontrollima, kui nimekiri ei avane?|Kui see veel näitas toote, proovige importida täpselt see URL OrientDig.
+Kus ma valiksin suuruse ja värvi?|Valige need OrientDig'i tellimuslehel ja võrdle neid võimalusi müüja nimekirjaga.
+Mida tähendab "Ortendatud" OrientDig'is?|Müüja ostmine on tehtud, vaata tellimuse ajakava kohalikeks saadetuks lauda.
+inspection|KQ ja tagasimakse
+Mis on OrientDig QC fotod?|Nad näitavad kontrolli jaoks saadud toote ja võrdle märgistust, värvi ja seisund teie tegeliku tellimusega.
+Kas ma võin küsida pilti mõõtega?|OrientDig kirjeldab üksikasjalikku foto teenust.
+Kuidas ma trusside suurusi võrreldan?|Mõõtke oma riided ja võrdle siis sama ühiku ja mõõtmise meetodi müüja graafikuga.
+Mis siis, kui laua pildid näitavad valesti suurust?|Hoia see eseme oma rahvusvahelisest pakkist välja ja saatke selle foto ja valitud tellimusvõimaluse.
+Millal ma saan ilma põhjuseta tagasi paluda?|Ametlik juhend loeb 5 päeva pärast laudavarustamist, mil müüja tagab tagastamise ja vara kvalifitseerimise.
+shipping|Laevandus ja pakkimine
+Kuidas hinnata OrientDig'i laevandust?|Kasutage selle hinnangut oma sihtkoha ja pakendi mõõtmisega ning võrdlege näidatud marsruute.
+Mis on OrientDig proovi pakendamine?|Varus valmistab välja valitud tooteid ning mõõdab pakitud paketti enne saadetist.
+Miks pakendi mõõdud võivad mõjutada hinnangut?|Suur pakk võib hinnata mõõdetult sõltuvalt transportijatest.
+Miks peaksin vaatama riigisisese ja rahvusvahelise laevanduse eraldi?|Kodumaine laevandus hõlmab müüjat laaga, rahvusvaheline pakkumine hõlmab väljaparkke.
+Millist jälgimisnumbrit ma peaksin kasutama?|Kasuta müüja jälgimist enne lauda saabumist ja pakendi jälgimisnumber pärast rahvusvahelist saadetist.

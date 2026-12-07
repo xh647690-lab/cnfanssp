@@ -1,0 +1,50 @@
+spreadsheet|Hoe een OrientDig- spreadsheet te gebruiken|Zoek een lijst, bevestig de identiteit en houd de link van de originele verkoper.
+Begin met het zoekvak CNFansSP. Probeer één productnaam, dan de categorie als de naam te breed is. Open de productdetail en save de verkoper URL naast de titel. Een korte titel zoals Jersey-60 helpt je alleen weer de catalogus rij te vinden.
+Het Jersey-60 voorbeeld heeft een CNFansSP detailnummer van 6667 en een Weidian item ID van 7632511460. Vergelijk de verkoperskakel met de OrientDig product URL voordat je prijzen vergelijkt.
+Als de lijst is geopend, selecteer de beoogde grootte en kleur en lees de notities van de verkoper over de variant. Als een andere rij goedkoper lijkt, vergelijk de exacte variant en de binnenlandse leveringskosten.
+https://www.cnfanssp.com/AllProducts/6667.html
+how-to-buy|Hoe te kopen met OrientDig|Volg een bestelling van de verkoper die op de lijst staat, naar het internationale pakket.
+Open de officiële OrientDig-registratiepagina, gebruik vervolgens de productlink of plak de originele verkoper-URL in de zoekopdracht van de agent. Vergelijk het resultaat met de verkoperpagina en selecteer de exacte variant en hoeveelheid voordat u de bestelling maakt.
+De prijs van het artikel en de binnenlandse Chinese verzending als afzonderlijke lijnen, indien beschikbaar.
+Wanneer het item in voorraad is, maak de foto's van de inspectie open en vergelijk de grootte, kleur en hoeveelheid. Voor een discrepantie, neem contact op met de ondersteuning terwijl het item nog in het magazijn is. Als alles overeenkomt, selecteer de voorraad artikelen voor uw pakket en bekijk de huidige verzendingsvoet voordat u het verzendt.
+https://mgt.orientdig.com/help-center/shopping-assistant-guidance/
+weidian|OrientDig Weidian link converter gids|Houd de marktplaats en het item-ID intact bij het importeren van een lijst.
+Het originele Weidian-adres bevat een itemID-parameter. Voor Jersey-60 is dat 7632511460. Het overeenkomstige OrientDig-adres gebruikt shop_type=weidian samen met id=7632511460. Bewaar de twee waarden als een paar bij het vergelijken van links.
+Als de link een marktdeellink is, open het eerst en kopieer de laatste verkoper URL. Wanneer OrientDig geen directe link invoert, probeer de volledige Weidian URL in zijn zoekopdracht. Open de originele lijst afzonderlijk om te zien of de verkoper het item nog steeds weergeeft.
+Vergelijk de beschikbare opties en de groottelijst voordat je bestelt.
+https://www.cnfanssp.com/AllProducts/6667.html
+taobao-1688|Taobao en 1688-links importeren naar OrientDig|Gebruik originele marktplaats-URL's en controleer de aanbodhoeveelheden.
+Open de originele Taobao- of 1688-lijst en kopieer de volledige product-URL in OrientDig. Houd de URL van de adresbalk als het afkomstig is van een gedeelde redirect. Een numerieke ID die op zichzelf wordt gekopieerd, verliest de context van de markt.
+Op 1688 zoek naar de minimale hoeveelheid en de prijs die van toepassing is op het werkelijke aantal eenheden.
+Als de agentenpagina een andere prijs, grootte of hoeveelheid van de bron weergeeft, stop dan voordat u betaalt. Bewaar screenshots van de exacte optie en gebruik de ondersteuning van OrientDig om de discrepantie te verduidelijken.
+https://mgt.orientdig.com/help-center/shopping-assistant-guidance/
+qc-photos|Hoe te controleren OrientDig QC foto's|Maak een controlelijst voor de exacte variant die je bestelde.
+Begin met de details van de bestelling. Vergelijk het maatetiket, de optienaam, de hoeveelheid en de zichtbare toestand met uw bestelling. De foto's van de verkoper tonen een aangekondigd item.
+Gebruik één meetbare controle voor items waar het om gaat. Vraag voor een trui het kledingstuk dat plat is met een band over de borst en vergelijk die met een kledingstuk dat je hebt.
+Als een foto een probleem toont, identificeer de foto en de specifieke ongelijk in het ondersteuningsbericht. Houd het item op het magazijn terwijl u vraagt naar uw opties. Historische QC-foto's kunnen u helpen een verkoper's vorige vermeldingen te beoordelen, maar uw eigen foto's zijn het bewijs voor deze bestelling.
+https://mgt.orientdig.com/help-center/value-added-services/
+shipping-cost|Schatting van de verzending van OrientDig vóór verzending|Vergelijk de aanbiedingen van de vervoerder met dezelfde veronderstellingen voor de pakket.
+Voer de bestemming en de pakketinformatie in in OrientDig ⁇ s schattingstool. Begin met het beste beschikbare gewicht en afmetingen. Bulky items kunnen pakket afmetingen net zo belangrijk maken als schaal gewicht, dus vergelijk de offertes met dezelfde inputs.
+Vergelijk een eenvoudige vergelijking met drie lijnen: goederenvervoer, verzending van verkoper naar magazijn en internationale pakketvervoer. Voeg optieve voorbereidingsdiensten toe indien geselecteerd.
+Controleer de kosten opnieuw zodra het pakket is gemeten door het magazijn. Voordat u een lijn kiest, bekijk u de huidige grootte en de grens van het item en de informatie die voor uw bestemming wordt weergegeven.
+https://mgt.orientdig.com/help-center/logistics-platform-introduction/
+rehearsal-packing|OrientDig repetitie verpakking verklaard|Verzoek verpakte metingen wanneer een parcelschatting onzeker is.
+Een repetitieverpakking geeft u een meet nadat het magazijn de geselecteerde artikelen heeft voorbereid.
+Beslis welke voorraden in het pakket horen en welke verpakkingen je wilt houden. Het verwijderen van een doos kan het volume verminderen, maar kan ook de bescherming verminderen. Vergelijk het gewicht en de afmetingen die door het magazijn worden teruggestuurd met de vervoerdersbeperkingen voor je bestemming.
+Als u de gegevens hebt ingepakt, kunt u de verzendschatting opnieuw met deze waarden afleiden. Bekijk de huidige proefprijs en de omloop op de officiële servicepage voordat u deze aanvraagt.
+https://mgt.orientdig.com/help-center/value-added-services/
+order-status|OrientDig bestelstatus en wat te controleren|Verkoop van verkopers, binnenlandse levering en opslag in magazijnen.
+Gezocht betekent dat OrientDig de verkoper heeft gekocht. Verscheept (Local) geeft aan dat de verkoper het item naar het magazijn heeft gestuurd. Ontvangen geeft aan dat het magazijn is aangekomen. De officiële statusgids geeft inspectie en opslag als latere mijlpalen.
+Als de bestelling nog bij gekocht blijft, controleer hoe lang de verkoper zegt dat het duurt om uw specifieke variant te verzenden. Voor een lokale transitvertraging, controleer de binnenlandse tracking. Voor een ontvangen status, toelaten voor inspectie en zoeken naar berichten over de bestelling.
+Als u contact opneemt met de support, stuur dan het bestelnummer, de laatste status en de datum waarop het is veranderd.
+https://mgt.orientdig.com/help-center/status-of-the-shopping-agent-orders/
+warehouse-returns|Verzoek een OrientDig-terugkeer of -uitwisseling|Doe wat je wilt terwijl het item in voorraad is en controleer de in aanmerking komendheid van de verkoper.
+Voor de door OrientDig beschreven categorie retourzending zonder reden, moet worden nagegaan of de verkoper retourzendingen aanbiedt en of het product aan de voorwaarden van de verkoper voldoet.
+Open de bestelling en verzamel de variant, aankoopgegevens en QC-foto's. Voor een verkeerd item identificeer de exacte ongelijk, zoals de bestelde grootte M en de grootte L op het etiket. Gebruik de relevante aanvraagoptie van uw account.
+Houd het item buiten uw uitgaande pakket terwijl OrientDig de verkoper controleert. Bekijk alle binnenlandse verzend- of servicekosten die voor het verzoek zijn aangegeven en vraag een gedetailleerd bedrag indien onduidelijk. De voorwaarden van de verkoper en de toepasselijke retourcategorie bepalen het resultaat.
+https://mgt.orientdig.com/help-center/terms-of-promised-returns-with-no-reasons/
+jersey-sizing|Checklist van Jersey-grootte en aanpassingen|Vergelijk de lijst met een andere variant en meet een kledingstuk dat je al hebt.
+Open de originele details van de verkoper van de trui en zoek naar grootte diagrammen, variant notities en eventuele aanpassingsvoorwaarden. Op CNFansSP hoort Jersey-60 bij Weidian-artikel 7632511460.
+Leg een soortgelijke kleding plat en meet de breedte van de borst en de lengte van de rug. Vergelijk dezelfde meetmethode en eenheden met de kaart van de verkoper.
+Wanneer de foto's van het magazijn aankomen, vergelijk de zichtbare etiket, afdruk en kleur met de bestelling. Als de grafiek dubbelzinnig was, vraag dan een foto met de relevante maat met een band. Controleer de terugkeervoorwaarden van de verkoper voordat u een aangepaste versie aanvraagt.
+https://www.cnfanssp.com/AllProducts/6667.html

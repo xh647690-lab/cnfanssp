@@ -1,0 +1,26 @@
+catalog|Naudojant katalogą
+Kas yra "OrientDig" lentelė?|Šis katalogas yra katalogas, kuriame galima rasti pardavėjų sąrašus.
+Iš kur gaunami produktų pavadinimai ir nuotraukos?|CNFansSP pateikia sąrašų pavadinimus, kortelės nuotraukas ir katalogų kainą.
+Kur mano užklausa siunčiama paieškos dėžutėje?|Jis atidarys atitinkamus CNFansSP rezultatus, naudodamas įvesties žodžius.
+Kur kategorijos mygtukos?|Jie atidarys atitinkamą kategoriją CNFansSP. Naudokite kategorijos pasirinkimo priemonę ten, kad toliau naršytumėte.
+Ką identifikuoja ID 7632511460?|Tai "Jersey-60" ID. CNFansSP naudoja 6667 savo detalių puslapyje.
+Ar galiu pasitikėti katalogine kaina?|Naudokite jį kaip nuorodą. Pasitikinkite pasirinktą variantą ir dabartinius mokesčius užsakymo formoje.
+links|Paskaitų ir užsakymų
+Kur aš registruosiu?|Pasinaudokite registracijos mygtuką, kad atidarytumėte OrientDig registracijos puslapį.
+Kaip aš naudosiu Weidiano ryšį su OrientDig?|Į OrientDig įklijuokite visą pardavėjo URL adresą. Prieš tęsiančius patikrinkite, ar prekės ID ir pardavėjas atitinka.
+Ar galiu naudoti Taobao ar 1688 nuorodas?|Naudokite visą rinkos sąrašo URL. 1688, patikrinti bet kokį mažiausią kiekį ir taikytiną kainą.
+Ką turėčiau patikrinti, kai sąrašas nebus atidarytas?|Atskirkite pirmąjį pardavėjo nuorodą. Jei jis vis dar rodos elementą, pabandykite importuoti tą tikslią URL į OrientDig.
+Kur pasirinkti dydį ir spalvą?|Pasirinkite juos "OrientDig" užsakymo puslapyje ir palyginkite šias galimybes su pardavėjo sąrašu.
+Ką reiškia "Kuptas" "OrientDig"?|Pardavėjas nusipirko, patikrinkite užsakymo terminą, kad būtų pristatoma į sandėlią.
+inspection|KV ir grąžinamosios išmokos
+Kas yra "OrientDig QC" nuotraukos?|Jie rodo įrankis, gautas patikrinimui, palyginkite etiketę, spalvą ir būklę su jūsų užsakymu.
+Gal galiu paprašyti nuotraukos su matavimis?|OrientDig aprašė išsamią nuotraukų paslaugą.
+Kaip lyginti dresės dydį?|Išmatuokite savo drabužius, tada palyginkite tuos pačius vienetus ir matavimo metodą su pardavėjo grafiką.
+O jei sandėlio nuotraukos rodo klaidą dydį?|Laikykite šį daiktą iš savo tarptautinio paketo ir siųskite patvirtinimą nuotrauką ir pasirinktą užsakymo pasirinkimą.
+Kada galiu prašyti grąžinti be priežasties?|Oficialiame vadove nurodoma penkios dienos nuo sandėlio laikymo, kai pardavėjas garantuoja grąžinimą ir daiktas atitinka reikalavimus.
+shipping|Siuntymas ir pakuotė
+Kaip apskaičiuoti OrientDig laivybos?|Naudokite jos skaičiavimo priemonę su paskirties ir paketo matavimu, tada palyginkite nurodytus maršrutus.
+Kas yra OrientDig bandymų pakuotė?|Prieš siunčiant siuntą, sandėlis rengia pasirinktus daiktus ir matuoja užpakalintą paketą.
+Kodėl paketo dydis gali turėti įtakos citacijai?|Didelė paketa gali būti vertinama pagal matmeninį svorį priklausomai nuo vežėjo.
+Kodėl aš turėčiau atskirai vertinti vidaus ir tarptautinius laivus?|Domestiškas laivyba apima pardavėją į sandėlius, tarptautinė tarifika apima išvežamą paketą.
+Kokį numeris turėčiau naudoti?|Naudokite pardavėjo sekimą prieš atvykstant į sandėlis ir savo paketo sekimo numerį po tarptautinio išsiuntimo.

@@ -1,0 +1,50 @@
+spreadsheet|Jak používat kalkulační tabulku OrientDig|Najděte seznam, potvrďte jeho totožnost a uchováváte odkaz na originálního prodávajícího.
+Začněte vyhledáváním v políčku CNFansSP. Zkuste jeden název produktu, pak kategorii, pokud je název příliš široký. Otevřete detail produktu a uložte URL prodávajícího vedle názvu. Krátký název jako Jersey-60 vám pomůže najít řádek katalogu znovu.
+Příklad Jersey-60 má číslo CNFansSP 6667 a ID položky Weidian 7632511460. Před porovnáváním cen porovnejte odkaz na prodejce s adresou URL produktu OrientDig.
+Jakmile se otevře seznam, vyberte zamýšlenou velikost a barvu a přečtěte si poznámky prodávajícího o variantě. Pokud se zdá, že jiná řada je levnější, porovnejte přesnou varianty a domácí dodací poplatky. Zachovejte původní seznam a varianty společně, abyste mohli později identifikovat stejný produkt.
+https://www.cnfanssp.com/AllProducts/6667.html
+how-to-buy|Jak koupit s OrientDig|Následujte objednávku od prodávajícího na seznamu na mezinárodní balíček.
+Otevřete oficiální registrační stránku OrientDig, pak použijte odkaz na produkt nebo vložte originální adresou URL prodávajícího do vyhledávání agenta. Porovnávejte výsledek s stránkou prodávajícího a vyberte přesnou variantu a množství před vytvořením nákupního objednávky.
+Prověřte cenu položky a čínskou domácí přepravu jako samostatné linky, pokud je k dispozici. Objednávka označená Kupován znamená, že se nákup od prodávajícího uskutečnil. Počkejte, až se dostane do skladu, než se rozhodnete, jak odeslat mezinárodní balíček.
+Když je položka v zásobě, otevřete fotografie na inspekci a srovnejte velikost, barvu a množství. Pokud se něco nestane, kontaktujte podporu, zatímco je položka ještě v skladu. Pokud se vše shoduje, vyberte zásobované položky pro svůj balíček a před před předáním přečtěte si aktuální nabídku na přepravu.
+https://mgt.orientdig.com/help-center/shopping-assistant-guidance/
+weidian|OrientDig Weidian konvertér linkový průvodce|Udržujte trh a identifikační číslo položky při importování seznamu neporušené.
+Originální adresy Weidian obsahují parametr itemID. Pro Jersey-60 je 7632511460.
+Pokud je odkaz odkaz na trh, otevřete ho nejdříve a skopírujte URL konečného prodávajícího. Pokud OrientDig neimportuje přímý odkaz, vyzkoušejte v vyhledávání plný Weidian URL. Otevřete původní seznam odděleně, abyste zjistili, zda prodávající stále zobrazuje položku.
+Před objednávkou porovnejte dostupné možnosti a rozměrový graf. Identické obrázky se objeví v různých seznamech, takže pouze obrázkový soupas dává málo důvěry, že máte stejného prodávajícího nebo varianty.
+https://www.cnfanssp.com/AllProducts/6667.html
+taobao-1688|Import Taobao a 1688 odkazů do OrientDig|Použijte originální adresy URL trhu a ověřte množství nabídek.
+Otevři původní seznam Taobao nebo 1688 a kopírovat celý URL produktu do OrientDig. Udržujte URL z adresního pásku, pokud pochází z sdíleného přesměrování. Číslový ID kopírovaný sám ztratí kontext trhu.
+Na 1688, vyhledat minimální množství a cenovou úroveň, která se vztahuje k skutečnému počtu jednotek. Na každém trhu, zkontrolujte text připojený k vybrané barvy a velikosti.
+Pokud na stránce agenta je zobrazena jiná cena, velikost nebo množství od zdroje, zastavte se před platebou. Zachraňte snímek obrazovky přesné možnosti a použijte podporu OrientDig, abyste objasnili rozdíl. Pro velkoobchodní seznam, potvrďte, zda lze skutečně objednat jednu jednotku.
+https://mgt.orientdig.com/help-center/shopping-assistant-guidance/
+qc-photos|Jak zkontrolovat fotografie OrientDig QC|Udělejte kontrolní seznam pro přesně objednanou variantu.
+Začněte detailně. Porovnávejte velikostní značku, název opce, množství a viditelný stav s vaší objednávkou. Fotky prodávajícího zobrazují reklamovaný výrobek. Fotky skladů připojené k vaší objednávce vám poskytují výhled na přiletěný kus.
+Pokud je to vhodné, použijte jeden měřitelný šek. Pokud chcete mít tričko, požádejte o oblečení, které je na ploše a na hrudníku je páska, a porovnejte to s tím, co máte.
+Pokud na fotografii vykazujete problém, uveďte fotografii a specifické neshody v podpůrném zprávě. Udržujte položku v skladu a zeptejte se o své možnosti.
+https://mgt.orientdig.com/help-center/value-added-services/
+shipping-cost|Před odesláním odhadněte přepravu OrientDig|Porovnávejte nabídky dopravce pomocí stejných předpokladů o balíčku.
+Vložte informace o cíli a balíčku do nástroje odhadování OrientDig ⁇ . Začněte s nejlepší dostupnou hmotností a rozměry. Objemné položky mohou učinit rozměry balíčku stejně důležitými jako hmotnost stupnice, takže porovnávejte nabídky pomocí stejných vstupů.
+Přidělej si navíc opční služby při přípravě, pokud je to vybrané. Při porovnání kompaktního balíčku s větším, vezmi na vědomí jakékoli změny v obalu za cenou.
+Po vymezování balíčku v skladu znovu ověřte náklady. Před výběrem řady zkontrolujte aktuální velikost a limity položky a informace zobrazené pro vaši destinaci. Uložte konečnou nabídku a volbu dopravce s záznamem balíčku.
+https://mgt.orientdig.com/help-center/logistics-platform-introduction/
+rehearsal-packing|OrientDig zkouška balení vysvětleno|Požádejte o balené měření, pokud je odhad balíčku nejistý.
+Zkouška balení vám poskytne měření po přípravě vybraných položek v skladu.
+Rozhodněte se, které zásobované věci patří do balíčku a jaké obaly chcete mít. Odstranění krabice může snížit objem, ale může také snížit ochranu. Porovnávejte hmotnost a rozměry, které vám vrátí sklad, s omezeními dopravce pro vaši destinaci.
+Jakmile máte balené údaje, znovu provedejte odhad přepravy s těmito hodnotami. Před žádostí si přečtěte aktuální cenou zkoušky a opětovnou změnu na oficiální stránce služby. Pokud pak změníte obsah, může být dřívější měření již neopíše konečný balík.
+https://mgt.orientdig.com/help-center/value-added-services/
+order-status|Status objednávky OrientDig a co ověřit|Rozdíl mezi nákupem prodejce, domácí dodávkou a skladovým zásobováním.
+Nakupovaný znamená, že prodávající nakupuje. Odeslán (lokální) znamená, že prodávající posílal předmět směrem k skladu. Dostaný znamená příjezd do skladu. Oficiální průvodce stavu uvádí inspekci a zásobování jako pozdější milníky.
+Pokud objednávka zůstane v zakoupeném, zkontrolujte, jak dlouho prodávající říká, že bude trvat na odesílání konkrétní varianty.
+Při kontaktu s podporou nám zasílejte číslo objednávky, poslední stav a datum jejího změny. Pro Clear Balance otevřete objednávku a před zaplacením rozdílu zkontrolujte, které náklady se změnily.
+https://mgt.orientdig.com/help-center/status-of-the-shopping-agent-orders/
+warehouse-returns|Žádost o návrat nebo výměnu OrientDig|Důležité je, aby se jedná o předmět, který je v zásobě, a zkontroloval způsobilost prodávajícího.
+Pro kategorii bezpodstatných návratů popsanou společností OrientDig zkontrolujte, zda prodávající nabízí návraty a zda produkt splňuje požadavky na stav prodávajícího.
+Otevřete objednávku a shromažďujte variant, podrobnosti o nákupu a fotografie QC. Pokud se něco špatně děje, zjistěte přesnou nesoulad, jako je například objednávka velikosti M a velikosti L zobrazená na etiketě. Použijte příslušnou možnost žádosti ze svého účtu.
+Zde je třeba přehled, který je požadován, a pokud není jasné, požádat o podrobnou částku.
+https://mgt.orientdig.com/help-center/terms-of-promised-returns-with-no-reasons/
+jersey-sizing|Číslo velikosti a úpravy|Přizpůsobte si varianty a změřte oblečení, které již vlastníte.
+Otevřete originální detail prodejce a vyhledat rozměry, variantní poznámky a jakékoli podmínky pro přizpůsobení. Strana CNFansSP označuje Jersey-60 jako položku 7632511460.
+Připravte stejné oblečení rovně a měřte šířku hrudníku a délku zad. Porovnáte stejnou metodu měření a jednotky s grafickou prodejce. Pokud chcete tisknout, napište jméno a číslo přesně tak, jak je to zamýšlené, a potvrďte, že prodávající může dodat vybranou kombinaci.
+Když přijdou fotografie z skladu, porovnejte viditelný štítek, tisk a barvu s objednávkou. Pokud byl graf nejasný, požádejte o fotografii zobrazující příslušné měření s páskou. Před žádostí o přizpůsobenou verzi zkontrolujte podmínky návratu prodávajícího.
+https://www.cnfanssp.com/AllProducts/6667.html

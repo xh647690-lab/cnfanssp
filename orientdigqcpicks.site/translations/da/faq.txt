@@ -1,0 +1,26 @@
+catalog|Brug af kataloget
+Hvad er et OrientDig- regneark?|Det er en katalog til at finde sælgerliste. Denne forhåndsvisning bruger CNFansSP-produkter og fører til OrientDig for bestillinger.
+Hvor kommer produktnavne og billeder fra?|CNFansSP giver de navne, kortbilleder og katalogpriser.
+Hvor sender søgemaskine mit spørgsmål?|Den åbner de tilsvarende CNFansSP-resultater ved hjælp af de ord, du har indført.
+Hvor går kategori knapperne hen?|De åbner kategorien "Matching" på CNFansSP. Brug kategorien "Selector" der for at fortsætte med at surfe.
+Hvad identificerer ID 7632511460?|Det er Weidian-nummeret for Jersey-60.
+Kan jeg stole på priserne ved kassen?|Brug den som reference. bekræft den valgte variant og de aktuelle gebyrer i ordrebog.
+links|Links og ordring
+Hvor skal jeg registrere mig?|Brug registreringsknappen til at åbne OrientDig-registreringssiden.
+Hvordan bruger jeg en Weidian link med OrientDig?|Læg den fulde sælger-URL i OrientDig. Kontroller, om objekt-ID og sælger matcher, før du fortsætter.
+Kan jeg bruge Taobao eller 1688 links?|Brug den fulde markedsplads-liste-URL. På 1688, tjek eventuel minimumsmængde og den gældende prisniveau.
+Hvad skal jeg tjekke, når en liste ikke åbnes?|Hvis det stadig viser varen, prøv at importere den nøjagtige URL i OrientDig.
+Hvor skal jeg vælge størrelse og farve?|Vælg dem på OrientDig-ordrensejen og sammenlign disse muligheder med sælgerens liste.
+Hvad betyder "Købt" i OrientDig?|Sælgerens køb er afsluttet.
+inspection|QC og returnering
+Hvad er OrientDig QC-billeder?|De viser det produkt, der er modtaget til kontrol.
+Kan jeg bede om et billede med målinger?|OrientDig beskriver en detaljeret foto-tjeneste.
+Hvordan sammenligner jeg trøje størrelser?|Mål et tøj, du ejer, og sammenlign derefter de samme enheder og målemetoder med sælgerens diagram.
+Hvad nu, hvis lagerbillederne viser den forkerte størrelse?|Hold det element uden for din internationale pakke og send støtte til det valgte ordrebestykke.
+Hvornår kan jeg anmode om en retur uden grund?|Den officielle vejledning viser fem dage fra opbevaringen i lager, hvor sælgeren garanterer retur og varen er kvalificeret.
+shipping|Transport og emballage
+Hvordan vurderer jeg OrientDig-skib?|Brug estimeringsværktøjet til at sammenligne de anførte ruter med mål og pakke.
+Hvad er OrientDig-prøvespakning?|Lageret forbereder de valgte varer og måler pakken, inden du sender forsendelsen.
+Hvorfor kan pakkeafgrader påvirke tilbuddet?|En stor pakke kan prissættes efter dimensionel vægt afhængigt af transportøren.
+Hvorfor skulle jeg se indenlandsk og international skibsfart adskilt?|Den indenlandske forsendelse dækker sælger til lager, og den internationale tilbuddækning dækker den udgående pakke.
+Hvilket nummer skal jeg bruge?|Brug sælgeropsporing før ankomst til lager og dit pakke  ⁇ s sporingsnummer efter international afsendelse.

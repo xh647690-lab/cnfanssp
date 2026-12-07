@@ -1,0 +1,26 @@
+catalog|A katalógus használatával
+Mi az OrientDig táblázat?|A jelen előnézetben a CNFansSP termékekről van szó, és a rendelésekhez az OrientDig-re vezet.
+Honnan származnak a terméknevek és képek?|A CNFansSP a jegyzékben szereplő néveket, a kártyák fotóit és a katalógusárakat szolgáltatja.
+Hova küld a keresőpult a kérdést?|Az Ön által megadott szavakkal megnyitja a megfelelő CNFansSP-t.
+Hova mennek a kategóriás gombok?|Nyissa meg a CNFansSP-en a megfelelő kategóriát.
+Mit azonosít a 7632511460 azonosító?|Ez a Weidian termék azonosítója a Jersey-60. A CNFansSP 6667-t használja a saját részletes oldalára.
+Bízhatok a katalógusárban?|A kiválasztott változat és a jelenlegi díj megerősítése a rendelési formában.
+links|Követelések és sorrendelés
+Hol jegyezzem be?|A regisztrációs gombot használja az OrientDig regisztrációs oldal megnyitásához.
+Hogyan használhatom a Weidian linket az OrientDig-rel?|A teljes eladó URL-t a OrientDig-be kell beilleszteni. Ellenőrizze, hogy az elem azonosítója és az eladó megfelel-e, mielőtt folytatja.
+Használhatom a Taobao-t vagy a 1688-es linkeket?|A 1688-as számon a minimális mennyiséget és az alkalmazandó árszintet ellenőrizzük.
+Mit ellenőriznem, ha nem nyílik meg a listák?|Nyissa ki az eredeti eladó linket, ha még mindig a termék látható, próbálja behozni az adott URL-t OrientDig-be.
+Hol válasszam ki a méretét és a színét?|Válasszák ki őket az OrientDig rendelési oldalon, és hasonlítsák össze ezeket az opciókat a eladó listájával.
+Mit jelent az "Vállalva" OrientDigben?|A kereskedő vásárolta, ellenőrizze a rendelés időpontját a raktárba szállításra.
+inspection|A QC és a visszafizetés
+Mi az OrientDig QC képek?|Megmutatják a megvizsgálásra kapott termékeket, és összehasonlítják a címkét, a színét és a állapotát a megrendeléssel.
+Kérhetek egy képet a mérésekkel?|Az OrientDig egy részletes fotószervezetet ír le.
+Hogy hasonlítam össze a puló méretét?|Mérje meg a saját ruháját, majd hasonlítson ugyanazt a mérési módszert az eladó diagramjával.
+Mi van, ha a raktár fotója nem megfelelő méretű?|Tartsa ezt a terméket a nemzetközi csomagjától, és küldje el a képet és a kiválasztott rendelési lehetőséget.
+Mikor kérhetek visszautasítást?|A hivatalos útmutató öt napot ír elő a raktárban tárolt idő után, amikor a eladó garantálja a visszaküldést és a termék minősül.
+shipping|A szállítás és a csomagolás
+Hogyan becsülhetem az OrientDig szállítását?|Használd a becsléseszközét a célpont és a csomag méréseivel, majd hasonlítsa össze a bemutatott útvonalakat.
+Mi az OrientDig próba csomagolás?|A raktár előkészíti a kiválasztott termékeket és mérheti a csomagolt csomagot, mielőtt a szállítást küldjük.
+Miért befolyásolhatják a csomagméreteket a idézet?|A nagy csomagot a szállítótól függően dimenziós súlyon alapulva lehet árat adni.
+Miért látnám külön a hazai és a nemzetközi hajózásra?|A belföldi szállítás a kereskedőre és a raktárra terjed ki, a nemzetközi ajánlat a kiutazó csomagra terjed ki.
+Melyik nyomkövetési számot használjak?|A szállítmány eljutása előtt használjon az eladó nyomon követését, valamint a csomag nyomon követésének számát a nemzetközi szállítás után.

@@ -1,0 +1,50 @@
+spreadsheet|Miten OrientDig- kalenteri|Löydä listaus, vahvista henkilöllisyys ja pidä alkuperäinen myyjän linkki.
+Aloita CNFansSP-hakupöydällä. Kokeile yksi tuotenaama, sitten luokka, jos nimi on liian laaja. Avaa tuotetehtävä ja tallenna myyjän URL otsikon vieressä. Lyhyt otsikko, kuten Jersey-60, auttaa sinua löytämään uudelleen kataloogi.
+Jersey-60:n esimerkillä on CNFansSP-tietokanto numero 6667 ja Weidian-luettelo numero 7632511460. Vertaa myyjän linkkiä OrientDig-tuotteen URL:hen ennen hintojen vertailua.
+Kun listaus on avautunut, valitse suunniteltu koko ja väri ja lue myyjän huomautukset variantista. Jos toinen rivi näyttää halvemmalta, vertaa täsmällistä varianttia ja kotimaisia toimitusmaksuja.
+https://www.cnfanssp.com/AllProducts/6667.html
+how-to-buy|Miten osta OrientDigilla|Seuraa myyjän tilausluetteloon kansainväliseen pakettiin.
+Avaa virallinen OrientDig-rekisteröintivuosi, käytä sitten tuotelinkki tai liitä alkuperäinen myyjän URL agentin hakukeskukseen. Vertaa tulosta myyjän sivuun ja valitse täsmällinen variantti ja määrä ennen ostosmääräyksen tekemistä.
+Tarkista tuotteen hinta ja kiinalainen kotimainen lähetys erillisin reunoin, kun se on saatavilla.
+Kun tuote on varastoitu, avaa tarkastuskuvat ja sovita koko, väri ja määrä. Jos on erimielisyyttä, ota yhteyttä tukitoimintaan, kun tuote on vielä varastossa. Jos kaikki sopii, valitse varastoituja tuotteita pakettiisi ja tarkista nykyinen lähetysuhde ennen lähettämistä.
+https://mgt.orientdig.com/help-center/shopping-assistant-guidance/
+weidian|OrientDig Weidian linkinmuuttajan ohjaus|Pidä markkinat ja tuotteen tunnus säilyttynä lisän tuonti.
+Alkuperäinen Weidian-osoite sisältää elementinID-parametrin. Jersey-60: lle, joka on 7632511460. Vastaava OrientDig-osoite käyttää shop_type=weidian -osoitetta yhdessä id=7632511460 -osoitetta.
+Jos linkki on markkinoiden osakkeiden linkki, avaa se ensin ja kopioi lopullisen myyjän URL. Kun OrientDig ei tuo suoraan linkkiä, kokeile koko Weidian URL:tä sen etsimisessä. Avaa alkuperäinen luettelo erikseen nähdäksesi, näyttääkö myyjä edelleen kohteen.
+Ennen tilausta vertaa käytettävissä olevia vaihtoehtoja ja kokotaulukkoa.
+https://www.cnfanssp.com/AllProducts/6667.html
+taobao-1688|Taobaon ja 1688 linkin tuonti OrientDig:hen|Käytä alkuperäisiä markkinoiden URL-osoitteita ja tarkista tarjousmäärät.
+Avaa alkuperäinen Taobao- tai 1688-luettelo ja kopioi koko tuotteen URL OrientDig. Pidä URL osoitteenpaisteesta, jos se tuli yhteisestä ohjauksesta.
+Tarkista 1688-palvelussa vähimmäistilausmäärä ja kyseiseen määrään sovellettava hinta. Jos haluat käyttää tätä merkkiä, voit käyttää maininta, joka on nimetty "Tehkäinen" merkki, joka on nimetty "Tehkäinen" merkki.
+Jos agenttilehdessä näkyy eri hinta, koko-vaihtoehto tai määrä lähteestä, pysähdytään ennen maksua. Säilytä tarkka vaihtoehto näytönkuvat ja käytä OrientDig-tuen selventää eroavuuden.
+https://mgt.orientdig.com/help-center/shopping-assistant-guidance/
+qc-photos|Miten tarkistaa OrientDig QC-kuvia|Tee tarkistusluettelo tiettyyn versioon.
+Käynnistä alkaen tilauksen yksityiskohdat. Vertaa tilauksesi mukaan koko-merkintä, vaihtoehdon nimi, määrä ja näkyvä tila. Myyjän kuvat näyttävät mainostettua tuotetta. Tilaukseen liitetyt varastokuvat antavat näkymän saapuneesta tuotteesta.
+Käytä yhden mitattavan tarkistuksen, jos on kyse sopivista esineistä. Jos on triko, pyydä vaatteet, jotka on laitettu tasalle, ja vertaa mittausta omaasi vaatteeseen. OrientDig ⁇ :n avustuskeskus kuvaa yksityiskohtaisia valokuvapyyntöjä varastosta.
+Jos kuva osoittaa ongelmaa, tunnista kuva ja erityinen epäkohta tukijulostuksessa. Pidä tuote varastossa, kun kysyt vaihtoehdoistasi.
+https://mgt.orientdig.com/help-center/value-added-services/
+shipping-cost|Arvioita OrientDig-laittelu ennen lähetystä|Vertaile kuljettajan hinnat samalla kuin pakettien oletuksella.
+Lähetä kohde- ja pakettitietoja OrientDig ⁇ :n arvion työkaluun. Aloita parhaalla käytettävissä olevalla paino- ja mittauksilla.
+Vertaile yksinkertaista vertailua kolmesta linjasta: tavaroiden, myyjän varastoon lähettämisen ja kansainvälisen pakettien lähettämisen. Lisää valinnaisia valmistuspalveluja, jos valitset. Kun vertaa pakettia suurempaan, huomio pakkausmuutoksia lainauksen takana.
+Tarkista uudelleen kustannukset, kun varasto on mitannut paketin. Ennen kuin valitset reitin, tarkista sen nykyiset koko- ja kohteen rajoitukset sekä kohteesi tiedot.
+https://mgt.orientdig.com/help-center/logistics-platform-introduction/
+rehearsal-packing|OrientDig-harjoituksen pakkaus selittyi|Pyydä pakattuja mittauksia, jos paketin arvio ei ole varma.
+Toimenpitoa varten on käytettävä mittausta, kun varastossa on valmistettu valitut tuotteet.
+Päätä, mitkä varastoituja tuotteita kuuluu pakettiin ja mitä pakkauksia haluat pitää. Laatikon poistaminen voi vähentää tilaisuutta, mutta voi myös vähentää suojaa. Vertaa varastosta palautettua painoa ja mittauksia kuljettajan määrärahoihin.
+Kun olet saanut pakkaetut luvut, käytä jälleen lähetysarvioinnin näillä arvoilla. Tarkista nykyinen harjoitushinta ja -vaihto virallisessa palvelupalvelussa ennen kuin pyydät sitä. Jos muutat sisältöä myöhemmin, aikaisempi mittaus ei ehkä enää kuvaa lopullista pakettia.
+https://mgt.orientdig.com/help-center/value-added-services/
+order-status|OrientDig- tilauksen tilaukset ja mitä tarkistaa|Erotetaan myyjän ostaminen, kotimainen toimitus ja varastot.
+Ostettu tarkoittaa, että OrientDig on tehnyt myyjän ostoksen. Lähetetty (Local) osoittaa myyjän lähettäneen tuotteen varastoon. Saatu osoittaa varastoon saapumisen. Virallinen tilaohje lueteltaa tarkastuksen ja varastotuksen myöhemmin.
+Jos tilaus on edelleen ostettu, tarkista, kuinka kauan myyjän mukaan sitä kestää lähettää tietty variantti.
+Kun olet yhteydessä tukitoimintaan, lähetä tilauksen numero, viimeinen tilaus ja päivämäärä, jolloin se on muuttunut.
+https://mgt.orientdig.com/help-center/status-of-the-shopping-agent-orders/
+warehouse-returns|Pyydä OrientDig- palautusta tai vaihtoa|Käyttele, kun tuote on varastoitu ja tarkista myyjän pätevyys.
+OrientDig:n kuvaama perusteeton palautusaine, tarkista, tarjollako myyjä palautuksia ja täyttääkö tuote myyjän tilavaatimuksia.
+Ota tilaus auki ja kerää vaihde, ostostietoja ja QC-kuvia. Jos jokin tilaus on väärä, tunnista tarkka vastaus, kuten tilauksen koko M ja merkinnässä näkyvä L. Käytä tililläsi olevaa asiaa koskevaa pyyntövaihtoehtoa.
+Pidä tuote pois lähtevästä pakettistäsi, kun OrientDig tarkistaa myyjän kanssa. Tarkista pyynnöstä esitettyjä kotimaisia kuljetus- tai palvelukustannuksia ja pyydä yksityiskohtaista määrää, jos se ei ole selvä. Myyjän ehdot ja sovellettava palautusluokka päättävät tuloksesta.
+https://mgt.orientdig.com/help-center/terms-of-promised-returns-with-no-reasons/
+jersey-sizing|Jersey-suuruus ja mukautusluettelo|Sähköt on sama kuin muokkauksessa ja mitataan jo omistama vaatteesi.
+Avaa alkuperäinen myyjäseloste ja etsi koko- ja muunnelmat ja muut mukautusehdot. CNFansSP-sivulla Jersey-60 tunnetaan nimellä 7632511460.
+Laita samanlainen vaatteen tasapaino ja mittaisi rintakehän leveys ja selkä pituus. Vertaa saman mittausmenetelmän ja yksiköiden myyjän kaavioon. Jos haluat tulostaa, kirjoita nimi ja numero täsmälleen suunnitellusti ja vahvistaa, että myyjä voi toimittaa valitun yhdistelmän.
+Kun varastosta tulevat kuvat, vertaa näkyvää merkkiä, painetta ja väriä tilaukseen. Jos kaavio oli epäselvä, pyydä kuvaa, jossa näkyy asiaankuuluva mittaus nauhoilla. Tarkista myyjän palautusehdot ennen kuin pyydät räätälöidyt versiot.
+https://www.cnfanssp.com/AllProducts/6667.html

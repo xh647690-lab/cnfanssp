@@ -1,0 +1,50 @@
+spreadsheet|Hur man använder ett OrientDig- kalkylarblad|Hitta en listning, bekräfta dess identitet och behåll den ursprungliga säljaren länk.
+Börja med sökfeltet CNFansSP. Försök ett produktnamn, sedan kategorin om namnet är för brett. Öppna produktdetaljen och spara säljarens URL bredvid titeln. En kort titel som Jersey-60 hjälper dig bara att hitta katalograden igen.
+Jersey-60-exemplet har ett CNFansSP-detaljenummer på 6667 och ett Weidian-artikeldokument på 7632511460. Jämför säljarlänken med OrientDig-produkt-URL innan du jämför priser.
+När listan öppnas väljer du den avsedda storleken och färgen och läser säljarens anteckningar om varianten. Om en annan rad verkar billigare, jämför exakt varianten och inhemska leveranskostnader. Spara den ursprungliga listan och varianten tillsammans så att du senare kan identifiera samma produkt.
+https://www.cnfanssp.com/AllProducts/6667.html
+how-to-buy|Hur man köper med OrientDig|Följ en beställning från säljarens förteckning till den internationella paket.
+Öppna den officiella OrientDig-registreringssidan, använd sedan produktlänken eller klistra originalförsäljare URL i agent ⁇ s sök. Jämför resultatet med säljarens sida och välj den exakta varianten och kvantiteten innan du skapar inköpsorder.
+Övervaka varans pris och kinesisk inhemsk frakt som separata linjer när det finns tillgängligt. En beställning med märket Köpt innebär att säljarens köp har gjorts. Vänta tills den anländer till lageret innan du bestämmer hur du skickar det internationella paketet.
+När föremålet är i lager öppnar du inspektionsfotorna och gör en överenskommelse mellan storlek, färg och kvantitet.
+https://mgt.orientdig.com/help-center/shopping-assistant-guidance/
+weidian|OrientDig Weidian länk omvandlare guide|Håll marknadsplatsen och objekt-ID intakt när du importerar en listning.
+Den ursprungliga Weidian-adressen innehåller en itemID-parametern. För Jersey-60 är 7632511460. Den motsvarande OrientDig-adressen använder shop_type=weidian tillsammans med id=7632511460. Bevara de två värdena som ett par när du jämför länkar.
+Om länken är en marknadsaktningslänk, öppna den först och kopiera den slutliga säljarens URL. När OrientDig inte importerar en direktlänk, prova den fullständiga Weidian URL i sin sökning. Öppna den ursprungliga listan separat för att se om säljaren fortfarande visar objektet.
+För att beställa, jämföra de tillgängliga alternativen och storlek diagrammet. identiska bilder visas över olika listor, så en bild matchning ensam ger lite förtroende om att du har samma säljare eller variant.
+https://www.cnfanssp.com/AllProducts/6667.html
+taobao-1688|Import Taobao och 1688 länkar till OrientDig|Använd originalmarknadsadens URL-adresser och kontrollera erbjudanden.
+Öppna den ursprungliga Taobao- eller 1688-listan och kopiera hela produkt-URL i OrientDig. Håll URL-adressen från adressfältet om den kom från en deld omdirigering.
+På 1688 kan du leta efter det minsta antalet enheter och den prisnivå som gäller det faktiska antalet enheter.
+Om agentens sida visar ett annat pris, storlek eller kvantitet från källan, pausa innan du betalar. Spara skärmbilder av det exakta alternativet och använd OrientDig-stöd för att klargöra skillnaden. För en bulklist, bekräfta om en enda enhet faktiskt kan beställas.
+https://mgt.orientdig.com/help-center/shopping-assistant-guidance/
+qc-photos|Hur man kollar OrientDig QC-bilder|Gör en kontrolllista för den exakta varianten du beställde.
+Begynna med orderdetaljerna. Jämför storleketiketten, alternativet namn, kvantitet och synlig skick mot din beställning. Säljarbilder visar en annonserad artikel.
+Använd en mätbar kontroll för saker där det är viktigt. För en tröja, be om kläderna som ligger platt med ett band över bröstet och jämföra denna mätning med ett kläder du äger. OrientDig ⁇ s hjälpcenter beskriver detaljerade foton efter lager.
+Om ett foto visar ett problem, identifiera foton och den specifika missmatchningen i supportmeddelandet. Håll objektet på lageret medan du frågar om dina alternativ. Historiska QC-bilder kan hjälpa dig att bedöma en säljares tidigare listor, men dina egna foton är bevis för denna beställning.
+https://mgt.orientdig.com/help-center/value-added-services/
+shipping-cost|Beräkna OrientDig-sändning före avsändning|Jämför transportörsbidrag med samma paketföreställningar.
+Ange destination och paketinformation i OrientDig ⁇ s beräkningsverktyg. Börja med den bästa tillgängliga vikten och dimensionerna.
+Lämna en enkel jämförelse med tre linjer: varuhandling, leverans från säljar till lager och internationell paketförsel.
+Om du väljer en linje, se över den aktuella storleken och varumärkesgränserna samt den information som visas för destinationen.
+https://mgt.orientdig.com/help-center/logistics-platform-introduction/
+rehearsal-packing|OrientDig repetitionsförpackning förklarad|Begär packade mätningar när en paket uppskattning är osäker.
+Om du kombinerar flera beställningar eller jämför effekten av att behålla en stor förpackning kan det hjälpa dig att mäta efter att lageret har förberett de utvalda förpackningarna.
+Bestäm vilka förpackningar du vill behålla och vilka förpackningar du vill ha i paketet.
+När du har fått färdiga siffror, kör återförsändningskostnaden med dessa värden. Se det aktuella provpris och omräkning på den officiella tjänste sidan innan du begär det. Om du ändrar innehållet efteråt, kan den tidigare mätningen inte längre beskriva den slutliga paket.
+https://mgt.orientdig.com/help-center/value-added-services/
+order-status|OrientDig orderstatus och vad man ska kontrollera|Skillnad mellan försäljningsköp, inhemska leveranser och lagerlagring.
+Köpt betyder att OrientDig har gjort säljarens köp. Sändt (lokalt) anger att säljaren skickat varan mot lager. mottagit anger lager ankomst. Den officiella statusguiden listar inspektion och lagerinställning som senare milstolpar.
+Om beställningen är kvar hos Köp, kontrollera hur lång tid säljaren säger att det tar för att skicka din specifika variant. För en lokal transitfördröjning, kontrollera den inhemska spårningen. För en mottagit status, tillåta inspektion och leta efter meddelanden om beställningen.
+När du kontaktar support, skicka ordernummer, senaste status och datumet för ändringen. För Clear Balance öppna ordern och kontrollera vilka kostnader som har ändrats innan du betalar skillnaden. Håll parken spårning separat från säljare spårning.
+https://mgt.orientdig.com/help-center/status-of-the-shopping-agent-orders/
+warehouse-returns|Begär att OrientDig returneras eller bytas ut|Handla medan produkten är på lager och kontrollera säljarens rätt.
+För den kategori av retur utan anledning som OrientDig beskriver, kontrollera om säljaren erbjuder retur och om produkten uppfyller säljarens villkor.
+Öppna ordern och hämta varianten, inköpsuppgifter och QC-bilder. För fel objekt, identifiera exakt mismatch, till exempel den beställda storlek M och storlek L som visas på etiketten. Använd det relevanta begäran alternativet från ditt konto.
+Håll varan utanför din utgående paket medan OrientDig kontrollerar med säljaren. Se över eventuella inhemska frakt- eller serviceavgifter som visas för begäran och be om ett detaljerat belopp om det inte är klart. Säljarens villkor och den tillämpliga returkategorin bestämmer resultatet.
+https://mgt.orientdig.com/help-center/terms-of-promised-returns-with-no-reasons/
+jersey-sizing|Kontrolllista för storlek och anpassning|Mät en klädsel som du redan äger.
+Öppna tröjan  ⁇ s ursprungliga säljar detalj och leta efter storlek diagram, variant anteckningar och eventuella anpassningsvillkor. CNFansSP-sidan identifierar Jersey-60 som punkt 7632511460. Använd säljarsidan för de alternativ som finns tillgängliga för närvarande.
+Lägg en liknande klädsel platt och mäta bröstbredd och baklängd. Jämför samma mätmetod och enheter med säljarens diagram. Om du vill skriva ut, skriv namnet och numret exakt som tänkt och bekräfta att säljaren kan leverera den valda kombinationen.
+När lagerbilderna kommer, jämför den synliga etiketten, tryck och färgen med beställningen. Om diagrammet var tvetydigt, be om ett foto som visar den relevanta mätningen med ett band. Kontrollera säljarens returvillkor innan du begär en anpassad version.
+https://www.cnfanssp.com/AllProducts/6667.html

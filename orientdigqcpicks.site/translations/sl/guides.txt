@@ -1,0 +1,50 @@
+spreadsheet|Kako uporabljati preglednico OrientDig|Poiščite seznam, potrdite njegovo identiteto in ohranite originalni link do prodajalca.
+Začnite z iskalnim poljem CNFansSP. Poskusite eno ime izdelka, nato kategorijo, če je ime preveč široko. Odpri podrobnost izdelka in shranite URL prodajalca ob naslovu. Kratek naslov, kot je Jersey-60, vam pomaga samo ponovno najti vrstica kataloga.
+Jersey-60 ima CNFansSP številko 6667 in ID izdelka Weidian 7632511460. Preračunajte povezavo prodajalca z URL-om izdelka OrientDig pred primerjanjem cen. Tržni prostor in ID izdelka morajo biti na obeh mestih enaki.
+Ko se seznama odpre, izberite predvideno velikost in barvo in preberite opombe prodajalca o varianti. Če se druga vrstica zdi cenejša, primerjajte natančno varianto in domače dostave. Spravi izvirno seznamo in varianto skupaj, da lahko kasneje identificirate isti izdelek.
+https://www.cnfanssp.com/AllProducts/6667.html
+how-to-buy|Kako kupiti z OrientDig|Sledite naročila prodajalca na mednarodni paket.
+Odpri uradno stran za registracijo OrientDig, nato uporabite povezavo izdelka ali vstavi izvirni URL prodajalca v iskanje agenta. Primerjajte rezultat s stranjo prodajalca in pred ustvarjanjem naročila izberite natančno varianto in količino.
+Preverite ceno predmeta in domačo pošiljko v Kitajskem kot ločene linije, če so na voljo.
+Ko je predmet v zalogi, odprite inšpekcijske fotografije in usklajite velikost, barvo in količino. Za odstopanje, kontaktirajte podporo, medtem ko je predmet še v skladišču. Če vse ustreza, izberite zaloge za paket in preveri trenutni prevozno ponudbo pred pošiljanjem.
+https://mgt.orientdig.com/help-center/shopping-assistant-guidance/
+weidian|OrientDig Weidian prevodnik za pretvoritev povezav|Pri uvozu seznama ohranite trg in identifikacijo izdelka nepovratne.
+Za Jersey-60 je to 7632511460. ustrezen OrientDig naslov uporablja shop_type=weidian skupaj z id=7632511460. Pri primerjavi povezav ohranite obe vrednosti kot par.
+Če je povezava povezava za tržni del, jo najprej odprite in kopirate URL zadnjega prodajalca. Če OrientDig ne uspe uvoziti neposredne povezave, poskusite v iskanju celotni Weidian URL. Odprite izvirni seznam ločeno, da vidite, ali prodajalec še vedno prikazuje element.
+Pred naročilom primerite razpoložljive možnosti in velikostni grafikon. Enaki slike se pojavljajo v različnih seznamih, zato samo primerjava slike daje malo zaupanja, da imate istega prodajalca ali varianta.
+https://www.cnfanssp.com/AllProducts/6667.html
+taobao-1688|Import Taobao in 1688 povezav v OrientDig|Uporabite izvirne URL-ove na trgu in preverite ponudbo.
+Odprite izvirni Taobao ali 1688 seznam in kopirate celoten URL izdelka v OrientDig. URL ohranite iz trake naslovov, če je prišel iz skupne preusmeritve.
+Na 1688 preveri najmanjšo količino naročila in ceno za izbrano količino. Na enem od trgov, preverite besedilo, priloženo izbrani barvi in velikosti.
+Če na strani agenta prikazuje drugačna cena, velikost ali količina iz vira, se ustavi pred plačanjem. Zapravi zaslone natančne možnosti in uporabi podporo OrientDig za pojasnilo razlik. Za veliko seznam, potrdite, ali je dejansko mogoče naročiti eno enoto.
+https://mgt.orientdig.com/help-center/shopping-assistant-guidance/
+qc-photos|Kako preveriti fotografije OrientDig QC|Naredi pregledni seznam za natančno varianto, ki si ga naročil.
+Začnite z podrobnostimi naročila. Primerjajte oznako velikosti, ime opcije, količino in vidno stanje glede na naročilo. Fotografije prodajalca prikazujejo oglasno predelo. Fotografije skladišča, priložene vašemu naročilu, vam dajo pogled na kos, ki je prišel.
+Če je v primeru majice potrebno, pojdite po obleko, ki je razpršeno s trakom po prsih, in ga primerite z obleko, ki ga imate.
+Če fotografija kaže problem, v sporočilu za podporo prepoznajte fotografijo in specifično nepopadanje. Čisto ob tem, ko se vprašate za svoje možnosti, hranijte predmet v skladišču.
+https://mgt.orientdig.com/help-center/value-added-services/
+shipping-cost|Ocena pošiljanja OrientDig pred pošiljanjem|Primerjajte ponudbe prevoznika z uporabo istih predpostavk o paketu.
+Vnesite podatke o cilju in paketu v orodje za oceno OrientDig ⁇ . Začnite z najboljšimi razpoložljivimi težo in dimenzijami.
+Preberite preproste primerjave s tremi linijami: pošiljko blaga, pošiljko pošiljk od prodajalca do skladišča in mednarodno pošiljko pošiljk.
+Preverite stroške, ko bo skladišče merilo paket. Pred izbirom linije preglejte trenutne velikosti in omejitve predmete ter informacije, prikazane za vašo destinacijo.
+https://mgt.orientdig.com/help-center/logistics-platform-introduction/
+rehearsal-packing|OrientDig poskus pakiranje razloženo|Zahtevate pakirane meritve, če je ocena paketa negotovka.
+Če se v skladu z zakladom pripravite na več naročil ali primerjate učinek ohranjanja obremenjene pakiranja, vam lahko pomaga.
+Odločite se, kateri skladiščni predmeti spadajo v paketo in katero embalažo želite zadržati. Odstranitev škatle lahko zmanjša prostornino, lahko pa tudi zaščito.
+Ko boste imeli zapakirane številke, ponovno izpeljite oceno pošiljke z njimi. Preverite trenutno ceno in obrat na uradni strani storitve, preden jo zahtevate. Če boste vsebino spremenili kasneje, prejšnje merjenje morda ne bo več opisalo končnega paketa.
+https://mgt.orientdig.com/help-center/value-added-services/
+order-status|Status naročil OrientDig in kaj preveriti|Razlikovati prodajalni nakup, domačo dostavo in skladišče zaloge.
+Nakup je pomeni, da je OrientDig prodajalec kupil. Odpremljen (lokalni) pomeni, da je prodajalec pošiljal predmet v smeri skladišča. Prejel je označil prihod skladišča. Uradni vodnik stanja seznama pregled in zalogo kot poznejše mejne mere.
+Če naročilo ostane v Naročen, preverite, koliko časa prodajalec pravi, da je potrebno za pošiljanje vaše posebne različice.
+Ko se obrnete na podporo, pošljite številko naročila, zadnji status in datum spremembe. Za Clear Balance odprite naročilo in preverite, kateri stroški so se spremenili pred plačanjem razlike.
+https://mgt.orientdig.com/help-center/status-of-the-shopping-agent-orders/
+warehouse-returns|Zahtevajte vračilo ali izmenjavo OrientDig|Naredite, dokler je predmet v zalogi, in preverite upravičenost prodajalca.
+Za kategorijo vračila brez razloga, ki jo opisuje OrientDig, preverite, ali prodajalec ponuja vračila in ali izdelek izpolnjuje zahteve glede stanja prodajalca.
+Odprite naročilo in zbirajte varianten, podrobnosti o nakupu in fotografije QC. Za napačen izdelek navedite natančno neskladnost, kot so naročena velikost M in velikost L, prikazana na etiketi. Uporabite ustrezno možnost za zahtevo iz svojega računa.
+Če je to potrebno, morate imeti izdelek zunaj pošiljke, medtem ko OrientDig preverja s prodajalcem. Preglejte vse domače prevozne ali servisne pristojbine, navedene za zahtevo, in če ni jasno, prosite za podrobno določeno količino.
+https://mgt.orientdig.com/help-center/terms-of-promised-returns-with-no-reasons/
+jersey-sizing|Preveritev velikosti in prilagajanja|Izmeri obleko, ki jo že imaš.
+Odpri originalno razglednico prodajalca in poišči grafikone velikosti, opombe o različicah in vse pogoje za prilagoditev. Na CNFansSP Jersey-60 ustreza izdelku Weidian 7632511460.
+Če želite tiskanje, napišite ime in številko točno tako, kot je namenjeno, in potrdite, da lahko prodajalec zagotovi izbrano kombinacijo.
+Ko pridejo fotografije skladišča, primerjajte vidno oznako, tisk in barvo z naročilom. Če je bil grafikon dvomljiv, prosite za fotografijo, ki prikazuje ustrezno merjenje s trakom. Preverite pogoje vračila prodajalca, preden zahtevate prilagojeno različico.
+https://www.cnfanssp.com/AllProducts/6667.html

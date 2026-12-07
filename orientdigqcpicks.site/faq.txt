@@ -1,0 +1,26 @@
+catalog|Using the catalog
+What is an OrientDig spreadsheet?|It is a catalog for finding seller listings. This preview uses CNFansSP products and leads to OrientDig for orders.
+Where do product names and pictures come from?|CNFansSP provides the listing names, card photos and catalog prices.
+Where does the search box send my query?|It opens the corresponding CNFansSP results using the words you entered.
+Where do category buttons go?|They open the matching category on CNFansSP. Use the category selector there to keep browsing.
+What does ID 7632511460 identify?|It is the Weidian item ID for Jersey-60. CNFansSP uses 6667 for its own detail page.
+Can I rely on the catalog price at checkout?|Use it as a reference. Confirm the selected variant and current charges in the order form.
+links|Links and ordering
+Where do I register?|Use the sign-up button to open the OrientDig registration page.
+How do I use a Weidian link with OrientDig?|Paste the full seller URL into OrientDig. Check that the item ID and seller match before continuing.
+Can I use Taobao or 1688 links?|Use the full marketplace listing URL. On 1688, check any minimum quantity and the applicable price tier.
+What should I check when a listing will not open?|Open the original seller link first. If it still shows the item, try importing that exact URL in OrientDig.
+Where do I choose size and color?|Choose them on the OrientDig order page and compare those options with the seller’s listing.
+What does Purchased mean in OrientDig?|The seller purchase has been made. Check the order timeline for local shipment to the warehouse.
+inspection|QC and returns
+What are OrientDig QC photos?|They show the item received for inspection. Compare the label, color and condition to your actual order.
+Can I ask for a photo with measurements?|OrientDig describes a detailed-photo service. Specify a measurement, such as laid-flat chest width, in your request.
+How do I compare jersey sizes?|Measure a garment you own, then compare the same units and measurement method with the seller’s chart.
+What if the warehouse photos show the wrong size?|Keep that item out of your international parcel and send support the photo and the selected order option.
+When can I request a no-reason return?|The official guide lists five days from Stored in warehouse when the seller guarantees returns and the item qualifies.
+shipping|Shipping and packing
+How do I estimate OrientDig shipping?|Use its estimation tool with your destination and parcel measurements, then compare the routes shown.
+What is OrientDig rehearsal packing?|The warehouse prepares the selected items and measures the packed parcel before you submit shipment.
+Why can parcel dimensions affect the quote?|A bulky parcel can be priced by dimensional weight depending on the carrier. Compare route terms with the same inputs.
+Why might I see domestic and international shipping separately?|Domestic shipping covers seller to warehouse. The international quote covers the outbound parcel.
+Which tracking number should I use?|Use seller tracking before warehouse arrival and your parcel’s tracking number after international dispatch.

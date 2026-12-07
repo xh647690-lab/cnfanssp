@@ -1,0 +1,26 @@
+catalog|Folosind catalogul
+Ce este o foaie de calcul OrientDig?|Acesta este un catalog pentru a găsi listele de vânzători.
+De unde provin numele produselor şi imaginile?|CNFansSP furnizează numele de listă, fotografiile de card și prețurile de catalog.
+Unde îmi trimite cutia de căutare cererea?|Acesta deschide rezultatele CNFansSP corespunzătoare folosind cuvintele pe care le-ați introdus.
+Unde merg butoanele de categorie?|Deschide categoria de corespunzătoare pe CNFansSP. Folosește selectorul de categorie acolo pentru a continua navigarea.
+Ce identifică ID 7632511460?|Este identificarea de articole Weidian pentru Jersey-60. CNFansSP foloseşte 6667 pentru propria sa pagină de detaliu.
+Pot să mă bazez pe preţul catalogului la casetă?|Confirmă varianta selectată şi taxele curente în formularul de comandă.
+links|Links și ordonare
+Unde mă înregistrez?|Foloseste butonul de inregistrare pentru a deschide pagina de inregistrare OrientDig.
+Cum folosesc o legătură Weidian cu OrientDig?|Pasă URL-ul complet al vânzătorului în OrientDig. Verificați dacă ID-ul articolului și vânzătorul se potrivesc înainte de a continua.
+Pot să folosesc Taobao sau 1688 link-uri?|În 1688, verificaţi cantitatea minimă şi nivelul de preţ aplicabil.
+Ce să verific când nu se deschide o listă?|Deschide prima link-ul original de vânzător. Dacă încă arată elementul, încercați să importați exact URL-ul în OrientDig.
+Unde să aleg mărimea şi culoarea?|Alege-le pe pagina de comandă OrientDig și compară aceste opțiuni cu lista vânzătorului.
+Ce înseamnă "achizit" în OrientDig?|Vânzătorul a cumpărat, verifică cronologia de comandă pentru transportul local la depozit.
+inspection|CQ și returnări
+Ce sunt fotografiile OrientDig QC?|Compara eticheta, culoarea şi condiţia cu comanda ta.
+Pot să vă cer o fotografie cu măsurători?|OrientDig descrie un serviciu de fotografii detaliate.
+Cum compar dimensiunile tricoului?|Măsoară o îmbrăcăminte de care ai posesie, apoi comparaţi aceleiaşi unităţi şi metoda de măsurare cu graficul vânzătorului.
+Dacă fotografiile de la depozit arată dimensiunea greşită?|Păstrați acest articol în pachetul dvs. internațional și trimiteți suportul cu fotografia și opțiunea de comandă selectată.
+Când pot cere o întoarcere fără motiv?|Guida oficială enumeră cinci zile de la depozitare în depozit când vânzătorul garantează returnarea și obiectul este calificat.
+shipping|Transport și ambalare
+Cum să estim transportul OrientDig?|Utilizaţi instrumentul de estimare al acestuia pentru a vă identifica destinaţia şi mărimea pachetului, apoi comparaţi traseele prezentate.
+Ce este OrientDig ambalare de repetiții?|Depozitul pregăteşte articolele selectate şi măsoară pachetul împachetat înainte de a trimite expedierea.
+De ce dimensiunile pachetului pot afecta citatul?|Un pachet voluminos poate fi prețuit în funcție de greutatea dimensională în funcție de transportator.
+De ce să văd transportul maritim intern şi internaţional separat?|Transportul intern acoperă vânzătorul la depozit, citatul internațional acoperă pachetul de ieșire.
+Care număr de urmărire să folosesc?|Utilizaţi urmăritorul vânzătorului înainte de sosirea la depozit şi numărul de urmăritor al pachetului după expedierea internaţională.

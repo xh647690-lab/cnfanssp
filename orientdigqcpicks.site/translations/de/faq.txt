@@ -1,0 +1,26 @@
+catalog|Mit dem Katalog
+Was ist ein OrientDig-Tabelle?|Es ist ein Katalog zur Suche nach Verkäuferlisten.
+Woher kommen Produktnamen und Bilder?|Die CNFansSP stellt die Auflistungsnamen, Kartenfotos und Katalogpreise zur Verfügung.
+Wo schickt das Suchfeld meine Anfrage?|Es öffnet die entsprechenden CNFansSP-Ergebnisse mit den von Ihnen eingegebenen Worten.
+Wo gehen die Kategorie-Taste hin?|Sie öffnen die Kategorie für die Abgleichszahl auf CNFansSP. Nutzen Sie den Kategorie-Selektor, um weiter zu surfen.
+Was identifiziert ID 7632511460?|Das ist die Weidian-Id für Jersey-60.
+Kann ich mich auf den Katalogpreis beim Kassen verlassen?|Verwenden Sie es als Referenz. Bestätigen Sie die gewählte Variante und aktuelle Gebühren im Bestellformular.
+links|Links und Bestellungen
+Wo soll ich mich registrieren?|Mit der Anmelde-Taste öffnen Sie die OrientDig-Registrierungsseite.
+Wie kann ich eine Weidian-Verbindung mit OrientDig verwenden?|Legen Sie die vollständige URL des Verkäufers in OrientDig ein. Überprüfen Sie, ob die Artikel-ID und der Verkäufer übereinstimmen, bevor Sie weitermachen.
+Kann ich Taobao oder 1688-Links benutzen?|Verwenden Sie die vollständige Marktplatz-Liste-URL.
+Was soll ich überprüfen, wenn eine Liste nicht geöffnet wird?|Öffnen Sie zuerst den Originalverkäufer-Link. Wenn der Artikel immer noch angezeigt wird, versuchen Sie, diese genaue URL in OrientDig zu importieren.
+Wo wähle ich Größe und Farbe?|Wählen Sie diese auf der Bestellseite von OrientDig und vergleichen Sie diese Optionen mit der Liste des Verkäufers.
+Was bedeutet "Käufte" in OrientDig?|Der Verkäufer hat den Kauf erledigt.
+inspection|QC und Rücksendungen
+Was sind OrientDig QC-Fotos?|Sie zeigen das zum Überprüfungsverfahren eingegangene Produkt an und vergleichen das Etikett, die Farbe und den Zustand mit der tatsächlichen Bestellung.
+Kann ich ein Foto mit Messungen bitten?|OrientDig beschreibt einen Detail-Fotodatendienst.
+Wie vergleiche ich Trikotgrößen?|Messen Sie ein Kleidungsstück, das Sie besitzen, und vergleichen Sie dann die gleichen Einheiten und Messmethoden mit dem Verkaufshandel.
+Was, wenn die Lagerfotos die falsche Größe zeigen?|Halten Sie dieses Artikel aus Ihrem internationalen Paket und senden Sie das Foto und die ausgewählte Bestelloption zur Unterstützung.
+Wann kann ich eine Rückgabe ohne Grund beantragen?|Der offizielle Leitfaden enthält fünf Tage nach Lagerung im Lager, wenn der Verkäufer die Rücksendung garantiert und das Produkt qualifiziert ist.
+shipping|Versand und Verpackung
+Wie schätze ich die Orienta-Dig-Schifffahrt?|Verwenden Sie das Schätzungstool mit den Zielmessungen und den Paketen und vergleichen Sie die gezeigten Routen.
+Was ist das OrientDig-Problem?|Das Lager bereitet die ausgewählten Artikel vor und misst das verpackte Paket, bevor Sie die Sendung einreichen.
+Warum können die Parzelfiguren das Zitat beeinflussen?|Eine große Paket kann je nach Gewicht der Dimension bewertet werden.
+Warum sollte ich die Inlands- und die internationale Versandtransporte getrennt betrachten?|Die inländische Versandleistung deckt den Verkäufer zum Lager ab. Das internationale Angebot deckt das ausgehende Paket ab.
+Welche Tracking-Nummer sollte ich verwenden?|Verwenden Sie die Verkäuferverfolgung vor der Ankunft in das Lager und die Verfolgungsnummer Ihres Pakets nach der internationalen Versandzeit.

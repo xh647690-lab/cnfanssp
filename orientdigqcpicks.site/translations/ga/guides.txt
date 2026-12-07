@@ -1,0 +1,50 @@
+spreadsheet|Conas spreadsheet OrientDig a úsáid|Faigh liosta, dearbhaigh a aitheantas agus coinnigh an nasc díolacháin bunaidh.
+Tosaíonn sé leis an bbox cuardaigh CNFansSP. Déan iarracht ainm táirge amháin, ansin an catagóir más ró-leathan an t-ainm. Oscail an mion-fhiosrúchán táirge agus coimeád an URL díoltóir taobh thiar den teideal. Ní chuireann teideal ghearr mar Jersey-60 ort ach an rian catálóg a aimsiú arís.
+Tá uimhir sonraí CNFansSP 6667 ag an sampla Jersey-60 agus ID earraí Weidian 7632511460. Déan comparáid idir nasc díoltóir agus URL táirge OrientDig sula gcomparáidtear praghsanna. Ba cheart go mbeadh an margadh agus an t-earraí ID mar an gcéanna in an dá áit.
+Nuair a osclaítear an liosta, roghnaigh an méid agus an dath atá beartaithe agus léigh nótaí an díoltóir faoin bhfoirm. Má chumaíonn sé ar líne eile níos saoire, comparáid an fhoirm cruinn agus na táillí seachadta intíre. Coinnigh an liosta bunaidh agus an fhoirm le chéile ionas gur féidir leat an táirge céanna a aithint níos déanaí.
+https://www.cnfanssp.com/AllProducts/6667.html
+how-to-buy|Conas a cheannach le OrientDig|Lean ordú ón díoltóir atá ar liosta go dtí an pacáiste idirnáisiúnta.
+Oscail an leathanach clárúcháin oifigiúil OrientDig, ansin bain úsáid as an nasc táirge nó pasáil an URL bunaidh díoltóir sa chuardach gníomhaire. Comparáid an toradh leis an leathanach díoltóir agus roghnaigh an t-athrú agus an méid cruinn sula ndéanann tú ordú siopadóireachta.
+Déan athbhreithniú ar phraghas na míre agus ar shipping intíre na Síne mar línte ar leithligh nuair atá ar fáil. Ciallaíonn ordú atá marcáilte Ceannach an ceannaigh ón díoltóir déanta. Fan ar an gceannas ar an gcladach sula ndéantar cinneadh ar an gcaoi a sheoladh an pacáiste idirnáisiúnta.
+Nuair a bhíonn an t-alt ar stácar, oscail na grianghraif scrúdú agus comhionannú méid, dath agus méid. Chun difríocht a fháil, déan teagmháil le tacaíocht agus an t-alt fós sa stór. Má chomhlíonann gach rud, roghnaigh na míreanna stocáilte do do phascal agus athbhreithniú ar an luach loingseoireachta reatha sula gcuirfidh tú isteach.
+https://mgt.orientdig.com/help-center/shopping-assistant-guidance/
+weidian|OrientDig Weidian comhchóiras nasc treoir|Coinnigh an margadh agus an t-ainmreacht earraí ina neamh-chrua nuair a allmhairíonn tú liosta.
+Tá paraméadair itemID sa sheoladh Weidian bunaidh. Le haghaidh Jersey-60 is 7632511460. Úsáideann seoladh OrientDig comhfhreagrach shop_type=weidian le id=7632511460. Coinnigh na dhá luach mar phear nuair a dhéanann nascanna comparáid.
+Má tá an nasc ina nasc roinn mhargaidh, oscail é ar dtús agus cóipeáil URL an díoltóir deiridh. Nuair nach ndéanann OrientDig nasc díreach a allmhairí, déan iarracht an URL iomlán Weidian ina cuardach. Oscail an liosta bunaidh ar leithligh chun a fháil amach an taispeánann an díoltóir an earraí fós.
+Sula ndéanann tú ordú, comparáid na roghanna atá ar fáil agus an chairt méid. Taispeántar íomhánna céanna ar fud liostaí éagsúla, mar sin, ní thugann aon chomhionannas íomhánna mórán muiníne go bhfuil an díoltóir nó an leagan céanna agat. Coinnigh an URL bunaidh le do nótaí ordú.
+https://www.cnfanssp.com/AllProducts/6667.html
+taobao-1688|Taobao agus 1688 nasc a allmhairí go OrientDig|Úsáid URLanna bunaidh mhargaidh agus déan cinnte go bhfuil méideanna tairiscintí.
+Oscail an liosta Taobao nó 1688 bunaidh agus cóipeáil an URL táirge iomlán go OrientDig. Coinnigh an URL ón barra seolta má tháinig sé ó athsheoladh roinnte. Coinníonn ID uimhriúil a chóipeáil ar a shon féin an comhthéacs margadh.
+I 1688 féach ar an méid is lú agus ar an leibhéal praghas a bhaineann le líon fíor-aonad. Ar aon mhargadh, seiceáil an téacs a ghabhann leis an dath agus an méid roghnaithe.
+Má tá praghas, rogha méid nó méid difriúil ag an leathanach gníomhaire ón foinse, cuir stad ar aghaidh sula n-íocann tú. Scáileán na roghanna cruinn a shábháil agus bain úsáid as tacaíocht OrientDig chun an difríocht a shoiléiriú. Chun liosta mór a chur ar fáil, déan cinnte an féidir aon aonad amháin a ordú i ndáiríre.
+https://mgt.orientdig.com/help-center/shopping-assistant-guidance/
+qc-photos|Conas grianghraif OrientDig QC a sheiceáil|Déan liosta seiceála chun an leagan cruinn a ordaigh tú.
+Tosaíonn sé leis na sonraí ordú. Déan comparáid idir an lipéad méid, ainm an rogha, méid agus an staid infheictheach lena ordú. Léiríonn grianghraif an díoltóir earraí fógraithe. Léiríonn na grianghraif stór atá ceangailte lena ordú leat radharc ar an píosa a tháinig.
+Úsáid aon chec measurable amháin le haghaidh earraí ina bhfuil ábhar comhréireachta. Le haghaidh jersey, iarr ar an éadaí a leagan síos go réidh le teip ar fud an chiste agus comparáid an tomhas sin le éadaí atá agat.
+Má léiríonn pictiúr fadhb, déan an pictiúr agus an neamhiomlán sonrach a aithint sa teachtaireacht tacaíochta. Coinnigh an earraí sa stór agus faighte faoi do roghanna. Is féidir le grianghraif stairiúla QC cabhrú leat liostaí roimhe seo díoltóir a mheas, ach is iad do chuid grianghraif féin an fianaise don ordú seo.
+https://mgt.orientdig.com/help-center/value-added-services/
+shipping-cost|Measú ar shipping OrientDig roimh an loingseoireacht|Déan comparáid idir luachan an iompair ag baint úsáide as na hionúanna comhpháirteanna céanna.
+Cuir isteach an t-eolas teas agus an pacáiste i uirlis mheastála OrientDig ⁇ . Tosaíonn sé leis an meáchan agus na méideanna is fearr atá ar fáil. Is féidir le mírí mór meáchan pacáiste a dhéanamh chomh tábhachtach le meáchan scála, mar sin déan comparáid ar na luachan ag baint úsáide as na h-iontrálacha céanna.
+Déan comparáid simplí le trí líne: earraí, loingseoireacht ón díoltóir go dtí an stóras agus loingseoireacht phascaíochta idirnáisiúnta. Seirbhísí ullmhúcháin roghnacha a chur leis má roghnaítear. Nuair a dhéanann tú comparáid idir phascaíocht chomhghlan agus ceann níos mó, déan faoi deara aon athruithe pacáiste taobh thiar den luaite.
+Déan athbhreithniú ar chostais nuair a bheidh an t-ádh a thomhas an phácaill. Sula roghnaíonn tú líne, déan athbhreithniú ar a mhéid reatha agus ar na teorainneacha earraí agus ar an bhfaisnéis a thaispeántar do thuras. Coinnigh an luach deiridh agus an rogha iompair le taifead na phácaill.
+https://mgt.orientdig.com/help-center/logistics-platform-introduction/
+rehearsal-packing|OrientDig pacáil athchóiriú léirithe|Iarrann sé measúcháin pacáilte nuair nach bhfuil meastóireacht pacáiste cinnte.
+Tugann pacáil athchúrsála tomhas duit tar éis don stór na n-earraí roghnaithe a ullmhú. Is féidir leis cabhrú nuair a bhíonn tú ag cur roinnt orduithe le chéile nó ag comparáid an éifeacht a bhaineann le pacáil mór a choinneáil.
+Déanaigh cinneadh cén earraí stoc atá sa phascal agus cén pacáiste is mian leat a choinneáil. Is féidir le cairt a bhaint a laghdú ar an méid ach is féidir leis an cosaint a laghdú freisin. Déan comparáid idir meáchan agus méideanna a thug an t-ádh i gcoinne na srianta iompair do thuras.
+Nuair a bheidh na figiúirí pacáilte agat, déan an meastachán loingseoireachta a chur i bhfeidhm arís leis na luachanna sin. Léigh an praghas próise reatha agus an t-athrú ar an leathanach seirbhíse oifigiúil sula ndéanann tú é a iarraidh. Má athraíonn tú an ábhar ina dhiaidh sin, d'fhéadfadh an tomhas roimhe seo nach n-aithníonn an pacáiste deiridh.
+https://mgt.orientdig.com/help-center/value-added-services/
+order-status|OrientDig stáit ordú agus cad atá le seiceáil|Déan an difríocht idir ceannaigh díoltóir, seachadadh domhanda agus stoc stórála.
+Ciallaíonn OrientDig gur cheannaigh an díoltóir. Tá an t-earraí á sheoladh ag an díoltóir chuig an stór.
+Má tá an t-ordú fós ag Purchased, seiceáil cé chomh fada a deir an díoltóir go gcaithfidh sé do leagan sonrach a sheoladh.
+Nuair a bheidh tú i dteagmháil le tacaíocht, cuir uimhir an ordú, stádas is déanaí agus an dáta a athraigh sé. Chun an Balance a ghlanadh, oscail an ordú agus seiceáil cé mhéad costas a athraigh sula n-íoctar an difríocht. Coinnigh rianú pacáiste ar leithligh ó rianú díoltóir.
+https://mgt.orientdig.com/help-center/status-of-the-shopping-agent-orders/
+warehouse-returns|Iarrtar aisghabháil nó malartú OrientDig|Déan gníomh fhad 's a bhfuil an t-alt ar stácar agus seiceáil incháilitheacht an díoltóir.
+Maidir leis an gcineál aisghabhála gan chúis a thuairiscíonn OrientDig, déan seiceáil an dtugann an díoltóir aisghabhálacha agus an gcomhlíonann an táirge ceanglais choinníollacha an díoltóir.
+Oscail an t-ordú agus faigh an rogha, sonraí ceannaigh agus grianghraif QC. Maidir le mír mícheart, déan an mí-chomhtháthú cruinn a aithint, mar shampla an méid M a ordaíodh agus an méid L a thaispeántar ar an lipéad.
+Coinnigh an mír amach as do phascal amach anseo agus déan OrientDig seiceáil leis an díoltóir. Léigh ar aon chustaimí loingseoireachta nó seirbhíse intíre a thaispeántar don iarratas agus iarr méid mionsonraithe má tá sé mífhéach. De réir téarmaí an díoltóir agus an chatagóir aisí infheidhme, déanann an toradh a chinneadh.
+https://mgt.orientdig.com/help-center/terms-of-promised-returns-with-no-reasons/
+jersey-sizing|Liosta seiceála forlíonta agus méid Jersey|Déan an t-athrú a chur san áireamh agus déan meas ar chlé atá agat cheana féin.
+Oscail sonraí díolaithe bunaidh an jersey ⁇  agus cuardaigh ar chairteanna méid, nótaí éagsúla agus aon téarmaí gnáchú. Ar CNFansSP, is é 7632511460 aitheantas Weidian an táirge Jersey-60.
+Cuir leathán cosúil le clog agus méad an bhréag agus an fhad chúl. Déan comparáid idir an modh agus na hacmhainní tomhais céanna le cairt an díoltóra. Má tá tú ag iarraidh an t-ionad a phriontáil, scríobh an t-ainm agus an uimhir go díreach mar a bhí beartaithe agus dearbhaigh go bhféadfaidh an díoltóir an meascán roghnaithe a sholáthar.
+Nuair a thagann grianghraif stór, comparáid an lipéad atá infheicthe, an priontáil agus an dath leis an ordú. Má bhí an chairt mífhéideach, iarr grianghraif a léiríonn an tomhas ábhartha le teip. Déan seiceáil ar théarmaí aisghabhála an díoltóir sula n-iarrann tú leagan saincheaptha.
+https://www.cnfanssp.com/AllProducts/6667.html

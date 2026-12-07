@@ -1,0 +1,50 @@
+spreadsheet|Hvordan bruger du et OrientDig regneark|Find en liste, bekræft dens identitet og bevar det originale sælger link.
+Start med CNFansSP-søgmekasse. Prøv et produktnavn, så kategorien hvis navnet er for bredt. Åbn produktdetaljen og gem sælgerens URL ved siden af titlen. En kort titel som Jersey-60 hjælper dig kun med at finde katalog række igen.
+Jersey-60-eksemplet har et CNFansSP-detaljenummer på 6667 og en Weidian-artikkel-ID på 7632511460. Sammenlign sælgerlenken med OrientDig-produktrenlen før du sammenligner priser.
+Når oplysningen åbnes, skal du vælge den ønskede størrelse og farve og læse sælgerens noter om varianten. Hvis en anden række synes billigere, sammenlign den nøjagtige variant og indenlandske leveringsgebyrer. Gem den oprindelige liste og varianten sammen, så du senere kan identificere det samme produkt.
+https://www.cnfanssp.com/AllProducts/6667.html
+how-to-buy|Hvordan man køber med OrientDig|Følg en ordre fra sælgerens liste til den internationale pakke.
+Åbn den officielle OrientDig-registreringsside, og så brug produktlenken eller indsæt den oprindelige sælger-URL i agentens søgning. Sammenlign resultatet med sælgerens side og vælg den nøjagtige variant og mængde, før du opretter indkøbskendelse.
+Se vareprisen og den kinesiske indenlandske forsendelse som separate linjer, når der er mulighed for det. En ordre med mærket Køb betyder, at købet er foretaget af sælgeren. Vent på, at den ankommer til lageret, før du beslutter, hvordan den internationale pakke sendes.
+Når varen er på lager, åbn inspektionsbillederne og sammenligne størrelse, farve og mængde. Hvis der er en forskel, kontakt support, mens varen stadig er i lageret. Hvis alt matcher, vælg de oplagrede varer til din pakke og gennemgå det aktuelle fraktbidrag, før du sender.
+https://mgt.orientdig.com/help-center/shopping-assistant-guidance/
+weidian|OrientDig Weidian link converter guide|Hold markedspladsen og produkt-ID intakt, når du importerer en liste.
+Den oprindelige Weidian adresse indeholder en itemID parameter. For Jersey-60 er 7632511460. Den tilsvarende OrientDig adresse bruger shop_type=weidian sammen med id=7632511460.
+Hvis forbindelsen er et markedsdelingslink, skal du åbne den først og kopiere den endelige sælger URL. Når OrientDig ikke importerer et direkte link, prøv den fulde Weidian URL i sin søgning. Åbn den oprindelige liste separat for at se, om sælgeren stadig viser varen.
+Før du bestiller, sammenlign de tilgængelige muligheder og størrelsesdiagrammet. De samme billeder vises på forskellige listinger, så et billede, der matcher alene, giver lidt tillid til, at du har den samme sælger eller variant.
+https://www.cnfanssp.com/AllProducts/6667.html
+taobao-1688|Import af Taobao og 1688 links til OrientDig|Brug de originale markedsplads-URL'er og verificér tilbudsmængder.
+Åbn den oprindelige Taobao eller 1688-liste og kopier hele produkt-URL i OrientDig. Hold URL'en fra adressen, hvis den kom fra en delt omdirigering. En numerisk ID kopieret på egen hånd mister markedets kontekst.
+På 1688 skal du søge efter det mindste antal og prisniveau, der gælder for det faktiske antal enheder.
+Hvis agentens side viser en anden pris, størrelse eller mængde fra kilden, skal du stoppe før du betaler. Gem skærmbilleder af den nøjagtige mulighed og brug OrientDig-støtte til at afklare forskellen.
+https://mgt.orientdig.com/help-center/shopping-assistant-guidance/
+qc-photos|Hvordan tjekke OrientDig QC-billeder|Lav en kontrolliste for den nøjagtige variant, du bestilte.
+Begynd med ordren. Sammenlign størrelsesmærket, optionsnavn, mængde og synlig tilstand med din ordre. Sælgerbilleder viser et reklameret produkt. De lagerbilleder vedlagt din ordre giver dig et billede af det stykke, der er ankommet.
+Brug en målelig check for ting, hvor det er relevant. For en trøje, bed om tøj, der er lagt flad med et bånd over brystet, og sammenlign den størrelse med et tøj, du ejer. OrientDig ⁇ s hjælpested beskriver detaljerede fotoanmodninger efter lagering.
+Hvis et billede viser et problem, identificere det foto og den specifikke misligholdelse i supportbeskeden. Hold varen i lageret, mens du spørger om dine muligheder. Historiske QC-billeder kan hjælpe dig med at bedømme en sælger's tidligere lister, men dine egne billeder er bevis for denne ordre.
+https://mgt.orientdig.com/help-center/value-added-services/
+shipping-cost|Skønne OrientDig- forsendelsen før afsendelse|Sammenlign transportfirmaets tilbud ved hjælp af de samme pakkeforutsætninger.
+Indtaster destination- og pakkeoplysninger i OrientDig ⁇ s estimationsværktøj. Start med den bedste tilgængelige vægt og dimensioner. Større elementer kan gøre pakkeafgrader lige så vigtige som skalavægt, så sammenlign tilbud ved hjælp af de samme indgange.
+For at sammenligne en pakke med en større pakke, skal du notere eventuelle ændringer i emballagen bag tilbuddet.
+Tjek omkostningerne igen, når lageret har målt pakken. Før du vælger en linje, skal du gennemgå den aktuelle størrelse og varegrænsninger samt de oplysninger, der vises for din destination. Gem det endelige tilbud og transportørvalg med pakkeopgørelsen.
+https://mgt.orientdig.com/help-center/logistics-platform-introduction/
+rehearsal-packing|OrientDig-prøvesætningen forklaret|Anmoder pakket måling, når en pakkevurdering er usikker.
+Repetition packaging giver dig en måling efter at lageret har forberedt de valgte varer.
+Beslut hvilke varer du vil have i pakken og hvilke emballager du vil have. Hvis du fjerner en kasse, kan du reducere mængden, men også beskytte dig. Sammenlign vægten og størrelserne, som lageret returnerer, med transportbegrænsningerne for din destination.
+Når du har fået de pakkede tal, skal du køre forsendelsesvurderingen med disse værdier igen. Se den aktuelle prøvningspris og omløb på den officielle serviceplads, før du anmoder om det. Hvis du ændrer indholdet bagefter, kan den tidligere måling ikke længere beskrive den endelige pakke.
+https://mgt.orientdig.com/help-center/value-added-services/
+order-status|OrientDig-ordrerstatuser og hvad der skal kontrolleres|Skille køb fra sælger, indenlandsk levering og lagerlager.
+Købte betyder OrientDig har foretaget sælgerens køb. Afleveret (lokalt) angiver sælger sendt varen mod lageret. Modtaget angiver lager ankomst. Den officielle status guide lister inspektion og lagering som senere milepæl.
+Hvis bestillingen forbliver hos Buffet, skal du kontrollere, hvor lang tid sælgeren siger det tager at sende din specifikke variant. Hvis der er en lokal forsinkelse i transit, skal du kontrollere den indenlandske sporing. Hvis du vil vide, at bestillingen er modtaget, skal du kontrollere og søge efter meddelelser om bestillingen.
+Når du kontakter support, skal du sende ordrenummeret, den seneste status og datoen for ændring. For Clear Balance, åbn ordren og tjek hvilken pris der er ændret, før du betaler forskellen. Hold pakke sporing adskilt fra sælger sporing.
+https://mgt.orientdig.com/help-center/status-of-the-shopping-agent-orders/
+warehouse-returns|Anmodning om retur eller udveksling af OrientDig|Tjek sælgerens berettigelse.
+For den kategori, der er beskrevet af OrientDig, skal du kontrollere, om sælgeren tilbyder returneringer og om produktet opfylder sælgerens betingelser.
+Åbn ordren og indsaml varianten, købsoplysninger og QC-billeder. Hvis der er tale om en forkert vare, skal du identificere den nøjagtige misligholdelse, såsom den bestilte størrelse M og den størrelse L, der vises på etiketten. Brug den relevante anmodningsalg fra din konto.
+Hold varen uden for din udgående pakke, mens OrientDig kontrollerer med sælgeren. Se alle indenlandske forsendelses- eller servicekostnader, der er vist for anmodningen, og bed om et detaljeret beløb, hvis det er uklart.
+https://mgt.orientdig.com/help-center/terms-of-promised-returns-with-no-reasons/
+jersey-sizing|Tøjstørrelse og tilpasningskontrol|Mål det samme som i den liste og mål et tøj, du allerede ejer.
+Åbn jersey ⁇ s originale sælger detaljer og se efter størrelsesdiagrammer, varianter noter og eventuelle tilpasning vilkår. På CNFansSP har Jersey-60 Weidian-varenummer 7632511460.
+Læg et lignende tøj flad og mål brystbredde og ryglængde. Sammenlign samme målemetode og enheder med sælgerens diagram. Hvis du vil udskrive, skriv navn og nummer nøjagtigt som planlagt og bekræft sælgeren kan levere den valgte kombination.
+Når lagerbilleder ankommer, sammenlign det synlige mærke, tryk og farve med bestillingen. Hvis diagrammet var tvetydigt, bed om et billede med relevant måling med et bånd. Tjek sælgerens returvilkår før du anmoder om en tilpasset version.
+https://www.cnfanssp.com/AllProducts/6667.html

@@ -1,0 +1,26 @@
+catalog|Usando el catálogo
+¿Qué es una hoja de cálculo OrientDig?|Es un catálogo para encontrar listados de vendedores.
+¿De dónde vienen los nombres y las fotos de los productos?|El CNFansSP proporciona los nombres de las listas, las fotos de las tarjetas y los precios del catálogo.
+¿A dónde me envía mi consulta el cuadro de búsqueda?|Abre los resultados correspondientes de CNFansSP utilizando las palabras que ha introducido.
+¿A dónde van los botones de categoría?|Abren la categoría de coincidencia en CNFansSP. Utilice el selector de categoría allí para seguir navegando.
+¿Qué identifica el ID 7632511460?|Es el ID del artículo Weidian para Jersey-60. CNFansSP utiliza 6667 para su propia página de detalles.
+¿Puedo confiar en el precio del catálogo en la caja?|Confirme la variante seleccionada y los cargos actuales en el formulario de pedido.
+links|Enlaces y orden
+¿Dónde me registro?|Utilice el botón de registro para abrir la página de registro de OrientDig.
+¿Cómo puedo usar un enlace Weidian con OrientDig?|Colme la dirección URL completa del vendedor en OrientDig. Compruebe si el ID del artículo y el vendedor coinciden antes de continuar.
+¿Puedo usar Taobao o 1688 enlaces?|En 1688, compruebe cualquier cantidad mínima y el nivel de precio aplicable.
+¿Qué debo comprobar cuando no se abre una lista?|Abre el enlace original del vendedor primero. Si todavía muestra el artículo, intente importar esa URL exacta en OrientDig.
+¿Dónde elegir el tamaño y el color?|Seleccionelas en la página de pedidos de OrientDig y compare esas opciones con la lista del vendedor.
+¿Qué significa comprado en OrientDig?|Compramos el pedido para el envío local al almacén.
+inspection|CQ y devoluciones
+¿Qué son las fotos de OrientDig QC?|Muestran el artículo recibido para inspección. Comparar la etiqueta, el color y la condición con su pedido real.
+¿Puedo pedir una foto con medidas?|OrientDig describe un servicio de fotografía detallada. especifique una medida, como el ancho del pecho plano, en su solicitud.
+¿Cómo comparar los tamaños de la camiseta?|Mide una prenda que poseas, luego compara las mismas unidades y el método de medición con el gráfico del vendedor.
+¿Y si las fotos del almacén muestran el tamaño equivocado?|Mantenga ese artículo fuera de su paquete internacional y envíe el soporte de la foto y la opción de pedido seleccionada.
+¿Cuándo puedo solicitar una devolución sin razón?|La guía oficial enumera cinco días desde que se almacene en el almacén cuando el vendedor garantice la devolución y el artículo califique.
+shipping|Envío y embalaje
+¿Cómo se estima el envío de OrientDig?|Utilice su herramienta de estimación con sus medidas de destino y paquete, y luego compare las rutas mostradas.
+¿Qué es el empaque de ensayo de OrientDig?|El almacén prepara los artículos seleccionados y mide el paquete empaquetado antes de enviar el envío.
+¿Por qué las dimensiones del paquete pueden afectar la cotización?|Un paquete voluminoz puede ser valorado por peso dimensional dependiendo del transportista.
+¿Por qué debería ver el transporte nacional e internacional por separado?|El envío nacional cubre el vendedor al almacén y la cotización internacional cubre el paquete de salida.
+¿Qué número de seguimiento debería usar?|Utilice el seguimiento del vendedor antes de la llegada al almacén y el número de seguimiento de su paquete después del envío internacional.

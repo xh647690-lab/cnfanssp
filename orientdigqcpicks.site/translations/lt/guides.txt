@@ -1,0 +1,50 @@
+spreadsheet|Kaip naudoti OrientDig lentelę|Suraskite sąrašą, patvirtinkite jo tapatybę ir laikykite originalią pardavėjo nuorodą.
+Pradėkite iš "CNFansSP" paieškos laukio. Pabandykite vieną produkto pavadinimą, tada kategoriją, jei pavadinimas yra per platus. Atskirsite produkto detalią ir išsaugokite pardavėjo URL kartu su pavadinimu. Trumpas pavadinimas, pavyzdžiui, Jersey-60 tik padės jums rasti katalogą eilutę vėl.
+Jersey-60 pavyzdys turi CNFansSP detalių numerį 6667 ir Weidian prekių ID 7632511460. Prieš lyginant kainas, palyginkite pardavėjo nuorodą su OrientDig produkto URL.
+Kai užrašas atidaromas, pasirinkite numatytą dydį ir spalvą ir perskaitykite pardavėjo pastabas apie variantą. Jei kita eilutė atrodo pigesnė, palyginkite tikslią variantą ir vidaus pristatymo mokesčius. Išskyrus originalią užrašą ir variantą kartu, vėliau galite nustatyti tą patį produktą.
+https://www.cnfanssp.com/AllProducts/6667.html
+how-to-buy|Kaip įsigyti "OrientDig"|Paskambinkite užsakymą iš pardavėjo, kuris pristato į sąrašą, į tarptautinę paketą.
+Atskirk oficialų "OrientDig" registracijos puslapį, tada naudokite produkto nuorodą arba įdėkite originalų pardavėjo URL į agentų paiešką. Pergalvokime palyginti rezultatą su pardavėjo puslapyje ir pasirinkti tikslingą variantą ir kiekį prieš sudarydami pirkimo užsakymą.
+Peržiūrėkite prekių kainą ir Kinijos vidaus vežimą atskiromis linijomis, kai yra.
+Kai daiktas yra atsarginis, atidaryti patikrinimo nuotraukas ir suderinti dydį, spalvą ir kiekį. Jei nesusijusi, susisiekite su palaikymo, kol daiktas vis dar yra sandėlyje. Jei viskas atitinka, pasirinkite atsarginį daiktus savo paketai ir persvarstykite dabartinę siuntymo tarifas prieš pristatymo.
+https://mgt.orientdig.com/help-center/shopping-assistant-guidance/
+weidian|OrientDig Weidian ryšio konverterio vadovas|Importuojant sąrašą laikykite nepakenkamą rinkos vietą ir prekių identifikaciją.
+Origeninis Weidian adresas yra elementinis ID parametras. Jersey-60 yra 7632511460.
+Jei nuorodą yra rinkos dalis nuorodą, pirmiausia atidaryti ir kopijuoti galutinį pardavėjo URL. Jei OrientDig nesugebės importuoti tiesioginio nuorodos, pabandykite visą Weidian URL paieškos. Atverti originalią sąrašą atskirai, kad pamatytumėte, ar pardavėjas vis dar rodos elementą.
+Prieš užsakydami, palyginkite turimus pasirinkimus ir dydžių grafiką. Kitose sąrašuose rodomi identiški vaizdai, todėl vien vaizdas, kuris atitinka, suteikia mažai pasitikėjimo, kad turite tą patį pardavėją ar variantą.
+https://www.cnfanssp.com/AllProducts/6667.html
+taobao-1688|Taobao ir 1688 ryšių importuoti į OrientDig|Naudokite originalius rinkos adresus ir patikrinkite pasiūlymo kiekį.
+Atskirkite originalią Taobao arba 1688 sąrašą ir nusipirkite visą produkto URL į OrientDig. Laikykite URL adreso juostą, jei jis buvo iš dalinio nukreipimo.
+Platformoje 1688 patikrink mažiausią užsakymo kiekį ir tam kiekiui taikomą kainą. Išsirinkite minimalų kiekį ir kainą, kuris taikomas faktiniam vienetų skaičiui.
+Jei agentų puslapyje pateikiama kita kaina, dydis ar kiekis, prieš mokydami, sustojkite. Skirkite tikslios galimybės ekrano nuotraukas ir naudokite OrientDig palaikymą, kad išsiaiškintumėte nesutarimą.
+https://mgt.orientdig.com/help-center/shopping-assistant-guidance/
+qc-photos|Kaip patikrinti OrientDig QC nuotraukas|Užrašykite patikrinimo sąrašą, kad būtų galima patikrinti, ar užsakėte tikslią variantą.
+Pradėkite nuo užsakymo detalių. Pasirinkite dydžio etiketę, pasirinkimo pavadinimą, kiekį ir matomą būklę su užsakymu. Pardavėjo nuotraukos rodo reklamuotą prekę.
+Jei norite gauti drabužių, prašykite jų, kurie yra išplaukti, ir lyginkite jų dydį su jūsų drabužiais.
+Jei nuotrauka rodo problemą, nurodykite nuotrauką ir konkrečią neatitinkimą palaikymo pranešime. Laikykite elementą sandėlyje, kol klausiate apie savo galimybes. Istorinės QC nuotraukos gali padėti jums įvertinti pardavėjo praeities sąrašus, tačiau jūsų pačios nuotraukos yra šio užsakymo įrodymas.
+https://mgt.orientdig.com/help-center/value-added-services/
+shipping-cost|Įvertinkite OrientDig laivybos skaičių prieš išsiuntimą|Perleidykite vežėjo tarifas, naudodami tuos pačius paketo prielaidus.
+Įvesti paskirties ir paketo informaciją į OrientDig ⁇ s apskaičiavimo įrankis. Pradėkite nuo geriausios turimos svorio ir matmenų.
+Įskaitant paprastą palyginimą su trimis linijomis: prekėmis, pervežimu iš pardavėjo į sandėlią ir tarptautiniu paketo pervežimu.
+Prieš pasirinkdami liniją, perskaitykite dabartinį dydžio ir prekių ribą bei informaciją apie paskirties vietą.
+https://mgt.orientdig.com/help-center/logistics-platform-introduction/
+rehearsal-packing|OrientDig bandymų pakuotė paaiškinta|Prašome pakyti matuotį, kai paketo įvertinimas yra negerai.
+Paprastai, kai atliekama pertrauka, galima nustatyti, ar yra daug tokių produktų, kurie yra išrinkti iš sandėlio, arba ar yra daug tokių, kurių reikia laikyti.
+Pasirinkite, kokius daiktus laikysite paketoje ir kokią pakuotę norite laikyti. Išimdami dėžutę galite sumažinti apimtį, bet taip pat sumažinti apsaugą.
+Kai užpildysite duomenis, vėl atlikite gabenimo įvertinimą su tais vertymais. Prieš prašydami, persvarstykite dabartinę bandymo kainą ir atkurimą oficialiame paslaugų puslapyje. Jei vėliau pakeisite turinį, ankstesniame matavime galų gale nebepaskirtas galutinis paketas.
+https://mgt.orientdig.com/help-center/value-added-services/
+order-status|OrientDig užsakymo statusas ir ką patikrinti|Skirtumas tarp pirkimo iš pardavėjo, tiekimo iš vidaus ir sandėlio atsargų.
+Išpirktas reiškia, kad OrientDig padarė pardavėjo pirkimą. Išvežtas (lokalus) rodo, kad pardavėjas išsiuntė elementą į sandėlyje. Gautas rodo sandėlio atvykimą. Oficialiame statuso vadovoje nurodoma patikrinimas ir atsargos kaip vėlesni žingsniai.
+Jei užsakymas liko "Pirkta", patikrinkite, kiek laiko pardavėjas sako, kad reikia išsiųsti jūsų konkrečią variantą. Jei norite sužinoti apie vietinį tranzito vėlavimą, patikrinkite vidaus stebėjimo duomenis. Jei norite sužinoti apie gautas statusą, leiskite patikrinti ir ieškoti pranešimų apie užsakymą.
+Jei norite gauti informaciją apie užsakymą, išsiųskite užsakymo numerį, naujausią būklę ir data, kai jis pasikeitė.
+https://mgt.orientdig.com/help-center/status-of-the-shopping-agent-orders/
+warehouse-returns|Prašome grąžinti arba maininti OrientDig|Veikite, kol daiktas yra atsarginis ir patikrinkite, ar pardavėjas gali būti apmokamas.
+Jeigu OrientDig apibūdina kategoriją, kurioje nėra pagrindo grąžinti, patikrinkite, ar pardavėjas siūlo grąžinti produktus ir ar produktas atitinka pardavėjo sąlygų reikalavimus.
+Atskirk užsakymą ir rinkk varianto, pirkimo detalius ir QC nuotraukas. Jei nėra teisinga, nustatykite tikslią neatitikimą, pvz., užsakytą dydį M ir dydį L, rodytą etiketėje. Naudokite atitinkamą prašymą pasirinkimą iš savo paskyros.
+Laikykite daiktą iš savo išvykimo paketo, kol OrientDig tikrinas su pardavėju. Peržiūrėkite visus už prašymą nurodytus vidaus siuntinių ar paslaugų mokestį ir prašykite detalios sumos, jei tai nėra aišku. Pardavėjo sąlygos ir taikoma grąžinimo kategorija nustato rezultatą.
+https://mgt.orientdig.com/help-center/terms-of-promised-returns-with-no-reasons/
+jersey-sizing|Žirklės dydis ir pritaikymas|Pasidalinkite su sąrašo variantą ir išmatuokite drabužį, kurį jau turite.
+Atskirk originalų pardavėjo detalę ir paieškite dydžių grafikus, variantų pastabas ir bet kokius pritaikymo sąlygas. CNFansSP puslapis identifikuoja Jersey-60 kaip 7632511460 punktą.
+Įdėkite panašų drabužių plokštumą ir matuokite krūtinės plotą ir nugaros ilgį. Palyginokite tą patį matavimo metodą ir vienetus su pardavėjo grafiką. Jei norite spausdinti, parašykite pavadinimą ir numerį tiksliai kaip numatyta ir patvirtinkite, kad pardavėjas gali pateikti pasirinktą kombinaciją.
+Kai atvyksite į sandėlyje, palyginkite matomą etiketę, spausdinimą ir spalvą su užsakymu. Jei grafikas buvo dviprasmingas, prašykite nuotraukos, kurioje parodomas atitinkamas matavimas su juosta. Prieš prašydami pritaikytos versijos, patikrinkite pardavėjo grąžinimo sąlygas.
+https://www.cnfanssp.com/AllProducts/6667.html

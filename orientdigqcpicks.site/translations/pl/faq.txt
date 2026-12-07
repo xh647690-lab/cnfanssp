@@ -1,0 +1,26 @@
+catalog|Wykorzystanie katalogu
+Czym jest arkusz obliczeniowy OrientDig?|W tym katalogu znajduje się katalog sprzedawców.
+Skąd pochodzą nazwy produktów i zdjęcia?|CNFansSP dostarcza nazwy wykazań, zdjęcia kart i ceny katalogu.
+Gdzie w polu wyszukiwania wysyła się moje zapytanie?|Otwiera odpowiednie wyniki CNFansSP za pomocą wprowadzonych przez Ciebie słów.
+Gdzie są przyciski kategorii?|Otwierają kategorię dopasowania na CNFansSP. Użyj wyboru kategorii, aby kontynuować przeglądanie.
+Co identyfikuje ID 7632511460?|To identyfikator pozycji Weidian Jersey-60. CNFansSP używa 6667 do własnej strony szczegółowej.
+Mogę liczyć na cenę katalogu?|Użyj go jako odniesienia. Potwierdź wybrany wariant i bieżące opłaty w formularzu zamówienia.
+links|Linki i kolejności
+Gdzie się zarejestruję?|Użyj przycisku rejestracji, aby otworzyć stronę rejestracji OrientDig.
+Jak użyć łącza Weidian z OrientDig?|Wystarczy przyczepić pełny adres URL sprzedawcy do OrientDig. Sprawdź, czy identyfikator przedmiotu i sprzedawca pasują do siebie, zanim kontynuujesz.
+Mogę użyć Taobao lub 1688 linków?|Wykorzystaj pełny adres URL listy rynku.
+Co mam sprawdzić, gdy nie otworzy się listy?|Jeśli nadal wyświetla przedmiot, spróbuj importować ten dokładny adres URL do OrientDig.
+Gdzie wybrać rozmiar i kolor?|Wybierz je na stronie zamówienia OrientDig i porównaj te opcje z listą sprzedawcy.
+Co oznacza "Kupywany" w OrientDig?|Sprzedawca kupił już, sprawdź, czy zamówienie jest wysyłane do magazynu.
+inspection|QC i zwroty
+Co to są zdjęcia OrientDig QC?|Pokazują przedmiot, który został wysłany do kontroli. Porównuj etykietę, kolor i kondycję z rzeczywistym zamówieniem.
+Mogę prosić o zdjęcie z pomiarami?|OrientDig opisuje szczegółową usługę fotograficzną.
+Jak porównać rozmiary trójki?|W miarę własnej odzieży porównaj te same jednostki i metodę pomiaru z wykresem sprzedawcy.
+A jeśli zdjęcia na magazynie pokażą złe rozmiary?|Trzymaj ten przedmiot poza paczkę międzynarodową i wysłać wsparcie zdjęcie i wybraną opcję zamówienia.
+Kiedy mogę poprosić o zwrot bez powodu?|Oficjalny przewodnik wskazuje pięć dni od przechowywania w magazynie, kiedy sprzedawca gwarantuje zwrot i pozycja jest kwalifikowana.
+shipping|Wysyłki i pakowanie
+Jak oceniam transport OrientDig?|Użyj narzędzia do szacowania z miarami miejsca docelowego i paczki, a następnie porównaj wskazane trasy.
+Co to jest OrientDig?|Skład przygotowuje wybrane przedmioty i mierzy pakowaną paczkę przed przesyłką przesyłki.
+Dlaczego rozmiary paczki mogą mieć wpływ na cytat?|W zależności od przewoźnika można ocenić cenę obszernej przesyłki według masy wymiarowej.
+Dlaczego miałbym rozróżnić krajowe i międzynarodowe przesyłki?|Wysyłki krajowe obejmują sprzedawcę do magazynu, a wysyłki międzynarodowe - wychodzące.
+Jaki numer śledzenia powinienem użyć?|Użyj śledzenia sprzedawcy przed przybyciem do magazynu i numeru śledzenia przesyłki po wysłaniu międzynarodowym.

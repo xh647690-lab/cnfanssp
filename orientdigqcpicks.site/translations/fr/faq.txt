@@ -1,0 +1,26 @@
+catalog|Utilisation du catalogue
+Qu'est-ce qu'une feuille de calcul OrientDig ?|Il s'agit d'un catalogue pour trouver des annonces de vendeurs. Cette vue d'avant utilise les produits CNFansSP et mène à OrientDig pour les commandes.
+D'où viennent les noms et les photos des produits ?|Le CNFansSP fournit les noms de la liste, les photos des cartes et les prix du catalogue.
+Où est la boîte de recherche qui envoie ma requête ?|Il ouvre les résultats correspondants du CNFansSP en utilisant les mots que vous avez saisis.
+Où vont les boutons de catégorie ?|Ils ouvrent la catégorie correspondante sur CNFansSP. Utilisez le sélecteur de catégorie pour continuer à naviguer.
+Qu'est-ce que le numéro d'identification 7632511460 identifie ?|C'est l'identifiant de l'article Weidian pour Jersey-60.
+Je peux compter sur le prix du catalogue à la caisse ?|Utilisez-le comme référence. Confirmez la variante sélectionnée et les frais courants dans le formulaire de commande.
+links|Liens et ordonnances
+Où je me fais enregistrer ?|Utilisez le bouton d'inscription pour ouvrir la page d'inscription OrientDig.
+Comment puis-je utiliser un lien Weidian avec OrientDig ?|Passez l'URL complète du vendeur dans OrientDig. Vérifiez que l'identifiant de l'article et le vendeur correspondent avant de continuer.
+Je peux utiliser Taobao ou 1688 liens ?|Utilisez l'URL complète de la liste du marché.
+Que dois-je vérifier si une liste ne s'ouvre pas ?|Ouvrez d'abord le lien d'origine du vendeur. Si l'article est toujours affiché, essayez d'importer cette URL exacte dans OrientDig.
+Où choisir la taille et la couleur ?|Choisissez-les sur la page de commande OrientDig et comparez ces options avec la liste du vendeur.
+Que signifie " acheté " en OrientDig ?|L'achat du vendeur a été effectué.
+inspection|CQ et retour
+Quelles sont les photos de QC d'OrientDig ?|Ils montrent l'article reçu pour inspection.
+Je peux vous demander une photo avec des mesures ?|OrientDig décrit un service de photographie détaillée.
+Comment comparer les tailles de maillots ?|Mesurez un vêtement que vous possédez, puis comparez les mêmes unités et la même méthode de mesure avec le graphique du vendeur.
+Et si les photos du magasin montrent une mauvaise taille ?|Gardez cet article hors de votre colis international et envoyez la photo et l'option de commande sélectionnée.
+Quand puis-je demander un retour sans raison ?|Le guide officiel énumère cinq jours après le dépôt en entrepôt, lorsque le vendeur garantit le retour et que l'article est admissible.
+shipping|Expédition et emballage
+Comment estimez-je le transport de l'OrientDig ?|Utilisez son outil d'estimation avec votre destination et les mesures du colis, puis comparez les itinéraires indiqués.
+Qu'est-ce que le sac de répétition OrientDig ?|L'entrepôt prépare les articles sélectionnés et mesure le colis emballé avant de soumettre l'expédition.
+Pourquoi les dimensions du colis peuvent-elles affecter le devis?|Un colis volumineux peut être évalué en fonction du poids dimensionnel selon le transporteur.
+Pourquoi devrais-je voir les transports nationaux et internationaux séparément?|Les expéditions nationales couvrent le vendeur vers l'entrepôt.
+Quel numéro de suivi dois-je utiliser ?|Utilisez le suivi du vendeur avant l'arrivée au entrepôt et le numéro de suivi de votre colis après expédition internationale.

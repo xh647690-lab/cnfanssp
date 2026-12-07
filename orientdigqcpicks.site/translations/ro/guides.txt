@@ -1,0 +1,50 @@
+spreadsheet|Cum să foloseşti o foaie de calcul OrientDig|Găsiţi o listă, confirmaţi identitatea ei şi păstraţi linkul original al vânzătorului.
+Începe cu caseta de căutare CNFansSP. Încearcă un nume de produs, apoi categoria dacă numele este prea larg. Deschide detaliile produsului și salvează URL-ul vânzătorului alături de titlu. Un titlu scurt, cum ar fi Jersey-60, vă ajută doar să găsiți rândul de catalog din nou.
+Exemplul Jersey-60 are un număr de detaliu CNFansSP de 6667 și un ID de produs Weidian de 7632511460.
+După deschiderea listării, selectați dimensiunea și culoarea intenționate și citiți notițele vânzătorului despre varianta. Dacă o altă rândă pare mai ieftină, comparați varianta exactă și taxele de livrare internă. Păstrați listarea originală și varianta împreună pentru a identifica același produs mai târziu.
+https://www.cnfanssp.com/AllProducts/6667.html
+how-to-buy|Cum să cumperi cu OrientDig|Urmărește o comandă de la vânzătorul înregistrată la pachetul internațional.
+Deschideți pagina oficială de înregistrare OrientDig, apoi folosiți link-ul produsului sau lipiți URL-ul original al vânzătorului în căutarea agentului. Comparați rezultatul cu pagina vânzătorului și selectați varianta exactă și cantitatea înainte de a crea comanda de cumpărături.
+Prețul articolului și livrarea internă chineză în linii separate, atunci când sunt disponibile.O comandă marcată "Cumpărat" înseamnă că achiziția a fost făcută de vânzător. Așteptați până ajunge la depozit înainte de a decide cum să expediți pachetul internațional.
+Când este stocat, deschideți fotografiile de inspecție și conciliati dimensiunea, culoarea și cantitatea. Pentru o discrepanță, contactați asistența în timp ce articolul este încă în depozit. Dacă totul se potrivește, selectați elementele stocate pentru pachetul dvs. și verificați cotizația de expediere curentă înainte de a trimite.
+https://mgt.orientdig.com/help-center/shopping-assistant-guidance/
+weidian|OrientDig Weidian ghid de convertor de link|Păstrați piața și identificarea articolului intacte atunci când importați o listă.
+Adresa originală Weidian conține un parameter itemID. Pentru Jersey-60 care este 7632511460. Adresa OrientDig corespunzătoare utilizează shop_type=weidian împreună cu id=7632511460. Păstrați cele două valori ca o pereche atunci când comparați link-uri.
+Dacă link-ul este un link de partajare a pieței, deschide-l mai întâi și copiează URL-ul ultimului vânzător. Când OrientDig nu poate importa un link direct, încercați URL-ul complet Weidian în căutarea sa. Deschideți lista originală separat pentru a vedea dacă vânzătorul încă afișează elementul.
+Înainte de a comanda, comparați opțiunile disponibile și graficul de dimensiuni. Imaginile identice apar în diferite liste, astfel încât o imagine de potrivire singură dă puțină încredere că aveți același vânzător sau variant. Păstrați URL-ul original cu note de comandă.
+https://www.cnfanssp.com/AllProducts/6667.html
+taobao-1688|Importarea Taobao și 1688 de linkuri în OrientDig|Utilizați URL-urile originale ale pieței și verificați cantitățile de ofertă.
+Deschideți lista originală Taobao sau 1688 și copiați URL-ul complet al produsului în OrientDig. Păstrați URL-ul din bara de adrese dacă provine dintr-o redirecție comună. Un ID numeric copiat pe cont propriu pierde contextul pieței.
+În 1688, căutați cantitatea minimă și nivelul de preț care se aplică numărului real de unități. Pe oricare dintre piețe, verificați textul atașat culorii și mărimea selectate.
+Dacă pagina agentului afișează un preț, o opțiune de dimensiune sau o cantitate diferită de sursa, oprește-te înainte de a plăti. Salvați ecranuri ale opțiunii exacte și folosiți suportul OrientDig pentru a clarifica discrepanța. Pentru o listă de mărfuri, confirmați dacă o singură unitate poate fi comandată.
+https://mgt.orientdig.com/help-center/shopping-assistant-guidance/
+qc-photos|Cum să verifici fotografiile OrientDig QC|Faceţi o listă de verificare pentru varianta exactă pe care aţi comandat-o.
+Începe cu detaliile de comandă. Compara eticheta de mărime, numele opțiunii, cantitatea și condiția vizibilă cu comanda. Fotografiile vânzătorului arată un articol anunțat. Fotografiile de depozit atașate la comanda vă oferă o imagine a piesei care a sosit.
+Pentru un tricou, cereţi o haine pusă în plată cu o bandă pe piept şi comparaţi măsura cu o haine pe care o aveţi. Centrul de ajutor OrientDig ⁇  descrie cererile detaliate de fotografie după stocare.
+Dacă o fotografie arată o problemă, identificați fotografia și neconcordanța specifică în mesajul de suport. Păstrați produsul în depozit în timp ce vă întrebați despre opțiunile dumneavoastră. Fotografiile istorice de QC vă pot ajuta să judecați listajul trecut al unui vânzător, dar fotografiile dvs. sunt dovada acestei comenzi.
+https://mgt.orientdig.com/help-center/value-added-services/
+shipping-cost|Estimarea transportului OrientDig înainte de expediere|Comparați cotizațiile transportatorului folosind aceleași ipoteze de pachet.
+Introduceți informațiile despre destinație și pachet în instrumentul de estimare OrientDig ⁇ . Începeți cu cea mai bună greutate și dimensiuni disponibile.
+În cazul în care se selectează, adaugați servicii opționale de pregătire. Când comparați un pachet compact cu unul mai mare, observați orice modificări ale ambalajului în spatele citatului.
+Verificați costurile odată ce depozitul a măsurat pachetul. Înainte de a selecta o linie, verificați dimensiunea actuală și limitele de articol și informațiile afișate pentru destinație.
+https://mgt.orientdig.com/help-center/logistics-platform-introduction/
+rehearsal-packing|OrientDig de repetiţii ambalare explicat|Cererea de măsurători ambalate atunci când estimarea pachetului este incertă.
+În cazul în care se combină mai multe comenzi sau se compară efectul păstrării ambalajelor voluminoase, se poate ajuta să se evalueze dacă se pregătesc produse selectate.
+În cazul în care o cutie este închisă, trebuie să se stabilească care sunt elementele de stoc care aparţin pachetului şi care sunt ambalajele pe care le doriţi să le păstraţi.
+După ce ați obținut cifrele, rulați din nou estimarea de expediere cu aceste valori. Revizuiți prețul actual de repetiție și turnaround-ul pe pagina oficială de servicii înainte de a solicita. Dacă modificați conținutul ulterior, măsurarea anterioară poate să nu mai descrie parcletul final.
+https://mgt.orientdig.com/help-center/value-added-services/
+order-status|OrientDig statutul de comandă și ce să verifice|Distingerea achizițiilor de vânzător, livrarea internă și stocarea de depozit.
+Vânzătorul a trimis produsul către depozit. Primitul indică sosirea depozitului. Guidul oficial de statut enumeră inspecția și stocarea ca etape ulterioare.
+Dacă comanda rămâne la Purchased, verificaţi cât timp va dura vânzătorul pentru a trimite varianta specifică. Pentru o întârziere locală de tranzit, verificaţi monitorizarea internă. Pentru un statut de primire, permiteţi inspecţia şi căutaţi mesaje despre comanda.
+Când contactați asistența, trimiteți numărul de comandă, ultima stare și data în care a fost modificată. Pentru Clear Balance, deschideți comanda și verificați care costuri au fost modificate înainte de a plăti diferența.
+https://mgt.orientdig.com/help-center/status-of-the-shopping-agent-orders/
+warehouse-returns|Cererea de returnare sau schimb OrientDig|Fă ceva în timp ce este stocat și verifică eligibilitatea vânzătorului.
+Pentru categoria de returnare fără motiv descrisă de OrientDig, verificați dacă vânzătorul oferă returnări și dacă produsul îndeplinește cerințele de condiție ale vânzătorului.
+Deschideți comanda și colectați varianta, detalii de achiziție și fotografii de calitate. Pentru un articol greșit, identificați neconcordanța exactă, cum ar fi dimensiunea comandată M și dimensiunea L afișată pe etichetă. Utilizați opțiunea de solicitare relevantă din contul dvs.
+Păstrați produsul în afara pachetului de ieșire în timp ce OrientDig verifică cu vânzătorul. Revizuiți orice taxă internă de transport sau servicii prezentată pentru cerere și solicitați o sumă detaliată dacă nu este clară. Termenii vânzătorului și categoria de returnare aplicabilă determină rezultatul.
+https://mgt.orientdig.com/help-center/terms-of-promised-returns-with-no-reasons/
+jersey-sizing|Lista de verificare a mărimii și personalizării Jersey|Potriviţi varianta de listă şi măsuraţi o haine pe care o aveţi deja.
+Deschideți detaliile de vânzător original și căutați grafice de dimensiuni, note de variante și orice termeni de personalizare. Pe CNFansSP, Jersey-60 corespunde articolului Weidian 7632511460.
+Dacă doriţi să imprimaţi, scrieţi numele şi numărul exact după ce aţi vrut şi confirmaţi că vânzătorul poate furniza combinaţia selectată.
+Când apar fotografiile de depozit, comparați eticheta vizibilă, imprimarea și culoarea cu comanda. Dacă graficul a fost ambigu, cereți o fotografie care să arate măsurarea relevantă cu o bandă. Verificați condițiile de returnare ale vânzătorului înainte de a solicita o versiune personalizată.
+https://www.cnfanssp.com/AllProducts/6667.html

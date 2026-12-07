@@ -1,0 +1,26 @@
+catalog|Uporaba kataloge
+Kaj je preglednica OrientDig?|To je katalog za iskanje seznamov prodajalcev.
+Od kod prihajajo imena in slike izdelkov?|CNFansSP zagotavlja imena, fotografije kart in cene kataloga.
+Kam bo polje za iskanje poslal moje vprašanje?|Odpre ustrezne rezultate CNFansSP z besedami, ki ste jih vnesli.
+Kam gre gumb kategorije?|Odprli so kategorijo za primerjanje na CNFansSP. Uporabite izbrani izbornik kategorije, da nadaljujete z brskanjem.
+Kaj identificira ID 7632511460?|To je ID za Jersey-60. CNFansSP uporablja 6667 za svojo stran.
+Se lahko zanašam na ceno kataloga pri blagajni?|Uporabite ga kot referenčno številko.
+links|Povezave in naročanje
+Kje se moram prijaviti?|Uporabite gumb za prijavo, da odprete stran za registracijo OrientDig.
+Kako uporabiti Weidian povezava z OrientDig?|Priložite celotno naslovnico prodajalca v OrientDig. Preverite, ali se ID predmeta in prodajalca ujemajo, preden nadaljujete.
+Lahko uporabim Taobao ali 1688 povezave?|Uporabite celotno URL za seznam trga.
+Kaj naj preverim, če se seznam ne bo odprl?|Če je izdelek še vedno prikazan, poskusite uvoziti točen URL v OrientDig.
+Kje naj izberem velikost in barvo?|Izberite jih na strani naročila OrientDig in primerjajte te možnosti s seznamom prodajalca.
+Kaj pomeni "Kupljen" v OrientDig?|Prodajalec je kupil, preverite časovni načrt naročila za lokalno pošiljko v skladišče.
+inspection|Vrednost in povrat
+Kaj so fotografije OrientDig QC?|Na njih je prikazana izdelek, ki je bil prejeta za pregled.
+Lahko prosim za fotografijo z meritvami?|OrientDig opisuje podrobno storitev fotografiranja.
+Kako primerjam velikosti dresov?|Izmeri obleko, ki jo imaš, nato primerjaj iste enote in metodo merjenja s grafikonom prodajalca.
+Kaj, če so fotografije skladišča pokazale napačno velikost?|Ta izdelek ne sme biti v mednarodnem paketu in pošljite podporo s fotografijo in izbrano možnost naročila.
+Kdaj lahko zahtevam vrnitev brez razloga?|Uradno vodilo navaja pet dni od skladiščenja, ko prodajalec jamči vrnitev in da je predmet upravičen.
+shipping|Prenos in pakiranje
+Kako ocenim pošiljanje OrientDig?|Uporabite orodje za oceno z meritvami destinacije in paketa, nato pa primerite prikazane poti.
+Kaj je OrientDig pripravljalni paket?|Skladišče pripravi izbrane predmete in merja pakiran paket, preden jih pošljete.
+Zakaj lahko dimenzije paketa vplivajo na citat?|Preprosto je mogoče določiti ceno obremenjene pošiljke glede na težo prevoznika.
+Zakaj bi lahko ločeno gledal domače in mednarodno pomorsko plovbo?|Domovska pošiljka zajema prodajalca v skladišče, mednarodna ponudba pa zajema pošiljko, ki gre ven.
+Katero številko naj uporabim?|Uporabite sleditev prodajalca pred prihodom v skladišče in sledilno številko paketa po mednarodni pošiljki.

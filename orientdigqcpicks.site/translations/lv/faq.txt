@@ -1,0 +1,26 @@
+catalog|Katalogo izmantošana
+Kas ir OrientDig kalpošanas tabulā?|Tas ir katalogs, kurā var atrast pārdevēju sarakstus.
+Kādi ir ražojuma nosaukumi un attēli?|CNFansSP sniedz saraksta nosaukumu, kartes fotogrāfijas un katalogu cenas.
+Kur meklēšanas laukums sūtīs manu pieprasījumu?|Tas atver atbilstošus CNFansSP rezultātus, izmantojot vārdus, ko esat ievadījis.
+Kur ir kategorijas pulksteņi?|Viņi atver atbilstības kategoriju CNFansSP.
+Ko identificē ID 7632511460?|Tas ir Weidāna preču identifikācija Jersey-60. CNFansSP izmanto 6667 par savu detalizētu lapu.
+Vai es varu ticēt katalogā?|Apmeklētāju skaits:
+links|Saistības un pasūtījums
+Kur es reģistrēju?|Ja vēlaties pieteikties, izmantojot reģistrācijas pulveri, atver OrientDig reģistrācijas lapu.
+Kā izmantot Weidāna savienojumu ar OrientDig?|OrientDig pievieno pilnu pārdevēja URL. Pārbaudiet, vai priekšmetu identifikators un pārdevējs atbilst pirms turpinājuma.
+Vai es varu izmantot Taobao vai 1688 saiti?|Izmantojiet visas tirgus saraksta URL. 1688. gadā pārbaudiet minimālo daudzumu un piemērotu cenu līmeni.
+Ko man jākontrolē, ja reģistrācija nav atvērta?|Pirmkārt, atver originālu pārdevēju saiti. Ja tajā joprojām parādās priekšmets, mēģiniet importēt to URL OrientDig.
+Kur es izvēlietu lielumu un krāsu?|Izvēli tos OrientDig pasūtījumu lapā un salīdziniet ar pārdevēja sarakstu.
+Ko nozīmē "Kāptas" OrientDigā?|Pārbaudiet pasūtījumu laiku, lai sūtītu uz noliktavu.
+inspection|K.K. un atdevumus
+Kas ir OrientDig QC fotogrāfijas?|Tie norāda, ko esat saņemts, lai pārbaudītu, salīdzinot etiķetu, krāsu un stāvokli ar jūsu pasūtījumu.
+Varbūt es gribu fotogrāfiju ar mērījumiem?|OrientDig apraksta detalizētu fotogrāfijas pakalpojumu.
+Kā salīdzināt trikoņu lielumu?|Izmērīt savu apģērbu, pēc tam salīdzināt to pašu vienību un mērīšanas metodi ar pārdevēja diagrammu.
+Kas, ja noliktavās attēli ir nepareizi lielumi?|Izmantot šo elementu no starptautiskās paketes, nosūtīt foto un izvēlēto pasūtījuma izvēli.
+Kad es varu pieprasīt bez iemesla atgriešanu?|Oficiālajā vadībā ir uzskaitītas piecas dienas no noliktavā glabāšanas dienas, kad pārdevējs garantē atgriešanu un priekšmetu atbilstību.
+shipping|Saldēšana un iepakojums
+Kā es novērtēju OrientDig pārvadājumu?|Izmantojiet šo aprēķinu instrumentu, lai noteiktu galamērķa un paketa mērījumus, un pēc tam salīdziniet norādītos maršrutus.
+Kas ir OrientDig uzvedību iepakošana?|Skābeklis sagatavo izvēlētus priekšmetu un mēra iepakoti paketi pirms nosūtīšanas.
+Kāpēc paketa izmēri var ietekmēt cita?|Ja parāda ir daudz, to var noteikt pēc izmēra svars, atkarībā no pārvadātāja.
+Kāpēc man būtu jāskatās atsevišķi par iekšzemes un starptautisko pārvadājumu?|Domeski pārvadājumi ir par pārdevēju uz noliktavu, starptautiska cita cita cita cena ir par nosūtīto paketu.
+Kādus izsekošanas numuru izmantoju?|Izmanto pārdevēja izsekošanu pirms noliktavas ierašanās un sūtījumu izsekošanas numuru pēc starptautiskās nosūtīšanas.

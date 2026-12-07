@@ -1,0 +1,50 @@
+spreadsheet|How to use an OrientDig spreadsheet|Find a listing, confirm its identity and keep the original seller link.
+Start with the CNFansSP search box. Try one product name, then the category if the name is too broad. Open the product detail and save the seller URL alongside the title. A short title such as Jersey-60 only helps you find the catalog row again.
+The Jersey-60 example has a CNFansSP detail number of 6667 and a Weidian item ID of 7632511460. Compare the seller link with the OrientDig product URL before comparing prices. The marketplace and item ID should be the same in both places.
+Once the listing opens, select the intended size and color and read the seller’s notes about the variant. If another row seems cheaper, compare the exact variant and domestic delivery charges. Save the original listing and variant together so you can identify the same product later.
+https://www.cnfanssp.com/AllProducts/6667.html
+how-to-buy|How to buy with OrientDig|Follow an order from the seller listing to the international parcel.
+Open the official OrientDig registration page, then use the product link or paste the original seller URL into the agent’s search. Compare the result with the seller page and select the exact variant and quantity before creating the shopping order.
+Review the item price and Chinese domestic shipping as separate lines when available. An order marked Purchased means the seller purchase has been made. Wait for it to arrive at the warehouse before deciding how to dispatch the international parcel.
+When the item is stocked, open the inspection photos and reconcile size, color and quantity. For a discrepancy, contact support while the item is still in the warehouse. If everything matches, select the stocked items for your parcel and review the current shipping quote before submitting.
+https://mgt.orientdig.com/help-center/shopping-assistant-guidance/
+weidian|OrientDig Weidian link converter guide|Keep the marketplace and item ID intact when importing a listing.
+The original Weidian address contains an itemID parameter. For Jersey-60 that is 7632511460. The corresponding OrientDig address uses shop_type=weidian together with id=7632511460. Preserve the two values as a pair when comparing links.
+If the link is a marketplace share link, open it first and copy the final seller URL. When OrientDig fails to import a direct link, try the full Weidian URL in its search. Open the original listing separately to see whether the seller still displays the item.
+Before ordering, compare the available options and the size chart. Identical images appear across different listings, so an image match alone gives little confidence that you have the same seller or variant. Keep the original URL with your order notes.
+https://www.cnfanssp.com/AllProducts/6667.html
+taobao-1688|Importing Taobao and 1688 links into OrientDig|Use original marketplace URLs and verify offer quantities.
+Open the original Taobao or 1688 listing and copy the full product URL into OrientDig. Keep the URL from the address bar if it came from a shared redirect. A numeric ID copied on its own loses the marketplace context.
+On 1688, look for the minimum quantity and the price tier that applies to the actual number of units. On either marketplace, check the text attached to the selected color and size. A visible headline price may refer to another option.
+If the agent page displays a different price, size option or quantity from the source, pause before paying. Save screenshots of the exact option and use OrientDig support to clarify the discrepancy. For a bulk listing, confirm whether a single unit can actually be ordered.
+https://mgt.orientdig.com/help-center/shopping-assistant-guidance/
+qc-photos|How to check OrientDig QC photos|Make an inspection checklist for the exact variant you ordered.
+Start with the order details. Compare the size label, option name, quantity and visible condition against your order. Seller photos show an advertised item. The warehouse photos attached to your order give you a view of the piece that arrived.
+Use one measurable check for items where fit matters. For a jersey, ask for the garment laid flat with a tape across the chest and compare that measurement with a garment you own. OrientDig’s help center describes detailed photo requests after stock-in.
+If a photo shows a problem, identify the photo and the specific mismatch in the support message. Keep the item at the warehouse while asking about your options. Historical QC photos may help you judge a seller’s past listings, but your own photos are the evidence for this order.
+https://mgt.orientdig.com/help-center/value-added-services/
+shipping-cost|Estimate OrientDig shipping before dispatch|Compare carrier quotes using the same parcel assumptions.
+Enter the destination and parcel information in OrientDig’s estimation tool. Start with the best available weight and dimensions. Bulky items can make package dimensions as important as scale weight, so compare the quotes using the same inputs.
+Keep a simple comparison with three lines: merchandise, seller-to-warehouse shipping and international parcel shipping. Add optional preparation services if selected. When comparing a compact parcel with a larger one, note any packaging changes behind the quote.
+Recheck costs once the warehouse has measured the parcel. Before selecting a line, review its current size and item limits and the information shown for your destination. Save the final quote and carrier choice with the parcel record.
+https://mgt.orientdig.com/help-center/logistics-platform-introduction/
+rehearsal-packing|OrientDig rehearsal packing explained|Request packed measurements when a parcel estimate is uncertain.
+Rehearsal packing gives you a measurement after the warehouse prepares the selected items. It can help when you are combining several orders or comparing the effect of retaining bulky packaging.
+Decide which stocked items belong in the parcel and what packaging you want to keep. Removing a box can reduce volume but may also reduce protection. Compare weight and dimensions returned by the warehouse against the carrier restrictions for your destination.
+Once you have the packed figures, run the shipping estimate again with those values. Review the current rehearsal price and turnaround on the official service page before requesting it. If you change the contents afterward, the earlier measurement may no longer describe the final parcel.
+https://mgt.orientdig.com/help-center/value-added-services/
+order-status|OrientDig order statuses and what to check|Distinguish seller purchase, domestic delivery and warehouse stock-in.
+Purchased means OrientDig has made the seller purchase. Shipped (Local) indicates the seller sent the item toward the warehouse. Received indicates warehouse arrival. The official status guide lists inspection and stock-in as later milestones.
+If the order remains at Purchased, check how long the seller says it takes to dispatch your specific variant. For a local transit delay, check the domestic tracking. For a Received status, allow for inspection and look for messages about the order.
+When contacting support, send the order number, latest status and the date it changed. For Clear Balance, open the order and check which cost changed before paying the difference. Keep parcel tracking separate from seller tracking.
+https://mgt.orientdig.com/help-center/status-of-the-shopping-agent-orders/
+warehouse-returns|Request an OrientDig return or exchange|Act while the item is stocked and check seller eligibility.
+For the no-reason return category described by OrientDig, check whether the seller offers returns and whether the product meets the seller’s condition requirements. The guide gives a five-day window after the order changes to Stored in warehouse for that category.
+Open the order and collect the variant, purchase details and QC photos. For a wrong item, identify the exact mismatch, such as the ordered size M and the size L shown on the label. Use the relevant request option from your account.
+Keep the item out of your outbound parcel while OrientDig checks with the seller. Review any domestic shipping or service charges shown for the request and ask for an itemized amount if unclear. Seller terms and the applicable return category determine the outcome.
+https://mgt.orientdig.com/help-center/terms-of-promised-returns-with-no-reasons/
+jersey-sizing|Jersey size and customization checklist|Match the listing variant and measure a garment you already own.
+Open the jersey’s original seller detail and look for size charts, variant notes and any customization terms. The CNFansSP page identifies Jersey-60 as item 7632511460. Use the seller page for the options currently available.
+Lay a similar garment flat and measure chest width and back length. Compare the same measurement method and units with the seller’s chart. If you want printing, write the name and number exactly as intended and confirm the seller can supply the selected combination.
+When warehouse photos arrive, compare the visible label, print and color to the order. If the chart was ambiguous, ask for a photo showing the relevant measurement with a tape. Check the seller’s return terms before requesting a customized version.
+https://www.cnfanssp.com/AllProducts/6667.html

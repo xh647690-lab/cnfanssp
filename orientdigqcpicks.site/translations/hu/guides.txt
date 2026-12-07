@@ -1,0 +1,50 @@
+spreadsheet|Hogyan használjunk egy OrientDig táblázatot|Találj egy jegyzéket, erősítsd meg a személyazonosságát és tartsd meg az eredeti eladó linket.
+Kezdjük a CNFansSP keresőpultnál. Próbáld ki egy terméknévet, majd a kategóriát, ha a név túl széles. Nyissa ki a termék részletét és mentse meg a eladó URL-jét a cím mellett. Egy rövid cím, mint a Jersey-60 csak segít megtalálni a katalógus sorát.
+A Jersey-60 példányban a CNFansSP részletes szám 6667 és a Weidian elem azonosítója 7632511460. Az árak összehasonlítása előtt hasonlítsa össze az eladó linket az OrientDig termék URL-vel.
+Ha a jegyzék megnyitása után meg kell választani a tervezett méretet és színt, és olvasni kell a eladó jegyzetét a változatról. Ha egy másik sor olcsóbbnak tűnik, összehasonlítsa a pontos változatot és a hazai szállítási díjat.
+https://www.cnfanssp.com/AllProducts/6667.html
+how-to-buy|Hogyan vásárolhatsz OrientDig-rel|Kövesse a kereskedő által felsorolt rendelést a nemzetközi csomagra.
+Nyissa ki az hivatalos OrientDig regisztrációs oldalat, majd használja a termék linket vagy takarja be az eredeti eladó URL-t az ügynök keresésére. Összehasonlítsa a eredmény a eladó oldalatával, és vándorolja ki a pontos változatot és mennyiséget, mielőtt megrendelést készít.
+Az árutár és a kínai belföldi szállítást külön vonalként vizsgálja meg, ha rendelkezésre áll. A Megvásárolt címmel ellátott rendelés azt jelenti, hogy a eladó vásárolt. Várja meg, hogy megérkezik a raktárba, mielőtt eldönti, hogyan küldje el a nemzetközi csomagot.
+Ha a termék készletben van, nyisd ki a vizsgálati fotókat, és egyezd össze a méretet, a színt és a mennyiséget. Ha nincs különbség, lépj kapcsolatba a támogatással, amíg a termék még raktárban van. Ha minden megfelel, válassza ki a csomagja készletében lévő elemeket, és ellenőrizze a jelenlegi szállítási ajánlatot, mielőtt elküldöd.
+https://mgt.orientdig.com/help-center/shopping-assistant-guidance/
+weidian|OrientDig Weidian link konverter útmutató|A piacra és az elem azonosítójára vonatkozó adatokat érintetlenül kell tartani a listát importálva.
+Az eredeti Weidian cím tartalmaz egy itemID paramétert. A Jersey-60 esetében ez a 7632511460 . A megfelelő OrientDig cím a shop_type=weidian-t használja az id=7632511460-val együtt.
+Ha a link egy piaci részesedési link, akkor kinyitja először, és másoolja a végső eladó URL-t. Ha OrientDig nem tudja behozani egy közvetlen linket, próbálja ki a teljes Weidian URL-t a keresés során. Nyissa ki az eredeti jegyzéket külön, hogy lássa, a eladó még mindig megjeleníti-e az elemet.
+A rendelés előtt összehasonlítsa a rendelkezésre álló lehetőségeket és a mérettervet. Az azonos képek különböző listációnak jelennek meg, így a képek összeegyeztetése önmagában kevés bizalmat ad arra, hogy ugyanaz a eladó vagy változat van.
+https://www.cnfanssp.com/AllProducts/6667.html
+taobao-1688|Taobao és 1688 link importálása OrientDigbe|Használja az eredeti piaci URL-eket és ellenőrizze az ajánlat mennyiségét.
+Nyissa ki az eredeti Taobao vagy 1688 listát, és másolja a teljes termék URL-t az OrientDig-be. Tartsa meg az URL-t az címpárból, ha egy megosztott átirányításból származik.
+A 1688-as számú árfolyamot a legkisebb mennyiségre és az árfolyamra kell tekinteni, amely a tényleges egységek számára vonatkozik.
+Ha az ügynök oldalán más ár, méret vagy mennyiség jelzi a forrásból, álljon meg, mielőtt fizet. Takarítsa meg a pontos opció képernyőképet, és használja az OrientDig támogatást a különbség tisztázására.
+https://mgt.orientdig.com/help-center/shopping-assistant-guidance/
+qc-photos|Hogyan ellenőrizhetjük az OrientDig QC fényképeket|Készítsen egy ellenőrző listát a rendelt változatra.
+Kezdje a rendelés részleteivel. Összehasonlítsa a méret címkét, a választási lehetőség nevét, a mennyiséget és a látható állapotot a rendelésével. A eladó képeinek a hirdetett elemet mutatják. A rendeléshez csatolt raktárképek a megérkezett darab megjelenését biztosítják.
+A mérhető árucikkek esetében egy mérhető ellenőrzést kell alkalmazni, ha a jelmezre van szükség. Kérje meg a szert, hogy a mellkason egy szalag van, és hasonlítson a mérést a saját ruhájához.
+Ha egy fotó problémát mutat, azonosítsa a képet és a specifikus össze nem egyeztetést a támogatási üzenetben. Tartsa a terméket a raktárban, miközben megkérdezi a lehetőségeket. A történelmi QC fotók segíthetnek abban, hogy megítélje a eladó korábbi listáját, de a saját fotója a bizonyíték erre a rendelésre.
+https://mgt.orientdig.com/help-center/value-added-services/
+shipping-cost|OrientDig szállítási becslések szállítás előtt|Az átviteli szállítótárak összehasonlítása ugyanazon csomagkulcs-eltevésekkel.
+Az OrientDig ⁇  becsléseszközben adja be a célpontot és a csomag információkat. Kezdje a legjobb rendelkezésre álló súlyt és méreteket. A nagy mennyiségű elemek a csomag méretét ugyanolyan fontosvá tehetik, mint a méret súly, ezért hasonlítsák össze a idézeteket ugyanazon beadványokat használva.
+Az áruk, az eladó- raktár közötti szállítás és a nemzetközi csomagszállítás három sorával kell összehasonlítani.
+A csomag mérése után ellenőrizze újra a költségeket. A sor kiválasztása előtt vizsgálja meg a jelenlegi méretét és a termékkorlátokat, valamint a rendeltetési helyére vonatkozó információkat.
+https://mgt.orientdig.com/help-center/logistics-platform-introduction/
+rehearsal-packing|OrientDig próba csomagolás megmagyarázott|A csomagolt mérések kérése, ha a csomag becslésének bizonyossága nem áll fenn.
+A gyakorló csomagolás a raktár elkészítése után megadja a mérést.
+A csomagoláshoz és a csomagoláshoz való beépítéshez szükséges tárgyakról döntsük el. A doboz eltávolítása csökkentheti a térfogatot, de a védelmet is.
+Ha a csomagolt számokat megkapod, akkor az árfolyamra vonatkozó becsléseket újra meg kell végezni.
+https://mgt.orientdig.com/help-center/value-added-services/
+order-status|OrientDig rendelési státusz és mi ellenőrizhető|Különböző a eladó vásárlása, a belföldi szállítás és a raktárban lévő készlet.
+Az OrientDig azt jelenti, hogy a eladó vásárolt. A szállított (helyi) jelzi, hogy a eladó küldte az elemet a raktár felé. A kapott jelzi a raktár megérkezését. Az hivatalos állapot útmutató a vizsgálatot és a készletet a későbbi mérföldkőnek tartja.
+Ha a megvásároltnál marad a rendelés, ellenőrizze, hogy a eladó szerint mennyi időre van szükség a konkrét változat elküldéséhez.
+A támogatókkal kapcsolatba lépéskor küldje meg a rendelés számát, legutóbbi állapotát és a módosított dátumot. A Clear Balance esetében megnyissa a rendelést és ellenőrizze, hogy mely költség változott, mielőtt kifizetné a különbséget.
+https://mgt.orientdig.com/help-center/status-of-the-shopping-agent-orders/
+warehouse-returns|OrientDig- visszaküldését vagy cseréjét kérje|A termék tárolása alatt cselekedj, és ellenőrizd az eladó jogosultságát.
+Az OrientDig által leírt ok nélküli visszatérési kategóriára vonatkozóan ellenőrizze, hogy a eladó visszatérítést kínál-e, és hogy a termék megfelel-e az eladó állapotának követelményeinek.
+Nyissa meg a rendelést, és gyűjtsön össze a változatot, a vásárlási adatokat és a QC fényképeket. Rossz tárgy esetén azonosítsa a pontos nem egyeztetést, például a megrendelt méret M és a méret L, amely a címkén látható. Használja a megfelelő kérelmeket a fiókjától.
+A szállítmányt a kiutazó csomagból tarts ki, amíg a OrientDig a eladóval ellenőrzi. Tekintse át a kérésre feltüntetett hazai szállítási vagy szolgáltatási díjat, és kérje részletes összeget, ha nem világos. A eladó feltételei és a vonatkozó visszaküldési kategóriák határozzák meg az eredményt.
+https://mgt.orientdig.com/help-center/terms-of-promised-returns-with-no-reasons/
+jersey-sizing|A jelzőméret és a személyre szabás ellenőrzési lista|Összehasonlítod a jelölés változatát és méred a már a saját ruhád.
+Nyissa ki az eredeti eladó részletét, és keresse meg a méret-kártyákat, változatjegyeket és a személyre szabási feltételeket. A CNFansSP oldal azonosítja a Jersey-60-t a 7632511460 pontként. Használd a eladó oldalt a jelenleg rendelkezésre álló lehetőségekhez.
+A következő lépés: a következő lépés: a következő lépés: a következő lépés: a következő lépés:
+Ha a raktárképek megérkeznek, hasonlítsák össze a látható címkét, nyomtatást és színt a rendeléssel. Ha a táblázat kétértelmű volt, kérjen egy fotót, amely a vonatkozó mérést mutatja szalaggal. Ellenőrizze a eladó visszatérési feltételeit, mielőtt egy személyre szabott verziót kér.
+https://www.cnfanssp.com/AllProducts/6667.html

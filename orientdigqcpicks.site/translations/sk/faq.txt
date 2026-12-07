@@ -1,0 +1,26 @@
+catalog|Použitie katalógu
+Čo je to tabuľka OrientDig?|V tomto katalógu sa nachádzajú zoznamy predajcov.
+Odkiaľ pochádzajú názvy a obrázky výrobkov?|CNFansSP poskytuje názvy zoznamu, fotografie z kariet a ceny katalógu.
+Kam posiela moje vyhľadávanie?|Otvorí príslušné výsledky CNFansSP pomocou slov, ktoré ste zadali.
+Kam idú tlačidlá kategórie?|Otvorí kategóriu zodpovedajúca sa na CNFansSP. Použite tu vyberateľ kategórie, aby ste pokračovali v prehliadaní.
+Čo identifikuje ID 7632511460?|Je to ID položky Weidian pre Jersey-60. CNFansSP používa 6667 pre svoju vlastnú detaily stránku.
+Môžem sa spoľahnúť na katalógovú cenu pri peňaženke?|Použite ho ako referenčnú položku.
+links|Odkazy a objednávky
+Kde sa mám zaregistrovať?|Použite tlačidlo prihlášky na otvorenie registračnej stránky OrientDig.
+Ako môžem použiť Weidian link s OrientDig?|V OrientDig vložte úplný adresár predávajúceho. Pred pokračovaním skontrolujte, či sa ID položky a predajca zhodujú.
+Môžem použiť Taobao alebo 1688 odkazov?|Použite celú adresu URL zoznamu trhu. Na 1688, skontrolujte akékoľvek minimálne množstvo a príslušnú cenovú úroveň.
+Čo mám skontrolovať, keď sa zoznam nezotvára?|Najprv otvorte pôvodný odkaz na predajcu. Ak stále zobrazuje položku, skúste importovať presnú URL do OrientDig.
+Kde si vyberem veľkosť a farbu?|Vyberte si ich na stránke objednávky OrientDig a porovnajte tieto možnosti s zoznamom predajcu.
+Čo znamená "Kupovaný" v OrientDig?|Nákup od predávajúceho bol vykonaný.
+inspection|QC a vrátenie
+Čo sú fotografie OrientDig QC?|Ukazujú tovar, ktorý bol prijatý na kontrolu, porovnávajú štítok, farbu a stav objednávky.
+Môžem požiadať o fotku s mereniami?|OrientDig popisuje podrobnú službu s fotografiami.
+Ako porovnávať veľkosti trikoch?|Vymežte oblečenie, ktoré vlastníte, potom porovnajte rovnaké jednotky a metódu merania s grafickou predávajúceho.
+Čo ak fotky na sklade ukazujú nesprávnu veľkosť?|Udržujte tento predmet mimo svojho medzinárodného balíka a pošlite zálohu s fotografiou a zvolenou možnosťou objednávky.
+Kedy môžem požiadať o vrátenie bez dôvodu?|Oficiálny sprievodca uvádza päť dní od doby, keď je skladovaný v sklade, kedy predajca zaručí návrat a položka je oprávnená.
+shipping|Prepravné a balenie
+Ako odhadnúť prepravu OrientDig?|Použite nástroj na odhad s určením a meraním balíka, potom porovnajte uvedené trasy.
+Čo je OrientDig skúšobné balenie?|Skladňa pripravuje vybrané položky a meria balený balík pred odoslaním zásielky.
+Prečo rozmery balíka ovplyvňujú citáciu?|Obľudný balík sa môže oceňovať podľa hmotnosti v závislosti od dopravcu. Porovnávajte podmienky trasy s rovnakými vstupmi.
+Prečo by som mal vidieť domáce a medzinárodné prepravy oddelene?|Domáca preprava zahŕňa predajcu do skladu, medzinárodná ponuka zahŕňa odchádzajúci balík.
+Ktorý sledovací číslo mám použiť?|Použite sledovanie predávajúceho pred príchodom do skladu a sledovanie čísla balíka po medzinárodnej odoslaní.

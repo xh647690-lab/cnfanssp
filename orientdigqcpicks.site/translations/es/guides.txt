@@ -1,0 +1,50 @@
+spreadsheet|Cómo utilizar una hoja de cálculo OrientDig|Encuentra una lista, confirma su identidad y mantén el enlace original del vendedor.
+Comience con la casilla de búsqueda CNFansSP. Prueba un nombre de producto, luego la categoría si el nombre es demasiado amplio. Abra el detalle del producto y guarde la URL del vendedor junto al título. Un título corto como Jersey-60 solo le ayuda a encontrar la fila del catálogo nuevamente.
+El ejemplo Jersey-60 tiene un número de detalle CNFansSP de 6667 y un ID de artículo Weidian de 7632511460.
+Una vez que se abra la lista, seleccione el tamaño y el color previstos y lea las notas del vendedor sobre la variante. Si otra fila parece más barata, compare la variante exacta y los cargos de entrega nacionales. Guarde la lista original y la variante juntos para que pueda identificar el mismo producto más tarde.
+https://www.cnfanssp.com/AllProducts/6667.html
+how-to-buy|Cómo comprar con OrientDig|Siga un pedido del vendedor que se enumere en el paquete internacional.
+Abra la página oficial de registro de OrientDig, luego use el enlace del producto o ponga la URL original del vendedor en la búsqueda del agente. Compara el resultado con la página del vendedor y seleccione la variante y cantidad exactas antes de crear el pedido de compra.
+Revise el precio del artículo y el envío nacional chino como líneas separadas cuando estén disponibles. Un pedido marcado Comprado significa que se ha realizado la compra del vendedor. Espera a que llegue al almacén antes de decidir cómo enviar el paquete internacional.
+Cuando el artículo esté en stock, abra las fotos de inspección y haga un balance entre tamaño, color y cantidad. Para una discrepancia, póngase en contacto con el soporte mientras el artículo esté todavía en el almacén. Si todo coincide, seleccione los artículos en stock para su paquete y revise la cotización de envío actual antes de enviar.
+https://mgt.orientdig.com/help-center/shopping-assistant-guidance/
+weidian|OrientDig Weidian guía de convertidores de enlaces|Mantenga intacto el mercado y el ID del artículo al importar una lista.
+La dirección original de Weidian contiene un parámetro itemID. Para Jersey-60 que es 7632511460. La dirección correspondiente de OrientDig utiliza shop_type=weidian junto con id=7632511460.
+Si el enlace es un enlace de mercado, abra primero y copie la URL del vendedor final. Cuando OrientDig no pueda importar un enlace directo, pruebe la URL completa de Weidian en su búsqueda. Abra la lista original por separado para ver si el vendedor todavía muestra el artículo.
+Antes de pedir, compare las opciones disponibles y el gráfico de tamaño. Las imágenes idénticas aparecen en diferentes listas, por lo que una coincidencia de imágenes por sí sola da poca confianza en que usted tiene el mismo vendedor o variante.
+https://www.cnfanssp.com/AllProducts/6667.html
+taobao-1688|Importar enlaces de Taobao y 1688 a OrientDig|Utilice las URLs originales del mercado y verifique las cantidades de ofertas.
+Abre la lista original de Taobao o 1688 y copia la URL completa del producto en OrientDig. Guarde la URL de la barra de direcciones si proviene de una redirección compartida. Un ID numérico copiado por sí mismo pierde el contexto del mercado.
+En 1688, busque la cantidad mínima y el nivel de precio que se aplica al número real de unidades. En cualquiera de los mercados, compruebe el texto adjunto al color y tamaño seleccionados.
+Si la página del agente muestra un precio, una opción de tamaño o una cantidad diferentes a la fuente, haga una pausa antes de pagar. Guarde capturas de pantalla de la opción exacta y use el soporte de OrientDig para aclarar la discrepancia. Para una lista en masa, confirme si una sola unidad se puede pedir realmente.
+https://mgt.orientdig.com/help-center/shopping-assistant-guidance/
+qc-photos|Cómo comprobar las fotos de OrientDig QC|Haga una lista de control para la variante exacta que ordenó.
+Comience con los detalles del pedido. Comparar la etiqueta de tamaño, nombre de opción, cantidad y condición visible con su pedido. Las fotos del vendedor muestran un artículo anunciado.
+Para una camiseta, pida la ropa colocada plana con una cinta en el pecho y compare esa medida con una ropa que posea.
+Si una foto muestra un problema, identifique la foto y la discrepancia específica en el mensaje de soporte. Mantenga el artículo en el almacén mientras pregunta sobre sus opciones. Las fotos históricas de QC pueden ayudarlo a juzgar las listas anteriores de un vendedor, pero sus propias fotos son la evidencia de este pedido.
+https://mgt.orientdig.com/help-center/value-added-services/
+shipping-cost|Estimación de envío de OrientDig antes del envío|Comparar las cotizaciones de los transportistas utilizando las mismas hipótesis de paquete.
+Introduzca la información del destino y el paquete en la herramienta de estimación de OrientDig ⁇ . Comience con el mejor peso y las mejores dimensiones disponibles. Los artículos voluminosos pueden hacer que las dimensiones del paquete sean tan importantes como el peso de la escala, por lo que compare las cotizaciones utilizando las mismas entradas.
+Si se selecciona, añada servicios de preparación opcionales. Al comparar un paquete compacto con uno más grande, nota cualquier cambio en el envase detrás del presupuesto.
+Reverifique los costos una vez que el almacén haya medido el paquete. Antes de seleccionar una línea, revise su tamaño actual y los límites de los artículos y la información mostrada para su destino. Guarde la cotización final y la elección del transportista con el registro del paquete.
+https://mgt.orientdig.com/help-center/logistics-platform-introduction/
+rehearsal-packing|OrientDig empaquetado de ensayo explicado|Solicitar medidas envasadas cuando un estimado del paquete no sea seguro.
+El embalaje de ensayo le da una medida después de que el almacén prepara los artículos seleccionados.
+Decida qué artículos envasados pertenecen al paquete y qué embalaje desea guardar. Retirar una caja puede reducir el volumen pero también puede reducir la protección.
+Una vez que tenga las cifras completas, vuelva a ejecutar la estimación de envío con esos valores. Revise el precio actual del ensayo y la vuelta en la página oficial de servicio antes de solicitarlo. Si cambia el contenido después, la medición anterior puede que ya no describa el paquete final.
+https://mgt.orientdig.com/help-center/value-added-services/
+order-status|OrientDig estados de orden y qué comprobar|Distinguir entre la compra del vendedor, la entrega nacional y el almacenamiento en stock.
+OrientDig ha hecho la compra del vendedor. Enviado (Local) indica que el vendedor envió el artículo hacia el almacén. Recibido indica la llegada al almacén.
+Si el pedido permanece en Comprado, compruebe cuánto tiempo dice el vendedor que le toma enviar su variante específica. Para un retraso de tránsito local, compruebe el seguimiento nacional. Para un estado de recibo, permita la inspección y busque mensajes sobre el pedido.
+Cuando se comunique con el servicio de atención, envíe el número de pedido, el estado más reciente y la fecha en que se cambió. Para Clear Balance, abra el pedido y compruebe qué costo cambió antes de pagar la diferencia.
+https://mgt.orientdig.com/help-center/status-of-the-shopping-agent-orders/
+warehouse-returns|Solicitar una devolución o intercambio de OrientDig|Actuar mientras el artículo está en stock y comprobar la elegibilidad del vendedor.
+Para la categoría de devoluciones sin razón descrita por OrientDig, compruebe si el vendedor ofrece devoluciones y si el producto cumple con los requisitos de condición del vendedor.
+Abre el pedido y recoge la variante, los detalles de compra y las fotos de calidad. Para un artículo incorrecto, identifique la discrepancia exacta, como el tamaño M y el tamaño L mostrados en la etiqueta. Utilice la opción de solicitud correspondiente de su cuenta.
+Mantenga el artículo fuera de su paquete de salida mientras OrientDig revisa con el vendedor. Revise los cargos de envío o servicio nacionales que se muestran para la solicitud y pida una cantidad detallada si no está claro.
+https://mgt.orientdig.com/help-center/terms-of-promised-returns-with-no-reasons/
+jersey-sizing|Lista de verificación de tamaño y personalización de los chalecos|Compare la variante de la lista y mide una prenda que ya posee.
+Abre el detalle original del vendedor de la camiseta y busca gráficos de tamaño, notas de variantes y cualquier término de personalización. La página CNFansSP identifica Jersey-60 como el artículo 7632511460.
+Coloque una prenda plana similar y mida el ancho del pecho y la longitud de la espalda. Compara el mismo método de medición y unidades con el gráfico del vendedor. Si desea imprimir, escriba el nombre y el número exactamente como se desea y confirme que el vendedor puede suministrar la combinación seleccionada.
+Cuando lleguen las fotos del almacén, comparar la etiqueta visible, la impresión y el color con el pedido. Si el gráfico era ambigüo, pida una foto que muestre la medida relevante con una cinta. Compruebe los términos de devolución del vendedor antes de solicitar una versión personalizada.
+https://www.cnfanssp.com/AllProducts/6667.html

@@ -1,0 +1,50 @@
+spreadsheet|Kā izmantot OrientDig kalkulācijas tabulu|Atvērt ierakstu, apstiprināt to identitāti un saglabāt oriģinālu pārdevēja saiti.
+Sākot ar CNFansSP meklēšanas laukumu. Izdzīvojiet vienu produktu nosaukumu, tad kategoriju, ja nosaukums ir pārāk plašs. Atvērt produktu detaļu un saglabāt pārdevēja URL kopā ar nosaukumu. Īss nosaukums, piemēram, Jersey-60 palīdz tikai atrast katalogs rāda atkal.
+Jersey-60 piemērs ir CNFansSP detalizācijas numurs 6667 un Weidian elementu ID 7632511460. salīdzināt pārdevēja saiti ar OrientDig produktu URL pirms salīdzināt cenas.
+Ja kāds cits radījums šķiet ērtāks, salīdziniet to, kas ir tieši variants un vietējās piegādes izmaksas.
+https://www.cnfanssp.com/AllProducts/6667.html
+how-to-buy|Kā iegādāties OrientDig|Pievienojiet pasūtījumu no pārdevēja saraksta līdz starptautiskajam paktam.
+Atvērt oficiālo OrientDig reģistrācijas lapu, tad izmantojiet produktu saikni vai ieslēgt originālu pārdevēja URL agent ⁇ s meklēšanā. salīdzināt rezultātu ar pārdevēja lapu un izvēlēties precīzi variantu un daudzumu pirms iepirkuma pasūtījuma izveides.
+Ja ir pieejams, pārskati preču cenu un Ķīnas iekšzemes pārvadājumu kā atsevišķas līnijas.
+Kad preces ir ievestas, atvērt pārbaudes fotogrāfijas un saskaņot izmēru, krāsu un daudzumu. Lai noteiktu neatbilstību, sazinieties ar atbalstu, kamēr preces vēl ir noliktavā. Ja viss atbilst, izvēlieties ievestas preces par savu paketi un pārskati pašreizējo nosūtīšanas tarifi pirms nosūtīšanas.
+https://mgt.orientdig.com/help-center/shopping-assistant-guidance/
+weidian|OrientDig Weidian savienojuma pārveidotāja vadlīnija|Ja importē informāciju, saglabā tirgus un preču identifikatoru neatgriezeniski.
+Oriģināla Weidian adrese satur elementID parametru. Jersey-60 ir 7632511460.
+Ja saiti ir tirgus daļas saiti, tad tad pirmkārt atvērt un kopiēt galīgo pārdevēja URL. Ja OrientDig neizved tieši saiti, mēģiniet visu Weidian URL meklēšanā. Atvērt oriģinālu sarakstu atsevišķi, lai redzētu, vai pārdevējs joprojām parādās priekšmets.
+Pirms pasūtīšanas salīdziniet pieejamos variantus un lielumu diagrammu. Vienlīdzīgi attēli parādās dažādās sarakstā, tāpēc tikai attēla atbilstība rada maz pārliecību, ka jums ir viens un pats pārdevējs vai variants.
+https://www.cnfanssp.com/AllProducts/6667.html
+taobao-1688|Taobao un 1688 savienojumus importē uz OrientDig|Izmantojiet oriģinālu tirgus URL un pārbaudīt piedāvājumu daudzumus.
+Atvērt oriģinālu Taobao vai 1688 sarakstu un kopiēt pilnu produktu URL OrientDig.
+1688 - meklējiet minimālo daudzumu un cenu pakāpi, kas attiecas uz faktisko vienību skaitu.
+Ja agentu lapas attēlo cita cena, lielums vai daudzums no avots, pirms maksāšanas atlikt. Sald ekrāna attēlus par precizētu iespēju un izmantot OrientDig atbalstu, lai izskaidrot neatbilstību.
+https://mgt.orientdig.com/help-center/shopping-assistant-guidance/
+qc-photos|Kā pārbaudīt OrientDig QC fotogrāfijas|Izveidojiet pārbaudes sarakstu par to, ko pasūtījāt.
+Sākot ar pasūtījuma informāciju. Apmērināt lieluma etiķetu, izvēles nosaukumu, daudzumu un redzamu stāvokli ar pasūtījumu.
+Ja jums ir nepieciešams, izmantojiet vienu mēdzamu pārbaudi, lai noteiktu, vai ir vērts izmantot kādu priekšmetu.
+Ja fotogrāfija parādās problēma, identificē fotogrāfiju un konkrētu neatbilstību atbalsta ziņojumā.
+https://mgt.orientdig.com/help-center/value-added-services/
+shipping-cost|OrientDig pārvadājumu pirms nosūtīšanas aprēķins|Kopājiet pārvadātāju cenšus, izmantojot to pašu paketeņražu pieņēmumus.
+OrientDig ⁇  aprēķinu rīkā ievadīt galamērķa un pakete informāciju. Sākot ar labāko pieejamo svaru un izmēru.
+Ja izvēlaties kompaktus paketes, ņem vērā, ka iepakojums ir mainījies, un uzrakstīt citu paketu.
+Pēc pakete norēķinu veikšanas noliktavā atkārtoti pārbaudiet izmaksas. Pirms izvēles līnijas, pārskati tās pašreizējo izmēru un preču robežas un norādīto informāciju par galamērķi.
+https://mgt.orientdig.com/help-center/logistics-platform-introduction/
+rehearsal-packing|OrientDig repetācijas iepakošana izskaidro|Ja parāda aprēķins nav skaidrs, lūdzot iepakoti mērījumus.
+Pārbaudēšanas iepakojums sniedz mērījumus pēc to, kad noliktavā ir gatavi izvēlēti produkti.
+Izvēli, kādus iepakojumus tu vēlies saglabāt, un kādu iepakojumu.
+Kad esat ieguvis iepakojumus, atkārtoti uzliek sūtījuma aprēķinu ar šiem vērtībām. Pārskatīt pašreizējo izmēģinājuma cenu un pārvērstu oficiālajā pakalpojumu lapā pirms pieprasījuma.
+https://mgt.orientdig.com/help-center/value-added-services/
+order-status|OrientDig pasūtījumu statuss un ko pārbaudīt|Atšķirtu pārdevēju pirkumu, iekšzemes piegādi un noliktavā esošu preču piegādi.
+Izkļūt no pārdevēja, izmantojot OrientDig, nozīmē, ka pārdevējs ir veikts pirkums. Izkliedēts (lokāls) norāda uz to, ka pārdevējs ir nosūtījis preces uz noliktavu.
+Ja pasūtījums paliek "Kāpirts", pārbaudi, cik ilgi pārdevējs norāda, ka nepieciešams nosūtīt konkrētu variantu.
+Ja esat sazināties ar atbalstu, nosūtīt pasūtījuma numuru, pēdējo stāvokli un dienu, kad tas mainījās.
+https://mgt.orientdig.com/help-center/status-of-the-shopping-agent-orders/
+warehouse-returns|OrientDig atgriešanas vai apmaiņas pieprasījums|Darbojiet, kamēr preces ir uzglabātas, un pārbaudīt, vai pārdevējs ir tiesīgs.
+OrientDig aprakstīto bez iemesla atgriešanas kategoriju gadījumā pārbaudiet, vai pārdevējs piedāvā atgriešanu un vai produkts atbilst pārdevēja apstākļu prasībām.
+Atvērt pasūtījumu un iegūt variantu, pirkšanas informāciju un QC fotogrāfijas.
+Lai nodrošinātu, ka preces nav ievešanas pakete, OrientDig pārbauda ar pārdevēju.
+https://mgt.orientdig.com/help-center/terms-of-promised-returns-with-no-reasons/
+jersey-sizing|Džersi lielums un pielāgojuma pārbaudes saraksts|Apvienojiet ar to, kas ir iekļauts sarakstā, un mērīt to, kas jau jums ir.
+Atvērt originalā Džersija pārdevēja detalizāciju un meklēt izmēru diagrammas, variantu notes un jebkādus pielāgošanas noteikumus. CNFansSP lapas identificē Džersija-60 kā pozīcija 7632511460.
+Ja vēlaties publicēt, rakstīt vārdu un numuru tieši tā, kā paredzēts, un apstiprināt, ka pārdevējs var piegādāt izvēlēto kombināciju.
+Kad ieraudzīs noliktavā attēli, salīdziniet redzamu marķējumu, drukējumu un krāsu ar pasūtījumu. Ja grafiks bija neaizeigs, lūdzot fotogrāfiju, kurā parādīts attiecīgais mērījums ar kaseti. Pārbaudiet pārdevēja atgriešanas nosacījumus pirms pieprasīt pielāgotā versija.
+https://www.cnfanssp.com/AllProducts/6667.html
