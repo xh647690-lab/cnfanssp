@@ -1,0 +1,43 @@
+---
+import Site from '../layouts/Site.astro';
+import Search from '../components/Search.astro';
+import Categories from '../components/Categories.astro';
+import Products from '../components/Products.astro';
+import EditorialCards from '../components/EditorialCards.astro';
+import { products } from '../lib/catalog.mjs';
+import { faq, guides } from '../lib/editorial.mjs';
+const lead = products.find(product => product.url.endsWith('/6667.html')) || products[0];
+---
+<Site titleIndex={3}>
+  <section class="hero">
+    <div class="intro">
+      <h1 data-copy="3">OrientDig Spreadsheet</h1>
+      <p data-copy="4">Find products in the CNFansSP catalog and open your picks in OrientDig.</p>
+      <Search />
+      <a class="browse" href="/catalog/" data-copy="10">Browse the catalog</a>
+    </div>
+    <article class="spotlight">
+      <a class="spotlight-image" href={lead.url}><img src={lead.image} alt={lead.name} data-product-name={lead.name} /></a>
+      <div class="spotlight-caption">
+        <a href={lead.url}><strong data-product-name={lead.name}>{lead.name}</strong></a>
+        {lead.url.endsWith('/6667.html') && <a class="buy" data-copy="9" href="https://orientdig.com/product/?shop_type=weidian&id=7632511460">Buy on OrientDig</a>}
+      </div>
+    </article>
+  </section>
+  <section id="categories">
+    <div class="section-top"><h2 data-copy="1">Categories</h2><a href="/categories/" data-copy="15">View all</a></div>
+    <Categories />
+  </section>
+  <section id="catalog">
+    <div class="section-top"><h2 data-copy="7">Latest products</h2><a href="/catalog/" data-copy="15">View all</a></div>
+    <Products />
+  </section>
+  <section class="section-space">
+    <div class="section-top"><h2 data-copy="13">FAQ</h2><a href="/faq/" data-copy="15">View all</a></div>
+    <EditorialCards entries={faq.slice(0, 3)} type="faq" />
+  </section>
+  <section class="section-space">
+    <div class="section-top"><h2 data-copy="14">Guides</h2><a href="/guides/" data-copy="15">View all</a></div>
+    <EditorialCards entries={guides.slice(0, 3)} type="guides" />
+  </section>
+</Site>

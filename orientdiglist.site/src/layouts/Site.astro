@@ -1,0 +1,105 @@
+---
+import { languages } from '../lib/languages.mjs';
+import './site.css';
+const { title = languages.en[3], titleZh, titleIndex, description, descriptionZh } = Astro.props;
+const text = languages.en;
+const activePath = Astro.url.pathname;
+const pages = [['/catalog/',0], ['/categories/',1], ['/faq/',13], ['/guides/',14]];
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+<link rel="icon" type="image/png" href="/orientdig-icon.png" />
+<title>{title}</title>
+{description && <meta name="description" content={description} data-en={description} data-zh={descriptionZh} />}
+</head>
+<body data-title-index={titleIndex} data-title-en={title} data-title-zh={titleZh}>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="/" aria-label="OrientDig"><img src="/orientdig-logo.svg" alt="OrientDig" width="168" height="36" /></a>
+    <nav>
+      {pages.map(([path, index]) => <a href={path} data-copy={index} aria-current={activePath.startsWith(path) ? 'page' : undefined}>{text[index]}</a>)}
+    </nav>
+    <div class="controls">
+      <select id="locale" aria-label={text[12]}>
+        {Object.keys(languages).map(id => <option value={id} lang={id}>{new Intl.DisplayNames([id], { type: 'language' }).of(id)}</option>)}
+      </select>
+      <a class="button register" data-copy="2" href="https://orientdig.com/register/">{text[2]}</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <slot />
+</main>
+<footer class="wrap"><span data-copy="11">{text[11]}</span> · <a href="https://www.cnfanssp.com/">CNFansSP</a></footer>
+<script>
+import { languages, categoryNames } from '../lib/languages.mjs';
+const picker = document.querySelector<HTMLSelectElement>('#locale')!;
+const editorialNodes = [...document.querySelectorAll<HTMLElement>('[data-zh]')];
+const dictionaries = new Map<string, Record<string, string>>();
+let request = 0;
+async function changeLanguage(code: string) {
+  const current = ++request;
+  const copy = languages[code];
+  if (!copy) return;
+  const titleIndex = document.body.dataset.titleIndex;
+  let localized: Record<string, string> | undefined;
+  if (editorialNodes.length && code !== 'en' && code !== 'zh') {
+    localized = dictionaries.get(code);
+    if (!localized) {
+      const response = await fetch('/locales/' + code + '.json');
+      if (!response.ok) throw new Error('Unable to load the selected language');
+      localized = await response.json() as Record<string, string>;
+      dictionaries.set(code, localized);
+    }
+  }
+  if (current !== request) return;
+  function editorialText(en: string, zh?: string) {
+    return code === 'zh' ? zh || en : localized?.[en] || en;
+  }
+  document.documentElement.lang = code === 'zh' ? 'zh-Hans' : code;
+  document.title = titleIndex === undefined
+    ? editorialText(document.body.dataset.titleEn || copy[3], document.body.dataset.titleZh)
+    : copy[Number(titleIndex)];
+  picker.value = code;
+  picker.setAttribute('aria-label', copy[12]);
+  for (const input of document.querySelectorAll<HTMLInputElement>('input[name="keywords"]')) {
+    input.placeholder = copy[5];
+    input.setAttribute('aria-label', copy[5]);
+  }
+  for (const node of document.querySelectorAll<HTMLElement>('[data-copy]')) {
+    node.textContent = copy[Number(node.dataset.copy)];
+  }
+  for (const node of document.querySelectorAll<HTMLElement>('[data-category]')) {
+    node.textContent = categoryNames[code]?.[node.dataset.category!] || node.dataset.sourceName!;
+  }
+  for (const node of editorialNodes) {
+    node.textContent = editorialText(node.dataset.en!, node.dataset.zh);
+    node.lang = document.documentElement.lang;
+  }
+  for (const node of document.querySelectorAll<HTMLElement>('[data-product-name]')) {
+    const sourceName = node.dataset.productName!;
+    const jersey = /^Jersey(-[0-9]+)$/.exec(sourceName);
+    const displayName = jersey ? categoryNames[code].jersey + jersey[1] : sourceName;
+    if (node instanceof HTMLImageElement) node.alt = displayName;
+    else node.textContent = displayName;
+  }
+  const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+  if (description && description.dataset.en) {
+    description.content = editorialText(description.dataset.en, description.dataset.zh);
+  }
+  try { localStorage.setItem('orientdig-language', code); } catch {}
+}
+function selectLanguage(code: string) {
+  changeLanguage(code).catch(() => {
+    if (picker.value === code) picker.value = document.documentElement.lang === 'zh-Hans' ? 'zh' : document.documentElement.lang;
+  });
+}
+try { selectLanguage(localStorage.getItem('orientdig-language') || 'en'); } catch {}
+picker.addEventListener('change', () => selectLanguage(picker.value));
+</script>
+</body>
+</html>

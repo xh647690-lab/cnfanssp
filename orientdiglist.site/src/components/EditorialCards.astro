@@ -1,0 +1,10 @@
+---
+import EditorialText from './EditorialText.astro';
+const { entries, type } = Astro.props;
+---
+<div class="editorial-cards">
+  {entries.map(entry => <a class="editorial-card" href={type === 'faq' ? '/faq/#' + entry.id : '/guides/' + entry.slug + '/'}>
+    <EditorialText tag="strong" en={entry.title} zh={entry.titleZh} />
+    <EditorialText tag="p" en={entry.description || entry.answer} zh={entry.descriptionZh || entry.answerZh} />
+  </a>)}
+</div>

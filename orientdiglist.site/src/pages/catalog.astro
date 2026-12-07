@@ -1,0 +1,13 @@
+---
+import Site from '../layouts/Site.astro';
+import Search from '../components/Search.astro';
+import Products from '../components/Products.astro';
+---
+<Site title="Catalog" titleIndex={0}>
+  <section class="inner">
+    <h1 data-copy="0">Catalog</h1>
+    <Search />
+    <Products />
+    <a class="more-link" href="https://www.cnfanssp.com/AllProducts/" data-copy="10">Browse the catalog</a>
+  </section>
+</Site>

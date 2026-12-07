@@ -1,0 +1,15 @@
+---
+import Site from '../layouts/Site.astro';
+import Categories from '../components/Categories.astro';
+import Search from '../components/Search.astro';
+import Products from '../components/Products.astro';
+---
+<Site title="Categories" titleIndex={1}>
+  <section class="inner">
+    <h1 data-copy="1">Categories</h1>
+    <Search />
+    <Categories />
+    <h2 class="section-space" data-copy="7">Latest products</h2>
+    <Products limit={6} />
+  </section>
+</Site>

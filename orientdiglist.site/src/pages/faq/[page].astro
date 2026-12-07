@@ -1,0 +1,13 @@
+---
+import Site from '../../layouts/Site.astro';
+import EditorialList from '../../components/EditorialList.astro';
+import { faq } from '../../lib/editorial.mjs';
+export function getStaticPaths() {
+  return Array.from({ length: Math.ceil(faq.length / 8) - 1 }, (_, index) => ({
+    params: { page: String(index + 2) },
+    props: { page: index + 2 },
+  }));
+}
+const { page } = Astro.props;
+---
+<Site title="FAQ" titleIndex={13}><EditorialList type="faq" page={page} /></Site>

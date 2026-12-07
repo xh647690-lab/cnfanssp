@@ -1,0 +1,41 @@
+---
+import EditorialText from './EditorialText.astro';
+import EditorialCards from './EditorialCards.astro';
+import { faq, guides } from '../lib/editorial.mjs';
+const { type, page = 1 } = Astro.props;
+const isFaq = type === 'faq';
+const pageSize = isFaq ? 8 : 5;
+const collection = isFaq ? faq : guides;
+const total = Math.ceil(collection.length / pageSize);
+const entries = collection.slice((page - 1) * pageSize, page * pageSize);
+const url = n => '/' + type + '/' + (n === 1 ? '' : n + '/');
+---
+<section class="inner reading">
+  <h1 data-copy={isFaq ? 13 : 14}>{isFaq ? 'FAQ' : 'Guides'}</h1>
+  {isFaq ? <div class="questions">
+    {entries.map((entry, position) => <details name="faq" id={entry.id} open={position === 0}>
+      <summary><EditorialText en={entry.title} zh={entry.titleZh} /></summary>
+      <EditorialText tag="p" en={entry.answer} zh={entry.answerZh} />
+      <div class="question-links">
+        <a href={'/guides/' + entry.guide.slug + '/'}><EditorialText en={entry.guide.title} zh={entry.guide.titleZh} /></a>
+        <a href={entry.source[1]}><EditorialText en={entry.source[0]} zh={entry.source[2] || entry.source[0]} /></a>
+      </div>
+    </details>)}
+  </div> : <EditorialCards entries={entries} type="guides" />}
+  <nav class="pagination">
+    {page > 1 && <a href={url(page - 1)} data-copy="16">Previous</a>}
+    {Array.from({ length: total }, (_, index) => {
+      const value = index + 1;
+      return <a href={url(value)} aria-current={page === value ? 'page' : undefined}>{value}</a>;
+    })}
+    {page < total && <a href={url(page + 1)} data-copy="17">Next</a>}
+  </nav>
+</section>
+<script>
+function openQuestionFromHash() {
+  const detail = document.getElementById(location.hash.slice(1));
+  if (detail instanceof HTMLDetailsElement) detail.open = true;
+}
+openQuestionFromHash();
+window.addEventListener('hashchange', openQuestionFromHash);
+</script>

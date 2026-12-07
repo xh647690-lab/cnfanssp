@@ -1,0 +1,6 @@
+---
+import { categories } from '../lib/catalog.mjs';
+---
+<div class="categories">
+  {categories.map(category => <a href={category.url} data-category={new URL(category.url).pathname.toLowerCase().replace(/^\/|\/$/g, "")} data-source-name={category.name}>{category.name}</a>)}
+</div>

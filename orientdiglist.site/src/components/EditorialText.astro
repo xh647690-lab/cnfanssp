@@ -1,0 +1,4 @@
+---
+const { tag: Tag = 'span', en, zh } = Astro.props;
+---
+<Tag data-en={en} data-zh={zh} lang="en"><slot>{en}</slot></Tag>

@@ -1,0 +1,13 @@
+---
+import { products } from '../lib/catalog.mjs';
+const { limit = products.length } = Astro.props;
+---
+<div class="products">
+  {products.slice(0, limit).map(product => <article class="product">
+    <a class="product-image" href={product.url}><img src={product.image} alt={product.name} data-product-name={product.name} loading="lazy" /></a>
+    <div class="product-body">
+      <h3><a href={product.url} data-product-name={product.name}>{product.name}</a></h3>
+      <a class="details" href={product.url} data-copy="8">View details</a>
+    </div>
+  </article>)}
+</div>
