@@ -5,7 +5,15 @@ const {title='OrientDig Spreadsheet', description='Browse CNFansSP product listi
 ---
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="canonical" href={new URL(Astro.url.pathname,"https://orientdiglist.store").href}/><link rel="icon" type="image/png" href="/orientdig-icon.png"/><meta name="description" content={description}/><title>{title}</title></head>
+<head>
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-MDGRVKYW5Y"></script>
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MDGRVKYW5Y');
+</script>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="canonical" href={new URL(Astro.url.pathname,"https://orientdiglist.store").href}/><link rel="icon" type="image/png" href="/orientdig-icon.png"/><meta name="description" content={description}/><title>{title}</title></head>
 <body>
 <header><div class="bar"><a class="brand" href="/" aria-label="OrientDig"><img src="/orientdig-logo.svg" alt="OrientDig" width="142" height="31"/></a><nav><a href="/categories/" data-t="categories">Categories</a><a href="/catalogue/" data-t="catalogue">Catalogue</a><a href="/faq/" data-t="faq">FAQ</a><a href="/guides/" data-t="guides">Guides</a></nav><select id="language" aria-label="Language">{Object.keys(labels).map(code => <option value={code}>{new Intl.DisplayNames([code], {type:'language'}).of(code)}</option>)}</select><a class="register" href="https://orientdig.com/register" data-t="register">Register</a></div></header>
 <main><slot/></main><footer><span>OrientDig <span data-t="spreadsheet">Spreadsheet</span></span><a href="https://www.cnfanssp.com">CNFansSP</a></footer>
