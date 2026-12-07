@@ -15,6 +15,19 @@ const pages = [['/catalog/',0], ['/categories/',1], ['/faq/',13], ['/guides/',14
 <link rel="icon" type="image/png" href="/orientdig-icon.png" />
 <title>{title}</title>
 {description && <meta name="description" content={description} data-en={description} data-zh={descriptionZh} />}
+<script is:inline>
+  if (location.hostname === 'orientdiglist.site') {
+    const id = 'G-BVM06SQNB5';
+    const loader = document.createElement('script');
+    loader.async = true;
+    loader.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', id);
+    document.head.append(loader);
+  }
+</script>
 </head>
 <body data-title-index={titleIndex} data-title-en={title} data-title-zh={titleZh}>
 <header>
