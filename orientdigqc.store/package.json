@@ -1,0 +1,11 @@
+{
+  "name": "orientdig-186",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "astro build"
+  },
+  "dependencies": {
+    "astro": "7.4.14"
+  },
+  "private": true
+}

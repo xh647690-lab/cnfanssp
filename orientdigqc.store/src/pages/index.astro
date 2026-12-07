@@ -1,0 +1,30 @@
+---
+import Site from '../layouts/Site.astro';
+import Search from '../components/Search.astro';
+import Categories from '../components/Categories.astro';
+import Products from '../components/Products.astro';
+import { origin } from '../links.mjs';
+import { products, featured } from '../catalog.mjs';
+import { guides, questions } from '../editorial.mjs';
+const buy = 'https://orientdig.com/product/?id=7632511460&shop_type=weidian';
+---
+<Site>
+<section class="hero">
+<div class="intro"><h1>OrientDig<br><span data-t="catalog">Spreadsheet</span></h1>
+<p data-t="intro">Browse products from CNFansSP and open the original listing before ordering through OrientDig.</p>
+<Search />
+<a class="cataloglink" href={origin + '/AllProducts/'} data-t="all">View full catalog</a></div>
+<figure><a href={origin + featured.path}><img src={featured.photo} alt={featured.name} fetchpriority="high" referrerpolicy="no-referrer"></a>
+<figcaption><div><a href={origin + featured.path}><strong>{featured.name}</strong></a><small>ID 7632511460</small></div><a class="buy" href={buy} data-t="buy">Buy on OrientDig</a></figcaption></figure>
+</section>
+<section><div class="section-title"><h2 data-t="categories">Categories</h2></div><Categories /></section>
+<section><div class="section-title"><h2 data-t="latest">Latest listings</h2><a href="/catalog/" data-t="catalog">Spreadsheet</a></div><Products products={products} /></section>
+<section class="home-editorial">
+<div class="section-title"><h2 data-t="faq">FAQ</h2><a href="/faq/" data-t="allFaq">All questions</a></div>
+<div class="editorial-grid">{questions.slice(0,3).map(x => <a class="editorial-card" href={'/faq/#'+x.slug}><strong data-zh={x.zh}>{x.title}</strong><p data-zh={x.zhSummary}>{x.summary}</p></a>)}</div>
+</section>
+<section class="home-editorial">
+<div class="section-title"><h2 data-t="guides">Guides</h2><a href="/guides/" data-t="allGuides">All guides</a></div>
+<div class="editorial-grid">{guides.slice(0,3).map(x => <a class="editorial-card" href={'/guides/'+x.slug+'/'}><strong data-zh={x.zh}>{x.title}</strong><p data-zh={x.zhSummary}>{x.summary}</p></a>)}</div>
+</section>
+</Site>

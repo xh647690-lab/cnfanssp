@@ -1,0 +1,19 @@
+---
+const {title='OrientDig Spreadsheet', description='Browse the OrientDig spreadsheet and CNFansSP listings.'} = Astro.props;
+const current = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="canonical" href={new URL(current, "https://orientdigqc.store").href}><meta name="description" content={description}>
+<title>{title}</title><link rel="icon" href="https://orientdig.com/site.ico">
+<link rel="stylesheet" href="/style.css"><script is:inline type="module" src="/languages.js"></script>
+</head><body>
+<header><div class="wrap bar">
+<a class="wordmark" href="/" aria-label="OrientDig"><img src="/orientdig-logo.svg" width="180" height="39" alt="OrientDig"></a>
+<nav><a href="/catalog/" aria-current={current==='/catalog/'?'page':undefined} data-t="catalog">Spreadsheet</a><a href="/categories/" aria-current={current==='/categories/'?'page':undefined} data-t="categories">Categories</a><a href="/faq/" aria-current={current==='/faq/'?'page':undefined} data-t="faq">FAQ</a><a href="/guides/" aria-current={current.startsWith('/guides/')?'page':undefined} data-t="guides">Guides</a></nav>
+<div class="tools"><select id="language" aria-label="Language"></select><a class="register" href="https://orientdig.com/register" data-t="register">Sign up</a></div>
+</div></header>
+<main class="wrap"><slot /></main>
+<footer><div class="wrap"><a href="/">OrientDig <span data-t="catalog">Spreadsheet</span></a><a href="https://www.cnfanssp.com/">CNFansSP</a></div></footer>
+</body></html>

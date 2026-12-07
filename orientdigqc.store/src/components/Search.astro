@@ -1,0 +1,6 @@
+---
+import { origin } from '../links.mjs';
+---
+<form class="searchbox" action={origin + '/search.html'} method="get">
+<input required name="keywords" type="search" placeholder="Search products" aria-label="Search products" data-placeholder="placeholder">
+<input type="hidden" name="channelid" value="2"><button data-t="search">Search</button></form>

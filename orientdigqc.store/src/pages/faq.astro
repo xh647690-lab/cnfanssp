@@ -1,0 +1,8 @@
+---
+import Site from '../layouts/Site.astro';
+import { questions } from '../editorial.mjs';
+---
+<Site title="OrientDig FAQ | Product links, QC, shipping and returns">
+<div class="pagehead"><h1 data-t="faq">FAQ</h1><p data-zh="关于商品链接、仓库验货、运费和退换的 24 个常见问题。">24 questions about product links, warehouse inspection, shipping and returns.</p></div>
+<div class="faq-list">{questions.map(x => <details name="orientdig-faq" id={x.slug}><summary data-zh={x.zh}>{x.title}</summary><p data-zh={x.zhSummary}>{x.summary}</p><p><a href={x.url} data-t="source">Source</a></p></details>)}</div>
+</Site>

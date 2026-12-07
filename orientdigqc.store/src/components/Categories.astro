@@ -1,0 +1,4 @@
+---
+import { origin, categories } from '../links.mjs';
+---
+<ul class="categories">{categories.map(([slug,label], i) => <li><a href={origin + '/' + slug + '/'} data-t={'c'+i}>{label}</a></li>)}</ul>

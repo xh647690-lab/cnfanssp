@@ -1,0 +1,18 @@
+---
+import Site from '../../layouts/Site.astro';
+import { guides } from '../../editorial.mjs';
+export function getStaticPaths() {
+  return guides.map((guide, index) => ({params:{slug:guide.slug},props:{guide,next:guides[(index+1)%guides.length]}}));
+}
+const {guide,next} = Astro.props;
+---
+<Site title={guide.title} description={guide.summary}>
+<article class="article-body">
+<a class="back" href="/guides/" data-t="allGuides">All guides</a>
+<h1 data-zh={guide.zh}>{guide.title}</h1>
+<p class="lede" data-zh={guide.zhSummary}>{guide.summary}</p>
+{guide.sections.map(([title,zh,body,zhBody]) => <section><h2 data-zh={zh}>{title}</h2><p data-zh={zhBody}>{body}</p></section>)}
+<p class="article-source"><a href={guide.url} data-t="source">Source</a>{guide.slug === 'weidian-link-converter' || guide.slug === 'order-from-weidian' ? <a href="https://www.cnfanssp.com/AllProducts/6667.html">Jersey-60</a> : null}</p>
+<aside><a href={'/guides/'+next.slug+'/'} data-zh={next.zh}>{next.title}</a></aside>
+</article>
+</Site>

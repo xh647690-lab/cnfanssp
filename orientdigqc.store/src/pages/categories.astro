@@ -1,0 +1,11 @@
+---
+import Site from '../layouts/Site.astro';
+import Categories from '../components/Categories.astro';
+import Search from '../components/Search.astro';
+import { origin } from '../links.mjs';
+---
+<Site title="OrientDig product categories">
+<div class="pagehead"><h1 data-t="categories">Categories</h1><Search /></div>
+<Categories />
+<a class="more" href={origin + '/AllProducts/'} data-t="all">View full catalog</a>
+</Site>

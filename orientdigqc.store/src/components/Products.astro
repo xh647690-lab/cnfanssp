@@ -1,0 +1,5 @@
+---
+import { origin } from '../links.mjs';
+const {products} = Astro.props;
+---
+<div class="grid">{products.map(product => <article><a class="product-image" href={origin + product.path}><img src={product.photo} alt={product.name} loading="lazy" referrerpolicy="no-referrer"></a><div class="card-copy"><h3><a href={origin + product.path}>{product.name}</a></h3><div><strong data-price={product.price}>¥{product.price}</strong><a href={origin + product.path} data-t="details">View details</a></div></div></article>)}</div>

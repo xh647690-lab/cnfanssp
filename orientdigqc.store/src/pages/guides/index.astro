@@ -1,0 +1,8 @@
+---
+import Site from '../../layouts/Site.astro';
+import { guides } from '../../editorial.mjs';
+---
+<Site title="OrientDig guides | Weidian, QC and parcel shipping">
+<div class="pagehead"><h1 data-t="guides">Guides</h1><p data-zh="从微店商品链接、仓库验货到国际包裹。">From Weidian product links and warehouse checks to international parcels.</p></div>
+<div class="guide-list">{guides.map(x => <a class="editorial-card" href={'/guides/'+x.slug+'/'}><strong data-zh={x.zh}>{x.title}</strong><p data-zh={x.zhSummary}>{x.summary}</p></a>)}</div>
+</Site>
