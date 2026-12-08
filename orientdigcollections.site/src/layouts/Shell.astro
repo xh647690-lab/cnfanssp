@@ -6,6 +6,13 @@ const { title = 'OrientDig Spreadsheet', description = 'Browse CNFansSP listings
 <html lang="en">
 <head>
 <meta charset="utf-8" />
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-2LLK6WTJRQ"></script>
+<script is:inline>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-2LLK6WTJRQ');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content={description} data-description={Astro.props.descriptionKey ?? "site-description"} />
 <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
