@@ -16,6 +16,19 @@ const links = [['/', 'home'], ['/categories/', 'categories'], ['/faq/', 'faq'], 
   <meta name="description" content={description} data-localized-content={description} />
   <link rel="icon" type="image/png" href="/orientdig-icon.png" />
   <title data-title-key={titleKey} data-title-has-suffix={String(titleKey !== title)}>{title}</title>
+  <script is:inline>
+    if (location.hostname === 'orientdigfinds.site') {
+      const id = 'G-7D5BW4V9HH';
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+      const loader = document.createElement('script');
+      loader.async = true;
+      loader.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+      document.head.append(loader);
+    }
+  </script>
 </head>
 <body>
   <header><div class="wrap bar">
