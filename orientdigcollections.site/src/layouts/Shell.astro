@@ -1,0 +1,25 @@
+---
+import { listing, register } from '../lib/catalog.mjs'
+const { title = 'OrientDig Spreadsheet', description = 'Browse CNFansSP listings, compare seller details and find OrientDig buying guides.' } = Astro.props
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content={description} data-description={Astro.props.descriptionKey ?? "site-description"} />
+<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+<link rel="icon" href="/favicon.ico" />
+<link rel="stylesheet" href="/style.css" />
+<title>{title}</title>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="/"><img class="wordmark" src="/orientdig-logo.svg" alt="OrientDig" width="156" height="34" /><span data-copy="spreadsheet">Spreadsheet</span></a>
+<nav><a href="/catalog/" data-t="catalog">Catalog</a><a href="/categories/" data-t="categories">Categories</a><a href="/guide/" data-t="guide">Guide</a><a href="/faq/" data-t="faq">FAQ</a><a href="/articles/" data-t="articles">Articles</a></nav>
+<div class="actions"><select id="language" aria-label="Language"><option value="en">English</option></select><a class="button small" href={register} data-t="register">Register</a></div>
+</div></header>
+<main class="wrap"><slot /></main>
+<footer><div class="wrap foot"><a class="brand" href="/">OrientDig<span data-copy="spreadsheet">Spreadsheet</span></a><div><a href="/faq/" data-t="faq">FAQ</a><a href="/articles/" data-t="articles">Articles</a><a href={listing}>CNFansSP</a></div></div></footer>
+<script src="../lib/languages.mjs"></script>
+</body></html>

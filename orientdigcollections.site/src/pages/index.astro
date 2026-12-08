@@ -1,0 +1,31 @@
+---
+import Shell from '../layouts/Shell.astro'
+import { origin, listing, loadCatalog } from '../lib/catalog.mjs'
+const { featured, products, buy } = loadCatalog()
+import Categories from '../components/Categories.astro'
+import Products from '../components/Products.astro'
+import EditorialCards from '../components/EditorialCards.astro'
+---
+<Shell>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">CNFansSP × OrientDig</p>
+      <h1>OrientDig<br /><span data-copy="spreadsheet">Spreadsheet</span></h1>
+      <p class="intro" data-t="intro">Find products on CNFansSP and open the seller listing through OrientDig.</p>
+      <form class="search" method="get" action={origin + '/search.html'}>
+        <input type="hidden" name="channelid" value="2" />
+        <input type="search" name="keywords" required data-placeholder="placeholder" placeholder="Search products on CNFansSP" aria-label="Search products on CNFansSP" />
+        <button class="button" data-t="search">Search</button>
+      </form>
+      <a class="all" href={listing} data-t="all">View all products</a>
+    </div>
+    <article class="feature">
+      <a href={featured.href} class="feature-image"><img src={featured.image} alt={featured.name} fetchpriority="high" /></a>
+      <div class="feature-meta"><div><p class="eyebrow">WEIDIAN · 7632511460</p><h2><a href={featured.href}>{featured.name}</a></h2></div><strong>¥{featured.price}</strong></div>
+      <a href={buy} class="button buy" data-t="buy">Buy on OrientDig</a>
+    </article>
+  </section>
+  <Categories />
+  <Products products={products} />
+  <EditorialCards />
+</Shell>

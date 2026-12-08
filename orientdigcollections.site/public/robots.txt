@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://orientdigcollections.site/sitemap.xml

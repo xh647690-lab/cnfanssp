@@ -1,0 +1,15 @@
+---
+import Shell from '../layouts/Shell.astro'
+import { detail, listing, register, loadCatalog } from '../lib/catalog.mjs'
+const { featured } = loadCatalog()
+---
+<Shell title="OrientDig Spreadsheet · Guide">
+<section class="guide">
+<h1 data-t="guide">Guide</h1>
+<div class="guide-grid">
+<article><h2 data-t="search">Search</h2><p data-t="intro">Find products on CNFansSP and open the seller listing through OrientDig.</p><a href={listing} data-t="all">View all products</a></article>
+<article><h2 data-t="details">View details</h2><p>{featured.name} · Weidian · 7632511460</p><a href={detail}>CNFansSP</a></article>
+<article><h2 data-t="register">Register</h2><a href={register}>OrientDig</a></article>
+</div>
+</section>
+</Shell>

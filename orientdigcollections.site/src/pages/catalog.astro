@@ -1,0 +1,10 @@
+---
+import Shell from '../layouts/Shell.astro'
+import Products from '../components/Products.astro'
+import { loadCatalog } from '../lib/catalog.mjs'
+const { products } = loadCatalog()
+---
+<Shell title="OrientDig Spreadsheet · Catalog">
+<div class="editorial"><h1 data-t="catalog">Catalog</h1></div>
+<Products products={products} />
+</Shell>

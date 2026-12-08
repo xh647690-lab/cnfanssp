@@ -1,0 +1,17 @@
+---
+import { faq, articles } from '../lib/editorial.mjs'
+---
+<div class="editorial-grid">
+<section class="section">
+<div class="section-head"><h2><a href="/faq/" data-t="faq">FAQ</a></h2></div>
+<div class="tile-list" data-copy-region lang="en">
+{faq.slice(0,3).map(([question],i) => <a class="tile" href={'/faq/#q-' + (i + 1)} data-copy={'faq-q-' + i}>{question}</a>)}
+</div>
+</section>
+<section class="section">
+<div class="section-head"><h2><a href="/articles/" data-t="articles">Articles</a></h2></div>
+<div class="tile-list" data-copy-region lang="en">
+{articles.slice(0,3).map(([slug,title]) => <a class="tile" href={'/articles/' + slug + '/'} data-copy={slug + '-title'}>{title}</a>)}
+</div>
+</section>
+</div>

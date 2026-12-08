@@ -1,0 +1,10 @@
+---
+import { listing } from '../lib/catalog.mjs'
+const { products } = Astro.props
+---
+  <section class="section" id="catalog">
+    <div class="section-head"><h2 data-t="latest">Latest products</h2><a href={listing} data-t="all">View all products</a></div>
+    <div class="products">
+      {products.map(({href,image,name,price}) => <article class="card"><a href={href}><img src={image} alt={name} loading="lazy" /></a><div class="card-info"><h3><a href={href}>{name}</a></h3><strong>¥{price}</strong><a class="details" href={href} data-t="details">View details</a></div></article>)}
+    </div>
+  </section>

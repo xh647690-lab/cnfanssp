@@ -1,0 +1,12 @@
+---
+import Shell from '../../layouts/Shell.astro'
+import { articles } from '../../lib/editorial.mjs'
+---
+<Shell descriptionKey="articles-description" title="OrientDig Articles · Ordering, QC and Shipping" description="Ten practical OrientDig buying guides on seller links, order checks, warehouse photos and parcel shipping.">
+<section class="editorial">
+<h1 data-t="articles">Articles</h1>
+<div class="article-index" data-copy-region lang="en">
+{articles.map(([slug,title,summary]) => <a class="tile" href={'/articles/' + slug + '/'}><strong data-copy={slug + '-title'}>{title}</strong><span data-copy={slug + '-summary'}>{summary}</span></a>)}
+</div>
+</section>
+</Shell>

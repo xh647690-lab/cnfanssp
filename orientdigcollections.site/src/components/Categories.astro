@@ -1,0 +1,16 @@
+---
+import { origin } from '../lib/catalog.mjs'
+const categories = [
+  ['jersey','Jerseys','/Jersey/'], ['shoes','Shoes','/shoes/'],
+  ['hoodies','Hoodies','/hoodies-sweaters/'], ['shirts','T-shirts','/t-shirts/'],
+  ['jackets','Jackets','/jackets/'], ['pants','Pants & shorts','/pants-shorts/'],
+  ['headwear','Headwear','/headwear/'], ['accessories','Accessories','/accessories/'],
+  ['electronics','Electronics','/electronics/'], ['other','Other items','/other-stuff/']
+]
+---
+  <section class="section" id="categories">
+    <h2 data-t="categories">Categories</h2>
+    <div class="categories">
+      {categories.map(([key,label,path]) => <a href={origin + path} data-t={key}>{label}</a>)}
+    </div>
+  </section>

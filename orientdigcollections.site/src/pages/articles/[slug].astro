@@ -1,0 +1,20 @@
+---
+import Shell from '../../layouts/Shell.astro'
+import { articles } from '../../lib/editorial.mjs'
+export function getStaticPaths() {
+  return articles.map(article => ({params:{slug:article[0]},props:{article}}))
+}
+const { article } = Astro.props
+const [slug,title,summary,sections,primary,secondary] = article
+---
+<Shell title={title + ' · OrientDig Spreadsheet'} description={summary} descriptionKey={slug + '-summary'}>
+<article class="editorial article">
+<a class="article-back" href="/articles/" data-t="articles">Articles</a>
+<div data-copy-region lang="en">
+<h1 data-copy={slug + '-title'}>{title}</h1>
+<p class="article-lead" data-copy={slug + '-summary'}>{summary}</p>
+{sections.map(([heading,body],i) => <section><h2 data-copy={slug + '-heading-' + i}>{heading}</h2><p data-copy={slug + '-body-' + i}>{body}</p></section>)}
+</div>
+<div class="references"><h2 data-t="sources">Sources</h2><a href={primary}>{new URL(primary).hostname}</a><a href={secondary}>{new URL(secondary).hostname}</a></div>
+</article>
+</Shell>

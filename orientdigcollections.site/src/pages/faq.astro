@@ -1,0 +1,25 @@
+---
+import Shell from '../layouts/Shell.astro'
+import { faq, help, billing } from '../lib/editorial.mjs'
+---
+<Shell descriptionKey="faq-description" title="OrientDig Spreadsheet · Frequently Asked Questions" description="Answers to 22 OrientDig questions on links, registration, QC and parcel shipping.">
+<section class="editorial">
+<h1 data-t="faq">FAQ</h1>
+<div class="faq-list" data-copy-region lang="en">
+{faq.map(([question,answer],i) => <details id={'q-' + (i + 1)} name="orientdig-faq"><summary data-copy={'faq-q-' + i}>{question}</summary><p data-copy={'faq-a-' + i}>{answer}</p></details>)}
+</div>
+<div class="references"><h2 data-t="sources">Sources</h2><a href={help} data-copy="shopping-guide">OrientDig Shopping Guide</a><a href={billing} data-copy="billing-weight">OrientDig Billing Weight</a></div>
+</section>
+<script>
+function openQuestion() {
+  const id = location.hash.slice(1)
+  const question = document.getElementById(id)
+  if (question instanceof HTMLDetailsElement) {
+    question.open = true
+    question.scrollIntoView()
+  }
+}
+openQuestion()
+window.addEventListener('hashchange', openQuestion)
+</script>
+</Shell>
