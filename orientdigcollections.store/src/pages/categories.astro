@@ -1,0 +1,14 @@
+---
+import Layout from '../components/Layout.astro';
+import { getCatalog } from '../catalog.mjs';
+import { ui } from '../editorial.mjs';
+const { categories } = await getCatalog();
+---
+<Layout title="Categories" copyTitle="categories" description={ui.categoriesIntro} copyDescription="categoriesIntro">
+  <main class="wrap inner">
+    <header class="page-heading"><h1 data-t="categories">Categories</h1><p data-copy="categoriesIntro">{ui.categoriesIntro}</p></header>
+    <div class="categories category-page">
+      {categories.map((category) => <a href={category.href} data-category={category.name}>{category.name}</a>)}
+    </div>
+  </main>
+</Layout>

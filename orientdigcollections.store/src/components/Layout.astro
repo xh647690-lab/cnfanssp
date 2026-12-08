@@ -1,0 +1,115 @@
+---
+import '../styles/site.css';
+const { title, description, copyTitle, copyDescription } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const analyticsId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
+const analyticsEnabled = /^G-[A-Z0-9]+$/.test(analyticsId ?? '');
+const links = [
+  ['/', 'home', 'Home', 'copy'],
+  ['/categories/', 'categories', 'Categories', 't'],
+  ['/catalog/', 'latest', 'Latest products', 't'],
+  ['/faq/', 'faq', 'FAQ', 'copy'],
+  ['/guides/', 'guides', 'Guides', 'copy'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="canonical" href={canonical.href}>
+    <meta name="theme-color" content="#151716">
+    <title>{title ? title + ' | OrientDig' : 'OrientDig Spreadsheet'}</title>
+    <meta name="description" content={description ?? "Browse CNFansSP products and open seller listings in OrientDig."} data-copy-description={copyDescription}>
+    <link rel="icon" href="/favicon.ico">
+    {analyticsEnabled && <script is:inline async src={'https://www.googletagmanager.com/gtag/js?id=' + analyticsId}></script>}
+    {analyticsEnabled && <script is:inline define:vars={{ analyticsId }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', analyticsId);
+    </script>}
+  </head>
+  <body data-copy-title={copyTitle}>
+    <header class="bar">
+      <div class="wrap top">
+        <a class="brand" href="/" aria-label="OrientDig"><img src="/orientdig.svg" width="175" height="38" alt="OrientDig"></a>
+        <nav>
+          {links.map(([href, key, label, kind]) => <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined} data-copy={kind === 'copy' ? key : undefined} data-t={kind === 't' ? key : undefined}>{label}</a>)}
+        </nav>
+        <div class="actions"><select id="language" aria-label="Language"><option value="en">English</option></select><a class="button fill" data-t="register" href="https://orientdig.com/register">Register</a></div>
+      </div>
+    </header>
+    <slot />
+    <footer class="wrap"><a href="/">OrientDig</a><a href="https://www.cnfanssp.com/">CNFansSP</a></footer>
+    <script>
+      import { languages, keys, categoryKeys } from '../languages.mjs';
+      const select = document.querySelector<HTMLSelectElement>('#language')!;
+      const input = document.querySelector<HTMLInputElement>('[data-placeholder]');
+      const copyNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-copy]'));
+      const original = copyNodes.map((node) => node.textContent);
+      const originalTitle = document.title;
+      const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]')!;
+      const originalDescription = meta.content;
+      const catalogs = import.meta.glob<Record<string, string>>('../locales/*.json', { import: 'default' });
+      let revision = 0;
+      select.replaceChildren();
+      for (const [code, row] of Object.entries(languages)) select.add(new Option(row[0], code));
+
+      async function translate(code: string) {
+        const request = ++revision;
+        const row = languages[code];
+        const translated = Object.fromEntries(keys.map((key, index) => [key, row[index + 1]]));
+        let copy: Record<string, string> = {};
+        if (code !== 'en') {
+          try {
+            copy = await catalogs['../locales/' + code + '.json']();
+          } catch {
+            if (request === revision) select.value = document.documentElement.lang;
+            return;
+          }
+        }
+        if (request !== revision) return;
+        document.documentElement.lang = code;
+        const titleKey = document.body.dataset.copyTitle;
+        document.title = titleKey
+          ? ((copy[titleKey] || translated[titleKey]) ? (copy[titleKey] || translated[titleKey]) + ' | OrientDig' : originalTitle)
+          : 'OrientDig ' + translated.spreadsheet;
+        document.querySelectorAll<HTMLElement>('[data-t]').forEach((node) => {
+          node.textContent = translated[node.dataset.t!];
+        });
+        const localizedCategory = (index: number) => row[keys.length + 1 + index];
+        const jersey = localizedCategory(categoryKeys.indexOf('Jersey'));
+        const localizeProduct = (text: string) => code === 'en'
+          ? text
+          : text.replace(/\bJersey(?=-\d+\b)/g, jersey);
+        copyNodes.forEach((node, index) => {
+          node.textContent = localizeProduct(copy[node.dataset.copy!] ?? original[index] ?? '');
+        });
+        document.querySelectorAll<HTMLElement>('[data-product-name]').forEach((node) => {
+          node.textContent = localizeProduct(node.dataset.productName!);
+        });
+        document.querySelectorAll<HTMLImageElement>('[data-product-alt]').forEach((node) => {
+          node.alt = localizeProduct(node.dataset.productAlt!);
+        });
+        const descriptionKey = meta.dataset.copyDescription;
+        meta.content = localizeProduct(descriptionKey ? copy[descriptionKey] ?? originalDescription : translated.description);
+        document.querySelectorAll<HTMLElement>('[data-category]').forEach((node) => {
+          const index = categoryKeys.indexOf(node.dataset.category!);
+          if (index >= 0) node.textContent = localizedCategory(index);
+        });
+        if (input) {
+          input.placeholder = translated.placeholder;
+          input.setAttribute('aria-label', translated.placeholder);
+        }
+        select.setAttribute('aria-label', translated.language);
+        select.value = code;
+        try { localStorage.setItem('orientdig-language', code); } catch {}
+      }
+      let saved = 'en';
+      try { saved = localStorage.getItem('orientdig-language') || 'en'; } catch {}
+      void translate(Object.hasOwn(languages, saved) ? saved : 'en');
+      select.addEventListener('change', () => void translate(select.value));
+    </script>
+  </body>
+</html>

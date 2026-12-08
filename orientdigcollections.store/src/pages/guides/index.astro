@@ -1,0 +1,12 @@
+---
+import Layout from '../../components/Layout.astro';
+import { guides, ui } from '../../editorial.mjs';
+---
+<Layout title="Guides" copyTitle="guides" description={ui.guideIntro} copyDescription="guideIntro">
+  <main class="wrap inner">
+    <header class="page-heading"><h1 data-copy="guides">{ui.guides}</h1><p data-copy="guideIntro">{ui.guideIntro}</p></header>
+    <div class="editorial-grid">
+      {guides.map((guide) => <a class="editorial-card" href={'/guides/' + guide.id + '/'}><strong data-copy={guide.id + '.title'}>{guide.title}</strong><p data-copy={guide.id + '.intro'}>{guide.intro}</p></a>)}
+    </div>
+  </main>
+</Layout>

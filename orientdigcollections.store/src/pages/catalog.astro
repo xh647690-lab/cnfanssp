@@ -1,0 +1,23 @@
+---
+import Layout from '../components/Layout.astro';
+import { getCatalog, source } from '../catalog.mjs';
+import { ui } from '../editorial.mjs';
+const { products } = await getCatalog();
+---
+<Layout title="Latest products" copyTitle="latest" description={ui.catalogIntro} copyDescription="catalogIntro">
+  <main class="wrap inner">
+    <header class="page-heading"><h1 data-t="latest">Latest products</h1><p data-copy="catalogIntro">{ui.catalogIntro}</p></header>
+    <form class="catalog-search" method="get" action={source + '/search.html'} role="search">
+      <input type="search" name="keywords" required aria-label="Search products" placeholder="Search products" data-placeholder>
+      <button class="button fill" data-t="search">Search</button>
+    </form>
+    <div class="grid">
+      {products.map((product) => <article class="product">
+        <a class="picture" href={product.href}><img src={product.image} alt={product.name} data-product-alt={product.name} loading="lazy"></a>
+        <div class="product-info"><h3><a href={product.href} data-product-name={product.name}>{product.name}</a></h3><strong>¥{product.price}</strong></div>
+        <a class="detail" href={product.href} data-t="details">View details</a>
+      </article>)}
+    </div>
+    <p class="article-source"><a href={source + '/AllProducts/'} data-t="all">View all products</a></p>
+  </main>
+</Layout>

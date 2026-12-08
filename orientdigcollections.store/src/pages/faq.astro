@@ -1,0 +1,26 @@
+---
+import Layout from '../components/Layout.astro';
+import { faqs, groups, references, ui } from '../editorial.mjs';
+---
+<Layout title="FAQ" copyTitle="faq" description={ui.faqIntro} copyDescription="faqIntro">
+  <main class="wrap inner">
+    <header class="page-heading"><h1 data-copy="faq">FAQ</h1><p data-copy="faqIntro">{ui.faqIntro}</p></header>
+    {Object.entries(groups).map(([group, label]) => <section class="faq-group">
+      <h2 data-copy={group}>{label}</h2>
+      {faqs.filter((faq) => faq.group === group).map((faq) => <details id={faq.id}>
+        <summary data-copy={faq.id + '.q'}>{faq.q}</summary>
+        <div><p data-copy={faq.id + '.a'}>{faq.a}</p><a href={references[faq.source]} data-copy="source">{ui.source}</a></div>
+      </details>)}
+    </section>)}
+  </main>
+</Layout>
+<script>
+  function openQuestion() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!(target instanceof HTMLDetailsElement)) return;
+    target.open = true;
+    target.scrollIntoView();
+  }
+  openQuestion();
+  window.addEventListener('hashchange', openQuestion);
+</script>

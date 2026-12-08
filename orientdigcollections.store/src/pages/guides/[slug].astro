@@ -1,0 +1,20 @@
+---
+import Layout from '../../components/Layout.astro';
+import { guides, references, ui } from '../../editorial.mjs';
+export function getStaticPaths() {
+  return guides.map((guide) => ({ params: { slug: guide.id }, props: { guide } }));
+}
+const { guide } = Astro.props;
+---
+<Layout title={guide.title} copyTitle={guide.id + '.title'} description={guide.intro} copyDescription={guide.id + '.intro'}>
+  <main class="wrap inner">
+    <article class="reading">
+      <a class="back" data-copy="allGuides" href="/guides/">{ui.allGuides}</a>
+      <header class="page-heading"><h1 data-copy={guide.id + '.title'}>{guide.title}</h1><p data-copy={guide.id + '.intro'}>{guide.intro}</p></header>
+      {guide.sections.map(([heading, body], index) => <section>
+        <h2 data-copy={guide.id + '.h' + index}>{heading}</h2><p data-copy={guide.id + '.p' + index}>{body}</p>
+      </section>)}
+      <p class="article-source"><span data-copy="source">{ui.source}</span> <a href={references[guide.source]}>{new URL(references[guide.source]).hostname}</a></p>
+    </article>
+  </main>
+</Layout>
