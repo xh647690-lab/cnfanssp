@@ -11,6 +11,13 @@ const { title = 'OrientDig Spreadsheet' } = Astro.props;
 <link rel="icon" href="https://orientdig.com/site.ico">
 <title>{title}</title>
 <link rel="canonical" href={new URL(Astro.url.pathname, "https://orientdigcatalog.store")}>
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-JWWREDDMFL"></script>
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-JWWREDDMFL');
+</script>
 </head>
 <body>
 <header><div class="shell bar">
