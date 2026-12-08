@@ -1,0 +1,29 @@
+---
+import Layout from '../components/Layout.astro';
+import EditorialText from '../components/EditorialText.astro';
+import { faqGroups, sources } from '../editorial.js';
+---
+<Layout title="OrientDig FAQ · Links, QC, Shipping and Returns" description="Answers to 24 OrientDig questions covering CNFansSP listings, Weidian links, warehouse QC, shipping, tracking and returns.">
+  <main class="wrap inner">
+    <h1 data-copy="faq">FAQ</h1>
+    {faqGroups.map(group => <section aria-labelledby={group.id}>
+      <h2 id={group.id}><EditorialText en={group.en} /></h2>
+      {group.entries.map(([id, question, answer, , , key]) => <details id={id} name="orientdig-faq">
+        <summary><EditorialText en={question} /></summary>
+        <p><EditorialText en={answer} /></p>
+        <div class="refs"><a href={sources[key][1]} data-editorial-en={sources[key][0]}>{sources[key][0]}</a></div>
+      </details>)}
+    </section>)}
+  </main>
+  <script>
+    function openLinkedQuestion() {
+      const question = document.getElementById(location.hash.slice(1));
+      if (question instanceof HTMLDetailsElement) {
+        question.open = true;
+        question.scrollIntoView({ block: 'nearest' });
+      }
+    }
+    openLinkedQuestion();
+    window.addEventListener('hashchange', openLinkedQuestion);
+  </script>
+</Layout>

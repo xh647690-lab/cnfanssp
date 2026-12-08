@@ -1,0 +1,12 @@
+---
+import Layout from '../components/Layout.astro';
+import catalog from '../catalog.generated.json';
+---
+<Layout title="Product Categories · OrientDig Spreadsheet">
+  <main class="wrap inner">
+    <h1 data-copy="categories">Categories</h1>
+    <div class="categories">
+      {catalog.categories.map(({ label, path, url }) => <a href={url} data-category={path} data-original={label}>{label}</a>)}
+    </div>
+  </main>
+</Layout>
