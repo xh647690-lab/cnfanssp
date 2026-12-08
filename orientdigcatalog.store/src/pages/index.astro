@@ -1,0 +1,38 @@
+---
+import { main, sample, buy, readCatalog } from '../catalog.mjs';
+import Site from '../layouts/Site.astro';
+import EditorialCards from '../components/EditorialCards.astro';
+const { categories, products } = await readCatalog();
+const featured = products.find(product => product.href === sample);
+const icons = ['↟','◈','◇','◬','Ⅱ','◒','✦','◎','▣','⋯'];
+---
+<Site>
+<section class="hero">
+<div class="intro">
+<p class="source">CNFansSP <span>×</span> OrientDig</p>
+<h1>OrientDig <em data-i="3">Spreadsheet</em></h1>
+<p data-i="4">Browse the CNFansSP catalog and open listings in OrientDig.</p>
+<form action={main + '/search.html'} method="get">
+<input type="hidden" name="channelid" value="2">
+<input name="keywords" required aria-label="Search products" placeholder="Search products…" id="keywords">
+<button class="button" data-i="5">Search</button>
+</form>
+</div>
+{featured && <article class="feature">
+<a href={featured.href}><img src={featured.photo} alt={featured.name} data-product-label={featured.name} referrerpolicy="no-referrer"></a>
+<div class="feature-meta"><div><strong data-product-label={featured.name}>{featured.name}</strong><small>Weidian · 7632511460</small></div><a href={buy} class="button" data-i="6">Buy</a></div>
+</article>}
+</section>
+<section id="categories">
+<h2 data-i="1">Categories</h2>
+<div class="categories">{categories.map(({ name, href }, index) => <a href={href}><span aria-hidden="true">{icons[index % icons.length]}</span><b data-category={index}>{name}</b></a>)}</div>
+</section>
+<section id="catalog">
+<div class="section-head"><h2 data-i="7">Latest products</h2><a href={main + '/AllProducts/'} data-i="8">View all</a></div>
+<div class="grid">{products.map(product => <article class="product">
+<a href={product.href}><img src={product.photo} alt={product.name} data-product-label={product.name} loading="lazy" referrerpolicy="no-referrer"></a>
+<div class="card-meta"><div><h3><a href={product.href} data-product-label={product.name}>{product.name}</a></h3><strong>¥{product.price}</strong></div><a href={product.href} data-i="9">Details</a></div>
+</article>)}</div>
+</section>
+<EditorialCards />
+</Site>

@@ -1,0 +1,15 @@
+---
+import { faq, guides, faqPage, faqPageSize } from '../editorial.mjs';
+---
+<section class="editorial-home">
+  <div class="section-head"><h2 data-extra="4">Frequently asked questions</h2><a href="/faq/" data-i="8">View all</a></div>
+  <div class="editorial-grid">
+    {faq.slice(-3).reverse().map(([slug, title], index) => <a class="editorial-card" data-text={`faq.${slug}.title`} href={faqPage(Math.ceil((faq.length - index) / faqPageSize)) + '#' + slug}>{title}</a>)}
+  </div>
+</section>
+<section class="editorial-home">
+  <div class="section-head"><h2 data-extra="5">Buying guides</h2><a href="/guides/" data-i="8">View all</a></div>
+  <div class="editorial-grid">
+    {guides.slice(-3).reverse().map(guide => <a class="editorial-card" data-text={`guide.${guide.slug}.title`} href={'/guides/' + guide.slug + '/'}>{guide.title}</a>)}
+  </div>
+</section>

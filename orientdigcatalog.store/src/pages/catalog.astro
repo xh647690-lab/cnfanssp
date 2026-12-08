@@ -1,0 +1,16 @@
+---
+import Site from '../layouts/Site.astro';
+import { main, readCatalog } from '../catalog.mjs';
+const { products } = await readCatalog();
+---
+<Site title="OrientDig product catalog">
+  <section class="content-page">
+    <div class="section-head"><h1 data-i="0">Catalog</h1><a href={main + '/AllProducts/'} data-i="8">View all</a></div>
+    <div class="grid">
+      {products.slice(0, 8).map(product => <article class="product">
+        <a href={product.href}><img src={product.photo} alt={product.name} data-product-label={product.name} loading="lazy" referrerpolicy="no-referrer"></a>
+        <div class="card-meta"><div><h3><a href={product.href} data-product-label={product.name}>{product.name}</a></h3><strong>¥{product.price}</strong></div><a href={product.href} data-i="9">Details</a></div>
+      </article>)}
+    </div>
+  </section>
+</Site>

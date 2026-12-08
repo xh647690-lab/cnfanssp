@@ -1,0 +1,38 @@
+---
+import Site from '../layouts/Site.astro';
+import { faq, faqPage, faqPageSize } from '../editorial.mjs';
+const { page = 1 } = Astro.props;
+const questions = faq.slice((page - 1) * faqPageSize, page * faqPageSize);
+const pages = Math.ceil(faq.length / faqPageSize);
+---
+<Site title={`OrientDig FAQ – ${page}`}>
+  <section class="content-page">
+    <h1 data-extra="4">Frequently asked questions</h1>
+    <div class="faq-list">
+      {questions.map(([slug, question, answer, source]) =>
+        <details id={slug} name="faq">
+          <summary data-text={`faq.${slug}.title`}>{question}</summary>
+          <p data-text={`faq.${slug}.answer`}>{answer}</p>
+          <a href={source} data-extra="2">Sources</a>
+        </details>
+      )}
+    </div>
+    <nav class="pagination">
+      {Array.from({ length: pages }, (_, index) => index + 1).map(number =>
+        <a href={faqPage(number)} aria-current={page === number ? 'page' : undefined}><span data-extra="6">Page</span> {number}</a>
+      )}
+    </nav>
+  </section>
+</Site>
+<script>
+  function openQuestion() {
+    const id = location.hash.slice(1);
+    const question = document.getElementById(id);
+    if (question instanceof HTMLDetailsElement) {
+      question.open = true;
+      question.scrollIntoView();
+    }
+  }
+  openQuestion();
+  window.addEventListener('hashchange', openQuestion);
+</script>

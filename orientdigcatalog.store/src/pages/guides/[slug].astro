@@ -1,0 +1,23 @@
+---
+import Site from '../../layouts/Site.astro';
+import { guides } from '../../editorial.mjs';
+export function getStaticPaths() {
+  return guides.map(guide => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+const { guide } = Astro.props;
+---
+<Site title={guide.title}>
+  <section class="content-page">
+    <a href="/guides/" data-extra="3">All guides</a>
+    <article>
+      <h1 data-text={`guide.${guide.slug}.title`}>{guide.title}</h1>
+      <p class="lede" data-text={`guide.${guide.slug}.summary`}>{guide.summary}</p>
+      <div class="reading">
+        {guide.sections.map(([heading, body], index) => <section><h2 data-text={`guide.${guide.slug}.heading.${index}`}>{heading}</h2><p data-text={`guide.${guide.slug}.body.${index}`}>{body}</p></section>)}
+        <details><summary data-extra="2">Sources</summary>
+          <ul>{guide.sources.map(url => <li><a href={url}>{new URL(url).hostname.replace(/^www\./, '') + new URL(url).pathname.replace(/\/$/, '')}</a></li>)}</ul>
+        </details>
+      </div>
+    </article>
+  </section>
+</Site>

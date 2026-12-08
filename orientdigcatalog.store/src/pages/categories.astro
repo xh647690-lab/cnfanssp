@@ -1,0 +1,13 @@
+---
+import Site from '../layouts/Site.astro';
+import { readCatalog } from '../catalog.mjs';
+const { categories } = await readCatalog();
+---
+<Site title="OrientDig categories">
+  <section class="content-page">
+    <h1 data-i="1">Categories</h1>
+    <div class="categories">
+      {categories.map(({ name, href }, index) => <a href={href}><b data-category={index}>{name}</b></a>)}
+    </div>
+  </section>
+</Site>

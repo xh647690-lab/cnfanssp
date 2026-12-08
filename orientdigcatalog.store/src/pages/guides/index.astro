@@ -1,0 +1,12 @@
+---
+import Site from '../../layouts/Site.astro';
+import { guides } from '../../editorial.mjs';
+---
+<Site title="OrientDig buying guides">
+  <section class="content-page">
+    <h1 data-extra="5">Buying guides</h1>
+    <div class="guide-list">
+      {[...guides].reverse().map(guide => <a class="editorial-card" data-text={`guide.${guide.slug}.title`} href={'/guides/' + guide.slug + '/'}>{guide.title}</a>)}
+    </div>
+  </section>
+</Site>
