@@ -1,0 +1,24 @@
+---
+import Layout from '../../components/Layout.astro';
+import EditorialText from '../../components/EditorialText.astro';
+import { guides, sources } from '../../editorial.js';
+export function getStaticPaths() {
+  return guides.map(guide => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+const { guide } = Astro.props;
+---
+<Layout title={guide.en[0] + ' · OrientDig Spreadsheet'} description={guide.en[1]}>
+  <main class="wrap inner">
+    <a class="back-link" href="/guides/" data-copy="allGuides">View all guides</a>
+    <article>
+      <h1><EditorialText en={guide.en[0]} /></h1>
+      <p class="lead"><EditorialText en={guide.en[1]} /></p>
+      {guide.en.slice(2).map(([heading, body]) => <section>
+        <h2><EditorialText en={heading} /></h2>
+        <p><EditorialText en={body} /></p>
+      </section>)}
+      <h2><EditorialText en="Sources" /></h2>
+      <ul class="refs">{guide.sources.map(key => <li><a href={sources[key][1]} data-editorial-en={sources[key][0]}>{sources[key][0]}</a></li>)}</ul>
+    </article>
+  </main>
+</Layout>
