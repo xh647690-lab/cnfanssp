@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "astro": "^5.18.2"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "astro build && node build.mjs"
+  }
+}

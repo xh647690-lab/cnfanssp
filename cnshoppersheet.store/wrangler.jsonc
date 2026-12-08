@@ -1,0 +1,5 @@
+{
+  "name": "cnshoppersheet-store",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-12-08"
+}

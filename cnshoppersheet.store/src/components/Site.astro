@@ -1,0 +1,237 @@
+---
+import {faq, guides, sources} from '../content.mjs';
+import contentLocales from '../localized-content.json';
+const {page, guide} = Astro.props;
+const showCatalog = ['home','catalog','categories'].includes(page);
+const titleKey = {home:'title',catalog:'products',categories:'categories',faq:'faq',guides:'guides'}[page];
+const english = new Set([
+  ...(page === 'faq' ? faq.flatMap(entry => [...entry.slice(1,3), sources[entry[5]][0]]) : []),
+  ...(page === 'home' ? faq.slice(0,3).flatMap(entry => entry.slice(1,3)) : []),
+  ...(page === 'home' ? guides.slice(0,3).flatMap(item => item.en.slice(0,2)) : []),
+  ...(page === 'guides' ? guides.flatMap(item => item.en.slice(0,2)) : []),
+  ...(guide ? [...guide.en.flatMap(part => part.split('|')), ...guide.refs.map(key => sources[key][0])] : [])
+]);
+const pageLocales = Object.fromEntries(Object.entries(contentLocales).map(([locale, entries]) => [
+  locale, Object.fromEntries([...english].map(key => [key, entries[key]]))
+]));
+const sourceChinese = {catalog:'CNFansSP 商品目录',item:'CNFansSP · Jersey-60 商品详情',order:'CNShopper · 下单指南',faq:'CNShopper · 帮助与常见问题',converter:'CNShopper with QC · 链接转换',competitor:'CNShopper with QC · 商品清单',payment:'CNShopper · 充值与付款',delivery:'CNShopper · 配送与海关'};
+
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+
+<title>{guide?.en[0] ?? 'CNShopper Catalog'}</title>
+{guide && <meta name="description" content={guide.en[1]} />}
+<link rel="icon" href="https://api.cnshopper.com/storage/admin/20260323-LXIFltkjsB35tcs5.png" />
+<style is:inline>
+:root{font:16px/1.5 system-ui,sans-serif;color:#102c31;background:#f6f9f8;--green:#075d4c;--line:#cfdfd9}
+*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button,select,input{font:inherit}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #20aa81;outline-offset:3px}
+.wrap{max-width:1240px;margin:auto;padding-inline:clamp(18px,4.5vw,64px)}header{background:#fff;border-bottom:1px solid var(--line)}header .wrap{min-height:76px;display:flex;align-items:center;gap:24px;justify-content:space-between;flex-wrap:wrap;padding-block:12px}.wordmark{font-size:1.35rem;font-weight:850;letter-spacing:-.06em}.wordmark span{color:var(--green)}nav,.actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}nav{font-size:.92rem;font-weight:650}select,.button{min-height:42px;border-radius:9px;padding:8px 13px;border:1px solid var(--line);background:white;color:inherit}.button,button{display:inline-flex;align-items:center;justify-content:center;font-weight:700}.primary,button{background:var(--green);color:white;border:1px solid var(--green)}button{padding:12px 23px;cursor:pointer;border-radius:10px}
+.hero{background:#dff4e9;border-bottom:1px solid var(--line)}.hero .wrap{padding-block:clamp(44px,7vw,92px)}h1,h2,p{margin:0}h1{font-size:clamp(2.45rem,7vw,6rem);letter-spacing:-.075em;line-height:1.02;max-width:1000px;overflow-wrap:anywhere}h2{font-size:clamp(1.55rem,3vw,2.45rem);letter-spacing:-.045em;line-height:1.16}.hero p{margin-top:16px;color:#30574e;font-size:1.06rem}
+form{display:flex;gap:8px;margin-top:25px;max-width:720px;background:white;padding:7px;border:1px solid #b8d9cc;border-radius:14px}input{width:100%;min-width:0;padding:8px 10px;border:0;color:#102c31;background:transparent;border-radius:8px}
+section{padding-block:30px}.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.categories{display:flex;flex-wrap:wrap;gap:9px}.categories a{background:white;border:1px solid var(--line);border-radius:9px;padding:9px 13px;font-size:.9rem;font-weight:650}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.card{min-width:0;background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden}.photo{display:block;background:#e9f1ee;aspect-ratio:1.2}.photo img{width:100%;height:100%;object-fit:cover;display:block}.info{padding:13px;display:grid;gap:8px}.info h3{margin:0;font-size:1.02rem;overflow-wrap:anywhere}.price{font-weight:800;color:var(--green)}.item-id{color:#3f6258;font-size:.85rem}.links{display:flex;gap:6px;flex-wrap:wrap}.links .button{min-height:36px;padding:5px 8px;font-size:.85rem}footer{margin-top:28px;border-top:1px solid var(--line);padding-block:20px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:870px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){header .wrap{gap:10px}.actions{gap:6px}nav{order:3;width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.info{padding:9px}button{padding-inline:10px}.hero .wrap{padding-block:40px}section{padding-block:22px}}
+.wordmark img{display:block;width:130px;height:auto}.wordmark{display:flex;align-items:center;min-width:130px}.brand-footer{font-weight:760}.page-title{margin-block:26px 15px;font-size:clamp(2rem,5vw,4rem)}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.teaser{display:grid;align-content:start;gap:6px;border:1px solid var(--line);background:white;border-radius:11px;padding:13px;overflow-wrap:anywhere}.teaser strong{line-height:1.25}.teaser p{font-size:.9rem;color:#30574e}.reading{max-width:820px}.reading section{padding-block:13px}.reading h2{font-size:1.23rem;margin-bottom:5px}.citation-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;color:var(--green);font-size:.89rem}.citation-links a{text-decoration:underline}.faq-list details{background:white;border-bottom:1px solid var(--line);padding:9px 12px}.faq-list summary{cursor:pointer;font-weight:680}.faq-list details p{margin:7px 0 4px}.faq-list a{color:var(--green);text-decoration:underline;font-size:.9rem}.guide-list{display:grid;gap:8px}.guide-list .teaser{grid-template-columns:1fr}.section-link{font-weight:700;color:var(--green)}.hero h1{font-size:clamp(2.4rem,6vw,5.2rem)}.layout-status{margin-top:12px}
+@media(max-width:600px){.cards{grid-template-columns:1fr}.wordmark,.wordmark img{min-width:0;width:113px}nav{gap:10px}.reading section{padding-block:9px}.hero h1{font-size:2.5rem}.page-title{margin-block:19px 12px}.faq-list details{padding:8px 10px}.guide-list .teaser{padding:9px 11px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a href="/" class="wordmark"><img src="https://www.cnshopper.com/assets/images/footer/v2/brand-logo.png" alt="CNShopper" width="132" /></a>
+<nav><a href="/catalog/" data-t="catalog">Catalog</a><a href="/categories/" data-t="categories">Categories</a><a href="/faq/" data-t="faq">FAQ</a><a href="/guides/" data-t="guides">Guides</a></nav>
+<div class="actions"><select id="locale"></select><a class="button primary" href="https://m.cnshopper.com/register" data-t="register"></a></div>
+</div></header>
+<main data-page={page} data-title={titleKey} data-article={guide?.en[0]}>
+{page === 'home' && <div class="hero"><div class="wrap">
+<h1 data-t="title">CNShopper Catalog</h1><p data-t="intro">Browse products from CNFansSP.</p>
+<form action="https://cnfanssp.com/index.php" method="get"><input type="hidden" name="m" value="home" /><input type="hidden" name="c" value="Search" /><input type="hidden" name="a" value="lists" /><input type="search" name="keywords" id="query" required /><button data-t="search">Search</button></form>
+</div></div>}
+<div class:list={['wrap', page === 'article' && 'reading']}>
+{page !== 'home' && page !== 'article' && <h1 class="page-title" data-t={titleKey}>{{catalog:'Latest products',categories:'Categories',faq:'FAQ',guides:'Guides'}[page]}</h1>}
+{page === 'catalog' && <form action="https://cnfanssp.com/index.php" method="get"><input type="hidden" name="m" value="home" /><input type="hidden" name="c" value="Search" /><input type="hidden" name="a" value="lists" /><input type="search" name="keywords" id="query" required /><button data-t="search">Search</button></form>}
+{showCatalog && <p id="status" class="layout-status" role="status"></p>}
+{['home','categories'].includes(page) && <section id="categories">
+{page === 'home' && <div class="heading"><h2 data-t="categories">Categories</h2><a class="section-link" href="/categories/" data-t="allCategories">All categories</a></div>}
+<div class="categories" id="category-links"></div></section>}
+{['home','catalog'].includes(page) && <section id="products">
+<div class="heading">{page === 'home' && <h2 data-t="products">Latest products</h2>}<a class="button" href="https://cnfanssp.com/AllProducts/" data-t="all">All products</a></div>
+<div class="grid" id="grid"></div></section>}
+{page === 'home' && <section><div class="heading"><h2 data-t="faq">FAQ</h2><a class="section-link" href="/faq/" data-t="viewAll">View all</a></div>
+<div class="cards">{faq.slice(0,3).map(([id,en,answer,zh,zhAnswer]) => <a class="teaser" href={'/faq/#'+id}><strong data-zh={zh}>{en}</strong><p data-zh={zhAnswer}>{answer}</p></a>)}</div></section>}
+{['home','guides'].includes(page) && <section>
+{page === 'home' && <div class="heading"><h2 data-t="guides">Guides</h2><a class="section-link" href="/guides/" data-t="viewAll">View all</a></div>}
+<div class={page === 'home' ? 'cards' : 'guide-list'}>{guides.slice(0,page === 'home' ? 3 : guides.length).map(item => <a class="teaser" href={'/guides/'+item.slug+'/'}><strong data-zh={item.zh[0]}>{item.en[0]}</strong><p data-zh={item.zh[1]}>{item.en[1]}</p></a>)}</div></section>}
+{page === 'faq' && <div class="faq-list">{faq.map(([id,en,answer,zh,zhAnswer,source]) => <details id={id}><summary data-zh={zh}>{en}</summary><p data-zh={zhAnswer}>{answer}</p><a href={sources[source][1]} data-zh={sourceChinese[source]}>{sources[source][0]}</a></details>)}</div>}
+{guide && <article>
+<h1 class="page-title" data-zh={guide.zh[0]}>{guide.en[0]}</h1><p data-zh={guide.zh[1]}>{guide.en[1]}</p>
+{guide.en.slice(2).map((part,index) => {const [heading,body] = part.split('|');const [zhHeading,zhBody]=guide.zh[index+2].split('|');return <section><h2 data-zh={zhHeading}>{heading}</h2><p data-zh={zhBody}>{body}</p></section>;})}
+<div class="citation-links">{guide.refs.map(key => <a href={sources[key][1]} data-zh={sourceChinese[key]}>{sources[key][0]}</a>)}</div>
+</article>}
+</div>
+</main>
+<footer><div class="wrap"><span>CNShopper</span><a href="https://cnfanssp.com/"><span data-t="source"></span> · CNFansSP</a></div></footer>
+<script is:inline id="page-locales" type="application/json" set:html={JSON.stringify(pageLocales).replaceAll("<", "\\u003c")} />
+<script is:inline>
+const messages = {
+ en:'Catalog|CNShopper Catalog|Browse products from CNFansSP.|Categories|Latest products|Create account|Search|Search by name or item ID|All products|Details|Buy on CNShopper|Source|Language|Loading catalog…|Catalog unavailable. Open CNFansSP to browse.',
+ zh:'目录|CNShopper 商品目录|浏览来自 CNFansSP 的商品。|商品分类|最新商品|注册账号|搜索|输入商品名称或 ID|全部商品|查看详情|在 CNShopper 购买|数据来源|语言|正在加载商品…|商品暂时无法加载，请前往 CNFansSP 浏览。',
+ de:'Katalog|CNShopper-Katalog|Entdecke Produkte von CNFansSP.|Kategorien|Neueste Produkte|Konto erstellen|Suchen|Nach Name oder Artikel-ID suchen|Alle Produkte|Details|Bei CNShopper kaufen|Quelle|Sprache|Katalog wird geladen…|Katalog nicht verfügbar. Öffne CNFansSP.',
+ es:'Catálogo|Catálogo de CNShopper|Explora los productos de CNFansSP.|Categorías|Últimos productos|Crear cuenta|Buscar|Busca por nombre o ID|Todos los productos|Detalles|Comprar en CNShopper|Fuente|Idioma|Cargando catálogo…|Catálogo no disponible. Abre CNFansSP.',
+ fr:'Catalogue|Catalogue CNShopper|Découvrez les produits de CNFansSP.|Catégories|Derniers produits|Créer un compte|Rechercher|Nom ou identifiant du produit|Tous les produits|Détails|Acheter sur CNShopper|Source|Langue|Chargement du catalogue…|Catalogue indisponible. Ouvrez CNFansSP.',
+ it:'Catalogo|Catalogo CNShopper|Esplora i prodotti di CNFansSP.|Categorie|Ultimi prodotti|Crea un account|Cerca|Cerca per nome o ID|Tutti i prodotti|Dettagli|Acquista su CNShopper|Fonte|Lingua|Caricamento del catalogo…|Catalogo non disponibile. Apri CNFansSP.',
+ pl:'Katalog|Katalog CNShopper|Przeglądaj produkty z CNFansSP.|Kategorie|Najnowsze produkty|Załóż konto|Szukaj|Szukaj według nazwy lub ID|Wszystkie produkty|Szczegóły|Kup w CNShopper|Źródło|Język|Wczytywanie katalogu…|Katalog niedostępny. Otwórz CNFansSP.',
+ pt:'Catálogo|Catálogo CNShopper|Explore os produtos da CNFansSP.|Categorias|Produtos recentes|Criar conta|Pesquisar|Pesquise por nome ou ID|Todos os produtos|Detalhes|Comprar no CNShopper|Fonte|Idioma|A carregar o catálogo…|Catálogo indisponível. Abra a CNFansSP.',
+ ro:'Catalog|Catalog CNShopper|Descoperă produse de pe CNFansSP.|Categorii|Produse recente|Creează cont|Caută|Caută după nume sau ID|Toate produsele|Detalii|Cumpără pe CNShopper|Sursă|Limbă|Se încarcă catalogul…|Catalog indisponibil. Deschide CNFansSP.',
+ sv:'Katalog|CNShopper-katalog|Bläddra bland produkter från CNFansSP.|Kategorier|Senaste produkter|Skapa konto|Sök|Sök efter namn eller artikel-ID|Alla produkter|Detaljer|Köp på CNShopper|Källa|Språk|Läser in katalogen…|Katalogen är inte tillgänglig. Öppna CNFansSP.',
+ nl:'Catalogus|CNShopper-catalogus|Bekijk producten van CNFansSP.|Categorieën|Nieuwste producten|Account aanmaken|Zoeken|Zoek op naam of artikel-ID|Alle producten|Details|Koop bij CNShopper|Bron|Taal|Catalogus laden…|Catalogus niet beschikbaar. Open CNFansSP.',
+ da:'Katalog|CNShopper-katalog|Se produkter fra CNFansSP.|Kategorier|Nyeste produkter|Opret konto|Søg|Søg efter navn eller vare-ID|Alle produkter|Detaljer|Køb hos CNShopper|Kilde|Sprog|Indlæser katalog…|Kataloget er utilgængeligt. Åbn CNFansSP.',
+ fi:'Luettelo|CNShopper-tuoteluettelo|Selaa CNFansSP:n tuotteita.|Luokat|Uusimmat tuotteet|Luo tili|Hae|Hae nimellä tai tuotetunnuksella|Kaikki tuotteet|Tiedot|Osta CNShopperissa|Lähde|Kieli|Ladataan tuoteluetteloa…|Luettelo ei ole käytettävissä. Avaa CNFansSP.',
+ el:'Κατάλογος|Κατάλογος CNShopper|Περιηγηθείτε στα προϊόντα του CNFansSP.|Κατηγορίες|Νεότερα προϊόντα|Δημιουργία λογαριασμού|Αναζήτηση|Αναζήτηση με όνομα ή κωδικό|Όλα τα προϊόντα|Λεπτομέρειες|Αγορά στο CNShopper|Πηγή|Γλώσσα|Φόρτωση καταλόγου…|Ο κατάλογος δεν είναι διαθέσιμος. Ανοίξτε το CNFansSP.',
+ cs:'Katalog|Katalog CNShopper|Prohlížejte produkty z CNFansSP.|Kategorie|Nejnovější produkty|Vytvořit účet|Hledat|Hledat podle názvu nebo ID|Všechny produkty|Podrobnosti|Koupit na CNShopper|Zdroj|Jazyk|Načítání katalogu…|Katalog není dostupný. Otevřete CNFansSP.',
+ hu:'Katalógus|CNShopper katalógus|Böngéssz a CNFansSP termékei között.|Kategóriák|Legújabb termékek|Fiók létrehozása|Keresés|Keresés név vagy azonosító alapján|Összes termék|Részletek|Vásárlás a CNShopperen|Forrás|Nyelv|Katalógus betöltése…|A katalógus nem érhető el. Nyisd meg a CNFansSP oldalt.',
+ bg:'Каталог|Каталог на CNShopper|Разгледайте продуктите от CNFansSP.|Категории|Най-нови продукти|Създайте акаунт|Търсене|Търсете по име или номер|Всички продукти|Подробности|Купете в CNShopper|Източник|Език|Каталогът се зарежда…|Каталогът е недостъпен. Отворете CNFansSP.',
+ sk:'Katalóg|Katalóg CNShopper|Prehliadajte produkty z CNFansSP.|Kategórie|Najnovšie produkty|Vytvoriť účet|Hľadať|Hľadať podľa názvu alebo ID|Všetky produkty|Podrobnosti|Kúpiť na CNShopper|Zdroj|Jazyk|Načítava sa katalóg…|Katalóg nie je dostupný. Otvorte CNFansSP.',
+ hr:'Katalog|Katalog CNShopper|Pregledajte proizvode s CNFansSP-a.|Kategorije|Najnoviji proizvodi|Izradite račun|Pretraži|Pretraži po nazivu ili ID-u|Svi proizvodi|Detalji|Kupi na CNShopperu|Izvor|Jezik|Učitavanje kataloga…|Katalog je nedostupan. Otvorite CNFansSP.',
+ sl:'Katalog|Katalog CNShopper|Brskajte po izdelkih s CNFansSP.|Kategorije|Najnovejši izdelki|Ustvari račun|Išči|Išči po imenu ali ID-ju|Vsi izdelki|Podrobnosti|Kupi na CNShopperju|Vir|Jezik|Nalaganje kataloga…|Katalog ni na voljo. Odprite CNFansSP.',
+ ja:'カタログ|CNShopper 商品カタログ|CNFansSP の商品を閲覧できます。|カテゴリー|新着商品|アカウントを作成|検索|商品名または商品 ID で検索|すべての商品|詳細|CNShopper で購入|データ提供元|言語|カタログを読み込み中…|読み込めませんでした。CNFansSP でご覧ください。',
+ ko:'카탈로그|CNShopper 상품 카탈로그|CNFansSP 상품을 둘러보세요.|카테고리|최신 상품|계정 만들기|검색|상품명 또는 상품 ID 검색|전체 상품|상세 정보|CNShopper에서 구매|출처|언어|카탈로그 불러오는 중…|카탈로그를 불러올 수 없습니다. CNFansSP를 열어 주세요.'
+};
+const extras = {
+ en:'FAQ|Guides|View all|All categories',zh:'常见问题|购物指南|查看全部|全部分类',de:'FAQ|Ratgeber|Alle ansehen|Alle Kategorien',es:'Preguntas frecuentes|Guías|Ver todo|Todas las categorías',fr:'FAQ|Guides|Tout voir|Toutes les catégories',it:'Domande frequenti|Guide|Vedi tutto|Tutte le categorie',pl:'FAQ|Poradniki|Zobacz wszystko|Wszystkie kategorie',pt:'Perguntas frequentes|Guias|Ver tudo|Todas as categorias',ro:'Întrebări frecvente|Ghiduri|Vezi tot|Toate categoriile',sv:'Vanliga frågor|Guider|Visa alla|Alla kategorier',nl:'Veelgestelde vragen|Gidsen|Bekijk alles|Alle categorieën',da:'Ofte stillede spørgsmål|Guider|Se alle|Alle kategorier',fi:'Usein kysytyt kysymykset|Oppaat|Näytä kaikki|Kaikki luokat',el:'Συχνές ερωτήσεις|Οδηγοί|Προβολή όλων|Όλες οι κατηγορίες',cs:'Časté dotazy|Průvodci|Zobrazit vše|Všechny kategorie',hu:'Gyakori kérdések|Útmutatók|Összes megtekintése|Minden kategória',bg:'Често задавани въпроси|Ръководства|Вижте всички|Всички категории',sk:'Časté otázky|Návody|Zobraziť všetko|Všetky kategórie',hr:'Česta pitanja|Vodiči|Prikaži sve|Sve kategorije',sl:'Pogosta vprašanja|Vodniki|Prikaži vse|Vse kategorije',ja:'よくある質問|ガイド|すべて見る|すべてのカテゴリー',ko:'자주 묻는 질문|구매 가이드|모두 보기|전체 카테고리'
+};
+const categoryNames = 'Shoes|Hoodies/Sweaters|T-Shirts|Jackets|Pants/Shorts|Headwear|Accessories|Jersey|Electronics|Other Stuff'.split('|');
+const localizedCategories = {
+ zh:'鞋类|连帽衫和毛衣|T 恤|夹克|长裤和短裤|帽饰|配饰|球衣|电子产品|其他',
+ de:'Schuhe|Kapuzenpullover und Pullover|T-Shirts|Jacken|Hosen und Shorts|Kopfbedeckungen|Accessoires|Trikots|Elektronik|Sonstiges',
+ es:'Calzado|Sudaderas y jerséis|Camisetas|Chaquetas|Pantalones y shorts|Gorras y sombreros|Accesorios|Camisetas deportivas|Electrónica|Otros',
+ fr:'Chaussures|Sweats et pulls|T-shirts|Vestes|Pantalons et shorts|Couvre-chefs|Accessoires|Maillots|Électronique|Autres',
+ it:'Scarpe|Felpe e maglioni|Magliette|Giacche|Pantaloni e shorts|Cappelli|Accessori|Maglie sportive|Elettronica|Altro',
+ pl:'Buty|Bluzy i swetry|Koszulki|Kurtki|Spodnie i szorty|Nakrycia głowy|Akcesoria|Koszulki sportowe|Elektronika|Pozostałe',
+ pt:'Calçado|Moletons e suéteres|Camisetas|Jaquetas|Calças e shorts|Bonés e chapéus|Acessórios|Camisas esportivas|Eletrônicos|Outros',
+ ro:'Încălțăminte|Hanorace și pulovere|Tricouri|Jachete|Pantaloni și șorturi|Articole pentru cap|Accesorii|Tricouri sportive|Electronice|Altele',
+ sv:'Skor|Huvtröjor och tröjor|T-shirts|Jackor|Byxor och shorts|Huvudbonader|Accessoarer|Matchtröjor|Elektronik|Övrigt',
+ nl:'Schoenen|Hoodies en truien|T-shirts|Jassen|Broeken en shorts|Hoofddeksels|Accessoires|Sportshirts|Elektronica|Overig',
+ da:'Sko|Hættetrøjer og striktrøjer|T-shirts|Jakker|Bukser og shorts|Hovedbeklædning|Tilbehør|Spillertrøjer|Elektronik|Øvrigt',
+ fi:'Kengät|Hupparit ja neuleet|T-paidat|Takit|Housut ja shortsit|Päähineet|Asusteet|Pelipaidat|Elektroniikka|Muut',
+ el:'Παπούτσια|Φούτερ και πουλόβερ|Μπλουζάκια|Μπουφάν|Παντελόνια και σορτς|Καπέλα|Αξεσουάρ|Αθλητικές φανέλες|Ηλεκτρονικά|Άλλα',
+ cs:'Obuv|Mikiny a svetry|Trička|Bundy|Kalhoty a šortky|Pokrývky hlavy|Doplňky|Dresy|Elektronika|Ostatní',
+ hu:'Cipők|Kapucnis felsők és pulóverek|Pólók|Dzsekik|Nadrágok és rövidnadrágok|Fejfedők|Kiegészítők|Mezek|Elektronika|Egyéb',
+ bg:'Обувки|Суитшърти и пуловери|Тениски|Якета|Панталони и шорти|Шапки|Аксесоари|Спортни фланелки|Електроника|Други',
+ sk:'Obuv|Mikiny a svetre|Tričká|Bundy|Nohavice a šortky|Pokrývky hlavy|Doplnky|Dresy|Elektronika|Ostatné',
+ hr:'Obuća|Majice s kapuljačom i puloveri|Majice kratkih rukava|Jakne|Hlače i kratke hlače|Pokrivala za glavu|Dodaci|Dresovi|Elektronika|Ostalo',
+ sl:'Obutev|Puloverji s kapuco in jopice|Majice|Jakne|Hlače in kratke hlače|Pokrivala|Dodatki|Dresi|Elektronika|Drugo',
+ ja:'靴|パーカー・セーター|Tシャツ|ジャケット|パンツ・ショーツ|帽子|アクセサリー|ユニフォーム|電子機器|その他',
+ ko:'신발|후드티와 스웨터|티셔츠|재킷|바지와 반바지|모자|액세서리|유니폼|전자제품|기타'
+};
+const keys = 'catalog title intro categories products register search placeholder all details buy source language loading error faq guides viewAll allCategories'.split(' ');
+const select = document.querySelector('#locale');
+const query = document.querySelector('#query');
+const status = document.querySelector('#status');
+const main = document.querySelector('main');
+const contentLocales = JSON.parse(document.querySelector('#page-locales').textContent);
+const translations = Array.from(document.querySelectorAll('[data-zh]'), node => [node,node.textContent]);
+let state = 'loading';
+const languages = new Intl.DisplayNames(['en'], {type:'language'});
+for (const locale of Object.keys(messages)) {
+  const nativeName = new Intl.DisplayNames([locale], {type:'language'}).of(locale);
+  select.add(new Option(nativeName || languages.of(locale),locale));
+}
+function translate(locale) {
+  const words = Object.fromEntries((messages[locale] + '|' + extras[locale]).split('|').map((word, index) => [keys[index], word]));
+  document.documentElement.lang = locale;
+  translations.forEach(([node,english]) => {
+    const localized = locale === 'zh' ? node.dataset.zh : contentLocales[locale]?.[english];
+    node.textContent = localized ?? english;
+    node.lang = localized ? locale : 'en';
+  });
+  document.title = main.dataset.title ? words[main.dataset.title] : document.querySelector('h1').textContent;
+  document.querySelectorAll('[data-t]').forEach(node => { node.textContent = words[node.dataset.t]; });
+  document.querySelectorAll('[data-category]').forEach(node => {
+    const index = categoryNames.indexOf(node.dataset.category);
+    node.textContent = localizedCategories[locale]?.split('|')[index] ?? node.dataset.category;
+  });
+  const description = document.querySelector('meta[name=description]');
+  if (description) description.content = document.querySelector('article > p').textContent;
+  select.setAttribute('aria-label', words.language);
+  if (query) {
+    query.placeholder = words.placeholder;
+    query.setAttribute('aria-label', words.placeholder);
+  }
+  if (status) status.textContent = words[state] || '';
+}
+let saved;
+try { saved = localStorage.getItem('catalog-language'); } catch {}
+select.value = Object.hasOwn(messages,saved) ? saved : 'en';
+translate(select.value);
+select.addEventListener('change', () => {
+  translate(select.value);
+  try { localStorage.setItem('catalog-language',select.value); } catch {}
+});
+function link(url, label, key, style) {
+  const node = document.createElement('a');
+  node.href = url;
+  if (label) node.textContent = label;
+  if (key) node.dataset.t = key;
+  if (style) node.className = style;
+  return node;
+}
+function card(product) {
+  const article = document.createElement('article');
+  article.className = 'card';
+  const photo = link(product.url, null, null, 'photo');
+  const image = document.createElement('img');
+  image.src = product.image;
+  image.alt = product.title;
+  image.loading = 'lazy';
+  photo.append(image);
+  const info = document.createElement('div');
+  info.className = 'info';
+  const name = document.createElement('h3');
+  name.append(link(product.url,product.title));
+  info.append(name);
+  if (product.price) {
+    const price = document.createElement('div');
+    price.className = 'price';
+    price.textContent = product.price;
+    info.append(price);
+  }
+  if (product.id) {
+    const id = document.createElement('div');
+    id.className = 'item-id';
+    id.textContent = product.id;
+    info.append(id);
+  }
+  const links = document.createElement('div');
+  links.className = 'links';
+  links.append(link(product.url,null,'details','button'));
+  if (product.buy) links.append(link(product.buy,null,'buy','button primary'));
+  info.append(links);
+  article.append(photo,info);
+  return article;
+}
+function openFaq() {
+  const item = document.getElementById(location.hash.slice(1));
+  if (item instanceof HTMLDetailsElement) item.open = true;
+}
+openFaq();
+addEventListener('hashchange',openFaq);
+if (status) fetch('/catalog.json').then(response => {
+  if (!response.ok) throw new Error('Catalog unavailable');
+  return response.json();
+}).then(({categories,products}) => {
+  document.querySelector('#category-links')?.replaceChildren(...categories.map(category => {
+    const node = link(category.url,category.name);
+    node.dataset.category = category.name;
+    return node;
+  }));
+  document.querySelector('#grid')?.replaceChildren(...products.map(card));
+  state = 'ready';
+}).catch(() => {
+  state = 'error';
+}).finally(() => translate(select.value));
+</script>
+</body>
+</html>
