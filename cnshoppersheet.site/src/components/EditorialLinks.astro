@@ -1,0 +1,14 @@
+---
+import {articles, faq} from '../editorial.js';
+const {kind, limit} = Astro.props;
+const isFaq = kind === 'faq';
+const entries = (isFaq ? faq : articles).slice(0, limit);
+---
+<div class="editorial-grid">
+{entries.map(([slug, title, summary, zhTitle, zhSummary]) => (
+<a class="editorial-card" href={isFaq ? '/faq/#' + slug : '/articles/' + slug + '/'}>
+<strong data-zh={zhTitle}>{title}</strong>
+{!isFaq && <span data-zh={zhSummary}>{summary}</span>}
+</a>
+))}
+</div>

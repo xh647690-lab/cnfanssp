@@ -1,0 +1,27 @@
+---
+import Layout from '../components/Layout.astro';
+import Search from '../components/Search.astro';
+import EditorialLinks from '../components/EditorialLinks.astro';
+const main = 'https://cnfanssp.com';
+---
+<Layout>
+<main class="shell">
+<section class="hero">
+<div class="hero-copy">
+<p class="source"><span></span>CNFansSP</p>
+<h1 data-t="4">Find your next pick.</h1>
+<p data-t="5">Browse CNFansSP listings and open seller products in CNShopper.</p>
+<Search />
+</div>
+<article id="sample" class="feature" hidden>
+<a class="feature-image" id="sample-image-link"><img id="sample-image" alt=""></a>
+<div class="feature-meta"><div><span class="kicker">WEIDIAN · 7632511460</span><strong id="sample-name"></strong></div><a class="pill" href="https://www.cnshopper.com/goods/detail?keyword=7632511460&amp;platform=weidian" data-t="8">Buy on CNShopper</a></div>
+</article>
+</section>
+<section id="categories" class="section"><div class="section-head"><h2 data-t="1">Categories</h2></div><div id="category-list" class="categories"></div></section>
+<section class="section"><div class="section-head"><h2 data-t="9">Latest listings</h2><a href={main + '/AllProducts/'} data-t="2">All products</a></div>
+<p id="status" role="status" data-t="11">Loading catalog…</p><div id="products" class="products"></div></section>
+<section class="section"><div class="section-head"><h2 data-t="14">FAQ</h2><a href="/faq/" data-t="16">View all</a></div><EditorialLinks kind="faq" limit={3} /></section>
+<section class="section"><div class="section-head"><h2 data-t="15">Guides</h2><a href="/articles/" data-t="16">View all</a></div><EditorialLinks kind="articles" limit={3} /></section>
+</main>
+</Layout>

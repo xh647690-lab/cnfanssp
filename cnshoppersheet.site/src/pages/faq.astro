@@ -1,0 +1,15 @@
+---
+import Layout from '../components/Layout.astro';
+import {faq, sources} from '../editorial.js';
+---
+<Layout title="CNShopper FAQ">
+<main class="shell inner reading">
+<h1 data-t="14">FAQ</h1>
+<div class="faq-list">
+{faq.map(([slug, q, a, zhQ, zhA, source]) => (
+<details id={slug}><summary data-zh={zhQ}>{q}</summary>
+<p data-zh={zhA}>{a}</p><a href={sources[source][0]}>{sources[source][1]}</a></details>
+))}
+</div>
+</main>
+</Layout>

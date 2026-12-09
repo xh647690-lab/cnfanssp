@@ -1,0 +1,23 @@
+---
+import Layout from '../../components/Layout.astro';
+import {articles, sources} from '../../editorial.js';
+export function getStaticPaths() {
+  return articles.map(entry => ({params:{slug:entry[0]}, props:{entry}}));
+}
+const {entry} = Astro.props;
+const [, title, summary, zhTitle, zhSummary, refs, sections] = entry;
+---
+<Layout title={title} description={summary}>
+<main class="shell inner reading">
+<a class="breadcrumb" href="/articles/" data-t="15">Guides</a>
+<article>
+<h1 data-zh={zhTitle}>{title}</h1>
+<p class="standfirst" data-zh={zhSummary}>{summary}</p>
+{sections.map(([heading, body, zhHeading, zhBody]) => (
+<section><h2 data-zh={zhHeading}>{heading}</h2><p data-zh={zhBody}>{body}</p></section>
+))}
+<div class="references"><h2 data-t="17">Sources</h2>
+<ul>{refs.map(ref => <li><a href={sources[ref][0]}>{sources[ref][1]}</a></li>)}</ul></div>
+</article>
+</main>
+</Layout>
