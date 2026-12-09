@@ -1,0 +1,9 @@
+---
+import Site from '../../layouts/Site.astro';
+import {guides} from '../../editorial';
+---
+<Site title="CNShopper buying guides">
+<main class="wrap reading"><h1>CNShopper buying guides</h1>
+<ul class="links">{guides.map(guide=><li><a href={'/guides/'+guide.slug+'/'}>{guide.title}</a></li>)}</ul>
+</main>
+</Site>

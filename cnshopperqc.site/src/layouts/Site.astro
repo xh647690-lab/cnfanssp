@@ -1,0 +1,101 @@
+---
+const {title,description} = Astro.props;
+const shop = 'https://cnshopper.com/';
+const icon = 'https://api.cnshopper.com/storage/admin/20260323-LXIFltkjsB35tcs5.png';
+---
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow" />
+<meta name="description" content={description ?? 'Browse the CNFansSP catalog and CNShopper buying guides.'}/>
+<link rel="icon" type="image/png" href={icon}/><link rel="apple-touch-icon" href={icon}/>
+<title>{title} · CNShopper</title>
+</head><body>
+<header><div class="wrap top"><a href="/" aria-label="CNShopper"><img class="official-logo" src={shop+'assets/images/footer/v2/brand-logo.png'} alt="CNShopper" width="132" /></a><div class="controls"><select id="language" aria-label="Language"><option value="en">English</option></select><a class="signup" href={shop+'register'} data-i="3">Sign up</a></div><nav aria-label="Catalog"><a href="/products/" data-i="2">Products</a><a href="/categories/" data-i="1">Categories</a><a href="/faq/">FAQ</a><a href="/guides/" data-i="8">Guides</a></nav></div></header>
+<slot />
+<p id="language-status" class="wrap" role="status" hidden></p>
+<footer class="wrap"><span>CNShopper</span><a href="https://www.cnfanssp.com/">CNFansSP</a></footer>
+<script>
+import {languages} from '../languages';
+const select = document.querySelector<HTMLSelectElement>('#language')!;
+const search = document.querySelector<HTMLInputElement>('input[type=search]');
+select.replaceChildren(...Object.entries(languages).map(([code,[name]]) => new Option(name,code)));
+const status = document.querySelector<HTMLParagraphElement>('#language-status')!;
+const meta = document.querySelector<HTMLMetaElement>('meta[name=description]')!;
+const originalTitle = document.title;
+const originalDescription = meta.content;
+const originalText = new Map<Text, string>();
+const originalAlt = new Map<HTMLImageElement, string>();
+const skip = 'script,style,option,[data-i],svg';
+const textWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+while (textWalker.nextNode()) {
+  const node = textWalker.currentNode as Text;
+  if (node.data.trim() && !node.parentElement?.closest(skip)) originalText.set(node,node.data);
+}
+for (const image of document.querySelectorAll<HTMLImageElement>('img[alt]')) {
+  originalAlt.set(image,image.alt);
+}
+
+type Dictionary = Record<string,string>;
+const dictionaries = new Map<string,Dictionary>([['en',{}]]);
+let sequence = 0;
+async function translate(code: string) {
+  const request = ++sequence;
+  status.hidden = true;
+  let dictionary = dictionaries.get(code);
+  if (!dictionary) {
+    select.setAttribute('aria-busy','true');
+    try {
+      const response = await fetch('/translations/'+code+'.json');
+      if (!response.ok) throw new Error('Translation unavailable');
+      dictionary = await response.json() as Dictionary;
+      dictionaries.set(code,dictionary);
+    } catch {
+      if (request === sequence) {
+        select.value = document.documentElement.lang;
+        status.textContent = 'Unable to load this language. Please try again.';
+        status.hidden = false;
+        select.removeAttribute('aria-busy');
+      }
+      return;
+    }
+  }
+  if (request !== sequence) return;
+  const [name,...words] = languages[code];
+  const lookup = (value: string) => dictionary[value] ?? value;
+  for (const [node,value] of originalText) {
+    const key = value.trim();
+    node.data = value.replace(key,() => lookup(key));
+  }
+  for (const [image,value] of originalAlt) image.alt = lookup(value);
+  document.documentElement.lang = code;
+  document.title = lookup(originalTitle);
+  meta.content = lookup(originalDescription);
+  select.setAttribute('aria-label',name);
+  select.removeAttribute('aria-busy');
+  for (const node of document.querySelectorAll<HTMLElement>('[data-i]')) {
+    node.textContent = words[Number(node.dataset.i)] ?? node.textContent;
+  }
+  if (search) {
+    search.placeholder = words[7];
+    search.setAttribute('aria-label',words[7]);
+  }
+  try { localStorage.setItem('cnshopper-language',code); } catch {}
+}
+let initial = 'en';
+try {
+  const saved = localStorage.getItem('cnshopper-language');
+  if (saved && Object.hasOwn(languages,saved)) initial = saved;
+} catch {}
+select.value = initial;
+void translate(initial);
+select.addEventListener('change', () => { void translate(select.value); });
+</script></body></html>
+<style is:global>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#172621;font:16px system-ui,sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button,select,input{font:inherit}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #db741e;outline-offset:3px}.wrap{width:min(1180px,calc(100% - 36px));margin-inline:auto}header{background:#fff;border-bottom:1px solid #dce5db}.top,.controls,nav,.section-title,footer{display:flex;align-items:center;gap:20px}.top,.section-title,footer{justify-content:space-between}.top{min-height:72px}.brand{font-size:24px;font-weight:850;letter-spacing:-.05em;white-space:nowrap}.brand b{background:#12543f;color:#fff;padding:4px 7px;border-radius:8px;margin-right:4px}.controls select,.signup{border:1px solid #cbd8ce;border-radius:9px;padding:8px 10px;background:white;color:#173f32}.signup{background:#173f32;color:white;white-space:nowrap}.hero{background:#173f32;color:#fff;margin-top:28px;border-radius:24px;display:grid;grid-template-columns:1.5fr 1fr;gap:45px;padding:38px 48px;align-items:center}.intro h1{font-size:clamp(2.4rem,6vw,5.4rem);letter-spacing:-.07em;line-height:1.02;margin:0 0 28px}.intro form{display:flex;background:#fff;padding:6px;border-radius:12px;gap:6px}.intro input{min-width:0;flex:1;border:0;padding:8px 10px;border-radius:8px}.intro button{background:#f5c378;color:#222820;font-weight:750;border:0;padding:10px 15px;border-radius:8px;cursor:pointer}.source{display:inline-block;margin-top:18px;color:#e0eee5}.featured{background:#fff;color:#192b23;border-radius:15px;padding:12px;min-width:0}.featured img{width:100%;height:220px;object-fit:contain;background:#f4f4f1;border-radius:9px}.featured strong,.featured small{display:block;margin:5px 3px}.buy{display:flex;gap:9px;margin:10px 3px 2px}.buy a,.chips a{padding:7px 11px;border:1px solid #cbd8ce;border-radius:999px;font-size:.9rem}.chips{display:flex;gap:8px;flex-wrap:wrap}.chips a{background:#fff}h2{font-size:1.8rem;letter-spacing:-.04em;margin:0 0 12px}section{margin-bottom:30px}.section-title a{color:#16563f;font-weight:650}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}article{background:white;border:1px solid #e0e6dd;border-radius:14px;overflow:hidden}article img{width:100%;aspect-ratio:1.24;object-fit:contain;display:block;background:#eeefea}article strong,article span{display:block;padding:0 12px;margin:10px 0}article span{color:#16563f;font-size:.9rem}footer{padding:18px 0;border-top:1px solid #dce5db;color:#465b50}@media(max-width:730px){nav{display:none}.controls{gap:6px}.controls select{max-width:110px}.hero{padding:22px;grid-template-columns:1fr;gap:22px;margin-top:16px}.featured img{height:155px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.brand{font-size:20px}}
+</style>
+
+<style is:global>
+header .top{display:grid;grid-template-columns:auto 1fr auto;gap:14px}.top nav{display:flex;grid-column:2;grid-row:1;justify-self:center;flex-wrap:wrap;gap:14px}.top .controls{grid-column:3}.official-logo{display:block;width:132px;height:auto}.reading{max-width:760px;padding-block:24px 20px}.reading h1{font-size:clamp(1.85rem,5vw,3rem);line-height:1.1;letter-spacing:-.045em;margin:0 0 18px}.reading h2{font-size:1.25rem;margin:20px 0 6px}.reading p{line-height:1.54}.reading a,.editorial a{color:#16563f}.reading details{border-bottom:1px solid #d4dfd5}.reading summary{padding:8px 0;cursor:pointer;line-height:1.3;font-weight:650}.reading details p{margin:0 0 10px}.links{margin:0;padding-left:20px}.links li{padding-block:8px}.editorial{display:grid;grid-template-columns:1fr 1fr;gap:15px}.editorial article{padding:14px}.editorial article+article{margin-top:8px}.editorial h3{font-size:1rem;margin:0}.editorial h2 a{color:inherit}.catalog-heading{margin:20px 0}.reading .refs{margin-top:22px}.refs li{padding-block:3px}
+@media(max-width:730px){header .top{grid-template-columns:1fr auto;padding-block:9px;gap:10px}.top .controls{grid-column:2}.top nav{grid-column:1/-1;grid-row:2;justify-self:start;gap:15px;font-size:.9rem}.official-logo{width:112px}.editorial{grid-template-columns:1fr}.reading{padding-block:19px 12px}}
+</style>
