@@ -1,0 +1,22 @@
+What is the CNShopper spreadsheet?|It is a browseable index of CNFansSP listings. Open the original listing before ordering.
+Where do photos and prices come from?|Both come from CNFansSP. Verify the current variant price at checkout.
+How do I search the catalogue?|Type a product name and submit the search to view matching CNFansSP results.
+Where do category links go?|They open the corresponding category on CNFansSP.
+Where can I register?|Use Sign up to open the official CNShopper account form.
+Do I need a referral code?|The official registration form marks it optional.
+Which item is 7632511460?|It is the Weidian item ID for Jersey-60, linked from CNFansSP detail page 6667.
+How do I import a Weidian listing?|Paste its full seller URL into CNShopper search and check the returned listing.
+Can I use a Taobao link?|Yes. Paste the full listing URL and confirm the seller and selected variation.
+Can I use a 1688 link?|Yes. Check the minimum quantity and variant pricing before ordering.
+What if the imported listing is empty?|Open the original seller URL. If it still works, check the link or use DIY Order.
+What is DIY Order?|It lets you provide a seller link and order details when automated import cannot complete the listing.
+What should I write in order notes?|Include the seller’s exact variant name, color, size and quantity.
+What are QC photos?|Warehouse inspection images of the items received for your order.
+What should I check in QC photos?|Match the quantity, labels, options and visible condition against the order.
+Can I use another buyer’s QC photos?|Use them to judge a seller listing. Check your own warehouse photos before shipping.
+Can I combine several items?|Eligible warehouse items can be consolidated when you create a parcel.
+Does the item price include international delivery?|Check product, domestic delivery and international parcel charges separately.
+How do I estimate shipping?|Compare lines for your destination using the official estimator and the packed parcel dimensions.
+Why can the final shipping price change?|The final packed weight, dimensions and selected route can change the quote.
+Where do I track the parcel?|Open the shipment in your CNShopper account and use its tracking details.
+What if the warehouse receives the wrong item?|Use the relevant order’s support options before submitting the item for international shipping.
