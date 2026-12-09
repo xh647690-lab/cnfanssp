@@ -24,7 +24,14 @@ if (response && (!products.length || !categories.length)) throw new Error('CNFan
 ---
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href={new URL(Astro.url.pathname, "https://cnshopperpicks.store")} /><title>{guide?.title || ({faq:'CNShopper FAQ',guides:'CNShopper Guides',categories:'CNShopper Categories',products:'CNShopper Products'}[mode] ?? 'CNShopper Spreadsheet')}</title><meta name="description" content={guide?.sections[0][1] || 'Browse CNFansSP products and CNShopper shopping guides.'}><link rel="icon" href="https://api.cnshopper.com/storage/admin/20260323-LXIFltkjsB35tcs5.png"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href={new URL(Astro.url.pathname, "https://cnshopperpicks.store")} /><title>{guide?.title || ({faq:'CNShopper FAQ',guides:'CNShopper Guides',categories:'CNShopper Categories',products:'CNShopper Products'}[mode] ?? 'CNShopper Spreadsheet')}</title><meta name="description" content={guide?.sections[0][1] || 'Browse CNFansSP products and CNShopper shopping guides.'}><link rel="icon" href="https://api.cnshopper.com/storage/admin/20260323-LXIFltkjsB35tcs5.png"><script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-J2VVG2N1T0"></script>
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-J2VVG2N1T0');
+</script>
+</head>
 <body>
 <header><div class="top"><a class="brand" href="/" aria-label="CNShopper"><img src="https://www.cnshopper.com/assets/images/footer/v2/brand-logo.png" alt="CNShopper" width="145"></a><nav><a href="/categories/" data-t="1">Categories</a><a href="/products/" data-t="2">Products</a><a href="/faq/" data-translate="FAQ">FAQ</a><a href="/guides/" data-t="10">Guides</a></nav><div class="actions"><select id="language" aria-label="Language" data-translate-label="Language"><option value="en">English</option></select><a class="button small" href="https://cnshopper.com/register" data-t="3">Sign up</a></div></div></header>
 <main>
