@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cnshopperselect.site/sitemap.xml
