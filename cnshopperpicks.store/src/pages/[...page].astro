@@ -1,0 +1,148 @@
+---
+import { faq, guides, official } from '../data/editorial.js';
+export function getStaticPaths() {
+  return [
+    {params:{page:undefined},props:{mode:'home'}},
+    ...['categories','products','guides'].map(mode => ({params:{page:mode},props:{mode}})),
+    ...Array.from({length:Math.ceil(faq.length/6)},(_,index)=>({
+      params:{page:index ? 'faq/'+(index+1) : 'faq'},props:{mode:'faq',index}
+    })),
+    ...guides.map(guide=>({params:{page:'guides/'+guide.slug},props:{mode:'article',guide}})),
+  ];
+}
+const { mode, index=0, guide } = Astro.props;
+const faqPage = (n) => n===0 ? '/faq/' : '/faq/'+(n+1)+'/';
+const latestGuides = guides.slice(-3).reverse();
+const latestFaq = faq.slice(-3).reverse();
+const source = 'https://www.cnfanssp.com';
+const response = ['home','categories','products'].includes(mode) ? await fetch(source, {signal: AbortSignal.timeout(15000)}) : null;
+if (response && !response.ok) throw new Error('CNFansSP: ' + response.status);
+const html = response ? await response.text() : '';
+const categories = [...html.matchAll(/href="([^"]+)" class="category-item[^"]*">[\s\S]*?<h3>([^<]+)<\/h3>/g)];
+const products = [...html.matchAll(/href="(\/AllProducts\/\d+\.html)" class="product-image">\s*<img[^>]*data-src="([^"]+)"[^>]*alt="([^"]+)"[\s\S]*?class="product-price">([^<]+)/g)].slice(0,12);
+if (response && (!products.length || !categories.length)) throw new Error('CNFansSP catalogue format changed');
+---
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href={new URL(Astro.url.pathname, "https://cnshopperpicks.store")} /><title>{guide?.title || ({faq:'CNShopper FAQ',guides:'CNShopper Guides',categories:'CNShopper Categories',products:'CNShopper Products'}[mode] ?? 'CNShopper Spreadsheet')}</title><meta name="description" content={guide?.sections[0][1] || 'Browse CNFansSP products and CNShopper shopping guides.'}><link rel="icon" href="https://api.cnshopper.com/storage/admin/20260323-LXIFltkjsB35tcs5.png"></head>
+<body>
+<header><div class="top"><a class="brand" href="/" aria-label="CNShopper"><img src="https://www.cnshopper.com/assets/images/footer/v2/brand-logo.png" alt="CNShopper" width="145"></a><nav><a href="/categories/" data-t="1">Categories</a><a href="/products/" data-t="2">Products</a><a href="/faq/" data-translate="FAQ">FAQ</a><a href="/guides/" data-t="10">Guides</a></nav><div class="actions"><select id="language" aria-label="Language" data-translate-label="Language"><option value="en">English</option></select><a class="button small" href="https://cnshopper.com/register" data-t="3">Sign up</a></div></div></header>
+<main>
+{mode==='home' && <section class="hero"><div class="intro"><p class="kicker">CNShopper</p><h1 data-t="0">Product spreadsheet</h1>
+<p data-t="4">Browse the CNFansSP catalogue and open listings on the source site.</p>
+<form action={source+'/search.html'}><input type="hidden" name="channelid" value="2"><input type="search" required name="keywords" aria-label="Search products" placeholder="Search products"><button data-t="5">Search</button></form></div>
+<a class="feature" href={source+products[0][1]}><img src={new URL(products[0][2],source)} alt={products[0][3]} data-translate-alt={products[0][3]}><span><span class="feature-name" data-translate={products[0][3]}>{products[0][3]}</span> <b>¥{products[0][4]}</b></span></a></section>}
+{['home','categories'].includes(mode) && <section id="categories">{mode==='home' ? <h2 data-t="1">Categories</h2> : <h1 class="page-title" data-t="1">Categories</h1>}<div class="chips">{categories.map(([,href,label],i)=><a href={new URL(href,source)} data-category={i} data-translate={label}>{label}</a>)}</div></section>}
+{['home','products'].includes(mode) && <section id="products"><div class="heading">{mode==='home' ? <h2 data-t="2">Products</h2> : <h1 class="page-title" data-t="2">Products</h1>}<a href={source+'/AllProducts/'} data-t="6">View all</a></div>
+<div class="grid">{products.map(([,href,img,name,price])=><article><a href={source+href}><img loading="lazy" src={new URL(img,source)} alt={name} data-translate-alt={name}><div class="product"><h3 data-translate={name}>{name}</h3><b>¥{price}</b></div></a>{href==='/AllProducts/6667.html'&&<a class="buy" href="https://cnshopper.com/goods/detail?keyword=7632511460&amp;platform=weidian" data-t="7">Buy on CNShopper</a>}</article>)}</div></section>}
+{mode==='home' && <div class="editorial home-editorial">
+<section><div class="heading"><h2 data-translate="FAQ">FAQ</h2><a href="/faq/" data-t="6">View all</a></div><div class="editorial-grid">{latestFaq.map(([question],n)=><a class="reading-card" href={faqPage(Math.floor((faq.length-1-n)/6))+'#q'+(faq.length-n)} data-translate={question}>{question}</a>)}</div></section>
+<section><div class="heading"><h2 data-t="10">Guides</h2><a href="/guides/" data-t="6">View all</a></div><div class="editorial-grid">{latestGuides.map(item=><a class="reading-card" href={'/guides/'+item.slug+'/'} data-translate={item.title}>{item.title}</a>)}</div></section>
+</div>}
+{mode==='faq' && <section class="editorial page"><h1 class="page-title" data-translate="CNShopper FAQ">CNShopper FAQ</h1>
+{faq.slice(index*6,index*6+6).map(([q,a,ref],n)=><details id={'q'+(index*6+n+1)}><summary data-translate={q}>{q}</summary><p><span data-translate={a}>{a}</span>{ref && <> <a href={official[ref]} data-t="11">Source</a></>}</p></details>)}
+<nav class="pagination" aria-label="FAQ pages" data-translate-label="FAQ pages">{Array.from({length:Math.ceil(faq.length/6)},(_,n)=><a aria-current={n===index?'page':undefined} href={faqPage(n)}>{n+1}</a>)}</nav></section>}
+{mode==='guides' && <section class="editorial page"><h1 class="page-title" data-t="10">Guides</h1><div class="guide-list">{guides.map(item=><a class="reading-card" href={'/guides/'+item.slug+'/'} data-translate={item.title}>{item.title}</a>)}</div></section>}
+{mode==='article' && <section class="editorial page article"><a href="/guides/" data-t="10">Guides</a><h1 class="page-title" data-translate={guide.title}>{guide.title}</h1>{guide.sections.map(([heading,body])=><section><h2 data-translate={heading}>{heading}</h2><p data-translate={body}>{body}</p></section>)}<a href={official[guide.source]} data-t="11">Source</a></section>}
+</main><footer><a href={source}>CNFansSP</a><span data-t="8">Catalogue source</span></footer>
+<script>
+const translations = {
+en:'Product spreadsheet|Categories|Products|Sign up|Browse the CNFansSP catalogue and open listings on the source site.|Search|View all|Buy on CNShopper|Catalogue source|Search products',
+zh:'商品目录|商品分类|商品|注册|浏览 CNFansSP 商品目录，并在主站打开商品详情。|搜索|查看全部|在 CNShopper 购买|目录来源|搜索商品',
+de:'Produktkatalog|Kategorien|Produkte|Registrieren|Durchsuche den CNFansSP-Katalog und öffne Angebote auf der Quellseite.|Suchen|Alle ansehen|Bei CNShopper kaufen|Katalogquelle|Produkte suchen',
+es:'Catálogo de productos|Categorías|Productos|Registrarse|Explora el catálogo de CNFansSP y abre las fichas en el sitio de origen.|Buscar|Ver todo|Comprar en CNShopper|Fuente del catálogo|Buscar productos',
+fr:'Catalogue de produits|Catégories|Produits|S’inscrire|Parcourez le catalogue CNFansSP et ouvrez les fiches sur le site source.|Rechercher|Tout voir|Acheter sur CNShopper|Source du catalogue|Rechercher des produits',
+it:'Catalogo prodotti|Categorie|Prodotti|Registrati|Sfoglia il catalogo CNFansSP e apri le schede sul sito di origine.|Cerca|Vedi tutto|Acquista su CNShopper|Fonte del catalogo|Cerca prodotti',
+pt:'Catálogo de produtos|Categorias|Produtos|Criar conta|Explore o catálogo CNFansSP e abra os anúncios no site de origem.|Pesquisar|Ver tudo|Comprar no CNShopper|Fonte do catálogo|Pesquisar produtos',
+pl:'Katalog produktów|Kategorie|Produkty|Zarejestruj się|Przeglądaj katalog CNFansSP i otwieraj oferty w witrynie źródłowej.|Szukaj|Zobacz wszystko|Kup w CNShopper|Źródło katalogu|Szukaj produktów',
+nl:'Productcatalogus|Categorieën|Producten|Registreren|Bekijk de CNFansSP-catalogus en open artikelen op de bronsite.|Zoeken|Alles bekijken|Kopen op CNShopper|Catalogusbron|Producten zoeken',
+ro:'Catalog de produse|Categorii|Produse|Înregistrare|Explorează catalogul CNFansSP și deschide ofertele pe site-ul sursă.|Caută|Vezi tot|Cumpără pe CNShopper|Sursa catalogului|Caută produse',
+sv:'Produktkatalog|Kategorier|Produkter|Registrera dig|Bläddra i CNFansSP:s katalog och öppna produkterna på källsidan.|Sök|Visa alla|Köp på CNShopper|Katalogkälla|Sök produkter',
+da:'Produktkatalog|Kategorier|Produkter|Opret konto|Gennemse CNFansSP-kataloget, og åbn produkterne på kildesiden.|Søg|Se alle|Køb på CNShopper|Katalogkilde|Søg produkter',
+fi:'Tuoteluettelo|Luokat|Tuotteet|Rekisteröidy|Selaa CNFansSP-tuoteluetteloa ja avaa tuotteet lähdesivustolla.|Hae|Näytä kaikki|Osta CNShopperissa|Luettelon lähde|Hae tuotteita',
+el:'Κατάλογος προϊόντων|Κατηγορίες|Προϊόντα|Εγγραφή|Περιηγηθείτε στον κατάλογο CNFansSP και ανοίξτε τα προϊόντα στον αρχικό ιστότοπο.|Αναζήτηση|Προβολή όλων|Αγορά στο CNShopper|Πηγή καταλόγου|Αναζήτηση προϊόντων',
+cs:'Katalog produktů|Kategorie|Produkty|Registrace|Procházejte katalog CNFansSP a otevírejte nabídky na zdrojové stránce.|Hledat|Zobrazit vše|Koupit na CNShopper|Zdroj katalogu|Hledat produkty',
+hu:'Termékkatalógus|Kategóriák|Termékek|Regisztráció|Böngéssz a CNFansSP katalógusában, és nyisd meg a termékeket a forrásoldalon.|Keresés|Összes megtekintése|Vásárlás a CNShopperen|A katalógus forrása|Termékek keresése',
+bg:'Продуктов каталог|Категории|Продукти|Регистрация|Разгледайте каталога на CNFansSP и отворете обявите в оригиналния сайт.|Търсене|Вижте всички|Купете в CNShopper|Източник на каталога|Търсене на продукти',
+sk:'Katalóg produktov|Kategórie|Produkty|Registrácia|Prezerajte katalóg CNFansSP a otvárajte ponuky na zdrojovej stránke.|Hľadať|Zobraziť všetko|Kúpiť na CNShopper|Zdroj katalógu|Hľadať produkty',
+hr:'Katalog proizvoda|Kategorije|Proizvodi|Registracija|Pregledajte katalog CNFansSP i otvorite ponude na izvornoj stranici.|Pretraži|Prikaži sve|Kupi na CNShopperu|Izvor kataloga|Pretraži proizvode',
+sl:'Katalog izdelkov|Kategorije|Izdelki|Registracija|Brskajte po katalogu CNFansSP in odprite ponudbe na izvorni strani.|Išči|Prikaži vse|Kupi na CNShopperju|Vir kataloga|Išči izdelke',
+lt:'Prekių katalogas|Kategorijos|Prekės|Registruotis|Naršykite CNFansSP katalogą ir atidarykite prekes šaltinio svetainėje.|Ieškoti|Peržiūrėti visas|Pirkti per CNShopper|Katalogo šaltinis|Ieškoti prekių',
+lv:'Preču katalogs|Kategorijas|Preces|Reģistrēties|Pārlūkojiet CNFansSP katalogu un atveriet preces avota vietnē.|Meklēt|Skatīt visas|Pirkt CNShopper|Kataloga avots|Meklēt preces',
+et:'Tootekataloog|Kategooriad|Tooted|Registreeru|Sirvi CNFansSP kataloogi ja ava tooted algsel veebilehel.|Otsi|Vaata kõiki|Osta CNShopperist|Kataloogi allikas|Otsi tooteid'
+};
+const editorialLabels = {
+en:'Guides|Source',zh:'购物指南|资料来源',de:'Ratgeber|Quelle',es:'Guías|Fuente',fr:'Guides|Source',it:'Guide|Fonte',pt:'Guias|Fonte',pl:'Poradniki|Źródło',nl:'Gidsen|Bron',ro:'Ghiduri|Sursă',sv:'Guider|Källa',da:'Vejledninger|Kilde',fi:'Oppaat|Lähde',el:'Οδηγοί|Πηγή',cs:'Průvodci|Zdroj',hu:'Útmutatók|Forrás',bg:'Ръководства|Източник',sk:'Príručky|Zdroj',hr:'Vodiči|Izvor',sl:'Vodniki|Vir',lt:'Vadovai|Šaltinis',lv:'Ceļveži|Avots',et:'Juhendid|Allikas'
+};
+const select = document.querySelector<HTMLSelectElement>('#language')!;
+for (const code of Object.keys(translations).slice(1)) {
+  const label = new Intl.DisplayNames([code], {type:'language'}).of(code);
+  select.add(new Option(label || code, code));
+}
+type Language = keyof typeof translations;
+const dictionaries = new Map<Language, Record<string, string>>([['en', {}]]);
+let currentLanguage: Language = 'en';
+let requestVersion = 0;
+async function apply(code: Language) {
+  const version = ++requestVersion;
+  try {
+    if (!dictionaries.has(code)) {
+      const response = await fetch('/i18n/' + code + '.json');
+      if (!response.ok) throw new Error('Translation request failed');
+      dictionaries.set(code, await response.json());
+    }
+  } catch {
+    if (version === requestVersion) select.value = currentLanguage;
+    return;
+  }
+  if (version !== requestVersion) return;
+  const dictionary = dictionaries.get(code)!;
+  const translate = (key: string) => dictionary[key] ?? key;
+  document.querySelectorAll<HTMLElement>('[data-translate]').forEach(node => {
+    node.textContent = translate(node.dataset.translate!);
+  });
+  for (const attribute of ['alt', 'label']) {
+    document.querySelectorAll<HTMLElement>('[data-translate-' + attribute + ']').forEach(node => {
+      const key = node.getAttribute('data-translate-' + attribute)!;
+      node.setAttribute(attribute === 'label' ? 'aria-label' : 'alt', translate(key));
+    });
+  }
+  const values = [...translations[code].split('|'), ...editorialLabels[code].split('|')];
+  document.documentElement.lang = code;
+  const translatedTitle = document.querySelector<HTMLElement>('h1[data-t]');
+
+  document.querySelectorAll<HTMLElement>('[data-t]').forEach(node => {
+    node.textContent = values[Number(node.dataset.t)];
+  });
+  const contentTitle = document.querySelector<HTMLElement>('h1[data-translate]');
+  document.title = contentTitle ? contentTitle.textContent! : 'CNShopper · ' + values[Number(translatedTitle?.dataset.t ?? 0)];
+  currentLanguage = code;
+  localStorage.setItem('cn207-language', code);
+  const input = document.querySelector<HTMLInputElement>('input[type=search]');
+  if (input) {
+    input.placeholder = values[9];
+    input.setAttribute('aria-label', values[9]);
+  }
+}
+function openQuestion() {
+  const id = location.hash.slice(1);
+  const question = document.getElementById(id);
+  if (question instanceof HTMLDetailsElement) question.open = true;
+}
+openQuestion();
+window.addEventListener('hashchange', openQuestion);
+const remembered = localStorage.getItem('cn207-language');
+if (remembered && Object.hasOwn(translations, remembered)) {
+  select.value = remembered;
+  apply(remembered as keyof typeof translations);
+}
+select.addEventListener('change', () => {
+  apply(select.value as keyof typeof translations);
+});
+</script>
+</body></html>
+<style is:global>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f9;color:#151b2b;font:16px/1.55 system-ui,sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}header{background:#fff;border-bottom:1px solid #e1e5ed}.top,main,footer{max-width:1220px;margin:auto;padding-inline:28px}.top{min-height:72px;display:flex;align-items:center;gap:36px}.brand{font-size:24px;letter-spacing:-1px;font-weight:850}.brand span,.heading a{color:#3157d5}nav,.actions{display:flex;align-items:center;gap:20px}.actions{margin-left:auto}select,input,button,.button{font:inherit;border-radius:9px;padding:10px 14px}select{max-width:140px;border:1px solid #d9dfea;background:#fff;color:inherit}.button,button{background:#3157d5;border:1px solid transparent;color:white;font-weight:700;cursor:pointer}.hero{display:grid;grid-template-columns:1.65fr 1fr;align-items:center;gap:45px;padding:46px;margin:28px 0 32px;background:#111c3b;color:white;border-radius:22px}.kicker{color:#acc1ff;font-weight:750;margin:0}h1{font-size:clamp(35px,6vw,74px);line-height:1.02;letter-spacing:-.055em;margin:12px 0 16px}.intro>p:not(.kicker){color:#d0dafe}form{display:flex;gap:8px;margin-top:24px}input{min-width:0;width:100%;max-width:340px;border:1px solid white}.feature{overflow:hidden;background:#fff;color:#151b2b;border-radius:15px}.feature img{display:block;width:100%;height:230px;object-fit:contain;background:#edf0f5}.feature>a,.feature>span,.product{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px}h2{font-size:26px;margin:0 0 12px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips a{background:white;border:1px solid #dfe4ef;border-radius:24px;padding:7px 14px}.heading{display:flex;justify-content:space-between;align-items:baseline;margin-top:32px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}article{background:white;border:1px solid #e0e5ef;border-radius:15px;overflow:hidden}article img{width:100%;aspect-ratio:1.2;object-fit:contain;display:block;background:#edf0f5}h3{margin:0;font-size:16px}.buy{display:block;color:#3157d5;padding:0 14px 12px;font-weight:700}footer{display:flex;gap:12px;margin-top:32px;padding-block:22px;color:#485575}footer a{text-decoration:underline}@media(max-width:680px){.top,main,footer{padding-inline:16px}.top{gap:12px;flex-wrap:wrap;padding-block:10px}nav{order:3;width:100%;gap:18px}.actions{gap:8px}.hero{grid-template-columns:1fr;gap:22px;padding:22px}.feature img{height:170px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.brand img{display:block;width:145px;height:auto}.page-title{font-size:clamp(30px,5vw,54px);line-height:1.12;margin:24px 0}.page{padding-top:16px}.editorial-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.reading-card,details{padding:14px 16px;background:white;border:1px solid #dfe4ef;border-radius:12px}.reading-card{display:block;font-weight:650}.guide-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}details{margin-block:8px}summary{cursor:pointer;font-weight:650}details p{margin:8px 0 0}.editorial a:not(.reading-card){color:#3157d5}.article{max-width:740px}.article h2{font-size:20px;margin-bottom:4px;margin-top:22px}.article p{margin:0 0 12px}.pagination{margin-top:16px}.pagination a{padding:6px 12px;border:1px solid #dfe4ef;border-radius:8px}.pagination [aria-current]{background:#e7edff}
+@media(max-width:680px){.brand img{width:116px}.editorial-grid,.guide-list{grid-template-columns:1fr}.top nav{flex-wrap:wrap;gap:8px 18px}.page-title{margin:16px 0}.reading-card,details{padding:10px 12px}.article h2{margin-top:16px}}
+</style>
