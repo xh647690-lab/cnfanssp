@@ -9,7 +9,11 @@ export default {
     if (request.method==='HEAD') return new Response(null,{status:files[path]?200:404,headers});
     const bytes=Uint8Array.from(atob(files[key]),value=>value.charCodeAt(0));
     const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-    return new Response(stream,{status:files[path]?200:404,headers});
+    const response = new Response(stream,{status:files[path]?200:404,headers});
+    if (new URL(request.url).hostname !== 'vigorbuyqcpicks.store' || !type.startsWith('text/html') || response.status !== 200) return response;
+    return new HTMLRewriter().on('head', {element(head) {
+      head.prepend("<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-8ZC3X4Z6LP\"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-8ZC3X4Z6LP');</script>", {html:true});
+    }}).transform(response);
   }
 };
 const files = {
