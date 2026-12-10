@@ -16,6 +16,13 @@ const links = [['/catalog/', 'catalog', copy.catalog], ['/categories/', 'categor
   <meta name="description" content={description} />
   <link rel="icon" type="image/png" href="/brand/cnshopper-icon.png" />
   <link rel="apple-touch-icon" href="/brand/cnshopper-icon.png" />
+  <script async is:inline src="https://www.googletagmanager.com/gtag/js?id=G-F8KZR7ZBJ6"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-F8KZR7ZBJ6');
+  </script>
   <title>{title === 'CNShopper' ? title : title + ' | CNShopper'}</title>
 </head>
 <body>
