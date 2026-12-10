@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cnshoppercollections.store/sitemap.xml

@@ -1,0 +1,8 @@
+---
+import Page from '../components/Page.astro';
+import { catalog, origin } from '../../scripts/catalog.mjs';
+const {categories} = await catalog();
+---
+<Page title="Categories" uiTitle="categories" description="Browse the category pages of the CNFansSP catalog.">
+<div class="categories-list">{categories.map(({url,name})=><a class="row" href={origin+url}>{name}</a>)}</div>
+</Page>

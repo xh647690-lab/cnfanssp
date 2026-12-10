@@ -1,0 +1,13 @@
+---
+import Page from '../../components/Page.astro';
+import { guides, sources } from '../../content/editorial.mjs';
+export function getStaticPaths() {
+  return guides.map(guide => ({params:{slug:guide[0]},props:{guide}}));
+}
+const {guide} = Astro.props;
+const [,title,source,paragraphs] = guide;
+---
+<Page title={title} description={paragraphs[0]}>
+<article class="prose" lang="en">{paragraphs.map(paragraph=><p>{paragraph}</p>)}<a class="resource" href={sources[source]} data-ui="sources">Sources</a></article>
+<p><a class="resource" href="/guides/" data-ui="guides">Guides</a></p>
+</Page>

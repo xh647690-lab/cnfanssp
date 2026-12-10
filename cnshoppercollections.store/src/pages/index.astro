@@ -1,0 +1,91 @@
+---
+import Header from '../components/Header.astro';
+import { favicon } from '../content/brand.mjs';
+import { faq, guides } from '../content/editorial.mjs';
+import { catalog, origin } from '../../scripts/catalog.mjs';
+const {products,categories} = await catalog();
+const featured = products.find(p => p.url === '/AllProducts/6667.html');
+const weidian = 'https://weidian.com/item.html?itemID=7632511460';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="canonical" href={new URL(Astro.url.pathname, "https://cnshoppercollections.store")}/>
+<title>CNShopper Catalog</title><link rel="icon" href={favicon}/>
+</head>
+<body>
+<Header/>
+<main class="shell">
+<section class="hero">
+<div class="intro"><h1 data-t="title">Find your next pick</h1><p data-t="intro">Explore the CNFansSP catalog and open the original listing when you find something you like.</p>
+<form action={origin+'/search.html'}><input type="hidden" name="channelid" value="2"/><input name="keywords" required placeholder="Search products…" aria-label="Search products" id="keywords"/><button data-t="search" data-ui="search">Search</button></form></div>
+{featured && <div class="feature"><a href={origin+featured.url}><img src={origin+featured.image} alt={featured.name}/></a><div><a class="productTitle" href={origin+featured.url}>{featured.name}</a><small>Weidian · 7632511460</small><a href="https://cnshopper.com/" data-t="buy">Open CNShopper</a><button id="copy" type="button" data-url={weidian} data-t="copy">Copy Weidian link</button><a class="source" href={weidian} data-t="original">Original listing</a></div></div>}
+</section>
+<section id="catalog"><div class="section"><h2 data-t="catalog">Catalog</h2><a href={origin+'/AllProducts/'} data-t="all">View all products</a></div>
+<div class="categories" aria-label="Categories">{categories.map(({url,name},i)=><a href={origin+url} data-category={i}>{name}</a>)}</div>
+<div class="grid">{products.map(p=><article><a href={origin+p.url}><img loading="lazy" src={origin+p.image} alt={p.name}/></a><div class="details"><h3><a href={origin+p.url}>{p.name}</a></h3><span>¥{p.price}</span><a class="detailLink" href={origin+p.url} data-t="details" data-ui="details">View details</a></div></article>)}</div></section>
+<section class="editorial">
+<div><div class="section"><h2>FAQ</h2><a href="/faq/" data-ui="all">View all</a></div><div class="cards">{faq.slice(-3).reverse().map(([question],i)=><a href={'/faq/#q-'+(faq.length-i)}>{question}</a>)}</div></div>
+<div><div class="section"><h2 data-ui="guides">Guides</h2><a href="/guides/" data-ui="all">View all</a></div><div class="cards">{guides.slice(-3).reverse().map(([slug,title])=><a href={'/guides/'+slug+'/'}>{title}</a>)}</div></div>
+</section>
+</main>
+<footer class="shell"><span data-t="source">Product data and images</span> · <a href={origin}>CNFansSP</a></footer>
+<script>
+const keys = ['catalog','browse','register','title','intro','search','buy','copy','original','all','details','source','placeholder','copied'];
+const messages = {
+ en: ['Catalog','Browse products','Sign up','Find your next pick','Explore the CNFansSP catalog and open the original listing when you find something you like.','Search','Open CNShopper','Copy Weidian link','Original listing','View all products','View details','Product data and images','Search products…','Link copied'],
+ zh: ['商品目录','浏览商品','注册','发现下一件好物','浏览 CNFansSP 商品目录，找到喜欢的商品后打开原始链接。','搜索','打开 CNShopper','复制微店链接','微店原商品','查看全部商品','查看详情','商品数据与图片','搜索商品…','链接已复制'],
+ de: ['Katalog','Produkte entdecken','Registrieren','Entdecke deinen nächsten Fund','Durchsuche den CNFansSP-Katalog und öffne das Originalangebot, wenn dir etwas gefällt.','Suchen','CNShopper öffnen','Weidian-Link kopieren','Originalangebot','Alle Produkte ansehen','Details ansehen','Produktdaten und Bilder','Produkte suchen…','Link kopiert'],
+ es: ['Catálogo','Explorar productos','Registrarse','Encuentra tu próximo favorito','Explora el catálogo de CNFansSP y abre el anuncio original cuando encuentres algo que te guste.','Buscar','Abrir CNShopper','Copiar enlace de Weidian','Anuncio original','Ver todos los productos','Ver detalles','Datos e imágenes de productos','Buscar productos…','Enlace copiado'],
+ fr: ['Catalogue','Parcourir les produits','Créer un compte','Trouvez votre prochain coup de cœur','Parcourez le catalogue CNFansSP et ouvrez l’annonce originale quand un produit vous plaît.','Rechercher','Ouvrir CNShopper','Copier le lien Weidian','Annonce originale','Voir tous les produits','Voir les détails','Données et images des produits','Rechercher un produit…','Lien copié'],
+};
+const categoryLabels = {
+ zh: '全部|鞋类|卫衣|T恤|夹克|长裤和短裤|帽饰|配饰|短装套装|电子产品|其他商品|球衣',
+ de: 'Alle|Schuhe|Sweatshirts|T-Shirts|Jacken|Hosen und Shorts|Kopfbedeckungen|Accessoires|Kurze Sets|Elektronik|Sonstiges|Trikots',
+ es: 'Todos|Calzado|Sudaderas|Camisetas|Chaquetas|Pantalones y shorts|Sombreros|Accesorios|Conjuntos cortos|Electrónica|Otros|Camisetas deportivas',
+ fr: 'Tout|Chaussures|Sweats|T-shirts|Vestes|Pantalons et shorts|Chapeaux|Accessoires|Ensembles courts|Électronique|Autres|Maillots',
+};
+const language = document.querySelector<HTMLSelectElement>('#language')!;
+import { labels } from '../content/languages.mjs';
+const keywords = document.querySelector<HTMLInputElement>('#keywords')!;
+const categoryLinks = [...document.querySelectorAll<HTMLElement>('[data-category]')];
+const originalCategories = categoryLinks.map(node => node.textContent);
+function changeLanguage() {
+  const code = (Object.hasOwn(messages,language.value) ? language.value : 'en') as keyof typeof messages;
+  const dictionary = Object.fromEntries(keys.map((key,i) => [key,messages[code][i]]));
+  document.documentElement.lang = language.value;
+  document.title = 'CNShopper · ' + dictionary.catalog;
+  document.querySelectorAll<HTMLElement>('[data-t]').forEach(node => node.textContent = dictionary[node.dataset.t!]);
+  const ui = labels[language.value as keyof typeof labels] ?? labels.en;
+  document.querySelector('[data-ui="search"]')!.textContent = ui[6];
+  document.querySelectorAll('[data-ui="details"]').forEach(node => node.textContent = ui[5]);
+  keywords.placeholder = code === 'en' && language.value !== 'en' ? ui[6] + '…' : dictionary.placeholder;
+  keywords.setAttribute('aria-label', dictionary.placeholder);
+  const labels = code === 'en' ? originalCategories : categoryLabels[code].split('|');
+  categoryLinks.forEach((node,i) => node.textContent = labels[i] ?? originalCategories[i]);
+}
+
+queueMicrotask(changeLanguage);
+language.addEventListener('change', () => {
+  localStorage.setItem('cnshopper-language',language.value);
+  changeLanguage();
+});
+const copy = document.querySelector<HTMLButtonElement>('#copy');
+copy?.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(copy.dataset.url!);
+    copy.textContent = (messages[language.value as keyof typeof messages] ?? messages.en)[13];
+  } catch {
+    window.prompt((messages[language.value as keyof typeof messages] ?? messages.en)[7],copy.dataset.url);
+  }
+});
+</script>
+<style is:global>
+:root{font-family:Inter,system-ui,sans-serif;color:#14283b;background:#f1f5f7;line-height:1.5}
+*{box-sizing:border-box}body{margin:0}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button,select,input{font:inherit}button,select{cursor:pointer}.shell{width:min(1180px,calc(100% - 36px));margin:auto}header{background:white;border-bottom:1px solid #dce6ec}.bar{display:flex;gap:22px;align-items:center;min-height:68px}.brand{font-weight:850;font-size:1.15rem;margin-right:auto}.brand span{color:#147978}nav{display:flex;gap:24px}select{padding:8px;background:#fff;border:1px solid #bacbd5;border-radius:8px}.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;background:#102e43;color:white;border-radius:22px;padding:clamp(22px,5vw,60px);margin:28px 0 38px;align-items:center}h1{font-size:clamp(2.25rem,5vw,4.4rem);line-height:1.03;letter-spacing:-.065em;margin:0 0 16px}.intro p{color:#d8e9ef;max-width:42ch;margin:0 0 24px}.intro form{display:flex;gap:8px}.intro input{min-width:0;width:100%;padding:12px;border:0;border-radius:8px}.intro button,.feature button{background:#91ead4;color:#112e39;border:0;border-radius:8px;padding:10px 15px;font-weight:700}.feature{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:#1d4357;padding:14px;border-radius:14px;align-items:center}.feature img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#eef2f5;border-radius:8px}.feature div{display:grid;gap:7px;justify-items:start}.feature small{color:#d2e3eb}.productTitle{font-weight:800;font-size:1.2rem}.feature a[data-t],.source{font-size:.9rem;text-decoration:underline}.section{display:flex;justify-content:space-between;align-items:center;gap:10px}.section h2{font-size:2rem;margin:0 0 12px}.section>a,.detailLink{color:#086861;font-weight:700}.categories{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.categories a{border:1px solid #cbdce4;background:white;padding:7px 12px;border-radius:30px;font-size:.9rem}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}article{background:white;border:1px solid #dce6ec;border-radius:14px;overflow:hidden}article img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#f8fafb}.details{padding:13px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}.details h3{width:100%;margin:0;font-size:1rem}.detailLink{font-size:.875rem}footer{padding:25px 0;color:#466173}@media(max-width:850px){.hero{grid-template-columns:1fr}.feature{max-width:440px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:570px){.bar{gap:10px;flex-wrap:wrap;padding:9px 0}.bar nav{order:3;width:100%;gap:17px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{margin-top:16px}.feature button{font-size:.85rem}}
+.editorial{display:grid;gap:22px;margin-top:36px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.cards a{padding:12px;background:white;border:1px solid #dce6ec;border-radius:10px;font-weight:650}@media(max-width:570px){.cards{grid-template-columns:1fr;gap:6px}}
+</style>
+</body>
+</html>

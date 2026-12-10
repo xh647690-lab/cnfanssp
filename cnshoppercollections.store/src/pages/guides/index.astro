@@ -1,0 +1,7 @@
+---
+import Page from '../../components/Page.astro';
+import { guides } from '../../content/editorial.mjs';
+---
+<Page title="Guides" uiTitle="guides" description="CNShopper guides to registration, spreadsheet links, ordering and international shipping.">
+<div class="rows">{[...guides].reverse().map(([slug,title])=><a class="row" href={'/guides/'+slug+'/'}>{title}</a>)}</div>
+</Page>

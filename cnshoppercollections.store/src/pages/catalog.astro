@@ -1,0 +1,9 @@
+---
+import Page from '../components/Page.astro';
+import { catalog, origin } from '../../scripts/catalog.mjs';
+const {products} = await catalog();
+---
+<Page title="Catalog" uiTitle="catalog" description="Products, images and original detail pages from CNFansSP.">
+<p><a class="resource" href={origin+'/AllProducts/'} data-ui="all">View all</a></p>
+<div class="mini-grid">{products.map(p=><a href={origin+p.url} class="row"><img src={origin+p.image} alt={p.name} loading="lazy"/><span>{p.name}</span><br/>¥{p.price}</a>)}</div>
+</Page>

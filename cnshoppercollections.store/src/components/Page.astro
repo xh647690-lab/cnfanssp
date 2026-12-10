@@ -1,0 +1,10 @@
+---
+import Header from './Header.astro';
+import { favicon } from '../content/brand.mjs';
+const {title, description, uiTitle} = Astro.props;
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><link rel="canonical" href={new URL(Astro.url.pathname, "https://cnshoppercollections.store")}/><meta name="description" content={description}/><title>{title} · CNShopper Catalog</title><link rel="icon" href={favicon}/></head>
+<body><Header/><main class="shell inner"><a class="back" href="/" data-ui="home">Home</a><h1 data-ui={uiTitle}>{title}</h1><slot/></main></body></html>
+<style is:global>
+:root{font-family:Inter,system-ui,sans-serif;color:#14283b;background:#f1f5f7;line-height:1.55}*{box-sizing:border-box}body{margin:0}.shell{width:min(1180px,calc(100% - 36px));margin:auto}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}.inner{max-width:820px;padding:23px 0 36px}.back,.resource{color:#086861;font-weight:700}.inner h1{font-size:clamp(1.8rem,5vw,3.1rem);margin:9px 0 16px;line-height:1.12}.rows{display:grid;gap:5px}.row,details{display:block;background:white;border:1px solid #dce6ec;border-radius:8px;padding:8px 12px}.row{font-weight:670}.answer{margin:6px 0}summary{cursor:pointer;font-weight:660}.prose{background:white;border:1px solid #dce6ec;border-radius:13px;padding:16px 20px}.prose p:first-child{margin-top:0}.prose p{margin:0 0 1em}.categories-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.mini-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.mini-grid img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block}.mini-grid .row{padding:8px}@media(max-width:650px){.mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>

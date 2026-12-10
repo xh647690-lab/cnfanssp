@@ -1,0 +1,15 @@
+---
+import Page from '../components/Page.astro';
+import { faq, sources } from '../content/editorial.mjs';
+---
+<Page title="FAQ" description="CNShopper questions on links, registration, QC, shipping and tracking.">
+<div class="rows">{faq.map(([question,answer,source],i)=><details id={'q-'+(i+1)} name="faq" open={Astro.url.hash === '#q-'+(i+1)}><summary>{question}</summary><p class="answer">{answer}</p><a class="resource" href={sources[source]} data-ui="sources">Sources</a></details>)}</div>
+</Page>
+<script>
+function expandLinkedQuestion() {
+  const question = document.getElementById(location.hash.slice(1));
+  if (question instanceof HTMLDetailsElement) question.open = true;
+}
+expandLinkedQuestion();
+window.addEventListener('hashchange',expandLinkedQuestion);
+</script>

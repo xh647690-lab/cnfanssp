@@ -1,0 +1,62 @@
+---
+import { logo } from '../content/brand.mjs';
+---
+<header class="site-header"><div class="shell bar">
+<a class="brand" href="/" aria-label="CNShopper"><img src={logo} alt="CNShopper" width="140" height="38"/></a>
+<nav><a href="/catalog/" data-ui="catalog">Catalog</a><a href="/categories/" data-ui="categories">Categories</a><a href="/faq/">FAQ</a><a href="/guides/" data-ui="guides">Guides</a></nav>
+<label class="language"><span class="sr-only">Language</span><select id="language" aria-label="Language"></select></label>
+<a class="sign-up" href="https://m.cnshopper.com/register" data-ui="register" data-t="register">Sign up</a>
+</div></header>
+<script>
+import { languages, labels } from '../content/languages.mjs';
+import { translations } from '../content/localize.mjs';
+const sourceText = new Map<Text,string>();
+const sourceAttributes = new Map<Element,Map<string,string>>();
+const walker = document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+  if (node.textContent?.trim() && !node.parentElement?.closest('script,style,select,[data-ui],[data-t]')) {
+    sourceText.set(node as Text,node.textContent);
+  }
+}
+for (const element of document.querySelectorAll('[aria-label], [lang]')) {
+  if (element === document.documentElement) continue;
+  const attributes = new Map<string,string>();
+  for (const name of ['aria-label','lang']) {
+    const value = element.getAttribute(name);
+    if (value) attributes.set(name,value);
+  }
+  sourceAttributes.set(element,attributes);
+}
+const originalTitle = document.title;
+const picker = document.querySelector<HTMLSelectElement>('#language')!;
+for (const [code,name] of Object.entries(languages)) picker.add(new Option(name,code));
+const saved = localStorage.getItem('cnshopper-language');
+if (saved && Object.hasOwn(languages,saved)) picker.value = saved;
+function updateLanguage() {
+  const code = picker.value as keyof typeof labels;
+  document.documentElement.lang = code;
+  localStorage.setItem('cnshopper-language',code);
+  const dictionary = translations[code as keyof typeof translations];
+  for (const [node,original] of sourceText) {
+    const translated = dictionary?.get(original.trim());
+    node.data = translated ? original.replace(original.trim(),translated) : original;
+  }
+  for (const [element,attributes] of sourceAttributes) {
+    for (const [name,value] of attributes) {
+      element.setAttribute(name, name === 'lang' && dictionary && element.matches('.prose') ? code : dictionary?.get(value) ?? value);
+    }
+  }
+  const title = originalTitle.split(' · ')[0];
+  document.title = originalTitle.replace(title,dictionary?.get(title) ?? title);
+  const words = labels[code] ?? labels.en;
+  for (const [i,key] of ['catalog','categories','guides','register','all','details','search','sources','home'].entries()) {
+    document.querySelectorAll<HTMLElement>('[data-ui="'+key+'"]').forEach(node => node.textContent = words[i]);
+  }
+}
+picker.addEventListener('change',updateLanguage);
+updateLanguage();
+picker.dispatchEvent(new Event('change'));
+</script>
+<style is:global>
+.site-header{background:white;border-bottom:1px solid #dce6ec}.bar{display:flex;align-items:center;gap:18px;min-height:68px}.brand{margin-right:auto;display:flex;align-items:center}.brand img{width:132px;height:auto;object-fit:contain}.site-header nav{display:flex;gap:18px;flex-wrap:wrap}.sign-up{white-space:nowrap}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.language select{max-width:125px;padding:7px;border:1px solid #bacbd5;border-radius:8px;background:white;font:inherit}@media(max-width:690px){.bar{flex-wrap:wrap;gap:9px;padding:9px 0}.site-header nav{width:100%;order:3;gap:13px}.brand img{width:110px}}
+</style>
