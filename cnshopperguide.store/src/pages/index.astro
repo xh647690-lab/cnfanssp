@@ -1,0 +1,49 @@
+---
+import Shell from '../components/Shell.astro'
+import Search from '../components/Search.astro'
+import CategoryGrid from '../components/CategoryGrid.astro'
+import ProductGrid from '../components/ProductGrid.astro'
+import Edition from '../components/Edition.astro'
+import catalog from '../catalog.json'
+import { guides } from '../guides.js'
+import { faq } from '../faq.js'
+const { products, featured } = catalog
+---
+<Shell>
+  <main class="wrap">
+    <section class="hero">
+      <div class="intro">
+        <h1 data-copy="headline">Discover products from China</h1>
+        <Search />
+        <a href="/catalog/" class="browse" data-copy="browse">Browse catalog</a>
+      </div>
+      <article class="feature">
+        <a href={featured.href} aria-label={featured.name} data-product-name={featured.name}><img src={featured.image} alt={featured.name} data-product-name={featured.name} fetchpriority="high" /></a>
+        <div class="feature-bar">
+          <div><strong data-product-name={featured.name}>{featured.name}</strong><span class="id">7632511460</span></div>
+          <a class="button" href="https://cnshopper.com/product/weidian/7632511460" data-copy="buy">Buy on CNShopper</a>
+        </div>
+      </article>
+    </section>
+    <section>
+      <div class="section-title"><h2 data-copy="category">Categories</h2><a href="/categories/" data-copy="category">Categories</a></div>
+      <CategoryGrid />
+    </section>
+    <section>
+      <div class="section-title"><h2 data-copy="latest">Latest products</h2><a href="/catalog/" data-copy="browse">Browse catalog</a></div>
+      <ProductGrid products={products.slice(0, 12)} />
+    </section>
+    <section>
+      <div class="section-title"><h2 data-copy="faq">FAQ</h2><a href="/faq/" data-copy="faq">FAQ</a></div>
+      <div class="story-grid">
+        {faq.slice(0,3).map(item => <a class="story" href={'/faq/#' + item.id}><h3><Edition en={item.en} zh={item.zh} /></h3><p><Edition en={item.answer} zh={item.answerZh} /></p></a>)}
+      </div>
+    </section>
+    <section>
+      <div class="section-title"><h2 data-copy="guides">Buying guides</h2><a href="/guides/" data-copy="guides">Buying guides</a></div>
+      <div class="story-grid">
+        {guides.slice(0,3).map(item => <a class="story" href={'/guides/' + item.id + '/'}><h3><Edition en={item.en[0]} zh={item.zh[0]} /></h3><p><Edition en={item.en[1]} zh={item.zh[1]} /></p></a>)}
+      </div>
+    </section>
+  </main>
+</Shell>

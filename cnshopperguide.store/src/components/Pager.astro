@@ -1,0 +1,49 @@
+<div data-pager>
+  <slot />
+  <nav class="page-controls" hidden aria-label="Pagination">
+    <button type="button" data-back data-copy="previous">Previous</button>
+    <span data-page-count aria-live="polite"></span>
+    <button type="button" data-next data-copy="next">Next</button>
+  </nav>
+</div>
+<script>
+for (const root of document.querySelectorAll<HTMLElement>('[data-pager]')) {
+  const pages = Array.from(root.querySelectorAll<HTMLElement>('[data-page]'))
+  const controls = root.querySelector<HTMLElement>('.page-controls')!
+  const back = controls.querySelector<HTMLButtonElement>('[data-back]')!
+  const next = controls.querySelector<HTMLButtonElement>('[data-next]')!
+  const count = controls.querySelector<HTMLElement>('[data-page-count]')!
+  let index = 0
+  function render() {
+    pages.forEach((page, position) => { page.hidden = position !== index })
+    const format = Intl.NumberFormat(document.documentElement.lang)
+    count.textContent = format.format(index + 1) + ' / ' + format.format(pages.length)
+    back.disabled = index === 0
+    next.disabled = index === pages.length - 1
+    controls.hidden = pages.length < 2
+  }
+
+  function followHash() {
+    const target = document.getElementById(location.hash.slice(1))
+    const page = target?.closest<HTMLElement>('[data-page]')
+    if (!page || !pages.includes(page)) return
+    index = pages.indexOf(page)
+    render()
+    if (target instanceof HTMLDetailsElement) target.open = true
+    target?.scrollIntoView()
+  }
+
+  function go(offset: number) {
+    index += offset
+    render()
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search)
+    root.scrollIntoView({ block: 'start' })
+  }
+  back.addEventListener('click', () => go(-1))
+  next.addEventListener('click', () => go(1))
+  root.addEventListener('localechange', render)
+  addEventListener('hashchange', followHash)
+  render()
+  followHash()
+}
+</script>

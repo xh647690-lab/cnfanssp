@@ -1,0 +1,5 @@
+{
+  "name": "cnshopperguide-store",
+  "compatibility_date": "2026-12-10",
+  "assets": { "directory": "./dist" }
+}

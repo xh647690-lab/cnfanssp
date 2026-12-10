@@ -1,0 +1,16 @@
+---
+import Shell from '../../components/Shell.astro'
+import Edition from '../../components/Edition.astro'
+import Pager from '../../components/Pager.astro'
+import { guides } from '../../guides.js'
+---
+<Shell title="Buying guides" description="Practical CNShopper guides covering spreadsheets, Weidian, ordering, QC photos, shipping and after-sales.">
+  <main class="wrap subpage reading">
+    <h1 data-copy="guides">Buying guides</h1>
+    <Pager>
+      {Array.from({length:Math.ceil(guides.length/5)}, (_, i) => <div data-page class="guide-list">
+        {guides.slice(i*5, i*5+5).map(item => <a class="story" href={'/guides/' + item.id + '/'}><h2><Edition en={item.en[0]} zh={item.zh[0]} /></h2><p><Edition en={item.en[1]} zh={item.zh[1]} /></p></a>)}
+      </div>)}
+    </Pager>
+  </main>
+</Shell>

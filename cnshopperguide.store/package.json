@@ -1,0 +1,1 @@
+{"name":"cnshopperguide.store","private":true,"type":"module","scripts":{"build":"node scripts/catalog.mjs && astro build","dev":"astro dev"},"dependencies":{"astro":"5.18.2"}}

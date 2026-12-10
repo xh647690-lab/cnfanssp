@@ -1,0 +1,119 @@
+---
+import '../site.css'
+import { labels, locales } from '../locales.js'
+import { editorialLabels } from '../editorial-labels.js'
+const { title = 'CNShopper', description = 'Browse the CNFansSP catalog and read practical CNShopper guides.' } = Astro.props
+const page = Astro.url.pathname
+const copy = Object.fromEntries(labels.map((key, index) => [key, locales.en[1].split('|')[index]]))
+const links = [['/catalog/', 'catalog', copy.catalog], ['/categories/', 'category', copy.category], ['/faq/', 'faq','FAQ'], ['/guides/', 'guides',editorialLabels.en[1]]]
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <meta name="description" content={description} />
+  <link rel="icon" type="image/png" href="/brand/cnshopper-icon.png" />
+  <link rel="apple-touch-icon" href="/brand/cnshopper-icon.png" />
+  <title>{title === 'CNShopper' ? title : title + ' | CNShopper'}</title>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="CNShopper"><img src="/brand/cnshopper-logo.png" alt="CNShopper" /></a>
+    <nav>
+      {links.map(([href, key, name]) => <a href={href} aria-current={page === href ? 'page' : undefined} data-copy={key}>{name}</a>)}
+    </nav>
+    <div class="actions">
+      <select id="language" aria-label={copy.language}>
+        {Object.entries(locales).map(([id, [name]]) => <option value={id}>{name}</option>)}
+      </select>
+      <a class="button" href="https://cnshopper.com/register" data-copy="register">{copy.register}</a>
+    </div>
+  </div>
+</header>
+<slot />
+<footer class="wrap"><span data-copy="source">{copy.source}</span> <a href="https://www.cnfanssp.com">CNFansSP</a></footer>
+<script>
+import { labels, locales } from '../locales.js'
+import { categoryNames } from '../categories.js'
+import { editorialLabels, editorialKeys } from '../editorial-labels.js'
+
+const picker = document.querySelector<HTMLSelectElement>('#language')!
+const localized = document.querySelectorAll<HTMLElement>('[data-copy]')
+const inputs = document.querySelectorAll<HTMLInputElement>('input[type=search]')
+const categories = document.querySelectorAll<HTMLElement>('[data-category]')
+const originalCategories = Array.from(categories, node => node.textContent)
+const englishEdition = Array.from(document.querySelectorAll<HTMLElement>('[data-edition=en]'), node => [node, node.textContent!] as const)
+const chineseEdition = document.querySelectorAll<HTMLElement>('[data-edition=zh]')
+const productNames = Array.from(document.querySelectorAll<HTMLElement>('[data-product-name]'), node => [node, node.dataset.productName!] as const)
+const sourceNames = Array.from(document.querySelectorAll<HTMLElement>('[data-source-name]'), node => [node, node.dataset.sourceName!] as const)
+const descriptions = document.querySelector<HTMLMetaElement>('meta[name=description]')!
+const originalDescription = descriptions.content
+const translationFiles = import.meta.glob<Record<string, string>>('../translations/*.json', { import: 'default' })
+let selection = 0
+const pagers = document.querySelectorAll<HTMLElement>('[data-pager]')
+async function setLanguage(language: keyof typeof locales) {
+  const request = ++selection
+  const load = translationFiles['../translations/' + language + '.json']
+  let translated: Record<string, string> = {}
+  if (load) {
+    try { translated = await load() } catch {
+      if (request === selection) picker.value = document.documentElement.lang
+      return
+    }
+  }
+  if (request !== selection) return
+  const baseCopy = locales[language][1].split('|')
+  const editorial = editorialLabels[language]
+  const values = [...baseCopy, ...editorial]
+  const copy = Object.fromEntries([...labels, ...editorialKeys].map((key, index) => [key, values[index]]))
+  document.documentElement.lang = language
+  picker.value = language
+  picker.setAttribute('aria-label', copy.language)
+  for (const input of inputs) {
+    input.placeholder = copy.searchHint
+    input.setAttribute('aria-label', copy.searchHint)
+  }
+  for (const node of localized) node.textContent = copy[node.dataset.copy!]
+  const names = categoryNames[language]?.split('|') ?? originalCategories
+  categories.forEach((node, index) => { node.textContent = names[Number(node.dataset.category)] ?? originalCategories[index] })
+  for (const [node, original] of englishEdition) {
+    node.textContent = translated[original] ?? original
+    node.lang = translated[original] ? language : 'en'
+    node.hidden = language === 'zh'
+  }
+  for (const node of chineseEdition) node.hidden = language !== 'zh'
+  for (const [node, original] of sourceNames) {
+    node.textContent = translated[original] ?? original
+    node.lang = translated[original] ? language : 'en'
+  }
+  for (const [node, original] of productNames) {
+    const name = translated[original] ?? original.replace(/^Jersey(?=-[0-9]+$)/, categoryNames[language]?.split('|')[7] ?? 'Jersey')
+    if (node instanceof HTMLImageElement) node.alt = name
+    else if (node instanceof HTMLAnchorElement) node.setAttribute('aria-label', name)
+    else node.textContent = name
+  }
+  descriptions.content = translated[originalDescription] ?? originalDescription
+  const heading = document.querySelector('h1 [data-edition]:not([hidden]), h1[data-copy]')
+  if (heading?.textContent) document.title = heading.textContent + ' | CNShopper'
+  for (const pager of pagers) {
+    pager.querySelector('nav')?.setAttribute('aria-label', copy.previous + ' / ' + copy.next)
+    pager.dispatchEvent(new Event('localechange'))
+  }
+}
+let stored: string | null = null
+try { stored = localStorage.getItem('cnshopper-211-language') } catch {}
+const preferred = navigator.language.split('-')[0]
+setLanguage((stored && Object.hasOwn(locales, stored) ? stored : Object.hasOwn(locales, preferred) ? preferred : 'en') as keyof typeof locales)
+picker.addEventListener('change', () => {
+  const language = picker.value as keyof typeof locales
+  void setLanguage(language).then(() => {
+    if (document.documentElement.lang !== language) return
+    try { localStorage.setItem('cnshopper-211-language', language) } catch {}
+  })
+})
+</script>
+</body>
+</html>

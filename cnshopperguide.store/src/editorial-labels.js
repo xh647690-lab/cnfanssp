@@ -1,0 +1,28 @@
+export const editorialKeys = ['faq','guides','home','previous','next','sources']
+export const editorialLabels = {
+en:['FAQ','Buying guides','Home','Previous','Next','Sources'],
+zh:['常见问题','购物指南','首页','上一页','下一页','资料来源'],
+de:['Häufige Fragen','Einkaufsratgeber','Startseite','Zurück','Weiter','Quellen'],
+es:['Preguntas frecuentes','Guías de compra','Inicio','Anterior','Siguiente','Fuentes'],
+fr:['Questions fréquentes','Guides d’achat','Accueil','Précédent','Suivant','Sources'],
+it:['Domande frequenti','Guide agli acquisti','Home','Indietro','Avanti','Fonti'],
+pl:['Częste pytania','Poradniki zakupowe','Strona główna','Wstecz','Dalej','Źródła'],
+pt:['Perguntas frequentes','Guias de compras','Início','Anterior','Seguinte','Fontes'],
+ro:['Întrebări frecvente','Ghiduri de cumpărături','Acasă','Înapoi','Înainte','Surse'],
+sv:['Vanliga frågor','Köpguider','Hem','Föregående','Nästa','Källor'],
+nl:['Veelgestelde vragen','Koopgidsen','Home','Vorige','Volgende','Bronnen'],
+da:['Ofte stillede spørgsmål','Købsguider','Hjem','Forrige','Næste','Kilder'],
+fi:['Usein kysytyt kysymykset','Osto-oppaat','Etusivu','Edellinen','Seuraava','Lähteet'],
+el:['Συχνές ερωτήσεις','Οδηγοί αγορών','Αρχική','Προηγούμενο','Επόμενο','Πηγές'],
+cs:['Časté dotazy','Nákupní průvodci','Úvod','Předchozí','Další','Zdroje'],
+hu:['Gyakori kérdések','Vásárlási útmutatók','Kezdőlap','Előző','Következő','Források'],
+bg:['Често задавани въпроси','Ръководства за покупки','Начало','Назад','Напред','Източници'],
+sk:['Časté otázky','Nákupné príručky','Domov','Predchádzajúce','Ďalšie','Zdroje'],
+hr:['Česta pitanja','Vodiči za kupnju','Početna','Prethodno','Sljedeće','Izvori'],
+sl:['Pogosta vprašanja','Nakupovalni vodniki','Domov','Prejšnje','Naslednje','Viri'],
+lt:['Dažnai užduodami klausimai','Pirkimo vadovai','Pradžia','Atgal','Toliau','Šaltiniai'],
+lv:['Biežāk uzdotie jautājumi','Iepirkšanās ceļveži','Sākums','Iepriekšējais','Nākamais','Avoti'],
+et:['Korduma kippuvad küsimused','Ostujuhendid','Avaleht','Eelmine','Järgmine','Allikad'],
+ga:['Ceisteanna coitianta','Treoracha siopadóireachta','Baile','Roimhe seo','Ar aghaidh','Foinsí'],
+mt:['Mistoqsijiet frekwenti','Gwidi tax-xiri','Il-bidu','Preċedenti','Li jmiss','Sorsi']
+}

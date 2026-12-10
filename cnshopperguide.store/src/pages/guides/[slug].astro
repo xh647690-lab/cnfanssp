@@ -1,0 +1,26 @@
+---
+import Shell from '../../components/Shell.astro'
+import Edition from '../../components/Edition.astro'
+import { guides } from '../../guides.js'
+export function getStaticPaths() {
+  return guides.map(guide => ({params:{slug:guide.id}, props:{guide}}))
+}
+const { guide } = Astro.props
+---
+<Shell title={guide.en[0]} description={guide.en[1]}>
+  <main class="wrap subpage reading article">
+    <a class="back-link" href="/guides/" data-copy="guides">Buying guides</a>
+    <article>
+      <h1><Edition en={guide.en[0]} zh={guide.zh[0]} /></h1>
+      <p class="lead"><Edition en={guide.en[1]} zh={guide.zh[1]} /></p>
+      {guide.en[2].map(([heading, body], i) => <section>
+        <h2><Edition en={heading} zh={guide.zh[2][i][0]} /></h2>
+        <p><Edition en={body} zh={guide.zh[2][i][1]} /></p>
+      </section>)}
+    </article>
+    <details class="references">
+      <summary data-copy="sources">Sources</summary>
+      <ul>{guide.sources.map(({href,name}) => <li><a href={href} data-source-name={name}>{name}</a></li>)}</ul>
+    </details>
+  </main>
+</Shell>

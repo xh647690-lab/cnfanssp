@@ -1,0 +1,28 @@
+export const labels = ['category','catalog','register','search','browse','details','buy','latest','source','language','headline','searchHint']
+export const locales = {
+en:['English','Categories|Catalog|Register|Search|Browse catalog|View product|Buy on CNShopper|Latest products|Catalog source|Language|Discover products from China|Search the CNFansSP catalog'],
+zh:['简体中文','商品分类|商品目录|注册|搜索|浏览目录|查看商品|前往 CNShopper 购买|最新商品|目录来源|语言|发现来自中国的商品|搜索 CNFansSP 商品目录'],
+de:['Deutsch','Kategorien|Katalog|Registrieren|Suchen|Katalog ansehen|Produkt ansehen|Bei CNShopper kaufen|Neueste Produkte|Katalogquelle|Sprache|Entdecke Produkte aus China|CNFansSP-Katalog durchsuchen'],
+es:['Español','Categorías|Catálogo|Registrarse|Buscar|Explorar catálogo|Ver producto|Comprar en CNShopper|Últimos productos|Fuente del catálogo|Idioma|Descubre productos de China|Buscar en el catálogo CNFansSP'],
+fr:['Français','Catégories|Catalogue|S’inscrire|Rechercher|Parcourir le catalogue|Voir le produit|Acheter sur CNShopper|Derniers produits|Source du catalogue|Langue|Découvrez des produits de Chine|Rechercher dans le catalogue CNFansSP'],
+it:['Italiano','Categorie|Catalogo|Registrati|Cerca|Sfoglia il catalogo|Vedi prodotto|Acquista su CNShopper|Ultimi prodotti|Fonte del catalogo|Lingua|Scopri i prodotti dalla Cina|Cerca nel catalogo CNFansSP'],
+pl:['Polski','Kategorie|Katalog|Zarejestruj się|Szukaj|Przeglądaj katalog|Zobacz produkt|Kup w CNShopper|Najnowsze produkty|Źródło katalogu|Język|Odkryj produkty z Chin|Przeszukaj katalog CNFansSP'],
+pt:['Português','Categorias|Catálogo|Registar-se|Pesquisar|Explorar catálogo|Ver produto|Comprar na CNShopper|Últimos produtos|Fonte do catálogo|Idioma|Descubra produtos da China|Pesquisar no catálogo CNFansSP'],
+ro:['Română','Categorii|Catalog|Înregistrare|Caută|Explorează catalogul|Vezi produsul|Cumpără pe CNShopper|Produse recente|Sursa catalogului|Limbă|Descoperă produse din China|Caută în catalogul CNFansSP'],
+sv:['Svenska','Kategorier|Katalog|Registrera dig|Sök|Bläddra i katalogen|Visa produkt|Köp på CNShopper|Senaste produkter|Katalogkälla|Språk|Upptäck produkter från Kina|Sök i CNFansSP-katalogen'],
+nl:['Nederlands','Categorieën|Catalogus|Registreren|Zoeken|Bekijk de catalogus|Bekijk product|Koop op CNShopper|Nieuwste producten|Catalogusbron|Taal|Ontdek producten uit China|Zoek in de CNFansSP-catalogus'],
+da:['Dansk','Kategorier|Katalog|Tilmeld dig|Søg|Se kataloget|Se produkt|Køb hos CNShopper|Nyeste produkter|Katalogkilde|Sprog|Opdag produkter fra Kina|Søg i CNFansSP-kataloget'],
+fi:['Suomi','Luokat|Luettelo|Rekisteröidy|Hae|Selaa luetteloa|Katso tuote|Osta CNShopperissa|Uusimmat tuotteet|Luettelon lähde|Kieli|Löydä tuotteita Kiinasta|Hae CNFansSP-luettelosta'],
+el:['Ελληνικά','Κατηγορίες|Κατάλογος|Εγγραφή|Αναζήτηση|Δείτε τον κατάλογο|Δείτε το προϊόν|Αγορά στο CNShopper|Νεότερα προϊόντα|Πηγή καταλόγου|Γλώσσα|Ανακαλύψτε προϊόντα από την Κίνα|Αναζητήστε στον κατάλογο CNFansSP'],
+cs:['Čeština','Kategorie|Katalog|Registrace|Hledat|Procházet katalog|Zobrazit produkt|Koupit na CNShopper|Nejnovější produkty|Zdroj katalogu|Jazyk|Objevte produkty z Číny|Hledat v katalogu CNFansSP'],
+hu:['Magyar','Kategóriák|Katalógus|Regisztráció|Keresés|Katalógus böngészése|Termék megtekintése|Vásárlás a CNShopperen|Legújabb termékek|Katalógus forrása|Nyelv|Fedezze fel a kínai termékeket|Keresés a CNFansSP katalógusban'],
+bg:['Български','Категории|Каталог|Регистрация|Търси|Разгледай каталога|Виж продукта|Купи от CNShopper|Най-нови продукти|Източник на каталога|Език|Открий продукти от Китай|Търси в каталога на CNFansSP'],
+sk:['Slovenčina','Kategórie|Katalóg|Registrácia|Hľadať|Prehliadať katalóg|Zobraziť produkt|Kúpiť na CNShopper|Najnovšie produkty|Zdroj katalógu|Jazyk|Objavte produkty z Číny|Hľadať v katalógu CNFansSP'],
+hr:['Hrvatski','Kategorije|Katalog|Registracija|Pretraži|Pregledaj katalog|Pogledaj proizvod|Kupi na CNShopperu|Najnoviji proizvodi|Izvor kataloga|Jezik|Otkrij proizvode iz Kine|Pretraži katalog CNFansSP'],
+sl:['Slovenščina','Kategorije|Katalog|Registracija|Išči|Prebrskaj katalog|Prikaži izdelek|Kupi na CNShopperju|Najnovejši izdelki|Vir kataloga|Jezik|Odkrij izdelke iz Kitajske|Išči v katalogu CNFansSP'],
+lt:['Lietuvių','Kategorijos|Katalogas|Registruotis|Ieškoti|Naršyti katalogą|Peržiūrėti prekę|Pirkti per CNShopper|Naujausios prekės|Katalogo šaltinis|Kalba|Atraskite prekes iš Kinijos|Ieškoti CNFansSP kataloge'],
+lv:['Latviešu','Kategorijas|Katalogs|Reģistrēties|Meklēt|Pārlūkot katalogu|Skatīt preci|Pirkt CNShopper|Jaunākās preces|Kataloga avots|Valoda|Atklājiet preces no Ķīnas|Meklēt CNFansSP katalogā'],
+et:['Eesti','Kategooriad|Kataloog|Registreeru|Otsi|Sirvi kataloogi|Vaata toodet|Osta CNShopperist|Uusimad tooted|Kataloogi allikas|Keel|Avasta tooteid Hiinast|Otsi CNFansSP kataloogist'],
+ga:['Gaeilge','Catagóirí|Catalóg|Cláraigh|Cuardaigh|Brabhsáil an chatalóg|Féach ar an táirge|Ceannaigh ar CNShopper|Táirgí is déanaí|Foinse na catalóige|Teanga|Aimsigh táirgí ón tSín|Cuardaigh catalóg CNFansSP'],
+mt:['Malti','Kategoriji|Katalgu|Irreġistra|Fittex|Ara l-katalgu|Ara l-prodott|Ixtri fuq CNShopper|L-aħħar prodotti|Sors tal-katalgu|Lingwa|Skopri prodotti miċ-Ċina|Fittex fil-katalgu CNFansSP']
+}

@@ -1,0 +1,17 @@
+---
+import Shell from '../components/Shell.astro'
+import Search from '../components/Search.astro'
+import Pager from '../components/Pager.astro'
+import ProductGrid from '../components/ProductGrid.astro'
+import catalog from '../catalog.json'
+---
+<Shell title="Catalog">
+  <main class="wrap subpage">
+    <h1 data-copy="catalog">Catalog</h1>
+    <Search />
+    <Pager>
+      {Array.from({length:Math.ceil(catalog.products.length/6)}, (_, i) => <div data-page><ProductGrid products={catalog.products.slice(i*6, i*6+6)} /></div>)}
+    </Pager>
+    <a class="all" href="https://www.cnfanssp.com/AllProducts/" data-copy="browse">Browse catalog</a>
+  </main>
+</Shell>

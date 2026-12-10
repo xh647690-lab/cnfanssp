@@ -1,0 +1,6 @@
+---
+import catalog from '../catalog.json'
+---
+<div class="categories">
+  {catalog.categories.map(({name, href}, index) => <a href={href} data-category={index}>{name}</a>)}
+</div>
