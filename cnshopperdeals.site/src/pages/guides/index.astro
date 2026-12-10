@@ -1,0 +1,5 @@
+---
+import Shell from '../../components/Shell.astro';
+import {guides} from '../../content.mjs';
+---
+<Shell title="CNShopper Shopping Guides"><article class="reading"><h1 data-copy="guides">Guides</h1><div class="listing">{[...guides].reverse().map(g => <a href={`/guides/${g.slug}/`} data-translate>{g.title}</a>)}</div></article></Shell>

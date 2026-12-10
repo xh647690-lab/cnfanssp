@@ -1,0 +1,95 @@
+---
+import { languages } from '../locale.mjs';
+const { title } = Astro.props;
+const measurementId = import.meta.env.PUBLIC_GA4_ID;
+const hasAnalytics = /^G-[A-Z0-9]+$/.test(measurementId ?? "");
+---
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title><link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}><link rel="icon" href="/cnshopper-icon.png">
+{hasAnalytics && <>
+<script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}></script>
+<script define:vars={{ measurementId }}>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', measurementId);
+</script>
+</>}
+</head><body>
+<header><div class="bar"><a class="brand" href="/"><img src="/cnshopper-logo.png" width="130" alt="CNShopper"></a><nav><a href="/categories/" data-copy="categories">Categories</a><a href="/catalog/" data-copy="catalog">Catalogue</a><a href="/faq/" data-copy="faq">FAQ</a><a href="/guides/" data-copy="guides">Guides</a></nav><select id="locale" aria-label="Language">{languages.map(([code,name])=><option value={code}>{name}</option>)}</select><a class="register" href="https://www.cnshopper.com/register" data-copy="register">Register</a></div></header>
+<main><p id="locale-status" role="status" hidden>↻ 🌐</p><slot /></main>
+<footer><a href="https://cnfanssp.com/">CNFansSP</a><a href="https://www.cnshopper.com/">CNShopper</a></footer>
+<script>
+import { ui, keys } from '../locale.mjs';
+type Dictionary = Record<string, string>;
+const select = document.querySelector<HTMLSelectElement>('#locale')!;
+const search = document.querySelector<HTMLInputElement>('input[name=keywords]');
+const originalTitle = document.title;
+const content = Array.from(document.querySelectorAll<HTMLElement>('[data-translate]'), node => ({
+  node, original: node.textContent!.trim(),
+}));
+const productLabels = Array.from(document.querySelectorAll<HTMLElement>('[data-product], [data-product-alt]'), node => ({
+  node, original: (node instanceof HTMLImageElement ? node.alt : node.textContent!).trim(),
+}));
+const dictionaries = new Map<string, Dictionary>([['en', {}]]);
+const status = document.querySelector<HTMLElement>('#locale-status')!;
+let current = 'en';
+let change = 0;
+
+function productName(original: string, dictionary: Dictionary) {
+  const match = original.match(/^(.*?)(-\d+)?$/);
+  if (!match) return original;
+  const base = match[1].trim();
+  return (dictionary[base] ?? base) + (match[2] ?? '');
+}
+
+async function applyLanguage(code: string) {
+  const run = ++change;
+  status.hidden = true;
+  try {
+    let dictionary = dictionaries.get(code);
+    if (!dictionary) {
+      const response = await fetch(`/locales/${code}.json`);
+      if (!response.ok && response.status !== 404) throw new Error('Language download failed');
+      dictionary = response.ok ? await response.json() as Dictionary : {};
+      dictionaries.set(code, dictionary);
+    }
+    if (run !== change) return;
+    const copy = ui[code];
+    document.documentElement.lang = code;
+    document.title = dictionary[originalTitle] ?? originalTitle;
+    select.setAttribute('aria-label', dictionary.Language ?? 'Language');
+    keys.forEach((key, index) => document.querySelectorAll(`[data-copy="${key}"]`).forEach(node => {
+      node.textContent = copy[index];
+    }));
+    content.forEach(({node, original}) => { node.textContent = dictionary[original] ?? original; });
+    productLabels.forEach(({node, original}) => {
+      const translated = productName(original, dictionary);
+      if (node instanceof HTMLImageElement) node.alt = translated;
+      else node.textContent = translated;
+    });
+    if (search) {
+      search.placeholder = copy[9];
+      search.setAttribute('aria-label', copy[5]);
+    }
+    current = code;
+    try { localStorage.setItem('cnshopper-locale', code); } catch {}
+  } catch {
+    if (run !== change) return;
+    select.value = current;
+    status.hidden = false;
+  }
+}
+
+try {
+  const saved = localStorage.getItem('cnshopper-locale');
+  if (saved && Object.hasOwn(ui, saved)) select.value = saved;
+} catch {}
+void applyLanguage(select.value);
+select.addEventListener('change', () => { void applyLanguage(select.value); });
+</script>
+<style is:global>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#15251f;font:16px/1.5 system-ui,sans-serif}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}header{background:#fff;border-bottom:1px solid #dae3db}.bar,main,footer{width:min(1200px,calc(100% - 40px));margin:auto}.bar{min-height:76px;display:flex;align-items:center;gap:24px}.brand{font-weight:850;font-size:21px;letter-spacing:-.05em}.brand span{display:block;font-size:13px;letter-spacing:0;color:#476155}.bar nav{display:flex;gap:20px;margin-left:auto}.register,.buy,.hero-link,button{font:inherit;font-weight:700}.register,.buy{display:inline-block;border-radius:9px;padding:9px 15px;background:#c5f377;color:#182b20}.hero{display:grid;grid-template-columns:1.45fr 1fr;gap:44px;align-items:center;background:#152e24;color:#fff;border-radius:24px;padding:clamp(24px,5vw,64px);margin-top:32px}.source{color:#c5f377;font-weight:700}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2.8rem,6vw,5rem);line-height:.99;letter-spacing:-.065em;margin-bottom:20px}.hero p{max-width:37ch}.hero-link{display:inline-block;margin-top:16px;color:#c5f377}form{display:flex;gap:5px;background:#fff;border-radius:10px;padding:5px}input,select,button{font:inherit}input{min-width:0;flex:1;padding:10px;border:0}button,select{padding:8px;border-radius:7px;border:1px solid #b5c5ba;background:#fff;color:#15251f}button{background:#c5f377;cursor:pointer}.featured{background:#fff;color:#15251f;border-radius:15px;overflow:hidden}.featured img,.grid img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#e9eee8}.featured>div,.grid article>a>div{padding:15px}.featured small{color:#476155}.featured h2{margin-bottom:9px}section+section{margin-top:36px}.chips{display:flex;flex-wrap:wrap;gap:10px}.chips a{padding:9px 16px;border-radius:30px;background:#fff;border:1px solid #d5dfd7}.heading{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.grid article{background:#fff;border:1px solid #dce5dd;border-radius:14px;overflow:hidden}.grid h3{margin-bottom:4px}.grid span{color:#476155}footer{border-top:1px solid #dae3db;margin-top:40px;padding:24px 0;display:flex;gap:18px}@media(max-width:680px){.bar{gap:9px;flex-wrap:wrap;padding:10px 0}.bar nav{order:3;width:100%;margin:0}.bar select{margin-left:auto}.hero{grid-template-columns:1fr;gap:24px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.heading{flex-wrap:wrap}}
+.brand img{display:block;width:130px;height:auto}.bar nav{flex-wrap:wrap}.resources{display:grid;grid-template-columns:1fr 1fr;gap:18px}.resources>div,.reading,.listing a{background:white;border:1px solid #dae3db;border-radius:14px;padding:20px}.resources a{display:block;padding:10px 0;border-top:1px solid #dae3db}.reading{max-width:760px;margin:28px auto}.reading h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.1;letter-spacing:-.04em}.reading h2{font-size:1.3rem;margin-bottom:8px}.reading section+section{margin-top:22px}.reading details{border-top:1px solid #dae3db;padding:9px 0}.reading summary{cursor:pointer;font-weight:650}.reading details p{margin:10px 0}.listing{display:grid;grid-template-columns:1fr 1fr;gap:9px}.listing a{padding:10px 13px}.back{display:inline-block;margin-bottom:15px}.reading form{border:1px solid #dae3db;margin-bottom:20px}@media(max-width:680px){.bar nav{justify-content:space-between;gap:8px}.resources,.listing{grid-template-columns:1fr}.reading{padding:15px}.reading details{padding:8px 0}}
+</style>
+</body></html>

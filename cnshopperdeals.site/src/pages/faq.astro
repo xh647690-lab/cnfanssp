@@ -1,0 +1,13 @@
+---
+import Shell from '../components/Shell.astro';
+import {faq} from '../content.mjs';
+---
+<Shell title="CNShopper FAQ"><article class="reading"><h1 data-copy="faq">FAQ</h1>
+<div>{faq.map(([question,answer],i) => <details id={`question-${i+1}`} name="faq"><summary data-translate>{question}</summary><p data-translate>{answer}</p></details>)}</div>
+<p><a href="https://cnshopper.com/blog/faq-cnshopper-help" data-copy="source">Official reference</a></p>
+</article>
+<script>
+function openQuestion(){const id=location.hash.slice(1);const question=document.getElementById(id);if(question instanceof HTMLDetailsElement){question.open=true;question.scrollIntoView();}}
+openQuestion();
+window.addEventListener('hashchange',openQuestion);
+</script></Shell>

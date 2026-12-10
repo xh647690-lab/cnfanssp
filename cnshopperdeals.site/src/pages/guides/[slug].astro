@@ -1,0 +1,7 @@
+---
+import Shell from '../../components/Shell.astro';
+import {guides} from '../../content.mjs';
+export function getStaticPaths(){return guides.map(guide=>({params:{slug:guide.slug},props:{guide}}));}
+const {guide}=Astro.props;
+---
+<Shell title={guide.title}><article class="reading"><a class="back" href="/guides/" data-copy="guides">Guides</a><div><h1 data-translate>{guide.title}</h1>{guide.sections.map(([heading,body])=><section><h2 data-translate>{heading}</h2><p data-translate>{body}</p></section>)}</div><a href={guide.source} data-copy="source">Official reference</a></article></Shell>

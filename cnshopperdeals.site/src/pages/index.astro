@@ -1,0 +1,30 @@
+---
+import Shell from '../components/Shell.astro';
+import {faq,guides} from '../content.mjs';
+import { load } from 'cheerio';
+const origin = 'https://cnfanssp.com';
+const response = await fetch(origin, {signal: AbortSignal.timeout(20000)});
+if (!response.ok) throw new Error(`CNFansSP returned ${response.status}`);
+const $ = load(await response.text());
+const absolute = (path) => {
+  const url = new URL(path, origin);
+  return ['cnfanssp.com','www.cnfanssp.com'].includes(url.hostname) && url.protocol === 'https:' ? url.href : null;
+};
+const categories = $('.category-item').toArray().map(el => ({
+  name: $(el).text().trim(), url: absolute($(el).attr('href'))
+})).filter(item => item.url && item.name);
+const products = $('.product-card').toArray().slice(0, 9).map(el => {
+  const photo = $(el).find('img');
+  return { name: photo.attr('alt'), image: absolute(photo.attr('data-src')), url: absolute($(el).find('.product-image').attr('href')) };
+}).filter(item => item.name && item.image && item.url);
+if (!products.length || !categories.length) throw new Error('CNFansSP catalogue markup changed');
+const featured = products.find(item => new URL(item.url).pathname === '/AllProducts/6667.html');
+---
+<Shell title="CNShopper Spreadsheet">
+<section class="hero"><div><p class="source">CNFansSP × CNShopper</p><h1 data-copy="title">Find your next pick.</h1><p data-copy="intro">Browse the CNFansSP catalogue and open listings in CNShopper to order.</p><form action="https://cnfanssp.com/search.html"><input name="keywords" type="search" required aria-label="Search products" placeholder="Search jerseys, shoes, accessories"><button data-copy="search">Search</button></form><a class="hero-link" href="https://cnfanssp.com/AllProducts/" data-copy="all">Browse all products</a></div>
+{featured && <article class="featured"><a href={featured.url}><img src={featured.image} alt={featured.name} data-product-alt fetchpriority="high"></a><div><small>WEIDIAN · 7632511460</small><h2><a href={featured.url} data-product>{featured.name}</a></h2><a class="buy" href="https://cnshopper.com/goods/detail?keyword=7632511460&amp;platform=weidian" data-copy="buy">Open in CNShopper</a></div></article>}
+</section>
+<section id="categories"><h2 data-copy="categories">Categories</h2><div class="chips">{categories.map(item => <a href={item.url} data-translate>{item.name}</a>)}</div></section>
+<section id="catalog"><div class="heading"><h2 data-copy="catalog">Catalogue</h2><a href="https://cnfanssp.com/AllProducts/" data-copy="all">Browse all products</a></div><div class="grid">{products.map(item => <article><a href={item.url}><img src={item.image} alt={item.name} data-product-alt loading="lazy"><div><h3 data-product>{item.name}</h3><span data-copy="details">View details</span></div></a></article>)}</div></section>
+<section class="resources"><div><h2 data-copy="faq">FAQ</h2>{faq.slice(-3).reverse().map(([question],i) => <a href={`/faq/#question-${faq.length-i}`} data-translate>{question}</a>)}</div><div><h2 data-copy="guides">Guides</h2>{guides.slice(-3).reverse().map(guide => <a href={`/guides/${guide.slug}/`} data-translate>{guide.title}</a>)}</div></section>
+</Shell>

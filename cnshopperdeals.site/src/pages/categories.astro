@@ -1,0 +1,22 @@
+---
+import Shell from '../components/Shell.astro';
+import { load } from 'cheerio';
+const origin = 'https://cnfanssp.com';
+const response = await fetch(origin, {signal: AbortSignal.timeout(20000)});
+if (!response.ok) throw new Error(`CNFansSP returned ${response.status}`);
+const $ = load(await response.text());
+const absolute = (path) => {
+  const url = new URL(path, origin);
+  return ['cnfanssp.com','www.cnfanssp.com'].includes(url.hostname) && url.protocol === 'https:' ? url.href : null;
+};
+const categories = $('.category-item').toArray().map(el => ({
+  name: $(el).text().trim(), url: absolute($(el).attr('href'))
+})).filter(item => item.url && item.name);
+const products = $('.product-card').toArray().slice(0, 9).map(el => {
+  const photo = $(el).find('img');
+  return { name: photo.attr('alt'), image: absolute(photo.attr('data-src')), url: absolute($(el).find('.product-image').attr('href')) };
+}).filter(item => item.name && item.image && item.url);
+if (!products.length || !categories.length) throw new Error('CNFansSP catalogue markup changed');
+const featured = products.find(item => new URL(item.url).pathname === '/AllProducts/6667.html');
+---
+<Shell title="CNShopper categories"><div class="reading"><section id="categories"><h2 data-copy="categories">Categories</h2><div class="chips">{categories.map(item => <a href={item.url} data-translate>{item.name}</a>)}</div></section></div></Shell>
