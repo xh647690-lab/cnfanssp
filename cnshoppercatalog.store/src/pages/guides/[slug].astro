@@ -1,0 +1,19 @@
+---
+import Layout from '../../components/Layout.astro';
+import {articles} from '../../content.mjs';
+export function getStaticPaths() {
+  return articles.map(article => ({params:{slug:article[0]},props:{article}}));
+}
+const [,title,keyword,body,source] = Astro.props.article;
+const paragraphs = body.split('|');
+---
+<Layout title={title} description={paragraphs[0]}>
+<main class="shell editorial story">
+<a href="/guides/" data-text="CNShopper Guides">CNShopper Guides</a>
+<article>
+<h1 data-text={title}>{title}</h1>
+{paragraphs.map(paragraph => <p data-text={paragraph}>{paragraph}</p>)}
+</article>
+<p><a href={source} data-text="Reference">Reference</a></p>
+</main>
+</Layout>
