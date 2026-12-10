@@ -1,0 +1,31 @@
+export const navigation = {
+ en:['FAQ','Guides','All questions','All guides','Sources','Back to guides'],
+ zh:['常见问题','购物指南','全部问题','全部指南','参考资料','返回指南'],
+ ja:['よくある質問','ガイド','すべての質問','すべてのガイド','出典','ガイドに戻る'],
+ ko:['자주 묻는 질문','가이드','모든 질문','모든 가이드','출처','가이드로 돌아가기'],
+ de:['Häufige Fragen','Ratgeber','Alle Fragen','Alle Ratgeber','Quellen','Zurück zu den Ratgebern'],
+ es:['Preguntas frecuentes','Guías','Todas las preguntas','Todas las guías','Fuentes','Volver a las guías'],
+ fr:['Questions fréquentes','Guides','Toutes les questions','Tous les guides','Sources','Retour aux guides'],
+ it:['Domande frequenti','Guide','Tutte le domande','Tutte le guide','Fonti','Torna alle guide'],
+ pl:['Częste pytania','Poradniki','Wszystkie pytania','Wszystkie poradniki','Źródła','Wróć do poradników'],
+ pt:['Perguntas frequentes','Guias','Todas as perguntas','Todos os guias','Fontes','Voltar aos guias'],
+ ro:['Întrebări frecvente','Ghiduri','Toate întrebările','Toate ghidurile','Surse','Înapoi la ghiduri'],
+ sv:['Vanliga frågor','Guider','Alla frågor','Alla guider','Källor','Tillbaka till guiderna'],
+ nl:['Veelgestelde vragen','Gidsen','Alle vragen','Alle gidsen','Bronnen','Terug naar gidsen'],
+ da:['Ofte stillede spørgsmål','Vejledninger','Alle spørgsmål','Alle vejledninger','Kilder','Tilbage til vejledninger'],
+ fi:['Usein kysytyt kysymykset','Oppaat','Kaikki kysymykset','Kaikki oppaat','Lähteet','Takaisin oppaisiin'],
+ el:['Συχνές ερωτήσεις','Οδηγοί','Όλες οι ερωτήσεις','Όλοι οι οδηγοί','Πηγές','Πίσω στους οδηγούς'],
+ cs:['Časté dotazy','Průvodci','Všechny dotazy','Všichni průvodci','Zdroje','Zpět k průvodcům'],
+ hu:['Gyakori kérdések','Útmutatók','Minden kérdés','Minden útmutató','Források','Vissza az útmutatókhoz'],
+ sk:['Časté otázky','Sprievodcovia','Všetky otázky','Všetci sprievodcovia','Zdroje','Späť na sprievodcov'],
+ hr:['Česta pitanja','Vodiči','Sva pitanja','Svi vodiči','Izvori','Natrag na vodiče'],
+ bg:['Често задавани въпроси','Ръководства','Всички въпроси','Всички ръководства','Източници','Назад към ръководствата'],
+ sl:['Pogosta vprašanja','Vodniki','Vsa vprašanja','Vsi vodniki','Viri','Nazaj na vodnike'],
+};
+
+export const jerseyName = {
+ en:'Jersey',zh:'球衣',ja:'ユニフォーム',ko:'유니폼',de:'Trikot',es:'Camiseta deportiva',
+ fr:'Maillot',it:'Maglia sportiva',pl:'Koszulka sportowa',pt:'Camisola desportiva',
+ ro:'Tricou sport',sv:'Matchtröja',nl:'Sportshirt',da:'Spilletrøje',fi:'Pelipaita',
+ el:'Αθλητική φανέλα',cs:'Dres',hu:'Mez',sk:'Dres',hr:'Dres',bg:'Спортна фланелка',sl:'Dres',
+};

@@ -1,0 +1,11 @@
+---
+import Reading from '../components/Reading.astro';
+import Bilingual from '../components/Bilingual.astro';
+import {faq} from '../editorial.mjs';
+---
+<Reading title="CNShopper FAQ" description="Questions about CNShopper signup, CNFansSP listings, Weidian links, shipping and QC photos.">
+  <h1 data-nav="0">FAQ</h1>
+  {faq.map(q => <details name="questions" id={'faq-' + q.id}><summary><Bilingual en={q.title} zh={q.titleZh} /></summary>
+    <p><Bilingual en={q.answer} zh={q.answerZh} />{q.url && <> <a class="citation" href={q.url}>{new URL(q.url).hostname}</a></>}</p>
+  </details>)}
+</Reading>

@@ -1,0 +1,11 @@
+---
+import Head from './Head.astro';
+import Header from './Header.astro';
+import '../site.css';
+const {title,description} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head><Head {title} {description} /></head>
+  <body><Header /><main class="wrap reading"><slot /></main></body>
+</html>

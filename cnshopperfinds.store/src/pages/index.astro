@@ -1,0 +1,108 @@
+---
+import { buy, getCatalog, source } from '../catalog.mjs';
+import { languages } from '../languages.mjs';
+import Head from '../components/Head.astro';
+import Header from '../components/Header.astro';
+import Bilingual from '../components/Bilingual.astro';
+import {faq,guides} from '../editorial.mjs';
+import '../site.css';
+const {categories, products} = await getCatalog();
+const allProducts = source + '/AllProducts/';
+const featured = products.find(product => product.link.endsWith('/6667.html'));
+const categoryNames = ['shoes','hoodies-sweaters','t-shirts','jackets','pants-shorts','headwear','accessories','jersey'];
+const english = languages.en;
+const jerseyNumber = (name: string) => /^Jersey-(\d+)$/.exec(name)?.[1];
+---
+<!doctype html>
+<html lang="en">
+  <head><Head title="CNShopper Spreadsheet" description="Browse CNFansSP listings and find CNShopper shopping guides." /></head>
+  <body>
+    <Header />
+    <main class="wrap">
+      <section class="hero">
+        <div class="intro">
+          <h1 data-t="1">{english[1]}</h1>
+          <p data-t="2">{english[2]}</p>
+          <form action={source + '/search.html'} role="search">
+            <input name="keywords" type="search" required placeholder={english[3]} aria-label={english[3]} data-search />
+            <button class="button" data-t="4">{english[4]}</button>
+          </form>
+        </div>
+        {featured && <div class="feature">
+          <a href={featured.link} class="feature-image"><img src={featured.image} alt={featured.name} data-jersey={jerseyNumber(featured.name)} /></a>
+          <div class="feature-meta">
+            <span data-t="11">{english[11]}</span>
+            <a class="feature-name" href={featured.link} data-jersey={jerseyNumber(featured.name)}>{featured.name}</a>
+            <a class="buy" href={buy} data-t="10">{english[10]}</a>
+          </div>
+        </div>}
+      </section>
+      <section class="categories">
+        <h2 data-t="5">{english[5]}</h2>
+        <div class="category-list">
+          {categories.map(category => {
+            const key = categoryNames.indexOf(new URL(category.link).pathname.split('/')[1].toLowerCase());
+            return <a href={category.link} data-t={key < 0 ? undefined : 13 + key}>{key < 0 ? category.name : english[13 + key]}</a>;
+          })}
+        </div>
+      </section>
+      <section class="listings">
+        <div class="section-top"><h2 data-t="6">{english[6]}</h2><a href={allProducts} data-t="7">{english[7]}</a></div>
+        <div class="grid">
+          {products.map(product => <article>
+            <a class="product-image" href={product.link}><img src={product.image} alt={product.name} data-jersey={jerseyNumber(product.name)} loading="lazy" width="280" height="210" /></a>
+            <div class="product-copy"><h3><a href={product.link} data-jersey={jerseyNumber(product.name)}>{product.name}</a></h3>
+              <a class="details" href={product.link} data-t="8">{english[8]}</a>
+            </div>
+          </article>)}
+        </div>
+      </section>
+      <div class="editorial">
+        <section>
+          <div class="section-top"><h2 data-nav="0">FAQ</h2><a href="/faq/" data-nav="2">All questions</a></div>
+          {faq.slice(0,3).map(q => <a class="editorial-card" href={'/faq/#faq-' + q.id}><Bilingual en={q.title} zh={q.titleZh} /></a>)}
+        </section>
+        <section>
+          <div class="section-top"><h2 data-nav="1">Guides</h2><a href="/guides/" data-nav="3">All guides</a></div>
+          {guides.slice(0,3).map(guide => <a class="editorial-card" href={'/guides/' + guide.slug + '/'}><Bilingual en={guide.title} zh={guide.titleZh} /></a>)}
+        </section>
+      </div>
+    </main>
+    <footer class="wrap"><a href={source} data-t="12">{english[12]}</a></footer>
+  </body>
+</html>
+<style>
+  .bar{min-height:72px}
+  .section-top{display:flex;justify-content:space-between;gap:12px}
+  .editorial{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+  .editorial-card{display:block;background:white;border:1px solid #e0e4ea;border-radius:9px;padding:12px 14px;margin-bottom:8px;font-weight:650}
+  .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;background:#18263a;color:white;border-radius:20px;padding:42px;margin-top:28px}
+  h1{font-size:clamp(2.2rem,5.4vw,4.6rem);letter-spacing:-.055em;line-height:1.02;margin:0;max-width:680px}
+  .intro p{line-height:1.65;color:#d6dce7;max-width:420px;margin:16px 0 26px}
+  form{background:white;border-radius:12px;padding:6px;display:flex;gap:6px;max-width:490px}
+  input{background:none;border:0;min-width:0;flex:1;padding:10px;color:#18263a}
+  .feature{background:#fff;color:#18263a;border-radius:14px;overflow:hidden;min-width:0}
+  .feature-image{display:block;background:#e9edf2}
+  .feature img{display:block;width:100%;height:198px;object-fit:contain}
+  .feature-meta{padding:14px 16px;display:grid;gap:4px}
+  .feature-meta span{font-size:.875rem;color:#54606f}
+  .feature-name{font-weight:800}
+  .buy,.details,.section-top>a{color:#8b3d10;font-weight:700}
+  .categories,.listings{margin-top:32px}
+  h2{font-size:1.45rem;margin:0 0 14px;letter-spacing:-.025em}
+  .section-top{align-items:baseline}
+  .category-list{display:flex;gap:8px;flex-wrap:wrap}
+  .category-list a{border:1px solid #dde2e8;background:white;border-radius:8px;padding:9px 14px;font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  article{background:white;border:1px solid #e0e4ea;border-radius:12px;overflow:hidden}
+  .product-image{display:block;background:#ecf0f4}
+  .product-image img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
+  .product-copy{padding:12px 14px}
+  h3{margin:0 0 5px;font-size:1rem}
+  .details{font-size:.9rem}
+  footer{margin-block:32px!important;color:#54606f;font-size:.9rem}
+  @media(max-width:740px){
+    .hero{grid-template-columns:1fr;gap:24px;padding:22px;margin-top:16px}.feature img{height:145px}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  }
+</style>

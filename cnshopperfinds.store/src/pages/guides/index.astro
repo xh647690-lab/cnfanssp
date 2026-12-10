@@ -1,0 +1,11 @@
+---
+import Reading from '../../components/Reading.astro';
+import Bilingual from '../../components/Bilingual.astro';
+import {guides} from '../../editorial.mjs';
+---
+<Reading title="CNShopper Shopping Guides" description="Guides to CNShopper signup, Weidian links, shipping estimates, warehouse QC and parcel consolidation.">
+  <h1 data-nav="1">Guides</h1>
+  <ul class="content-list">
+    {guides.map(guide => <li><a href={'/guides/' + guide.slug + '/'}><Bilingual en={guide.title} zh={guide.titleZh} /></a></li>)}
+  </ul>
+</Reading>

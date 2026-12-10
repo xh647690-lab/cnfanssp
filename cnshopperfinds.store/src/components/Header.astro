@@ -1,0 +1,77 @@
+---
+import {register} from '../catalog.mjs';
+import {languages} from '../languages.mjs';
+---
+<header class="top">
+  <div class="wrap bar">
+    <a href="/" class="brand"><img src="/brand/cnshopper-logo.png" alt="CNShopper" width="142" height="36" /></a>
+    <nav class="pages"><a href="/faq/" data-nav="0">FAQ</a><a href="/guides/" data-nav="1">Guides</a></nav>
+    <div class="tools">
+      <select id="language" aria-label="Language">
+        {Object.entries(languages).map(([code, words]) => <option value={code} lang={code}>{words[0]}</option>)}
+      </select>
+      <a class="button register" href={register} data-t="9">{languages.en[9]}</a>
+    </div>
+  </div>
+</header>
+<script>
+  import {languages} from '../languages.mjs';
+  import {jerseyName, navigation} from '../ui.mjs';
+  const picker = document.querySelector<HTMLSelectElement>('#language')!;
+  const search = document.querySelector<HTMLInputElement>('[data-search]');
+  const editorial = document.querySelectorAll<HTMLElement>('[data-editorial]');
+  const dictionaries = import.meta.glob<Record<string, string>>('../locales/*.json', {import: 'default'});
+  const initialTitle = document.title;
+  let activeCode = 'en';
+  let selection = 0;
+
+  async function applyLanguage(requested: string) {
+    const code = Object.hasOwn(languages, requested) ? requested : 'en';
+    const request = ++selection;
+    const load = dictionaries['../locales/' + code + '.json'];
+    let translations: Record<string, string> | undefined;
+    try {
+      translations = load ? await load() : undefined;
+    } catch {
+      if (request === selection) picker.value = activeCode;
+      return;
+    }
+    if (request !== selection) return;
+    activeCode = code;
+    picker.value = code;
+    document.documentElement.lang = code;
+    const words = languages[code];
+    const nav = navigation[code];
+    picker.setAttribute('aria-label', words[0]);
+
+    for (const el of document.querySelectorAll<HTMLElement>('[data-t]')) el.textContent = words[Number(el.dataset.t)];
+    for (const el of document.querySelectorAll<HTMLElement>('[data-nav]')) el.textContent = nav[Number(el.dataset.nav)];
+    for (const el of editorial) {
+      const source = el.dataset.editorial!;
+      const text = code === 'zh' ? el.dataset.zh : translations?.[source];
+      el.textContent = text ?? source;
+      el.lang = text ? code : 'en';
+    }
+    for (const el of document.querySelectorAll<HTMLElement>('[data-jersey]')) {
+      const name = jerseyName[code];
+      const title = name + '-' + el.dataset.jersey;
+      if (el instanceof HTMLImageElement) el.alt = title;
+      else el.textContent = title;
+    }
+    if (search) {
+      search.placeholder = words[3];
+      search.setAttribute('aria-label', words[3]);
+    }
+    const heading = document.querySelector('main h1')?.textContent?.trim();
+    document.title = code === 'en' || !heading ? initialTitle : heading + ' | CNShopper';
+    try { localStorage.setItem('cnshopper-language', code); } catch {}
+  }
+  let code = 'en';
+  try { code = localStorage.getItem('cnshopper-language') ?? 'en'; } catch {}
+  void applyLanguage(code);
+  picker.addEventListener('change', () => void applyLanguage(picker.value));
+  if (location.hash.startsWith('#faq-')) {
+    const question = document.getElementById(location.hash.slice(1));
+    if (question instanceof HTMLDetailsElement) question.open = true;
+  }
+</script>

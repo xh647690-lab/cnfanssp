@@ -1,0 +1,20 @@
+---
+import Reading from '../../components/Reading.astro';
+import Bilingual from '../../components/Bilingual.astro';
+import {guides} from '../../editorial.mjs';
+export function getStaticPaths(){
+  return guides.map(guide => ({params:{slug:guide.slug},props:{guide}}));
+}
+const {guide} = Astro.props;
+---
+<Reading title={guide.title + ' | CNShopper Guides'} description={guide.body[0]}>
+  <a class="back" href="/guides/" data-nav="5">Back to guides</a>
+  <h1><Bilingual en={guide.title} zh={guide.titleZh} /></h1>
+  <div class="article-body">
+    {guide.body.map((paragraph,index) => <p><Bilingual en={paragraph} zh={guide.bodyZh[index]} /></p>)}
+  </div>
+  <aside class="references">
+    <h2 data-nav="4">Sources</h2>
+    <ul>{guide.sources.map(source => <li><a class="citation" href={source}>{new URL(source).hostname + new URL(source).pathname}</a></li>)}</ul>
+  </aside>
+</Reading>
