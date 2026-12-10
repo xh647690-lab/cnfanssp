@@ -1,0 +1,20 @@
+it|Italiano|Catalogo|Categorie|Registrati|Esplora prodotti e categorie di CNFansSP.|Cerca|Acquista su CNShopper|Tutti i prodotti|Fonte dei prodotti|Cerca prodotti|Domande frequenti|Guide
+pl|Polski|Katalog|Kategorie|Zarejestruj się|Przeglądaj produkty i kategorie CNFansSP.|Szukaj|Kup w CNShopper|Wszystkie produkty|Źródło produktów|Szukaj produktów|Częste pytania|Poradniki
+pt|Português|Catálogo|Categorias|Criar conta|Explore produtos e categorias da CNFansSP.|Pesquisar|Comprar na CNShopper|Todos os produtos|Fonte dos produtos|Pesquisar produtos|Perguntas frequentes|Guias
+ro|Română|Catalog|Categorii|Înregistrează-te|Explorează produsele și categoriile CNFansSP.|Caută|Cumpără pe CNShopper|Toate produsele|Sursa produselor|Caută produse|Întrebări frecvente|Ghiduri
+sv|Svenska|Katalog|Kategorier|Registrera dig|Bläddra bland produkter och kategorier från CNFansSP.|Sök|Köp hos CNShopper|Alla produkter|Produktkälla|Sök produkter|Vanliga frågor|Guider
+nl|Nederlands|Catalogus|Categorieën|Registreren|Bekijk producten en categorieën van CNFansSP.|Zoeken|Koop bij CNShopper|Alle producten|Productbron|Zoek producten|Veelgestelde vragen|Gidsen
+da|Dansk|Katalog|Kategorier|Tilmeld dig|Se produkter og kategorier fra CNFansSP.|Søg|Køb hos CNShopper|Alle produkter|Produktkilde|Søg efter produkter|Ofte stillede spørgsmål|Vejledninger
+fi|Suomi|Tuoteluettelo|Kategoriat|Rekisteröidy|Selaa CNFansSP:n tuotteita ja kategorioita.|Hae|Osta CNShopperista|Kaikki tuotteet|Tuotteiden lähde|Hae tuotteita|Usein kysytyt kysymykset|Oppaat
+el|Ελληνικά|Κατάλογος|Κατηγορίες|Εγγραφή|Δείτε προϊόντα και κατηγορίες από το CNFansSP.|Αναζήτηση|Αγορά στο CNShopper|Όλα τα προϊόντα|Πηγή προϊόντων|Αναζήτηση προϊόντων|Συχνές ερωτήσεις|Οδηγοί
+cs|Čeština|Katalog|Kategorie|Registrace|Procházejte produkty a kategorie CNFansSP.|Hledat|Koupit na CNShopper|Všechny produkty|Zdroj produktů|Hledat produkty|Časté dotazy|Průvodci
+hu|Magyar|Katalógus|Kategóriák|Regisztráció|Böngéssz a CNFansSP termékei és kategóriái között.|Keresés|Vásárlás a CNShopperen|Összes termék|Termékforrás|Termékek keresése|Gyakori kérdések|Útmutatók
+bg|Български|Каталог|Категории|Регистрация|Разгледайте продукти и категории от CNFansSP.|Търсене|Купи в CNShopper|Всички продукти|Източник на продуктите|Търсене на продукти|Често задавани въпроси|Ръководства
+sk|Slovenčina|Katalóg|Kategórie|Registrácia|Prehliadajte produkty a kategórie CNFansSP.|Hľadať|Kúpiť na CNShopper|Všetky produkty|Zdroj produktov|Hľadať produkty|Časté otázky|Sprievodcovia
+hr|Hrvatski|Katalog|Kategorije|Registracija|Pregledajte proizvode i kategorije s CNFansSP-a.|Traži|Kupi na CNShopperu|Svi proizvodi|Izvor proizvoda|Pretraži proizvode|Česta pitanja|Vodiči
+sl|Slovenščina|Katalog|Kategorije|Registracija|Brskajte po izdelkih in kategorijah CNFansSP.|Išči|Kupi na CNShopperju|Vsi izdelki|Vir izdelkov|Išči izdelke|Pogosta vprašanja|Vodniki
+lt|Lietuvių|Katalogas|Kategorijos|Registruotis|Naršykite CNFansSP produktus ir kategorijas.|Ieškoti|Pirkti per CNShopper|Visi produktai|Produktų šaltinis|Ieškoti produktų|Dažniausi klausimai|Vadovai
+lv|Latviešu|Katalogs|Kategorijas|Reģistrēties|Pārlūkojiet CNFansSP produktus un kategorijas.|Meklēt|Pirkt ar CNShopper|Visi produkti|Produktu avots|Meklēt produktus|Biežākie jautājumi|Ceļveži
+et|Eesti|Kataloog|Kategooriad|Registreeru|Sirvi CNFansSP tooteid ja kategooriaid.|Otsi|Osta CNShopperist|Kõik tooted|Toodete allikas|Otsi tooteid|Korduma kippuvad küsimused|Juhendid
+ga|Gaeilge|Catalóg|Catagóirí|Cláraigh|Brabhsáil táirgí agus catagóirí ó CNFansSP.|Cuardaigh|Ceannaigh ar CNShopper|Gach táirge|Foinse na dtáirgí|Cuardaigh táirgí|Ceisteanna coitianta|Treoracha
+mt|Malti|Katalgu|Kategoriji|Irreġistra|Ibbrawżja l-prodotti u l-kategoriji minn CNFansSP.|Fittex|Ixtri minn CNShopper|Il-prodotti kollha|Sors tal-prodotti|Fittex prodotti|Mistoqsijiet komuni|Gwidi

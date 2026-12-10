@@ -1,0 +1,22 @@
+Where does catalog search go?|Your search terms are passed to the CNFansSP results page.
+Which item is 7632511460?|It is Jersey-60 on Weidian. CNFansSP uses 6667 for the corresponding catalog page.
+Where can I register?|The Sign up button opens CNShopper’s registration form. A referral code is optional.
+Where do category links go?|Each category opens its corresponding CNFansSP collection.
+What does a product card open?|It opens that item's CNFansSP detail page.
+Where are product photos hosted?|The catalog uses the image URLs provided by CNFansSP.
+Where can I find the original seller link?|Look for the marketplace link on the CNFansSP product detail page.
+What can I paste into CNShopper search?|Start with a full marketplace item URL from a supported source such as Taobao, Weidian or 1688.
+What if link import fails?|Verify the original listing first, then check whether a DIY order is available.
+What should I verify before ordering a jersey?|Check the selected size, color, number, quantity and any customization instructions.
+Does the item price include shipping?|Review domestic delivery and the international parcel quote separately.
+When can I review QC photos?|Check the warehouse inspection record after the item is received.
+Which jersey details are visible in QC photos?|Look for size labels, front and back graphics, seams and the requested numbering.
+Can a QC photo establish authenticity?|A photo shows visible features. Authentication requires independent evidence.
+Can I request a measurement photo?|Check the order’s available photo options or ask support for the exact measurement you need.
+What should I do if QC shows the wrong size?|Save the order number, selected option and relevant photo, then contact support before shipping.
+Can multiple orders ship together?|Check which arrived items are eligible for consolidation in your warehouse account.
+What inputs affect a shipping estimate?|Destination, route, contents, packed weight and dimensions can affect the quote.
+Where do I check storage deadlines?|Open the warehouse record and review the current storage terms for that item.
+Which tracking number should I use?|Use the item order for seller-to-warehouse delivery and the parcel record for international tracking.
+Can every item ship internationally?|Check the selected route's restrictions and CNShopper's current rules for the product.
+What should I include in a support request?|Include the item or parcel number, tracking number if relevant, and a screenshot showing the issue.

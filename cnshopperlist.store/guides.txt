@@ -1,0 +1,49 @@
+weidian-links|CNShopper Weidian link converter|https://cnshopperwithqc.com/link-converter
+Find the marketplace and the product ID before preparing an order. A Weidian URL carries its ID in the itemID query parameter. Keep that number with the marketplace name when importing it into CNShopper.
+For Jersey-60, CNFansSP uses page 6667 while the Weidian listing uses 7632511460. Open the source link from the main catalog and paste it into CNShopper search. Compare seller photos and variant choices before selecting a size.
+If the direct product page opens a manual order form, check the original seller link first. A form can accept a request even when the original variant has sold out.
+###
+first-order|How to order with CNShopper|https://blog.cnshopper.com/how-to-order/
+Start with a catalog find, then open its original marketplace listing. Import the full seller link, inspect the returned product, and record the selected size, quantity and color. Custom notes are easiest to verify against an order screenshot.
+Plan for two distinct decisions. First approve the item and any seller-to-warehouse delivery cost. After warehouse intake and inspection, select which items to ship and review the international parcel quote.
+Keep the item order and the parcel record handy. The item order identifies seller-side issues, while the parcel record is the place to track international shipment.
+###
+qc-photos|How to review CNShopper QC photos|https://cnshopper.com/shopping-guide/qc-and-warehousing
+Start with the details you can compare directly. For a jersey, check front and back graphics, requested numbering, size label and visible seams against the selected variant.
+If fit matters, ask which measurement photos are available and specify the measurement points. A flat chest width and a full circumference are different measurements. Compare readings against a garment that already fits.
+Keep the relevant image and order number if you find a mismatch. Raise the issue before including the item in an international parcel, while the warehouse can still locate the item.
+###
+taobao-links|How to buy from Taobao using CNShopper|https://cnshopper.com/help-center
+Copy the original Taobao item link and import it into the CNShopper search box. If a shared link opens a collection or storefront, open the actual listing first so the agent receives the selected product.
+Check model and variant together. Marketplace listings can show a headline price for the least expensive option, so review the amount after choosing the exact option and quantity.
+Save the original listing and selected option before checkout. If an order needs a custom instruction, make it precise enough for the agent to compare with the seller listing.
+###
+1688-links|CNShopper 1688 ordering and minimum quantities|https://cnshopper.com/help-center
+Start by looking for the quantity attached to the price tier. A low per-unit quote may apply only above a specific threshold. Check whether the threshold applies to the entire listing or to each chosen option.
+Import the full listing link and compare the option names and quantity shown in CNShopper with the seller page. Repeat that check if you combine several colors or sizes.
+Before paying, compare the complete seller-side order amount, including domestic shipping. If a minimum purchase makes the order exceed your needs, compare another listing rather than judging by unit price alone.
+###
+manual-order|CNShopper DIY order for a link that will not import|https://cnshopper.com/goods/detail?keyword=976652981882&platform=1688
+Open the original listing and confirm it is still reachable. If the automatic import cannot populate the product, the DIY order workflow can capture a specific link and order request.
+Record the seller's product title and paste the actual listing URL. Specify options in the seller's terms and review the domestic delivery amount when requested. A screenshot helps if the seller uses visual option labels.
+If price or availability is unclear, resolve it before payment. A manual request gives the agent the information to consult the seller, but it does not establish that the item is available.
+###
+shipping-estimate|CNShopper shipping estimator and parcel costs|https://cnshopper.com/help-center
+Estimate using the destination, realistic parcel weight and packed dimensions. Then list the routes that can carry the contents and compare their applicable charges and delivery estimates.
+Separate the product and domestic shipping amounts from the international estimate. Compare the final warehouse quote with your estimate after packaging, since the packed dimensions can affect the chargeable weight.
+If the estimate changes, compare route, declared contents, measurements and destination first. Changing several inputs together makes it harder to identify the source of a price difference.
+###
+combine-parcels|CNShopper package consolidation checklist|https://cnshopper.com/buyer-protection/package-consolidation
+Check that each intended item has arrived and has passed your inspection. Compare its warehouse order number with the item list in the proposed parcel.
+Ask which packaging options apply to your items and consider whether protective boxes are useful. Compare the route availability and quoted amount after you select the combined contents.
+Before payment, review the recipient address, parcel contents and selected shipping service. Retain the parcel record separately from the individual marketplace orders for shipment tracking.
+###
+returns|CNShopper returns and refunds after QC|https://cnshopper.com/legal/return-and-refund-policy
+When the warehouse photos show a problem, identify the order, selected option and the exact discrepancy. Save the original listing and relevant inspection images so support can compare them.
+Check the current return conditions while the parcel is still at the warehouse. Ask whether seller approval, shipping charges or deadlines apply before assuming a return is available.
+When checking the status later, reference the existing request and order number. A clear sequence of the original option, observed issue and requested resolution makes the case easier to review.
+###
+tracking|Track a CNShopper order and international parcel|https://cnshopper.com/support/contact-us
+Identify the shipment leg first. Seller-to-warehouse delivery belongs to the original item order, while international tracking starts with the submitted parcel.
+For a tracking gap, record the last visible scan, carrier and parcel number. Check whether the order is still at intake, waiting for dispatch or already with an international carrier.
+If you contact support, include the order or parcel number and tracking number together. A dated screenshot of the last scan provides context when tracking services display different updates.
