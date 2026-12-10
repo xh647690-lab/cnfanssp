@@ -1,0 +1,5 @@
+---
+import { origin } from '../catalog.js';
+const { categories } = Astro.props;
+---
+<div class="categories">{categories.map(category => <a href={origin + category.path} data-category={category.path}>{category.name}</a>)}</div>

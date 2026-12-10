@@ -1,0 +1,1 @@
+export const languages = {en:'English',zh:'简体中文',es:'Español',fr:'Français',de:'Deutsch',it:'Italiano',pt:'Português',nl:'Nederlands',pl:'Polski',ro:'Română',sv:'Svenska',da:'Dansk',fi:'Suomi',el:'Ελληνικά',cs:'Čeština',hu:'Magyar',bg:'Български',sk:'Slovenčina',hr:'Hrvatski',lt:'Lietuvių',ja:'日本語',ko:'한국어'};

@@ -1,0 +1,35 @@
+---
+import '../site.css';
+import { catalogUrl } from '../catalog.js';
+import { languages } from '../languages.js';
+const { title = 'CNShopper Spreadsheet' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+<link rel="icon" type="image/png" href="/brand/favicon.png" />
+<link rel="apple-touch-icon" href="/brand/favicon.png" />
+<title>{title}</title>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="/" aria-label="CNShopper"><img src="/brand/logo.png" alt="CNShopper" width="255" height="68" /></a>
+<nav>
+<a href="/categories/" data-t="categories">Categories</a>
+<a href="/products/" data-t="products">Products</a>
+<a href="/faq/" data-copy="FAQ" data-zh="常见问题">FAQ</a>
+<a href="/guides/" data-t="guides">Guides</a>
+</nav>
+<div class="tools">
+<select id="language" aria-label="Language">{Object.entries(languages).map(([code, label]) => <option value={code}>{label}</option>)}</select>
+<a class="button dark" href="https://cnshopper.com/register" data-t="register">Sign up</a>
+</div>
+</div></header>
+<slot />
+<footer class="wrap"><a href={catalogUrl}>CNFansSP</a><a href="https://cnshopper.com/">CNShopper</a><span data-t="independent">Independent catalog</span></footer>
+<script src="../locale.js"></script>
+</body>
+</html>

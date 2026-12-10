@@ -1,0 +1,8 @@
+---
+import { origin } from '../catalog.js';
+---
+<form action={origin + '/search.html'} method="get" role="search">
+<input type="hidden" name="channelid" value="2" />
+<input required name="keywords" type="search" aria-label="Search products" placeholder="Search products" />
+<button class="button" data-t="search">Search</button>
+</form>

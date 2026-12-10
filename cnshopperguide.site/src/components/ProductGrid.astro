@@ -1,0 +1,7 @@
+---
+import { origin } from '../catalog.js';
+import EditorialText from './EditorialText.astro';
+import { chineseProductName } from '../product-names.js';
+const { items } = Astro.props;
+---
+<div class="grid">{items.map(item => <a class="card" href={origin + item.path}><img loading="lazy" src={item.image} alt={item.name} data-alt={item.name} data-zh={chineseProductName(item.name)} /><div><strong><EditorialText en={item.name} zh={chineseProductName(item.name)} /></strong><span>¥{item.price}</span></div></a>)}</div>

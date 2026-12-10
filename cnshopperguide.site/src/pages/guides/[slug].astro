@@ -1,0 +1,27 @@
+---
+import Layout from '../../components/Layout.astro';
+import EditorialText from '../../components/EditorialText.astro';
+import { guides, sources } from '../../editorial.js';
+import { chineseGuides, chineseSources } from '../../editorial-zh.js';
+export function getStaticPaths() {
+  return guides.map(guide => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+const { guide } = Astro.props;
+const [title, summary, sections] = chineseGuides[guide.slug];
+---
+<Layout title={guide.title + ' | CNShopper Spreadsheet'}>
+<main class="wrap subpage reading">
+<a href="/guides/" data-t="guides">Guides</a>
+<article class="guide">
+<h1><EditorialText en={guide.title} zh={title} /></h1>
+<p class="lead"><EditorialText en={guide.summary} zh={summary} /></p>
+{guide.sections.map(([heading, body], index) => <section>
+<h2><EditorialText en={heading} zh={sections[index][0]} /></h2>
+<p><EditorialText en={body} zh={sections[index][1]} /></p>
+</section>)}
+<details class="faq-group"><summary data-t="references">References</summary><ul>
+{guide.refs.map(ref => <li><a href={sources[ref][1]}><EditorialText en={sources[ref][0]} zh={chineseSources[ref]} /></a></li>)}
+</ul></details>
+</article>
+</main>
+</Layout>

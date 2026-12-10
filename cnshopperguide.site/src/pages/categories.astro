@@ -1,0 +1,12 @@
+---
+import Layout from '../components/Layout.astro';
+import CategoryList from '../components/CategoryList.astro';
+import { getCatalog } from '../catalog.js';
+const { categories } = await getCatalog();
+---
+<Layout title="Categories | CNShopper Spreadsheet">
+<main class="wrap subpage">
+<h1 data-t="categories">Categories</h1>
+<CategoryList categories={categories} />
+</main>
+</Layout>

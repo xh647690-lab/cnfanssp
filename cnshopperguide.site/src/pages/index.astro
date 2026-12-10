@@ -1,0 +1,37 @@
+---
+import { getCatalog, origin, catalogUrl } from '../catalog.js';
+import { guides, faqGroups } from '../editorial.js';
+import { chineseGuides, chineseFaq } from '../editorial-zh.js';
+import Layout from '../components/Layout.astro';
+import Search from '../components/Search.astro';
+import CategoryList from '../components/CategoryList.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+import { chineseProductName } from '../product-names.js';
+import EditorialText from '../components/EditorialText.astro';
+const { categories, featured, seller, items } = await getCatalog();
+const latestGuides = guides.slice(-3).reverse();
+const latestFaq = faqGroups.at(-1)[1].slice(-3).reverse();
+---
+<Layout>
+<main class="wrap">
+<section class="hero">
+<div class="intro">
+<p class="source">CNFansSP</p>
+<h1>CNShopper<br /><span data-t="sheet">Spreadsheet</span></h1>
+<Search />
+<a class="catalog" href={catalogUrl} data-t="catalog">Open full catalog</a>
+</div>
+<article class="feature">
+<a href={origin + featured.path}><img src={featured.image} alt={featured.name} data-alt={featured.name} data-zh={chineseProductName(featured.name)} fetchpriority="high" /></a>
+<div class="feature-meta"><div><small>Weidian · 7632511460</small><h2><a href={origin + featured.path}><EditorialText en={featured.name} zh={chineseProductName(featured.name)} /></a></h2></div><strong>¥{featured.price}</strong></div>
+<div class="feature-links"><a href={origin + featured.path} data-t="details">View details</a><a href={seller} data-t="seller">Seller listing</a></div>
+</article>
+</section>
+<section><div class="section-title"><h2 data-t="categories">Categories</h2><a href="/categories/" data-t="seeAll">See all</a></div><CategoryList categories={categories} /></section>
+<section><div class="section-title"><h2 data-t="products">Products</h2><a href="/products/" data-t="seeAll">See all</a></div><ProductGrid items={items} /></section>
+<section><div class="section-title"><h2><span data-copy="FAQ" data-zh="常见问题">FAQ</span></h2><a href="/faq/" data-t="seeAll">See all</a></div>
+<div class="story-grid">{latestFaq.map(([question], index) => <a href={'/faq/#q-' + (24 - index)} class="story"><EditorialText en={question} zh={chineseFaq[23-index][0]} /></a>)}</div></section>
+<section><div class="section-title"><h2 data-t="guides">Guides</h2><a href="/guides/" data-t="seeAll">See all</a></div>
+<div class="story-grid">{latestGuides.map(guide => <a href={'/guides/' + guide.slug + '/'} class="story"><EditorialText en={guide.title} zh={chineseGuides[guide.slug][0]} /></a>)}</div></section>
+</main>
+</Layout>

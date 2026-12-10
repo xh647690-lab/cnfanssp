@@ -1,0 +1,38 @@
+---
+import Layout from '../components/Layout.astro';
+import EditorialText from '../components/EditorialText.astro';
+import { faqGroups, sources } from '../editorial.js';
+import { chineseFaq, chineseGroups } from '../editorial-zh.js';
+let index = 0;
+---
+<Layout title="FAQ | CNShopper Spreadsheet">
+<main class="wrap subpage reading">
+<h1><span data-copy="FAQ" data-zh="常见问题">FAQ</span></h1>
+{faqGroups.map(([title, questions], group) => (
+<details class="faq-group" open={group === 0}>
+<summary><EditorialText en={title} zh={chineseGroups[group]} /></summary>
+{questions.map(([question, answer, ref]) => {
+const number = index++;
+return <details class="faq-item" id={'q-' + (number + 1)}>
+<summary><EditorialText en={question} zh={chineseFaq[number][0]} /></summary>
+<p><EditorialText en={answer} zh={chineseFaq[number][1]} /></p>
+<p><a href={sources[ref][1]} data-t="sourceLink">Reference</a></p>
+</details>;
+})}
+</details>
+))}
+</main>
+<script>
+function revealQuestion() {
+  const fragment = location.hash.slice(1);
+  const question = /^q-\d+$/.test(fragment) ? document.getElementById(fragment) : null;
+  if (!(question instanceof HTMLDetailsElement)) return;
+  const group = question.closest('.faq-group');
+  if (group instanceof HTMLDetailsElement) group.open = true;
+  question.open = true;
+  question.scrollIntoView();
+}
+revealQuestion();
+window.addEventListener('hashchange', revealQuestion);
+</script>
+</Layout>

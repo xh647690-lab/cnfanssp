@@ -1,0 +1,17 @@
+---
+import Layout from '../../components/Layout.astro';
+import EditorialText from '../../components/EditorialText.astro';
+import { guides } from '../../editorial.js';
+import { chineseGuides } from '../../editorial-zh.js';
+---
+<Layout title="Guides | CNShopper Spreadsheet">
+<main class="wrap subpage reading">
+<h1 data-t="guides">Guides</h1>
+<div class="guide-index">
+{guides.slice().reverse().map(guide => <a class="story" href={'/guides/' + guide.slug + '/'}>
+<strong><EditorialText en={guide.title} zh={chineseGuides[guide.slug][0]} /></strong>
+<small><EditorialText en={guide.summary} zh={chineseGuides[guide.slug][1]} /></small>
+</a>)}
+</div>
+</main>
+</Layout>

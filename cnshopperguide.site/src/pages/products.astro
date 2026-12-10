@@ -1,0 +1,14 @@
+---
+import Layout from '../components/Layout.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+import Search from '../components/Search.astro';
+import { getCatalog, catalogUrl } from '../catalog.js';
+const { items, featured } = await getCatalog();
+---
+<Layout title="Products | CNShopper Spreadsheet">
+<main class="wrap subpage">
+<div class="section-title"><h1 data-t="products">Products</h1><a href={catalogUrl} data-t="catalog">Open full catalog</a></div>
+<Search />
+<ProductGrid items={[featured, ...items]} />
+</main>
+</Layout>
