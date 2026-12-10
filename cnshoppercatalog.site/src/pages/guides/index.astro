@@ -1,0 +1,12 @@
+---
+import Layout from '../../components/Layout.astro';
+import {articles} from '../../content.mjs';
+---
+<Layout title="CNShopper Guides" description="Explore CNShopper guides on Weidian links, Taobao and 1688 buying, QC photos, payment and shipping.">
+<main class="shell editorial">
+<h1 data-text="CNShopper Guides">CNShopper Guides</h1>
+<div class="guide-list">{[...articles].reverse().map(([slug,title,,body]) =>
+  <article><h2><a href={'/guides/'+slug+'/'} data-text={title}>{title}</a></h2><p data-text={body.split('|')[0]}>{body.split('|')[0]}</p></article>
+)}</div>
+</main>
+</Layout>

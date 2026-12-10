@@ -1,0 +1,11 @@
+---
+import Layout from '../../components/Layout.astro';
+import {questions,faqSource} from '../../content.mjs';
+---
+<Layout title="CNShopper FAQ" description="Answers about CNShopper orders, product links, QC photos, parcel consolidation and shipping.">
+<main class="shell editorial">
+<h1 data-text="FAQ">FAQ</h1>
+{questions.map(([question,answer],index) => <details id={'q-'+(index+1)}><summary data-text={question}>{question}</summary><p data-text={answer}>{answer}</p></details>)}
+<p><a href={faqSource} data-text="Reference">Reference</a></p>
+</main>
+</Layout>

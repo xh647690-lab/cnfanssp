@@ -1,0 +1,42 @@
+---
+import {categories, products, origin} from '../catalog.mjs';
+const featured = products.find(item => item.href.endsWith('/6667.html'));
+import Layout from '../components/Layout.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+import {questions,recentQuestions,recentGuides} from '../content.mjs';
+const buy = 'https://cnshopper.com/product/weidian/7632511460';
+---
+<Layout>
+<main class="shell">
+<section class="hero">
+<div class="intro">
+<h1>CNShopper<br/><span data-copy="2">Product catalog</span></h1>
+<p data-copy="6">Catalog supplied by CNFansSP</p>
+<form action={origin + '/search.html'} method="get">
+<input type="hidden" name="channelid" value="2" />
+<input type="search" name="keywords" aria-label="Search" placeholder="Search" required data-search />
+<button class="button primary" data-copy="0">Search</button>
+</form>
+</div>
+{featured && <article class="featured">
+<a href={featured.href}><img src={featured.image} alt={featured.title} data-product-alt={featured.title} fetchpriority="high"/></a>
+<div><div class="feature-label"><h2><a href={featured.href} data-product={featured.title}>{featured.title}</a></h2><small><span data-platform="weidian">Weidian</span> · 7632511460</small></div><a href={buy} class="button primary" data-copy="5">Shop on CNShopper</a></div>
+</article>}
+</section>
+<section id="categories">
+<h2 data-copy="1">Categories</h2>
+<div class="categories">{categories.map(category => <a href={category.href} data-category={category.title}>{category.title}</a>)}</div>
+</section>
+<section id="catalog">
+<h2 data-copy="2">Product catalog</h2>
+<ProductGrid products={products} />
+</section>
+
+<div class="reading">
+<section><h2><a href="/faq/" data-text="FAQ">FAQ</a></h2>
+<div class="reading-cards">{recentQuestions.map(([question]) => <a href={'/faq/#q-' + (questions.findIndex(([title]) => title === question) + 1)} data-text={question}>{question}</a>)}</div></section>
+<section><h2><a href="/guides/" data-text="Guides">Guides</a></h2>
+<div class="reading-cards">{recentGuides.map(([slug,title]) => <a href={'/guides/' + slug + '/'} data-text={title}>{title}</a>)}</div></section>
+</div>
+</main>
+</Layout>

@@ -1,0 +1,7 @@
+---
+const {products} = Astro.props;
+---
+<div class="grid">{products.map(product => <article class="card">
+<a href={product.href}><img src={product.image} alt={product.title} data-product-alt={product.title} loading="lazy"/></a>
+<div><h3><a href={product.href} data-product={product.title}>{product.title}</a></h3><a href={product.href} data-copy="3">View details</a></div>
+</article>)}</div>

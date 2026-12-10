@@ -1,0 +1,35 @@
+---
+import Header from './Header.astro';
+const {title = 'CNShopper Spreadsheet', description} = Astro.props;
+const measurementId = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID;
+const origin = 'https://www.cnfanssp.com';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>
+<title>{title}</title>
+{description && <meta name="description" content={description} />}
+<link rel="icon" href="https://api.cnshopper.com/storage/admin/20260323-LXIFltkjsB35tcs5.png">
+<link rel="stylesheet" href="/catalog.css">
+{measurementId && /^G-[A-Z0-9]+$/.test(measurementId) && (
+  <>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}></script>
+    <script is:inline define:vars={{measurementId}}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', measurementId);
+    </script>
+  </>
+)}
+</head>
+<body>
+<Header />
+<slot />
+<footer class="shell"><a href={origin} data-copy="6">Catalog supplied by CNFansSP</a></footer>
+<script is:inline type="module" src="/language.js"></script>
+</body>
+</html>

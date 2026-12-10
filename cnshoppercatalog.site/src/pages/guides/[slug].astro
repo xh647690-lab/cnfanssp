@@ -1,0 +1,34 @@
+---
+import Layout from '../../components/Layout.astro';
+import {articles, questions, relatedQuestions, supplementalSources} from '../../content.mjs';
+
+export function getStaticPaths() {
+  return articles.map(article => ({params:{slug:article[0]},props:{article}}));
+}
+
+const [slug, title, , body, source] = Astro.props.article;
+const paragraphs = body.split('|');
+const extraSource = supplementalSources[slug];
+---
+<Layout title={title} description={paragraphs[0]}>
+  <main class="shell editorial story">
+    <a href="/guides/" data-text="CNShopper Guides">CNShopper Guides</a>
+    <article>
+      <h1 data-text={title}>{title}</h1>
+      {paragraphs.map(paragraph => <p data-text={paragraph}>{paragraph}</p>)}
+    </article>
+    <div class="references">
+      {slug === 'cnshopper-register' ? (
+        <a class="button primary" href={source} data-copy="4">Register</a>
+      ) : <a href={source} data-text="Reference">Reference</a>}
+      {extraSource && <a href={extraSource}><span data-text="Reference">Reference</span> · {new URL(extraSource).hostname}</a>}
+    </div>
+    <section>
+      <h2><a href="/faq/" data-text="FAQ">FAQ</a></h2>
+      {relatedQuestions[slug].map(number => {
+        const [question, answer] = questions[number - 1];
+        return <details><summary data-text={question}>{question}</summary><p data-text={answer}>{answer}</p></details>;
+      })}
+    </section>
+  </main>
+</Layout>

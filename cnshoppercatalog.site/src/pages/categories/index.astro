@@ -1,0 +1,12 @@
+---
+import Layout from '../../components/Layout.astro';
+import {categories} from '../../catalog.mjs';
+---
+<Layout title="CNShopper · Categories">
+<main class="shell editorial">
+<h1 data-copy="1">Categories</h1>
+<div class="guide-list category-list">
+{categories.map(({title,href}) => <article><h2><a href={href} data-category={title}>{title}</a></h2></article>)}
+</div>
+</main>
+</Layout>

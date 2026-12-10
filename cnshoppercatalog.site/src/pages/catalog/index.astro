@@ -1,0 +1,16 @@
+---
+import Layout from '../../components/Layout.astro';
+import ProductGrid from '../../components/ProductGrid.astro';
+import {origin, products} from '../../catalog.mjs';
+---
+<Layout title="CNShopper Product Catalog">
+  <main class="shell editorial">
+    <h1 data-copy="2">Product catalog</h1>
+    <form class="catalog-search" action={origin + '/search.html'} method="get" role="search">
+      <input type="hidden" name="channelid" value="2" />
+      <input type="search" name="keywords" aria-label="Search" placeholder="Search" required data-search />
+      <button class="button primary" data-copy="0">Search</button>
+    </form>
+    <ProductGrid products={products} />
+  </main>
+</Layout>

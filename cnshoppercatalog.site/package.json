@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "astro": "^5.18.2",
+    "cheerio": "^1.2.0"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "astro build"
+  }
+}
