@@ -6,6 +6,9 @@ const origin = 'https://www.cnfanssp.com';
 <!doctype html>
 <html lang="en">
 <head>
+{import.meta.env.PROD && <Fragment>
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-DPKDFXN5F4"></script><script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-DPKDFXN5F4');</script>
+</Fragment>}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href={new URL(Astro.url.pathname, "https://cnshoppercatalog.store").href}>
