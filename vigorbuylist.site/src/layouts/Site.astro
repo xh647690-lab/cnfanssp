@@ -1,0 +1,136 @@
+---
+import { keys, languages, english } from '../lib/languages.mjs';
+import { copy } from '../lib/locale-content.mjs';
+import '../pages/style.css';
+
+const { titleKey = 'title', descriptionKey = 'description', active = '/' } = Astro.props;
+const labels = { ...english, ...copy };
+const icon = 'https://cdn.static.vigorbuy.com/assets/favicon/favicon_32.ico';
+const logo = '/vigorbuy-logo.png';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const rawMeasurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
+const measurementId = /^G-[A-Z0-9]+$/.test(rawMeasurementId ?? '') ? rawMeasurementId : undefined;
+const links = [['/', 'home'], ['/spreadsheet/', 'catalog'], ['/categories/', 'categories'], ['/faq/', 'faq'], ['/guides/', 'guides']];
+const base = Object.fromEntries(Object.entries(languages).map(([code, [, terms]]) => [
+  code, Object.fromEntries(keys.map((key, index) => [key, terms.split('|')[index]]))
+]));
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="canonical" href={canonical} />
+  <meta name="description" content={labels[descriptionKey]} />
+  <link rel="icon" sizes="32x32" href={icon} />
+  <title>{labels[titleKey]}</title>
+  {measurementId && (
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}></script>
+  )}
+  {measurementId && (
+    <script define:vars={{ measurementId }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', measurementId);
+    </script>
+  )}
+  <script is:inline>
+    try {
+      const preferred = localStorage.getItem('vigorbuy-language');
+      if (preferred && preferred !== 'en') document.documentElement.dataset.localePending = '';
+    } catch {}
+  </script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell bar">
+      <a class="brand" href="/"><img src={logo} width="150" height="44" alt="VigorBuy" /></a>
+      <nav>
+        {links.map(([url, key]) => <a aria-current={active === url ? 'page' : undefined} href={url} data-text={key}>{labels[key]}</a>)}
+      </nav>
+      <div class="tools">
+        <label class="language">
+          <span class="sr" data-text="language">{labels.language}</span>
+          <span aria-hidden="true">◎</span>
+          <select id="language">
+            {Object.entries(languages).map(([code, [name]]) => <option value={code}>{name}</option>)}
+          </select>
+        </label>
+        <a href="https://vigorbuy.com/signUp" class="join" data-text="register">{labels.register}</a>
+      </div>
+    </div>
+  </header>
+  <main class="shell"><slot /></main>
+  <footer class="shell footer"><a href="https://www.cnfanssp.com/" data-text="source">{labels.source}</a></footer>
+  <script define:vars={{ base, titleKey, descriptionKey }}>
+    const root = document.documentElement;
+    const language = document.getElementById('language');
+    const options = Array.from(language.options, option => [option, option.textContent]);
+    const bindings = [
+      ...Array.from(document.querySelectorAll('[data-text]'), node => ({
+        node, key: node.dataset.text, attribute: 'textContent', original: node.textContent
+      })),
+      ...Array.from(document.querySelectorAll('[data-placeholder]'), node => ({
+        node, key: node.dataset.placeholder, attribute: 'placeholder', original: node.placeholder
+      })),
+      ...Array.from(document.querySelectorAll('[data-alt]'), node => ({
+        node, key: node.dataset.alt, attribute: 'alt', original: node.alt
+      }))
+    ];
+    const description = document.querySelector('meta[name="description"]');
+    const originalTitle = document.title;
+    const originalDescription = description.content;
+    const cache = { en: Promise.resolve({}) };
+    let revision = 0;
+
+    async function apply(code) {
+      const selected = Object.hasOwn(base, code) ? code : 'en';
+      const request = ++revision;
+      if (!cache[selected]) {
+        cache[selected] = fetch(`/languages/${selected}.json`, { signal: AbortSignal.timeout(6000) }).then(response => {
+          if (!response.ok) throw new Error('Language file unavailable');
+          return response.json();
+        });
+      }
+      let content;
+      try { content = await cache[selected]; }
+      catch {
+        delete cache[selected];
+        if (request === revision) {
+          language.value = root.lang;
+          delete root.dataset.localePending;
+        }
+        return;
+      }
+      if (request !== revision) return;
+      const labels = { ...base[selected], ...content };
+      language.value = selected;
+      root.lang = selected;
+      document.title = labels[titleKey] ?? originalTitle;
+      description.content = labels[descriptionKey] ?? originalDescription;
+      for (const { node, key, attribute, original } of bindings) {
+        const translated = labels[key];
+        node[attribute] = !translated ? original : node.dataset.number ? `${translated}-${node.dataset.number}` : translated;
+      }
+      const languageNames = new Intl.DisplayNames([selected], { type: 'language', fallback: 'none' });
+      for (const [option, original] of options) option.textContent = languageNames.of(option.value === 'zh' ? 'zh-Hans' : option.value) ?? original;
+      delete root.dataset.localePending;
+      try { localStorage.setItem('vigorbuy-language', selected); } catch {}
+    }
+
+    let saved;
+    try { saved = localStorage.getItem('vigorbuy-language'); } catch {}
+    apply(saved);
+    language.addEventListener('change', () => apply(language.value));
+
+    function openQuestion() {
+      if (location.hash && document.getElementById(location.hash.slice(1)) instanceof HTMLDetailsElement) {
+        document.getElementById(location.hash.slice(1)).open = true;
+      }
+    }
+    openQuestion();
+    addEventListener('hashchange', openQuestion);
+  </script>
+</body>
+</html>

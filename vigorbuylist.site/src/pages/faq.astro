@@ -1,0 +1,26 @@
+---
+import Site from '../layouts/Site.astro';
+import { faqGroups, references } from '../lib/editorial.mjs';
+import { extra } from '../lib/locale-content.mjs';
+import { english } from '../lib/languages.mjs';
+const labels = { ...english, ...extra };
+---
+<Site active="/faq/" titleKey="faqTitle" descriptionKey="faqIntro">
+  <section class="page-intro">
+    <h1 data-text="faqTitle">{extra.faqTitle}</h1>
+    <p data-text="faqIntro">{extra.faqIntro}</p>
+  </section>
+  <div class="faq-groups">
+    {faqGroups.map(([label, questions]) => (
+      <section class="faq-group">
+        <h2 data-text={label}>{labels[label]}</h2>
+        {questions.map(([slug, question, answer, ref]) => (
+          <details id={slug} name={label}>
+            <summary data-text={`faq.${slug}.question`}>{question}</summary>
+            <div><p data-text={`faq.${slug}.answer`}>{answer}</p><a href={references[ref][1]} data-text={`ref.${ref}`}>{references[ref][0]}</a></div>
+          </details>
+        ))}
+      </section>
+    ))}
+  </div>
+</Site>

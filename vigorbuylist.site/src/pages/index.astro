@@ -1,0 +1,68 @@
+---
+import Site from '../layouts/Site.astro';
+import Search from '../components/Search.astro';
+import Categories from '../components/Categories.astro';
+import Products from '../components/Products.astro';
+import { productLabel } from '../lib/product-labels.mjs';
+import { featured, products } from '../lib/catalog.mjs';
+import { english as t } from '../lib/languages.mjs';
+import { extra } from '../lib/locale-content.mjs';
+import { articles, faqGroups } from '../lib/editorial.mjs';
+
+const photos = [featured, ...products.filter(item => item.url !== featured.url)].slice(0, 3);
+const questions = faqGroups.flatMap(([, questions]) => questions).slice(0, 3);
+---
+<Site>
+  <section class="hero">
+    <div class="hero-copy">
+      <h1 data-text="title">{t.title}</h1>
+      <p data-text="description">{t.description}</p>
+      <Search />
+    </div>
+    <div class="hero-media">
+      {photos.map((item, index) => {
+        const { key, number } = productLabel(item.name);
+        return (
+        <a class:list={['tile', index === 0 && 'feature']} href={item.url}>
+          <img src={item.image} alt={item.name} data-alt={key} data-number={number} width="400" height="360" decoding="async" fetchpriority={index === 0 ? 'high' : 'auto'} />
+          {index === 0 && <div class="caption"><strong data-text={key} data-number={number}>{item.name}</strong><span>#{featured.sellerId}</span></div>}
+        </a>
+        );
+      })}
+    </div>
+  </section>
+  <section class="section">
+    <h2 data-text="browse">{t.browse}</h2>
+    <Categories />
+  </section>
+  <section class="section" id="products">
+    <div class="section-head">
+      <h2 data-text="picks">{t.picks}</h2><a href="/spreadsheet/" data-text="all">{t.all}</a>
+    </div>
+    <Products limit={8} />
+  </section>
+  <div class="home-editorial">
+    <section class="section">
+      <div class="section-head"><h2 data-text="latestFaq">{extra.latestFaq}</h2><a href="/faq/" data-text="allFaq">{extra.allFaq}</a></div>
+      <div class="teasers">
+        {questions.map(([slug, question, answer]) => (
+          <a class="teaser" href={`/faq/#${slug}`}>
+            <h3 data-text={`faq.${slug}.question`}>{question}</h3>
+            <p data-text={`faq.${slug}.answer`}>{answer}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-head"><h2 data-text="latestGuides">{extra.latestGuides}</h2><a href="/guides/" data-text="allGuides">{extra.allGuides}</a></div>
+      <div class="teasers">
+        {articles.slice(0, 3).map(article => (
+          <a class="teaser" href={`/guides/${article.slug}/`}>
+            <h3 data-text={`guide.${article.slug}.title`}>{article.title}</h3>
+            <p data-text={`guide.${article.slug}.summary`}>{article.summary}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</Site>

@@ -1,0 +1,29 @@
+---
+import Site from '../../layouts/Site.astro';
+import { articles, references } from '../../lib/editorial.mjs';
+import { extra } from '../../lib/locale-content.mjs';
+export function getStaticPaths() {
+  return articles.map(article => ({ params: { slug: article.slug }, props: { article } }));
+}
+const { article } = Astro.props;
+const key = `guide.${article.slug}`;
+---
+<Site active="/guides/" titleKey={`${key}.title`} descriptionKey={`${key}.summary`}>
+  <article class="reader">
+    <header class="page-intro">
+      <a href="/guides/" class="reader-back" data-text="guidesBack">{extra.guidesBack}</a>
+      <h1 data-text={`${key}.title`}>{article.title}</h1>
+      <p data-text={`${key}.intro`}>{article.intro}</p>
+    </header>
+    {article.sections.map(([heading, detail], index) => (
+      <section class="reader-section">
+        <h2 data-text={`${key}.${index}.heading`}>{heading}</h2>
+        <p data-text={`${key}.${index}.detail`}>{detail}</p>
+      </section>
+    ))}
+    <aside class="references">
+      <h2 data-text="sources">{extra.sources}</h2>
+      <ul>{article.sources.map(ref => <li><a href={references[ref][1]} data-text={`ref.${ref}`}>{references[ref][0]}</a></li>)}</ul>
+    </aside>
+  </article>
+</Site>

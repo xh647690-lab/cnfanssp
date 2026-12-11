@@ -1,0 +1,21 @@
+---
+import { english as t } from '../lib/languages.mjs';
+import { searchUrl, featured } from '../lib/catalog.mjs';
+---
+<form class="search" role="search" action={searchUrl} method="get">
+  <span class="lens" aria-hidden="true"></span>
+  <input type="hidden" name="channelid" value="2" />
+  <label for="keyword" class="sr" data-text="search">{t.search}</label>
+  <input id="keyword" type="search" name="keywords" placeholder={t.placeholder} data-placeholder="placeholder" required />
+  <button data-text="search">{t.search}</button>
+</form>
+<script define:vars={{ sampleId: featured.sellerId, sampleName: featured.name }}>
+  const field = document.getElementById('keyword');
+  field.form.addEventListener('submit', () => {
+    const query = field.value.trim();
+    const weidian = /^(?:https?:\/\/)?(?:www\.)?weidian\.com\/item\.html\?([^#]+)/i.exec(query);
+    if (query === sampleId || (weidian && new URLSearchParams(weidian[1]).get('itemID') === sampleId)) {
+      field.value = sampleName;
+    }
+  });
+</script>

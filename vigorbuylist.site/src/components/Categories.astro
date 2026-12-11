@@ -1,0 +1,11 @@
+---
+import { categories } from '../lib/catalog.mjs';
+import { categoryLabels } from '../lib/locale-content.mjs';
+const { grid = false } = Astro.props;
+---
+<div class:list={['categories', grid && 'category-grid']}>
+  {categories.map(category => {
+    const id = new URL(category.url).pathname.replaceAll('/', '').toLowerCase();
+    return <a href={category.url} data-text={categoryLabels[id] && 'cat.' + id}>{categoryLabels[id] ?? category.name}</a>;
+  })}
+</div>

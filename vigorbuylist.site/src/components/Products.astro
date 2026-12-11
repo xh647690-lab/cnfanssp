@@ -1,0 +1,26 @@
+---
+import { productLabel } from '../lib/product-labels.mjs';
+import { featured, products } from '../lib/catalog.mjs';
+import { english as t } from '../lib/languages.mjs';
+const { limit = products.length } = Astro.props;
+---
+<div class="products">
+  {products.slice(0, limit).map(item => {
+    const { key, number } = productLabel(item.name);
+    return (
+    <article class="card">
+      <a href={item.url} class="card-photo">
+        <img src={item.image} alt={item.name} data-alt={key} data-number={number} width="360" height="290" loading="lazy" decoding="async" />
+      </a>
+      <div class="card-copy">
+        <h3><a href={item.url} data-text={key} data-number={number}>{item.name}</a></h3>
+        {item.price && <span class="price">{item.price}</span>}
+        <div class="card-actions">
+          <a href={item.url} data-text="detail">{t.detail}</a>
+          {item.url === featured.url && <a href={featured.buy} class="buy" data-text="buy">{t.buy}</a>}
+        </div>
+      </div>
+    </article>
+    );
+  })}
+</div>

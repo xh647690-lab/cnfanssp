@@ -1,0 +1,19 @@
+---
+import Site from '../layouts/Site.astro';
+import Search from '../components/Search.astro';
+import Products from '../components/Products.astro';
+import { catalogUrl } from '../lib/catalog.mjs';
+import { english as t } from '../lib/languages.mjs';
+import { extra } from '../lib/locale-content.mjs';
+---
+<Site active="/spreadsheet/" titleKey="title" descriptionKey="catalogIntro">
+  <section class="page-intro">
+    <h1 data-text="title">{t.title}</h1>
+    <p data-text="catalogIntro">{extra.catalogIntro}</p>
+    <Search />
+  </section>
+  <section class="section">
+    <div class="section-head"><h2 data-text="picks">{t.picks}</h2><a href={catalogUrl} data-text="all">{t.all}</a></div>
+    <Products />
+  </section>
+</Site>

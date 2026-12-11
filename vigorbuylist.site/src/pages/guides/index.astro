@@ -1,0 +1,19 @@
+---
+import Site from '../../layouts/Site.astro';
+import { articles } from '../../lib/editorial.mjs';
+import { extra } from '../../lib/locale-content.mjs';
+---
+<Site active="/guides/" titleKey="guidesTitle" descriptionKey="guidesIntro">
+  <section class="page-intro">
+    <h1 data-text="guidesTitle">{extra.guidesTitle}</h1>
+    <p data-text="guidesIntro">{extra.guidesIntro}</p>
+  </section>
+  <div class="guide-list">
+    {articles.map(article => (
+      <a class="teaser" href={`/guides/${article.slug}/`}>
+        <h2 data-text={`guide.${article.slug}.title`}>{article.title}</h2>
+        <p data-text={`guide.${article.slug}.summary`}>{article.summary}</p>
+      </a>
+    ))}
+  </div>
+</Site>

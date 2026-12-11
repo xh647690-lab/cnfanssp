@@ -1,0 +1,19 @@
+---
+import Site from '../layouts/Site.astro';
+import Categories from '../components/Categories.astro';
+import Products from '../components/Products.astro';
+import { catalogUrl } from '../lib/catalog.mjs';
+import { english as t } from '../lib/languages.mjs';
+import { extra } from '../lib/locale-content.mjs';
+---
+<Site active="/categories/" titleKey="browse" descriptionKey="categoryIntro">
+  <section class="page-intro">
+    <h1 data-text="browse">{t.browse}</h1>
+    <p data-text="categoryIntro">{extra.categoryIntro}</p>
+  </section>
+  <section class="section"><Categories grid /></section>
+  <section class="section">
+    <div class="section-head"><h2 data-text="picks">{t.picks}</h2><a href={catalogUrl} data-text="all">{t.all}</a></div>
+    <Products limit={6} />
+  </section>
+</Site>
