@@ -1,0 +1,143 @@
+---
+import css from '../style.css?raw';
+import client from '../client.js?raw';
+import translations from '../languages.json';
+import { faq, guides } from '../editorial/guides.mjs';
+import { labels, messageIds } from '../editorial/locale.mjs';
+
+const { page = 'home', guide } = Astro.props;
+const nav = [
+  { path: '/', page: 'home', copy: 0 },
+  { path: '/catalog/', page: 'catalog', key: 'catalog', label: 'Catalog' },
+  { path: '/categories/', page: 'categories', key: 'categories', label: 'Categories' },
+  { path: '/faq/', page: 'faq', copy: 1 },
+  { path: '/guides/', page: 'guides', copy: 2 },
+];
+const current = nav.find(item => item.page === page);
+const title = guide?.title ?? (current?.copy > 0 ? labels[current.copy] : current?.label) ?? 'VigorBuy Spreadsheet';
+const logo = 'https://cdn.static.vigorbuy.com/assets/favicon/favicon_48.ico';
+const icon = 'https://cdn.static.vigorbuy.com/assets/favicon/favicon_32.ico';
+const featured = ['/faq/', '/guides/'];
+const description = guide?.summary ?? translations.en[5];
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="description" content={description} data-description-copy={guide ? messageIds.get(guide.summary) : undefined} />
+<link rel="icon" href={icon} sizes="32x32" />
+<title>{title === 'VigorBuy Spreadsheet' ? title : title + ' | VigorBuy Spreadsheet'}</title>
+<style is:inline set:html={css}></style>
+</head>
+<body data-page={page}>
+<header class="header">
+  <div class="wrap top">
+    <a class="brand" href="/"><img src={logo} alt="" width="40" height="40" /><span>Vigor<span>Buy</span><small data-t="sheet">Spreadsheet</small></span></a>
+    <nav>
+      {nav.map(item => <a href={item.path} aria-current={page === item.page || (guide && item.page === 'guides') ? 'page' : undefined} data-t={item.key} data-copy={item.copy}>{item.label ?? labels[item.copy]}</a>)}
+    </nav>
+    <div class="controls">
+      <select id="language" aria-label="Language">
+        {Object.entries(translations).map(([code, [name]]) => <option value={code}>{name}</option>)}
+      </select>
+      <a class="button register" href="https://vigorbuy.com/signUp" data-t="register">Join VigorBuy</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  {page === 'home' && (
+    <section class="hero">
+      <div class="intro">
+        <h1>VigorBuy<br/><span data-t="sheet">Spreadsheet</span></h1>
+        <p data-t="intro">Find products from CNFansSP and open the matching listing to explore or order.</p>
+        <form action="https://www.cnfanssp.com/search.html" method="get" role="search">
+          <input type="search" name="keywords" required placeholder="Search products or enter an item ID" data-placeholder="placeholder" aria-label="Search products or enter an item ID" />
+          <button class="button" data-t="search">Search</button>
+        </form>
+        <a class="hero-link" href="/catalog/" data-t="browse">Browse the catalog</a>
+      </div>
+      <div class="hero-visual" id="hero-visual"></div>
+    </section>
+  )}
+  {page === 'catalog' && (
+    <section class="subhead">
+      <h1 data-t="catalog">Catalog</h1>
+      <form class="search-light" action="https://www.cnfanssp.com/search.html" method="get" role="search">
+        <input type="search" name="keywords" required placeholder="Search products or enter an item ID" data-placeholder="placeholder" aria-label="Search products or enter an item ID" />
+        <button class="button" data-t="search">Search</button>
+      </form>
+    </section>
+  )}
+  {(page === 'home' || page === 'categories') && (
+    <section class:list={['categories', page === 'categories' && 'subhead']}>
+      <div class="section-head">
+        {page === 'home' ? <h2 data-t="categories">Categories</h2> : <h1 data-t="categories">Categories</h1>}
+        <a href={page === 'home' ? '/categories/' : 'https://www.cnfanssp.com/'} data-t={page === 'home' ? 'categories' : 'source'}>{page === 'home' ? 'Categories' : 'Open CNFansSP'}</a>
+      </div>
+      <div class="chips" id="chips"></div>
+    </section>
+  )}
+  {(page === 'home' || page === 'catalog') && (
+    <section class="catalog">
+      <div class="section-head"><h2 data-t="latest">Latest products</h2><a href={page === 'home' ? '/catalog/' : 'https://www.cnfanssp.com/AllProducts/'} data-t="all">View all products</a></div>
+      <div class="grid" id="products"></div>
+    </section>
+  )}
+  {(page === 'home' || page === 'catalog' || page === 'categories') && (
+    <div>
+      <p id="catalog-status" hidden></p>
+      <noscript><p><a href="https://www.cnfanssp.com/">CNFansSP</a></p></noscript>
+    </div>
+  )}
+  {page === 'home' && featured.map(path => path === '/faq/' ? (
+    <section class="editorial">
+      <div class="section-head"><h2 data-copy="1">{labels[1]}</h2><a href={path} data-copy="7">{labels[7]}</a></div>
+      <div class="editorial-grid">
+        {faq.slice(0, 3).map(([id, question, answer]) => <a class="editorial-card" href={path + '#' + id}><h3 data-copy={messageIds.get(question)}>{question}</h3><p data-copy={messageIds.get(answer)}>{answer}</p></a>)}
+      </div>
+    </section>
+  ) : (
+    <section class="editorial">
+      <div class="section-head"><h2 data-copy="2">{labels[2]}</h2><a href={path} data-copy="8">{labels[8]}</a></div>
+      <div class="editorial-grid">
+        {guides.slice(0, 3).map(item => <a class="editorial-card" href={path + item.slug + '/'}><h3 data-copy={messageIds.get(item.title)}>{item.title}</h3><p data-copy={messageIds.get(item.summary)}>{item.summary}</p></a>)}
+      </div>
+    </section>
+  ))}
+  {page === 'faq' && (
+    <section class="reading subhead">
+      <h1 data-copy="1">{labels[1]}</h1>
+      <p data-copy="4">{labels[4]}</p>
+      <div class="accordion">
+        {faq.map(([id, question, answer]) => <details id={id}><summary data-copy={messageIds.get(question)}>{question}</summary><p data-copy={messageIds.get(answer)}>{answer}</p></details>)}
+      </div>
+    </section>
+  )}
+  {page === 'guides' && (
+    <section class="subhead">
+      <h1 data-copy="2">{labels[2]}</h1>
+      <p data-copy="5">{labels[5]}</p>
+      <div class="editorial-grid guide-list">
+        {guides.map(item => <a class="editorial-card" href={'/guides/' + item.slug + '/'}><h2 data-copy={messageIds.get(item.title)}>{item.title}</h2><p data-copy={messageIds.get(item.summary)}>{item.summary}</p></a>)}
+      </div>
+    </section>
+  )}
+  {guide && (
+    <article class="reading subhead">
+      <a class="back" href="/guides/" data-copy="8">{labels[8]}</a>
+      <h1 data-copy={messageIds.get(guide.title)}>{guide.title}</h1>
+      <p class="deck" data-copy={messageIds.get(guide.summary)}>{guide.summary}</p>
+      {guide.sections.map(([heading, body]) => <section class="article-section"><h2 data-copy={messageIds.get(heading)}>{heading}</h2><p data-copy={messageIds.get(body)}>{body}</p></section>)}
+      <section class="source-list"><h2 data-copy="3">{labels[3]}</h2><ul>{guide.sources.map(link => <li><a href={link}>{new URL(link).hostname.replace(/^www\./, '')}</a></li>)}</ul></section>
+    </article>
+  )}
+</main>
+<footer><div class="wrap foot"><span>VigorBuy <span data-t="sheet">Spreadsheet</span></span><a href="https://www.cnfanssp.com/" data-t="source">Open CNFansSP</a></div></footer>
+<script type="application/json" id="ui-language-data" is:inline set:html={JSON.stringify(translations)}></script>
+<script type="application/json" id="page-language-data" is:inline>{"pageLanguagePlaceholder":true}</script>
+<script type="application/json" id="catalog-data" is:inline>{"catalogPlaceholder":true}</script>
+<script is:inline set:html={client}></script>
+</body>
+</html>

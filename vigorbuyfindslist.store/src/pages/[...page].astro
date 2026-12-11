@@ -1,0 +1,13 @@
+---
+import Site from '../components/Site.astro';
+import { guides } from '../editorial/guides.mjs';
+
+export function getStaticPaths() {
+  return [
+    ...['catalog', 'categories', 'faq', 'guides'].map(page => ({ params: { page }, props: { page } })),
+    ...guides.map(guide => ({ params: { page: 'guides/' + guide.slug }, props: { page: 'article', guide } })),
+  ];
+}
+const { page, guide } = Astro.props;
+---
+<Site page={page} guide={guide} />
