@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import GuideCard from '../../components/GuideCard.astro';
+import content from '../../editorial.json';
+---
+<Base title="VigorBuy Guides | Weidian links, QC and shipping" description={content.meta[2]}>
+  <main class="wrap editorial">
+    <section class="editorial-title"><h1 data-copy="m1">{content.meta[1]}</h1><p data-copy="m2">{content.meta[2]}</p></section>
+    <div class="part-switch" aria-label="VigorBuy">
+      <button type="button" data-panel="0" aria-pressed="true">1–5</button>
+      <button type="button" data-panel="1" aria-pressed="false">6–10</button>
+    </div>
+    {[0,1].map(group => <section class="guide-list" data-pane={group} hidden={group!==0}>
+      {content.articles.slice(group*5,group*5+5).map((entry,i) => <GuideCard {entry} index={group*5+i} />)}
+    </section>)}
+    <noscript><style>[data-pane][hidden]{display:block}</style></noscript>
+  </main>
+</Base>

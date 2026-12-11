@@ -1,0 +1,8 @@
+---
+const {entry, index} = Astro.props;
+const [slug,title,description] = entry;
+---
+<a class="editorial-card" href={`/guides/${slug}/`}>
+  <h3 data-copy={`a${index}t`}>{title}</h3>
+  <p data-copy={`a${index}d`}>{description}</p>
+</a>

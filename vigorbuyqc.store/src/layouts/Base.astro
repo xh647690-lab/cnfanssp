@@ -1,0 +1,32 @@
+---
+const {title = 'VigorBuy Spreadsheet', description = 'Browse products from CNFansSP and read VigorBuy buying guides.'} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="canonical" href={new URL(Astro.url.pathname, "https://vigorbuyqc.store").href}>
+  <meta name="description" content={description}>
+  <title>{title}</title>
+  <link rel="icon" href="https://cdn.static.vigorbuy.com/assets/favicon/favicon_32.ico" sizes="32x32">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="wordmark" href="/" aria-label="VigorBuy"><img src="https://vigorbuy.com/_nuxt/logo_ws.CqDtHTpO.png" width="160" height="44" alt="VigorBuy"></a>
+      <nav>
+        <a href="/#products" data-t="catalog">Spreadsheet</a>
+        <a href="/faq/" data-copy="m0">Frequently asked questions</a>
+        <a href="/guides/" data-copy="m1">Buying guides</a>
+        <label class="language"><span aria-hidden="true">◎</span><select id="language"></select></label>
+        <a class="primary" href="https://vigorbuy.com/signUp" data-t="join">Join VigorBuy</a>
+      </nav>
+    </div>
+  </header>
+  <slot />
+  <footer class="wrap"><span data-t="source">Data from</span> <a href="https://cnfanssp.com">CNFansSP</a></footer>
+  <script is:inline type="module" src="/app.js"></script>
+</body>
+</html>
