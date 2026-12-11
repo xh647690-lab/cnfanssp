@@ -6,3 +6,4 @@ keep_vars = true
 
 [vars]
 SITE_ORIGIN = "https://vigorbuyfindslist.store"
+GA_MEASUREMENT_ID = "G-T5V2YQQRND"
