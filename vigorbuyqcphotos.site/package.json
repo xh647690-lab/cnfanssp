@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "astro": "^5.18.2"
+  },
+  "name": "vigorbuyqcphotos-site",
+  "scripts": {
+    "build": "astro build && node worker/package.mjs"
+  }
+}

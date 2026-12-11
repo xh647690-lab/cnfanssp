@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import content from '../editorial.json';
+const article = content.articles[0];
+---
+<Base title="Buy with VigorBuy | VigorBuy QC Photos">
+  <main class="wrap">
+    <section class="group">
+      <h1 data-copy="a0t">{article[1]}</h1>
+      <p data-copy="a0d">{article[2]}</p>
+      <div class="categories">
+        <a class="primary" href="https://vigorbuy.com/signUp" data-t="join">Join VigorBuy</a>
+        <a href="https://vigorbuy.com/product/2/7632511460" data-t="buy">Buy on VigorBuy</a>
+        <a href="/guides/qc-photos/" data-copy="a2t">{content.articles[2][1]}</a>
+      </div>
+    </section>
+  </main>
+</Base>

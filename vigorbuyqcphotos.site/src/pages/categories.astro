@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+
+const categories = [
+  ['shoes', 'Shoes', 0], ['hoodies-sweaters', 'Sweatshirts', 1],
+  ['t-shirts', 'T-shirts', 2], ['jackets', 'Jackets', 3],
+  ['pants-shorts', 'Pants & shorts', 4], ['headwear', 'Headwear', 5],
+  ['accessories', 'Accessories', 6], ['electronics', 'Electronics', 8],
+  ['other-stuff', 'Other', 9], ['Jersey', 'Jerseys', 10],
+];
+---
+<Base title="Product Categories | VigorBuy QC Photos">
+  <main class="wrap">
+    <section class="group">
+      <h1 data-t="categories">Categories</h1>
+      <p data-t="intro">Explore products from CNFansSP.</p>
+      <div class="categories">
+        {categories.map(([path, label, index]) => <a href={'https://www.cnfanssp.com/' + path + '/'} data-category={index}>{label}</a>)}
+      </div>
+    </section>
+  </main>
+</Base>

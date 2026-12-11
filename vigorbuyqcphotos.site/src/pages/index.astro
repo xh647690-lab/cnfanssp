@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import GuideCard from '../components/GuideCard.astro';
+import content from '../editorial.json';
+---
+<Base>
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>VigorBuy QC <span data-t="photos">Photos</span></h1>
+        <p data-t="intro"></p>
+        <form action="https://www.cnfanssp.com/search.html" method="get">
+          <input type="hidden" name="channelid" value="2">
+          <input id="query" name="keywords" type="search" required>
+          <button class="primary" data-t="search">Search</button>
+        </form>
+        <p><a href="/guides/qc-photos/" data-copy="a2t">{content.articles[2][1]}</a></p>
+      </div>
+      <div id="feature"></div>
+    </section>
+    <section class="group" id="products" aria-labelledby="products-heading">
+      <div class="heading">
+        <h2 id="products-heading" data-t="recent"></h2>
+        <a href="https://www.cnfanssp.com/AllProducts/" data-t="all"></a>
+      </div>
+      <p id="status" role="status"></p>
+      <div id="grid" class="grid"></div>
+    </section>
+    <section class="group">
+      <h2><a href="/faq/" data-copy="m0">{content.meta[0]}</a></h2>
+      <div class="editorial-grid">
+        {content.faq.slice(-3).reverse().map(([q,a], offset) => {
+          const index = content.faq.length - 1 - offset;
+          return <a class="editorial-card" href={`/faq/#q${index}`}><h3 data-copy={`q${index}`}>{q}</h3><p data-copy={`f${index}`}>{a}</p></a>;
+        })}
+      </div>
+    </section>
+    <section class="group">
+      <div class="heading"><h2 data-copy="m1">{content.meta[1]}</h2><a href="/guides/" data-copy="m5">{content.meta[5]}</a></div>
+      <div class="editorial-grid">
+        {[2, 0, 1].map(index => <GuideCard entry={content.articles[index]} {index} />)}
+      </div>
+    </section>
+  </main>
+</Base>
