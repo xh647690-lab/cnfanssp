@@ -1,0 +1,17 @@
+---
+import Layout from '../../components/Layout.astro';
+import { loadCatalog } from '../../catalog.mjs';
+import { messages } from '../../languages.mjs';
+const { categories, source } = await loadCatalog();
+const keys = ['shoes', 'hoodies', 'tees', 'jackets', 'pants', 'hats', 'accessories'];
+const en = messages.en;
+---
+<Layout title={en.categories} titleKey="categories">
+  <main class="wrap reading">
+    <h1 data-copy="categories">{en.categories}</h1>
+    <div class="guides-list">
+      {categories.map((category, i) => <a class="editorial-card" href={category.url} data-copy={keys[i]}>{en[keys[i]]}</a>)}
+      <a class="editorial-card" href={`${source}/AllProducts/`} data-copy="all">{en.all}</a>
+    </div>
+  </main>
+</Layout>

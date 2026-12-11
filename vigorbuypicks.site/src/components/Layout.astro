@@ -1,0 +1,102 @@
+---
+import { languages, messages } from '../languages.mjs';
+import { labels } from '../editorial.mjs';
+import '../site.css';
+const { title, titleKey, description = messages.en.intro, descriptionKey = 'intro' } = Astro.props;
+const en = { ...messages.en, ...labels };
+const path = Astro.url.pathname;
+const nav = [['/','home'], ['/categories/','categories'], ['/faq/','faqNav'], ['/guides/','guides']];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-9ZXG37VVB1"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-9ZXG37VVB1');
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}> 
+  <meta name="description" content={description} data-description-key={descriptionKey}>
+  <meta name="page-title-key" content={titleKey}>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <title>{title} · VigorBuy</title>
+</head>
+<body>
+<header>
+  <div class="bar wrap">
+    <a class="brand" href="/"><img src="/vigorbuy-logo.png" width="150" height="44" alt="VigorBuy"></a>
+    <nav>
+      {nav.map(([url, key]) => <a href={url} data-copy={key} aria-current={(url === '/' ? path === url : path.startsWith(url)) ? 'page' : undefined}>{en[key]}</a>)}
+    </nav>
+    <div class="tools">
+      <select id="language" aria-label="Language" translate="no" disabled>
+        {languages.map(([code, name]) => <option value={code}>{name}</option>)}
+      </select>
+      <a class="register" href="https://vigorbuy.com/signUp" data-copy="register">{en.register}</a>
+    </div>
+  </div>
+</header>
+<slot />
+<footer class="wrap"><a href="https://cnfanssp.com/" data-copy="source">{en.source}</a></footer>
+<script>
+  import { localizedProductName, messages } from '../languages.mjs';
+  const translations = import.meta.glob('../locales/*.json', { import: 'default' });
+  const selector = document.querySelector<HTMLSelectElement>('#language')!;
+  const labels = Array.from(document.querySelectorAll<HTMLElement>('[data-copy]'));
+  const defaults = new Map(labels.map(node => [node, node.textContent]));
+  const products = document.querySelectorAll<HTMLElement>('[data-product-name]');
+  const description = document.querySelector<HTMLMetaElement>('[data-description-key]')!;
+  const defaultDescription = description.content;
+  const input = document.querySelector<HTMLInputElement>('[data-placeholder]');
+  const titleKey = document.querySelector<HTMLMetaElement>('[name=page-title-key]')?.content ?? '';
+  const defaultTitle = document.title;
+  let active = 'en';
+  let revision = 0;
+
+  async function setLanguage(code: string) {
+    const request = ++revision;
+    try {
+      const dictionary = code === 'en' ? {} : await translations[`../locales/${code}.json`]() as Record<string, string>;
+      const copy = { ...dictionary, ...messages[code] };
+      if (request !== revision) return;
+      for (const node of labels) node.textContent = code === 'en' ? defaults.get(node) ?? '' : copy[node.dataset.copy!] ?? defaults.get(node) ?? '';
+      for (const node of products) {
+        const name = localizedProductName(node.dataset.productName!, copy);
+        if (node instanceof HTMLImageElement) node.alt = name;
+        else node.textContent = name;
+      }
+      if (input) {
+        input.placeholder = copy.placeholder;
+        input.setAttribute('aria-label', copy.placeholder);
+      }
+      document.documentElement.lang = code;
+      selector.value = code;
+      selector.setAttribute('aria-label', copy.language ?? 'Language');
+      document.title = code === 'en' || !copy[titleKey] ? defaultTitle : `${copy[titleKey]} · VigorBuy`;
+      description.content = code === 'en' ? defaultDescription : copy[description.dataset.descriptionKey!] ?? defaultDescription;
+      active = code;
+      try { localStorage.setItem('vigorbuy-catalog-language', code); } catch {}
+    } catch {
+      if (request === revision) selector.value = active;
+    }
+  }
+
+  try {
+    const saved = localStorage.getItem('vigorbuy-catalog-language');
+    if (saved && Object.hasOwn(messages, saved)) void setLanguage(saved);
+  } catch {}
+  selector.addEventListener('change', () => void setLanguage(selector.value));
+  selector.disabled = false;
+  function openLinkedAnswer() {
+    const answer = document.getElementById(location.hash.slice(1));
+    if (answer instanceof HTMLDetailsElement) answer.open = true;
+  }
+  openLinkedAnswer();
+  window.addEventListener('hashchange', openLinkedAnswer);
+</script>
+</body>
+</html>

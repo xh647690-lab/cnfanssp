@@ -1,0 +1,26 @@
+---
+import Layout from '../../components/Layout.astro';
+import References from '../../components/References.astro';
+import { articles, labels } from '../../editorial.mjs';
+export const getStaticPaths = () => articles.map(article => ({
+  params: { slug: article[0] }, props: { article },
+}));
+const { article } = Astro.props;
+const [slug, title, summary, refs, sections] = article;
+---
+<Layout title={title} titleKey={`title-${slug}`} description={summary} descriptionKey={`summary-${slug}`}>
+  <main class="wrap reading">
+    <a class="reference-link" href="/guides/" data-copy="allGuides">{labels.allGuides}</a>
+    <article class="guide">
+      <h1 data-copy={`title-${slug}`}>{title}</h1>
+      <p class="lede" data-copy={`summary-${slug}`}>{summary}</p>
+      {sections.map(([heading, paragraph], i) => (
+        <section>
+          <h2 data-copy={`h-${slug}-${i}`}>{heading}</h2>
+          <p data-copy={`p-${slug}-${i}`}>{paragraph}</p>
+        </section>
+      ))}
+    </article>
+    <References refs={refs} />
+  </main>
+</Layout>

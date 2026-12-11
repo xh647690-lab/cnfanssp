@@ -1,0 +1,18 @@
+---
+import Layout from '../../components/Layout.astro';
+import { articles, labels } from '../../editorial.mjs';
+---
+<Layout title={labels.guides} titleKey="guides" description={labels.guidesIntro} descriptionKey="guidesIntro">
+  <main class="wrap reading">
+    <h1 data-copy="guides">{labels.guides}</h1>
+    <p class="lede" data-copy="guidesIntro">{labels.guidesIntro}</p>
+    <div class="guides-list">
+      {articles.map(([slug, title, summary]) => (
+        <a class="editorial-card" href={`/guides/${slug}/`}>
+          <h2 data-copy={`title-${slug}`}>{title}</h2>
+          <p data-copy={`summary-${slug}`}>{summary}</p>
+        </a>
+      ))}
+    </div>
+  </main>
+</Layout>

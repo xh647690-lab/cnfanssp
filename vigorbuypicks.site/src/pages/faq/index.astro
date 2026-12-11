@@ -1,0 +1,23 @@
+---
+import Layout from '../../components/Layout.astro';
+import { editorialCopy, faq, groups, sources } from '../../editorial.mjs';
+const t = editorialCopy;
+---
+<Layout title={t.faqTitle} titleKey="faqTitle" description={t.faqIntro} descriptionKey="faqIntro">
+  <main class="wrap reading">
+    <h1 data-copy="faqTitle">{t.faqTitle}</h1>
+    <p class="lede" data-copy="faqIntro">{t.faqIntro}</p>
+    {groups.map(([id, heading, [start, end]]) => (
+      <section class="faq-group">
+        <h2 data-copy={`group-${id}`}>{heading}</h2>
+        {faq.slice(start, end).map(([slug, question, answer, source]) => (
+          <details id={slug} name="faq-answer">
+            <summary data-copy={`q-${slug}`}>{question}</summary>
+            <p data-copy={`a-${slug}`}>{answer}</p>
+            <a class="reference-link" href={sources[source]}><span data-copy="referenceLabel">Source</span> · {new URL(sources[source]).hostname.replace(/^www\./, '')}</a>
+          </details>
+        ))}
+      </section>
+    ))}
+  </main>
+</Layout>

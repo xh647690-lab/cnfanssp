@@ -1,0 +1,8 @@
+---
+import { sources, labels } from '../editorial.mjs';
+const { refs } = Astro.props;
+---
+<aside class="references">
+  <h2 data-copy="references">{labels.references}</h2>
+  <ul>{refs.map(key => <li><a href={sources[key]}>{new URL(sources[key]).hostname.replace(/^www\./, '')}</a></li>)}</ul>
+</aside>
