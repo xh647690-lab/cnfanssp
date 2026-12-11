@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import content from '../../editorial.json';
+
+export function getStaticPaths() {
+  return content.articles.map((entry, index) => ({params:{slug:entry[0]},props:{entry,index}}));
+}
+const {entry,index} = Astro.props;
+const [,title,description,sections,references] = entry;
+const sources = [
+  ['VigorBuy Findsheets', 'https://vigorbuyfindsheet.com/guides/how-to-buy/', 'm1'],
+  ['VigorBuy Findsheets', 'https://vigorbuyfindsheet.com/faq/', 'm0'],
+  ['CNFansSP · Jersey-60', 'https://www.cnfanssp.com/AllProducts/6667.html', null],
+  ['Weidian · 7632511460', 'https://weidian.com/item.html?itemID=7632511460', null],
+  ['VigorBuy', 'https://vigorbuy.com/help-center', 'help'],
+  ['VigorBuy', 'https://vigorbuy.com/estimation', 'calculator'],
+  ['VigorBuy', 'https://vigorbuy.com/beginner-guide', 'm1'],
+];
+---
+<Base title={`${title} | VigorBuy Spreadsheet`} {description}>
+  <main class="wrap editorial article">
+    <p><a class="text-link" href="/guides/" data-copy="m5">{content.meta[5]}</a></p>
+    <article>
+      <div class="editorial-title"><h1 data-copy={`a${index}t`}>{title}</h1><p data-copy={`a${index}d`}>{description}</p></div>
+      {sections.map(([heading,body],i) => <section><h2 data-copy={`a${index}h${i}`}>{heading}</h2><p data-copy={`a${index}p${i}`}>{body}</p></section>)}
+      <details class="references"><summary data-copy="m7">{content.meta[7]}</summary><ul>
+        {[4,...(index===3 ? [5] : index===0 ? [6] : []),...references].map(i => <li><a href={sources[i][1]}>
+          {i===2 ? <span data-product-name="Jersey-60">{sources[i][0]}</span> : sources[i][0]}
+          {sources[i][2] && <> · <span data-copy={sources[i][2]}>{sources[i][2] === 'help' ? 'Help center' : sources[i][2] === 'calculator' ? 'Shipping calculator' : content.meta[Number(sources[i][2].slice(1))]}</span></>}
+        </a></li>)}
+      </ul></details>
+    </article>
+  </main>
+</Base>

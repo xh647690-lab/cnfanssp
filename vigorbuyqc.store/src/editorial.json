@@ -1,0 +1,71 @@
+{
+  "meta": ["Frequently asked questions", "Buying guides", "Explore the catalog, check your order and plan international shipping.", "Find answers about listings, warehouse inspection and parcel delivery.", "Read guide", "All guides", "Back to catalog", "Sources", "Finding products", "Ordering", "Warehouse and QC", "Shipping and support"],
+  "articles": [
+    ["how-to-buy","How to buy on VigorBuy from a spreadsheet","From a CNFansSP listing to the warehouse and your first international parcel.",[
+      ["Match the seller listing","Open the CNFansSP detail page and identify the source marketplace. Jersey-60 uses CNFansSP page 6667 and Weidian item 7632511460. Keep the original seller URL so you can compare the item if the agent page shows unfamiliar wording."],
+      ["Verify the item before paying","Open the item in VigorBuy, check the seller, photos and selected option, then review the domestic charges and currency at checkout. Save a copy of the order summary so you can compare it with the item that reaches the warehouse."],
+      ["Review the item before shipping","Once the item reaches the warehouse, match the QC photos to the order. Resolve visible issues before submitting a parcel. Review the destination, route, packing options and total international quote before paying for shipment."]],[0,1,2]],
+    ["weidian-link","How to open a Weidian link in VigorBuy","Use the seller URL and its item ID to identify the same listing.",[
+      ["Read the source URL","A Weidian listing URL contains an itemID parameter. Copy the whole seller URL from the CNFansSP detail page. Keeping the marketplace with the identifier prevents a numeric ID from being interpreted on a different marketplace."],
+      ["Cross-check the agent route","The documented VigorBuy route for a Weidian item is /product/2/ followed by the item ID. For Jersey-60, compare the original seller page with the VigorBuy page and check photos and options before selecting a variant."],
+      ["Diagnose a failed import","Open the original Weidian URL first. If the seller page works but VigorBuy cannot import it, try the full seller URL in VigorBuy and check for a listing restriction. Provide support with the source URL and the exact error if you already have an order."]],[0,2,3]],
+    ["qc-photos","VigorBuy QC photos checklist","Check the unit in the warehouse before committing to international delivery.",[
+      ["Match the photo set to your order","Open the stocked item in the warehouse and check its order number, chosen variant and quantity. Seller gallery photos illustrate a listing. Warehouse photos for your order document the unit received."],
+      ["Check visible details in a fixed order","Start with the total quantity, then check color, labels, obvious damage and accessories. Compare the views with the listing and your order notes. If dimensions matter, look for a clear ruler photo with the starting point and end visible."],
+      ["Give support evidence","If a label is unreadable or the item differs from the order, record the order number and the specific photo. Ask what inspection, exchange or return options apply while the item is still at the warehouse."]],[0,1]],
+    ["shipping-calculator","How to use the VigorBuy shipping calculator","Compare routes using destination, estimated weight and parcel size.",[
+      ["Prepare the same inputs for each route","Use your destination and a packed-weight estimate in the units shown by the calculator. Include the estimated outer dimensions where requested and select the relevant item category. Keep the inputs identical when comparing quotes."],
+      ["Compare what each route charges for","Review the estimated charge, chargeable weight and any restrictions or supplementary services shown for each line. Treat delivery estimates as ranges. Dimensional pricing can affect bulky, light parcels more than compact ones."],
+      ["Recheck after packing","Use the final packed measurements and address to review the payable quote. Compare packing options alongside the freight they produce. Confirm the full destination details and any optional services before submitting."]],[0,1]],
+    ["warehouse-consolidation","VigorBuy warehouse and parcel consolidation","Decide which stocked orders to combine and what to verify before submission.",[
+      ["Check readiness item by item","Review the warehouse status and QC for each order you plan to include. If an order has a mismatch or a return in progress, resolve that item before including it. Check storage deadlines in the account when waiting for other orders."],
+      ["Compare packaging choices","Use the warehouse options to decide which original boxes or protective packing matter. Compare the estimated weight and outer dimensions of the proposed parcel. Check the destination route for applicable category or size restrictions."],
+      ["Confirm parcel contents and address","Review every selected item and quantity before submitting. Verify the recipient name, address and postal code. Save both the individual order numbers and the parcel reference so you can identify an item later."]],[0,1]],
+    ["size-chart","How to read a seller size chart before ordering","Compare garment measurements with an item you already own.",[
+      ["Identify the measurement method","Check the unit and whether the chart describes flat garment widths, garment circumference or body measurements. A 52 cm flat chest width and a 104 cm chest circumference can describe the same garment when the width is doubled."],
+      ["Measure a comparable item","Lay a garment with the fit you want flat. Measure the same points the source chart describes, such as chest width, shoulder seams and back length. Compare measurements by row and consider the intended cut."],
+      ["Verify the exact option","Check the selected size and color again in VigorBuy before paying. If a measurement is critical, ask for a clear measurement photo when the item reaches the warehouse. Save the chart and selection with the order record."]],[1,2]],
+    ["order-costs","VigorBuy order costs and shipping charges","Separate the seller price, checkout amount and parcel quote.",[
+      ["Record the item checkout amount","Use the catalog price to shortlist. At checkout, review the selected variant, quantity, currency, domestic shipping and any other displayed charges. Record the checkout total rather than relying on the amount shown in an older catalog entry."],
+      ["Estimate international freight separately","Use the destination and estimated packed parcel measurements to compare routes. For several items, estimate the likely parcel as a whole. Recheck the quote after the warehouse has the actual packed dimensions."],
+      ["Keep estimates and paid figures separate","Track the displayed exchange rate and the amount you actually paid for each stage. Keep the item receipt and final parcel quote. Review any destination charges using the carrier and destination rules that apply to your shipment."]],[0,1]],
+    ["unavailable-listing","What to do when a VigorBuy item is unavailable","Check the seller URL, variant and order status before switching listings.",[
+      ["Check the original marketplace","Open the source link from the CNFansSP detail page. Compare the item ID and seller. Check whether the listing itself is unavailable, or whether only the color or size you want is missing."],
+      ["Distinguish listing and import problems","If the seller listing opens, paste its full URL into VigorBuy and review the result. Check for an import error or a product restriction. If the seller page is gone, search CNFansSP for another listing and compare its photos, chart and seller details."],
+      ["Handle paid orders through the order record","Open the existing order and review any seller update. Send support the order number and exact option. Confirm the available next step for that order before making a second payment."]],[1,2,3]],
+    ["parcel-tracking","How to track a VigorBuy parcel","Keep the item order and parcel references together.",[
+      ["Find the correct reference","The item order tracks the purchase and warehouse intake. The parcel record tracks the international shipment. If you combined items, keep the parcel reference alongside the list of order numbers."],
+      ["Read the latest carrier scan","After dispatch, copy the tracking number from the parcel record. Compare the last scan and timestamp with the carrier information available for that route. An early label event can precede a physical handoff."],
+      ["Prepare a clear support request","If the carrier or route instructions call for follow-up, include the parcel reference, tracking number, last scan and date. Use the official parcel or support channel and keep personal address details out of public posts."]],[0,1]],
+    ["returns-exchanges","VigorBuy returns and exchanges after QC","Capture the mismatch and check your options before international dispatch.",[
+      ["Document the issue","Compare the stock photos with the exact option ordered. Note the issue in one sentence and keep a relevant photo, order reference and seller listing. If the photo is ambiguous, request clarification or an additional angle."],
+      ["Check eligibility on the order","Use the VigorBuy order or support channel to ask which remedies apply. Check the seller terms, timing and any domestic return charges. Eligibility depends on the order and seller, so confirm any deadline in your account."],
+      ["Follow the item through resolution","Keep the affected item out of the international parcel until the next step is clear. If a replacement arrives, review its own QC before submitting it. Keep the support record and any updated order reference together."]],[1,2]]
+  ],
+  "faq": [
+    ["Where does the search box go?","It opens CNFansSP search with your search term."],
+    ["Where do category links go?","Each category opens its corresponding CNFansSP listing page."],
+    ["Where do product photos and prices come from?","The catalog reads the images and recorded prices from CNFansSP. Check the current checkout amount on VigorBuy."],
+    ["What is the item ID for Jersey-60?","The original Weidian item ID is 7632511460. CNFansSP uses page number 6667 for its detail page."],
+    ["How do I find the seller link?","Open the CNFansSP product detail and select the original marketplace link when one is shown."],
+    ["Do I need an account to browse?","You can browse this catalog directly. Use a VigorBuy account to place or manage an order."],
+    ["Where do I register?","Use the VigorBuy registration button in the navigation to open the official sign-up page."],
+    ["How do I import a Weidian link?","Copy the full Weidian URL into VigorBuy and compare the displayed item with the seller listing."],
+    ["Where do I pick the size and color?","Check the size chart in the original listing, then select the matching option in VigorBuy."],
+    ["Why does the checkout price differ?","Check the selected variant, quantity, currency and domestic charges in the current checkout breakdown."],
+    ["How do I handle an unavailable option?","Confirm the exact option on the seller page. If you have already paid, check the order update and contact VigorBuy there."],
+    ["Is international freight included?","Review the item checkout and the later international parcel quote separately."],
+    ["What are warehouse QC photos?","They show the unit the warehouse received for your order."],
+    ["Where are the QC photos for my order?","Open the stocked item in your VigorBuy warehouse and match it by order reference."],
+    ["What should I check in QC photos?","Start with variant, quantity, condition and labels. Check measurements or accessories when relevant."],
+    ["What if a QC photo is unclear?","Identify the order and ask for a clearer view of the specific detail you need to confirm."],
+    ["Can I send several orders in one parcel?","Review the stocked items available to submit together and check the route restrictions before paying."],
+    ["Where do I check the storage deadline?","Look in your VigorBuy warehouse account for the active deadline and check the current terms."],
+    ["What do I need to estimate shipping?","Use the destination, packed weight and outer dimensions where requested."],
+    ["Why can a light parcel cost more to ship?","Some routes use volumetric weight. Check how the selected route determines chargeable weight."],
+    ["Where do I find the tracking number?","Open the dispatched parcel record in VigorBuy and copy its tracking number."],
+    ["What if the item does not match my order?","Use the VigorBuy order record to share the relevant QC photo and ask about available remedies before parcel submission."],
+    ["How can I request a return or exchange?","Open the affected order and confirm eligibility, timing and any charges with VigorBuy support."],
+    ["How do I identify an order when asking for help?","Use the item order number for purchase or QC issues and the parcel number for shipment issues."]
+  ]
+}

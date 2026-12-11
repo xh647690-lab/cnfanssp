@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import content from '../editorial.json';
+---
+<Base title="VigorBuy FAQ | Orders, QC & shipping" description={content.meta[3]}>
+  <main class="wrap editorial">
+    <section class="editorial-title"><h1 data-copy="m0">{content.meta[0]}</h1><p data-copy="m3">{content.meta[3]}</p></section>
+    <div class="part-switch" aria-label="Frequently asked questions" data-copy-label="m0">
+      {content.meta.slice(8,12).map((label,i) => <button type="button" data-panel={i} data-copy={`m${i+8}`} aria-pressed={i===0}>{label}</button>)}
+    </div>
+    {[0,1,2,3].map(group => (
+      <section data-pane={group} hidden={group!==0} class="faq-list">
+        {content.faq.slice(group*6,group*6+6).map(([q,a],i) => {
+          const index = group*6+i;
+          return <details id={`q${index}`} name="faq"><summary data-copy={`q${index}`}>{q}</summary><p data-copy={`f${index}`}>{a}</p></details>;
+        })}
+      </section>
+    ))}
+    <noscript><style>[data-pane][hidden]{display:block}</style></noscript>
+    <p><a class="text-link" href="/guides/" data-copy="m1">{content.meta[1]}</a></p>
+  </main>
+</Base>

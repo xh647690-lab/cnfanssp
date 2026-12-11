@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "astro": "^5.18.2"
+  },
+  "name": "vigorbuyqc-store",
+  "scripts": {
+    "build": "astro build && node worker/package.mjs"
+  }
+}
