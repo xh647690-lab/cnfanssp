@@ -1,0 +1,8 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "vigorbuyhaul-site",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-12-11",
+  "build": { "command": "npm run build" },
+  "keep_vars": true
+}
