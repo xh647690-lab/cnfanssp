@@ -1,0 +1,11 @@
+---
+const { categories } = Astro.props
+const paths = ['/shoes/','/hoodies-sweaters/','/t-shirts/','/jackets/','/pants-shorts/','/headwear/','/accessories/','/Jersey/','/electronics/','/other-stuff/']
+const names = ['Shoes','Hoodies','T-shirts','Jackets','Pants & shorts','Headwear','Accessories','Jerseys','Electronics','Other']
+---
+<div class="categories">
+  {categories.map(({href}) => {
+    const index = paths.indexOf(new URL(href).pathname)
+    return index >= 0 && <a href={href} data-t={'cat' + index}>{names[index]}</a>
+  })}
+</div>

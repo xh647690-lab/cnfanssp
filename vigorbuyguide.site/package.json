@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "astro": "^5.18.1"
+  },
+  "name": "vigorbuyguide-site",
+  "scripts": {
+    "build": "astro build"
+  },
+  "type": "module"
+}

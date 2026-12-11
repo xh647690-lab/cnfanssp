@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vigorbuyguide.site/sitemap.xml

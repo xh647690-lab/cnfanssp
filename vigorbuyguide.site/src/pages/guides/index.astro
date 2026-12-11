@@ -1,0 +1,14 @@
+---
+import Layout from '../../components/Layout.astro'
+import { guides } from '../../lib/editorial.js'
+import { copy } from '../../lib/ui.js'
+---
+<Layout pageTitle="Buying guides · VigorBuy Spreadsheet" pageKey="guides" descriptionKey="guidesIntro" description={copy.guidesIntro} section="guides">
+  <section class="page-intro"><h1 data-t="guides">{copy.guides}</h1><p data-t="guidesIntro">{copy.guidesIntro}</p></section>
+  <ul class="guide-list">
+    {guides.map(({slug, title, description}) => <li><a class="editorial-card" href={'/guides/' + slug + '/'}>
+      <h2 data-t={'title.' + slug}>{title}</h2>
+      <p data-t={'description.' + slug}>{description}</p>
+    </a></li>)}
+  </ul>
+</Layout>

@@ -1,0 +1,53 @@
+---
+import Layout from '../components/Layout.astro'
+import Search from '../components/Search.astro'
+import ProductGrid from '../components/ProductGrid.astro'
+import CategoryGrid from '../components/CategoryGrid.astro'
+import { loadCatalog, main } from '../lib/catalog.js'
+import { buyExample, faqs, guides } from '../lib/editorial.js'
+import { copy } from '../lib/ui.js'
+
+const { categories, products } = await loadCatalog()
+const featured = products.find(product => product.path === '/AllProducts/6667.html') ?? products[0]
+const buy = featured.path === '/AllProducts/6667.html' ? buyExample : null
+---
+<Layout pageTitle="VigorBuy Spreadsheet" pageKey="headline" descriptionKey="lead" description="Search CNFansSP listings, find categories and read VigorBuy ordering and shipping guides.">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow" data-t="intro">PRODUCT DIRECTORY</p>
+      <h1 id="hero-title" data-t="headline">VigorBuy Spreadsheet</h1>
+      <p class="lead" data-t="lead">Explore products from CNFansSP. Open a listing to check the details or take the original link to VigorBuy.</p>
+      <Search />
+      <a class="text-link" href="/catalog/" data-t="all">Browse all products</a>
+    </div>
+    <figure class="featured">
+      <a href={featured.href}><img src={featured.image} alt={featured.name} data-product-alt={featured.name} fetchpriority="high" referrerpolicy="no-referrer" /></a>
+      <figcaption>
+        <span><small data-t="featured">Featured listing</small><a href={featured.href} data-product-name={featured.name}>{featured.name}</a></span>
+        {buy && <a class="buy" href={buy} data-t="buy">Buy on VigorBuy</a>}
+      </figcaption>
+    </figure>
+  </section>
+  <section aria-labelledby="category-title">
+    <div class="section-head"><h2 id="category-title" data-t="categoryTitle">Shop by category</h2><a class="text-link" href="/categories/" data-t="categories">Categories</a></div>
+    <CategoryGrid categories={categories} />
+  </section>
+  <section aria-labelledby="catalog-title">
+    <div class="section-head"><h2 id="catalog-title" data-t="latest">Latest listings</h2><a class="text-link" href={main + '/AllProducts/'} data-t="all">Browse all products</a></div>
+    <ProductGrid products={products.slice(0, 8)} />
+  </section>
+  <div class="home-editorial">
+    <section aria-labelledby="home-faq">
+      <div class="section-head"><h2 id="home-faq" data-t="latestFaq">{copy.latestFaq}</h2><a class="text-link" href="/faq/" data-t="allFaq">{copy.allFaq}</a></div>
+      <div class="preview-cards">{faqs.slice(0, 3).map(faq =>
+        <a class="editorial-card" href={'/faq/#' + faq.slug} data-t={'question.' + faq.slug}>{faq.question}</a>
+      )}</div>
+    </section>
+    <section aria-labelledby="home-guides">
+      <div class="section-head"><h2 id="home-guides" data-t="latestGuides">{copy.latestGuides}</h2><a class="text-link" href="/guides/" data-t="allGuides">{copy.allGuides}</a></div>
+      <div class="preview-cards">{guides.slice(0, 3).map(guide =>
+        <a class="editorial-card" href={'/guides/' + guide.slug + '/'} data-t={'title.' + guide.slug}>{guide.title}</a>
+      )}</div>
+    </section>
+  </div>
+</Layout>

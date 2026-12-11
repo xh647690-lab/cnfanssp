@@ -1,0 +1,8 @@
+---
+import { main } from '../lib/editorial.js'
+---
+<form action={main + '/search.html'} method="get" role="search">
+  <input type="hidden" name="channelid" value="2" />
+  <input name="keywords" type="search" placeholder="Search products…" data-t-placeholder="placeholder" aria-label="Search products" data-t-label="search" required maxlength="120" />
+  <button type="submit" data-t="search">Search</button>
+</form>

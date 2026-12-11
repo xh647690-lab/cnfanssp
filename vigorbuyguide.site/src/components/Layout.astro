@@ -1,0 +1,128 @@
+---
+import '../style.css'
+import { locales, copy } from '../lib/ui.js'
+import { main } from '../lib/editorial.js'
+import { pageMessages } from '../lib/page-messages.js'
+import { origin } from '../lib/site.js'
+
+const { pageTitle, description, descriptionKey, pageKey, section = '' } = Astro.props
+const content = await Astro.slots.render('default')
+const canonical = new URL(Astro.url.pathname, origin)
+const measurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID?.trim()
+if (measurementId && !/^G-[A-Z0-9]+$/.test(measurementId)) throw new Error('Invalid GA4 measurement ID.')
+const menu = [
+  ['/catalog/', 'catalog', 'Catalog'],
+  ['/categories/', 'categories', 'Categories'],
+  ['/faq/', 'faq', copy.faq],
+  ['/guides/', 'guides', copy.guides],
+]
+const messages = pageMessages(content, [pageKey, descriptionKey, 'search', 'placeholder', 'register', 'source', 'language', 'navLabel', ...menu.map(([, key]) => key)])
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href={canonical.href} />
+  <meta name="description" content={description} data-t-content={descriptionKey} />
+  <link rel="icon" sizes="32x32" href="/brand/favicon.ico" />
+  <title data-page-title={pageKey}>{pageTitle}</title>
+  {measurementId && <>
+    <script is:inline async src={'https://www.googletagmanager.com/gtag/js?id=' + measurementId}></script>
+    <script is:inline define:vars={{ measurementId }}>
+      window.dataLayer = window.dataLayer || []
+      function gtag() { window.dataLayer.push(arguments) }
+      gtag('js', new Date())
+      gtag('config', measurementId)
+    </script>
+  </>}
+</head>
+<body>
+  <header>
+    <div class="shell bar">
+      <a class="brand" href="/" aria-label="VigorBuy"><img src="/brand/logo.png" width="119" height="32" alt="VigorBuy" /></a>
+      <nav aria-label="Main navigation" data-t-label="navLabel">{menu.map(([href, key, label]) => <a href={href} data-t={key} aria-current={section === key ? 'page' : undefined}>{label}</a>)}</nav>
+      <div class="tools">
+        <select id="language" aria-label={copy.language} data-t-label="language">{Object.entries(locales).map(([code, name]) => <option value={code} lang={code === 'zh' ? 'zh-CN' : code}>{name}</option>)}</select>
+        <a class="register" href="/register/" data-t="register">Sign up</a>
+      </div>
+    </div>
+  </header>
+  <main class="shell"><Fragment set:html={content} /></main>
+  <footer><div class="shell"><a class="brand" href="/" aria-label="VigorBuy"><img src="/brand/logo.png" width="119" height="32" alt="VigorBuy" /></a><a href={main} data-t="source">Catalog source · CNFansSP</a></div></footer>
+  <script type="application/json" id="page-messages" is:inline set:html={messages}></script>
+  <script is:inline>
+    const translations = JSON.parse(document.getElementById('page-messages').textContent)
+    const selector = document.getElementById('language')
+    const translatedText = document.querySelectorAll('[data-t], [data-page-title]')
+    const translatedAttributes = [
+      ['[data-t-label]', 'tLabel', 'aria-label'],
+      ['[data-t-placeholder]', 'tPlaceholder', 'placeholder'],
+      ['[data-t-content]', 'tContent', 'content'],
+    ]
+    const titles = document.querySelectorAll('[data-product-name], [data-product-alt]')
+    const prices = document.querySelectorAll('[data-product-price]')
+
+    function productTitle(title, labels) {
+      const match = /^Jersey-(\d+)$/i.exec(title)
+      return match ? labels.jersey + '-' + match[1] : title
+    }
+
+    function applyLanguage(code) {
+      const selected = Object.hasOwn(translations, code) ? code : 'en'
+      const labels = translations[selected]
+      const locale = selected === 'zh' ? 'zh-CN' : selected
+      selector.value = selected
+      document.documentElement.lang = locale
+      for (const element of translatedText) {
+        element.textContent = labels[element.dataset.t ?? element.dataset.pageTitle]
+      }
+      for (const [selector, key, attribute] of translatedAttributes) {
+        for (const element of document.querySelectorAll(selector)) {
+          element.setAttribute(attribute, labels[element.dataset[key]])
+        }
+      }
+      if (typeof Intl.DisplayNames === 'function') {
+        const languageNames = new Intl.DisplayNames(locale, { type: 'language', languageDisplay: 'standard' })
+        for (const option of selector.options) {
+          option.textContent = languageNames.of(option.value === 'zh' ? 'zh-Hans' : option.value)
+          option.lang = locale
+        }
+      }
+      const money = new Intl.NumberFormat(locale, {style:'currency',currency:'CNY',minimumFractionDigits:0})
+      for (const element of titles) {
+        if (element.hasAttribute('data-product-alt')) {
+          element.alt = productTitle(element.dataset.productAlt, labels)
+        } else {
+          element.textContent = productTitle(element.dataset.productName, labels)
+        }
+      }
+      for (const element of prices) element.textContent = money.format(Number(element.dataset.productPrice))
+    }
+
+    function restoreLanguage() {
+      try { applyLanguage(localStorage.getItem('vigorbuy-language') ?? 'en') }
+      catch { applyLanguage('en') }
+    }
+
+    restoreLanguage()
+    window.addEventListener('pageshow', event => { if (event.persisted) restoreLanguage() })
+    selector.addEventListener('change', () => {
+      const selected = selector.value
+      applyLanguage(selected)
+      try { localStorage.setItem('vigorbuy-language', selected) } catch {}
+    })
+
+    for (const form of document.querySelectorAll('form[role="search"]')) {
+      form.addEventListener('formdata', event => {
+        const query = event.formData.get('keywords')?.trim()
+        if (!query) return
+        const match = /^(.*?)[-\s]+(\d+)$/.exec(query)
+        const jersey = translations[selector.value].jersey
+        const original = match && match[1].localeCompare(jersey, undefined, {sensitivity:'base'}) === 0
+        event.formData.set('keywords', original ? 'Jersey-' + match[2] : query)
+      })
+    }
+  </script>
+</body>
+</html>

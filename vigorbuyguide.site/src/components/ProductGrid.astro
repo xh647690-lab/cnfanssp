@@ -1,0 +1,9 @@
+---
+const { products } = Astro.props
+---
+<div class="grid">
+  {products.map(product => <a class="card" href={product.href}>
+    <img src={product.image} alt="" width="280" height="220" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+    <span class="card-meta"><strong data-product-name={product.name}>{product.name}</strong><span data-product-price={product.price}>¥{product.price}</span></span>
+  </a>)}
+</div>

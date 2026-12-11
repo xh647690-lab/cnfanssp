@@ -1,0 +1,12 @@
+---
+import Layout from '../components/Layout.astro'
+import { signup } from '../lib/editorial.js'
+import { copy } from '../lib/ui.js'
+---
+<Layout pageTitle="Create a VigorBuy account" pageKey="signupTitle" descriptionKey="signupIntro" description={copy.signupIntro}>
+  <section class="page-intro register-page">
+    <h1 data-t="signupTitle">{copy.signupTitle}</h1>
+    <p data-t="signupIntro">{copy.signupIntro}</p>
+    <a class="register" href={signup} data-t="officialSignup">{copy.officialSignup}</a>
+  </section>
+</Layout>

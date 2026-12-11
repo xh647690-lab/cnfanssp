@@ -1,0 +1,19 @@
+---
+import Layout from '../components/Layout.astro'
+import CategoryGrid from '../components/CategoryGrid.astro'
+import ProductGrid from '../components/ProductGrid.astro'
+import { loadCatalog, main } from '../lib/catalog.js'
+import { copy } from '../lib/ui.js'
+const { categories, products } = await loadCatalog()
+---
+<Layout pageTitle="Categories · VigorBuy Spreadsheet" pageKey="categories" descriptionKey="categoriesIntro" description={copy.categoriesIntro} section="categories">
+  <section class="page-intro">
+    <h1 data-t="categories">Categories</h1>
+    <p data-t="categoriesIntro">{copy.categoriesIntro}</p>
+    <CategoryGrid categories={categories} />
+  </section>
+  <section aria-labelledby="latest-title">
+    <div class="section-head"><h2 id="latest-title" data-t="latest">Latest listings</h2><a class="text-link" href={main + '/AllProducts/'} data-t="all">Browse all products</a></div>
+    <ProductGrid products={products.slice(0, 12)} />
+  </section>
+</Layout>
