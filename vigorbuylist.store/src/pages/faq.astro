@@ -1,0 +1,18 @@
+---
+import Site from '../layouts/Site.astro'
+import { faq } from '../data/editorial.json'
+---
+<Site title="Frequently asked questions">
+<div class="page">
+<h1 data-translate>Frequently asked questions</h1>
+{faq.map(([question, answer], index) => <details class="question" name="questions" id={`question-${index+1}`}><summary data-translate>{question}</summary><p data-translate>{answer}</p></details>)}
+</div>
+<script>
+function openLinkedQuestion() {
+  const question = document.getElementById(location.hash.slice(1))
+  if (question instanceof HTMLDetailsElement) question.open = true
+}
+openLinkedQuestion()
+window.addEventListener('hashchange', openLinkedQuestion)
+</script>
+</Site>

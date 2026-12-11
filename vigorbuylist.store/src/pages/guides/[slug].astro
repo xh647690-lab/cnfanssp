@@ -1,0 +1,27 @@
+---
+import Site from '../../layouts/Site.astro'
+import { guides } from '../../data/editorial.json'
+export function getStaticPaths() {
+  return guides.map(guide => ({ params: {slug: guide.slug}, props: {guide} }))
+}
+const { guide } = Astro.props
+const sources = {
+  catalog: ['CNFansSP', 'https://www.cnfanssp.com/AllProducts/6667.html'],
+  spreadsheet: ['CNFansSP', 'https://www.cnfanssp.com/AllProducts/'],
+  format: ['VigorBuy with QC', 'https://vigorbuywithqc.com/about'],
+  buying: ['VigorBuy Findsheets', 'https://vigorbuyfindsheet.com/guides/how-to-buy/'],
+  official: ['VigorBuy', 'https://vigorbuy.com/'],
+  faq: ['VigorBuy Findsheets', 'https://vigorbuyfindsheet.com/faq/'],
+  shipping: ['CSSBuy Tips', 'https://cssbuy.tips/vigorbuy-spreadsheet'],
+  ssfinds: ['SSFinds', 'https://www.ssfinds.com/vigorbuy-spreadsheet'],
+}
+---
+<Site title={guide.title} description={guide.summary}>
+<article class="page" style="border:0;background:transparent">
+<h1 data-translate>{guide.title}</h1>
+<p data-translate>{guide.summary}</p>
+{guide.sections.map(([heading,body]) => <section><h2 data-translate>{heading}</h2><p data-translate>{body}</p></section>)}
+<section class="sources"><h2 data-translate>Sources</h2>{guide.sources.map(key => <a href={sources[key][1]}>{sources[key][0]}</a>)}</section>
+<a class="detail" href="/guides/" data-translate>More guides</a>
+</article>
+</Site>

@@ -1,0 +1,10 @@
+---
+import Site from '../../layouts/Site.astro'
+import { guides } from '../../data/editorial.json'
+---
+<Site title="VigorBuy buying guides">
+<div class="page">
+<h1 data-translate>VigorBuy buying guides</h1>
+<div class="resource-list">{guides.map(guide => <a class="guide-item" href={`/guides/${guide.slug}/`}><strong data-translate>{guide.title}</strong><p data-translate>{guide.summary}</p></a>)}</div>
+</div>
+</Site>

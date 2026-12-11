@@ -1,0 +1,10 @@
+---
+import Site from '../layouts/Site.astro'
+import { categories } from '../../scripts/catalog.mjs'
+---
+<Site title="Browse categories">
+<div class="page">
+<h1 data-translate>Browse categories</h1>
+<div class="categories">{categories.map(category => <a href={category.href} data-translate>{category.title}</a>)}</div>
+</div>
+</Site>

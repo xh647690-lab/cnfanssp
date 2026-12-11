@@ -1,0 +1,12 @@
+{
+  "name": "vigorbuy-230",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build && node scripts/sitemap.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  }
+}

@@ -1,0 +1,47 @@
+---
+import Site from '../layouts/Site.astro'
+import { locales } from '../data/locales.mjs'
+import editorial from '../data/editorial.json'
+import { origin, categories, products } from '../../scripts/catalog.mjs'
+const spotlight = products.find(product => product.href.endsWith('/6667.html'))
+const t = locales[0][2].split('|')
+---
+<Site description="Browse the CNFansSP catalog and find VigorBuy buying guides.">
+<section class="hero">
+<div class="intro">
+<p class="overline" data-translate>VigorBuy Spreadsheet</p>
+<h1 data-copy="4">{t[4]}</h1>
+<p class="summary" data-copy="5">{t[5]}</p>
+<form action={origin + '/search.html'} method="get" role="search">
+<input type="hidden" name="channelid" value="2" />
+<input name="keywords" type="search" required placeholder={t[6]} aria-label={t[6]} />
+<button type="submit" data-copy="7">{t[7]}</button>
+</form>
+</div>
+{spotlight && <aside class="spotlight">
+<a href={spotlight.href}><img src={spotlight.image} alt={spotlight.title} data-product-alt fetchpriority="high" /></a>
+<div><a class="spot-title" data-product-title href={spotlight.href}>{spotlight.title}</a><a class="buy" href="https://vigorbuy.com/product/2/7632511460" data-copy="12">{t[12]}</a></div>
+</aside>}
+</section>
+<section id="categories">
+<h2 data-copy="8">{t[8]}</h2>
+<div class="categories">{categories.map(category => <a href={category.href} data-translate>{category.title}</a>)}</div>
+</section>
+<section id="catalog">
+<div class="section-head"><h2 data-copy="9">{t[9]}</h2><a href={'/catalog/'} data-copy="10">{t[10]}</a></div>
+<div class="products">{products.slice(0,8).map(product => <article>
+<a class="picture" href={product.href}><img src={product.image} alt={product.title} data-product-alt loading="lazy" /></a>
+<div class="card-copy"><a class="name" data-product-title href={product.href}>{product.title}</a><strong>¥{product.price}</strong><a class="detail" href={product.href} data-copy="11">{t[11]}</a></div>
+</article>)}</div>
+</section>
+<section class="resources">
+<div>
+<div class="section-head"><h2 data-translate>New questions</h2><a href="/faq/" data-translate>More questions</a></div>
+<div class="resource-list">{editorial.faq.slice(0,3).map(([question], index) => <a href={`/faq/#question-${index+1}`} data-translate>{question}</a>)}</div>
+</div>
+<div>
+<div class="section-head"><h2 data-translate>New guides</h2><a href="/guides/" data-translate>More guides</a></div>
+<div class="resource-list">{editorial.guides.slice(0,3).map(guide => <a href={`/guides/${guide.slug}/`} data-translate>{guide.title}</a>)}</div>
+</div>
+</section>
+</Site>

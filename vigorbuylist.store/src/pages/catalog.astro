@@ -1,0 +1,34 @@
+---
+import Site from '../layouts/Site.astro'
+import { products, origin } from '../../scripts/catalog.mjs'
+---
+<Site title="All products">
+<div class="page">
+<div class="section-head"><h1 data-translate>All products</h1><a href={origin + '/AllProducts/'}>CNFansSP</a></div>
+<div class="products">{products.map((product,index) => <article data-product hidden={index >= 8}>
+<a class="picture" href={product.href}><img src={product.image} alt={product.title} data-product-alt loading="lazy" /></a>
+<div class="card-copy"><a class="name" data-product-title href={product.href}>{product.title}</a><strong>¥{product.price}</strong><a class="detail" href={product.href} data-copy="11">View details</a></div>
+</article>)}</div>
+<div class="pager"><button id="previous" disabled data-translate>Previous</button><output id="page-count">1</output><button id="next" data-translate>Next</button></div>
+</div>
+<script>
+const products = document.querySelectorAll<HTMLElement>('[data-product]')
+const previous = document.querySelector<HTMLButtonElement>('#previous')!
+const next = document.querySelector<HTMLButtonElement>('#next')!
+const count = document.querySelector<HTMLOutputElement>('#page-count')!
+const size = 8
+const pages = Math.ceil(products.length / size)
+let page = 0
+function showPage(target: number) {
+  page = target
+  const start = page * size
+  products.forEach((product,index) => { product.hidden = index < start || index >= start + size })
+  previous.disabled = page === 0
+  next.disabled = page === pages-1
+  count.value = `${page+1} / ${pages}`
+}
+showPage(0)
+previous.addEventListener('click', () => showPage(page-1))
+next.addEventListener('click', () => showPage(page+1))
+</script>
+</Site>
