@@ -1,0 +1,16 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { loadCatalog } from '../../lib/catalog.mjs';
+import { fields, languages } from '../../lib/languages.mjs';
+const { categories } = await loadCatalog();
+const names = languages.en[1].split('|');
+const offset = fields.indexOf('shoes');
+---
+<Layout title="Categories">
+  <section class="page category-page">
+    <h1 data-copy="categories">Categories</h1>
+    <div class="category-list">
+      {categories.map((href, index) => <a href={href} data-copy={fields[index + offset]}>{names[index + offset]}</a>)}
+    </div>
+  </section>
+</Layout>

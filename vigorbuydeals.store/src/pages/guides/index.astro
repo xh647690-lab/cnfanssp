@@ -1,0 +1,15 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Localized from '../../components/Localized.astro';
+import { guides } from '../../lib/editorial.mjs';
+---
+<Layout title="VigorBuy Guides" description="Practical guides for the VigorBuy spreadsheet, Weidian links, QC photos, shipping estimates, tracking and returns.">
+  <section class="page reading">
+    <h1 data-copy="guides">Guides</h1>
+    <div class="editorial-cards">
+      {[...guides].reverse().map(entry => <a href={'/guides/' + entry.slug + '/'}>
+        <Localized copyKey={'guide.' + entry.slug + '.0'} />
+      </a>)}
+    </div>
+  </section>
+</Layout>

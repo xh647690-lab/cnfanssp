@@ -1,0 +1,33 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Localized from '../../components/Localized.astro';
+import { faq, faqPageSize } from '../../lib/editorial.mjs';
+export function getStaticPaths({ paginate }) {
+  return paginate(faq, { pageSize: faqPageSize });
+}
+const { page } = Astro.props;
+---
+<Layout title="VigorBuy FAQ" description="Answers about CNFansSP listings, VigorBuy registration, Weidian links, QC photos and parcel shipping.">
+  <section class="page faq">
+    <h1 data-copy="faq">FAQ</h1>
+    {page.data.map(entry => <details id={entry.id}>
+      <summary><Localized copyKey={'faq.' + entry.id + '.0'} /></summary>
+      <p><Localized copyKey={'faq.' + entry.id + '.1'} /></p>
+    </details>)}
+    <nav class="pager" data-label="faq" aria-label="FAQ">
+      {Array.from({ length: page.lastPage }, (_, i) => i + 1).map(number =>
+        number === page.currentPage
+          ? <span aria-current="page">{number}</span>
+          : <a href={number === 1 ? '/faq/' : '/faq/' + number + '/'}>{number}</a>
+      )}
+    </nav>
+  </section>
+</Layout>
+<script>
+  const id = location.hash.slice(1);
+  const answer = document.getElementById(id);
+  if (answer instanceof HTMLDetailsElement) {
+    answer.open = true;
+    answer.scrollIntoView({ block: 'nearest' });
+  }
+</script>

@@ -1,0 +1,14 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Search from '../../components/Search.astro';
+import ProductGrid from '../../components/ProductGrid.astro';
+import { links, loadCatalog } from '../../lib/catalog.mjs';
+const { latest } = await loadCatalog();
+---
+<Layout title="Catalog">
+  <section class="page">
+    <div class="section-header"><h1 data-copy="browse">Catalog</h1><a href={links.catalog} data-copy="all">View all</a></div>
+    <Search />
+    <ProductGrid latest={latest} />
+  </section>
+</Layout>

@@ -1,0 +1,8 @@
+---
+import { links } from '../lib/catalog.mjs';
+---
+      <form action={links.search} method="get">
+        <input type="hidden" name="channelid" value="2" />
+        <input type="search" name="keywords" data-placeholder="placeholder" data-label="search" aria-label="Search" placeholder="Try jerseys, sneakers, hoodies…" required />
+        <button data-copy="search">Search</button>
+      </form>

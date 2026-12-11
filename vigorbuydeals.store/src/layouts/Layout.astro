@@ -1,0 +1,108 @@
+---
+import { links, origin } from '../lib/catalog.mjs';
+import { languages } from '../lib/languages.mjs';
+import './site.css';
+
+const { title, description = 'Browse the CNFansSP catalog and open selected products in VigorBuy.' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const analyticsId = import.meta.env.PUBLIC_GA4_ID?.trim();
+const tracked = analyticsId && /^G-[A-Z0-9]+$/.test(analyticsId);
+const brandLogo = 'https://vigorbuy.com/_nuxt/logo_ws.CqDtHTpO.png';
+const brandIcon = 'https://cdn.static.vigorbuy.com/assets/favicon/favicon_48.ico';
+const navigation = [
+  ['/', 'home', 'Home'], ['/catalog/', 'browse', 'Catalog'], ['/categories/', 'categories', 'Categories'],
+  ['/faq/', 'faq', 'FAQ'], ['/guides/', 'guides', 'Guides'],
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href={canonical} />
+  {tracked && (
+    <>
+      <script is:inline async src={'https://www.googletagmanager.com/gtag/js?id=' + analyticsId}></script>
+      <script is:inline define:vars={{ analyticsId }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { window.dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', analyticsId);
+      </script>
+    </>
+  )}
+  <meta name="description" content={description} />
+  <title>{title ? title + ' | VigorBuy Spreadsheet' : 'VigorBuy Spreadsheet'}</title>
+  {[16, 32, 48, 64].map(size => <link rel="icon" sizes={size + 'x' + size} href={brandIcon.replace('48', String(size))} />)}
+</head>
+<body>
+<header class="header">
+  <div class="shell header-inner">
+    <a class="brand" href="/"><img src={brandLogo} width="150" height="44" alt="VigorBuy" /></a>
+    <nav>{navigation.map(([href, key, name]) => <a href={href} data-copy={key} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{name}</a>)}</nav>
+    <div class="header-actions">
+      <select data-language data-label="language" aria-label="Language">
+        {Object.entries(languages).map(([code, [name]]) => <option value={code}>{name}</option>)}
+      </select>
+      <a class="signup" href={links.signup} data-copy="signup">Sign up</a>
+    </div>
+  </div>
+</header>
+<main class="shell"><slot /></main>
+<footer class="shell"><span data-copy="source">Product data and images from CNFansSP.</span><a href={origin}>CNFansSP</a></footer>
+<script>
+  import { fields, languages, editorialLabels } from '../lib/languages.mjs';
+
+  const bundles = import.meta.glob<Record<string, string>>('../lib/editorial-locales/*.json', { import: 'default' });
+  const picker = document.querySelector('[data-language]') as HTMLSelectElement;
+  const uiItems = document.querySelectorAll<HTMLElement>('[data-copy], [data-label], [data-placeholder]');
+  const editorialItems = document.querySelectorAll<HTMLElement>('[data-editorial]');
+  const products = document.querySelectorAll<HTMLElement>('[data-product]');
+  const originalProducts = Array.from(products, item => item.getAttribute('alt') ?? item.textContent ?? '');
+  let applied = 'en';
+  let revision = 0;
+
+  async function applyLanguage(code: string) {
+    const language = languages[code as keyof typeof languages];
+    if (!language) return;
+    const request = ++revision;
+    let content: Record<string, string> = {};
+    try {
+      if (editorialItems.length) content = await bundles['../lib/editorial-locales/' + code + '.json']();
+    } catch {
+      if (request === revision) picker.value = applied;
+      return;
+    }
+    if (request !== revision) return;
+
+    const translations = Object.fromEntries(fields.map((field, index) => [field, language[1].split('|')[index]]));
+    const [faq, guides, sources] = editorialLabels[code as keyof typeof editorialLabels].split('|');
+    Object.assign(translations, { faq, guides, sources });
+    uiItems.forEach(item => {
+      if (item.dataset.copy) item.textContent = translations[item.dataset.copy];
+      if (item.dataset.label) item.setAttribute('aria-label', translations[item.dataset.label]);
+      if (item.dataset.placeholder) item.setAttribute('placeholder', translations[item.dataset.placeholder]);
+    });
+    editorialItems.forEach(item => {
+      if (item.dataset.editorial) item.textContent = content[item.dataset.editorial];
+    });
+    products.forEach((item, index) => {
+      const category = translations[item.dataset.product ?? ''];
+      const name = code === 'en' ? originalProducts[index] : category + ' ' + item.dataset.productNumber;
+      if (item.hasAttribute('alt')) item.setAttribute('alt', name);
+      else item.textContent = name;
+    });
+    const heading = document.querySelector('main h1');
+    if (heading) document.title = heading.textContent?.trim() + ' | VigorBuy';
+    document.documentElement.lang = code;
+    picker.value = code;
+    applied = code;
+    try { localStorage.setItem('vigorbuy-language', code); } catch {}
+  }
+  let preferred = 'en';
+  try { preferred = localStorage.getItem('vigorbuy-language') ?? 'en'; } catch {}
+  if (preferred !== 'en') void applyLanguage(preferred);
+  picker.addEventListener('change', () => { void applyLanguage(picker.value); });
+</script>
+</body>
+</html>

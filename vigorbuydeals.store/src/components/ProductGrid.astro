@@ -1,0 +1,10 @@
+---
+import { productLabel } from '../lib/product-label.mjs';
+const { latest } = Astro.props;
+---
+    <div class="product-grid">
+      {latest.map(product => <a class="product" href={product.href}>
+        <img src={product.image} alt={product.title} loading="lazy" {...productLabel(product.title)} />
+        <div class="product-caption"><h3 {...productLabel(product.title)}>{product.title}</h3><span>{product.price}</span></div>
+      </a>)}
+    </div>

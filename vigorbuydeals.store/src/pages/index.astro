@@ -1,0 +1,62 @@
+---
+import { links, loadCatalog } from '../lib/catalog.mjs';
+import { fields, languages } from '../lib/languages.mjs';
+const { categories, latest, collage } = await loadCatalog();
+const english = Object.fromEntries(fields.map((key, index) => [key, languages.en[1].split('|')[index]]));
+const categoryKeys = fields.slice(fields.indexOf('shoes'));
+const sample = latest.find(product => product.href === links.sample);
+import { productLabel } from '../lib/product-label.mjs';
+import Layout from '../layouts/Layout.astro';
+import Search from '../components/Search.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+import Localized from '../components/Localized.astro';
+import { faq, faqLink, guides } from '../lib/editorial.mjs';
+
+const latestQuestions = faq.slice(-3).reverse();
+const latestGuides = guides.slice(-3).reverse();
+---
+<Layout>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title" data-copy="hero">{english.hero}</h1>
+      <p data-copy="intro">{english.intro}</p>
+      <Search />
+    </div>
+    <div class="collage">
+      {collage.map((product, index) => <a class:list={['collage-image', 'photo-' + index]} href={product.href}><img src={product.image} alt={product.title} {...productLabel(product.title)} /></a>)}
+    </div>
+  </section>
+
+  <section class="category-section" id="categories">
+    <h2 data-copy="categories">Categories</h2>
+    <div class="category-list">
+      {categories.map((href, index) => <a href={href} data-copy={categoryKeys[index]}>{english[categoryKeys[index]]}</a>)}
+    </div>
+  </section>
+
+  <section class="catalog" id="catalog">
+    <div class="section-header"><h2 data-copy="latest">Latest products</h2><a href={links.catalog} data-copy="all">View all</a></div>
+    <ProductGrid latest={latest} />
+  </section>
+
+  <section class="example">
+    {sample && <a class="sample-image" href={links.sample}><img src={sample.image} alt={sample.title} loading="lazy" {...productLabel(sample.title)} /></a>}
+    <div><div class="example-label" data-copy="example">Example item</div><h2><a href={links.sample} {...productLabel('Jersey-60')}>Jersey-60</a></h2><span class="item-id">7632511460</span></div>
+    <a class="signup" href={links.buy} data-copy="buy">Buy on VigorBuy</a>
+  </section>
+
+  <section class="editorial-home" aria-labelledby="home-faq-heading home-guides-heading">
+    <div>
+      <div class="section-header"><h2 id="home-faq-heading" data-copy="faq">FAQ</h2><a href="/faq/" data-copy="all">View all</a></div>
+      <div class="editorial-cards">
+        {latestQuestions.map(entry => <a href={faqLink(entry)}><Localized copyKey={'faq.' + entry.id + '.0'} /></a>)}
+      </div>
+    </div>
+    <div>
+      <div class="section-header"><h2 id="home-guides-heading" data-copy="guides">Guides</h2><a href="/guides/" data-copy="all">View all</a></div>
+      <div class="editorial-cards">
+        {latestGuides.map(entry => <a href={'/guides/' + entry.slug + '/'}><Localized copyKey={'guide.' + entry.slug + '.0'} /></a>)}
+      </div>
+    </div>
+  </section>
+</Layout>

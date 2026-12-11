@@ -1,0 +1,6 @@
+---
+import english from '../lib/editorial-locales/en.json';
+const { copyKey } = Astro.props;
+if (!english[copyKey]) throw new Error('Missing editorial copy: ' + copyKey);
+---
+<span data-editorial={copyKey}>{english[copyKey]}</span>
