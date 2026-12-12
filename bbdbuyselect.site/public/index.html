@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f7f7f2">
+  <title>BBDBuy Spreadsheet</title>
+  <link rel="icon" href="https://www.bbdbuy.com/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="wordmark" href="/"><img src="https://www.bbdbuy.com/_next/static/media/bbdbuy-logo.3f380160.png" alt="BBDBuy" width="145" height="38"><small data-i="catalog">Spreadsheet</small></a>
+      <nav aria-label="Navigation">
+        <div class="primary-links">
+          <a href="/" data-i="home">Home</a>
+          <a href="/catalog/" data-i="browse">Browse</a>
+          <a href="/categories/" data-i="categories">Categories</a>
+          <a href="/faq/" data-i="faq">FAQ</a>
+          <a href="/guides/" data-i="guides">Guides</a>
+        </div>
+        <select id="language" aria-label="Language"></select>
+        <a class="button signup" href="https://www.bbdbuy.com/register" data-i="signup">Sign up</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="intro">
+        <p class="source"><span></span> CNFansSP</p>
+        <h1>BBDBuy<br><span data-i="catalog">Spreadsheet</span></h1>
+        <p data-i="intro">Browse the CNFansSP catalog and open the original listings.</p>
+        <form class="search" action="/search/" method="get">
+          <input type="search" id="search" name="keywords" required placeholder="Search products or item ID" aria-label="Search products or item ID">
+          <button class="button" data-i="search">Search</button>
+        </form>
+      </div>
+      <article class="featured">
+        <a class="feature-photo" href="https://www.cnfanssp.com/AllProducts/6667.html" aria-label="Jersey-60"><span aria-hidden="true" data-i="image">Photo unavailable</span></a>
+        <div class="feature-info">
+          <div><p class="meta">WEIDIAN · 7632511460</p><h2>Jersey-60</h2></div>
+          <a class="button buy" href="https://www.bbdbuy.com/goods/WEIDIAN/7632511460" data-i="buy">Buy on BBDBuy</a>
+        </div>
+      </article>
+    </section>
+    <section id="categories" class="category-section" aria-labelledby="category-title">
+      <h2 id="category-title" data-i="categories">Categories</h2>
+      <div id="category-links" class="category-links"></div>
+    </section>
+    <section id="catalog" class="catalog-section" aria-labelledby="catalog-title">
+      <div class="section-head">
+        <div><h2 id="catalog-title" data-i="latest">Latest listings</h2><p id="status" aria-live="polite"></p></div>
+        <a class="all" href="https://www.cnfanssp.com/AllProducts/" data-i="all">View all on CNFansSP</a>
+      </div>
+      <div id="products" class="product-grid"></div>
+    </section>
+  </main>
+  <footer><div class="wrap"><strong>BBDBuy<span class="dot"></span></strong><a href="https://www.cnfanssp.com/" data-i="source">Catalog source · CNFansSP</a></div></footer>
+</body>
+</html>
