@@ -1,0 +1,68 @@
+---
+import { languages } from '../lib/languages.js';
+import { english as t } from '../lib/messages.js';
+import { signUpUrl, origin } from '../lib/catalog.js';
+import '../styles/site.css';
+
+const { titleKey, descriptionKey, active } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const siteMeasurementId = 'G-RPZF2RKXNR';
+const measurementId = /^G-[A-Z0-9]+$/.test(siteMeasurementId ?? '') ? siteMeasurementId : undefined;
+const navigation = [
+  ['home', '/'], ['catalog', '/catalog/'], ['categories', '/categories/'],
+  ['faq', '/faq/'], ['guides', '/guides/'],
+];
+---
+<!doctype html>
+<html lang="en" data-title-key={titleKey} data-description-key={descriptionKey}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href={canonical.href} />
+  <meta name="description" content={t[descriptionKey]} />
+  <link rel="icon" href="/brand/favicon.ico" sizes="32x32" />
+  <title>{t[titleKey]}</title>
+  {measurementId && (
+    <>
+      <script is:inline async src={'https://www.googletagmanager.com/gtag/js?id=' + measurementId}></script>
+      <script is:inline define:vars={{ measurementId }}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { window.dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', measurementId);
+      </script>
+    </>
+  )}
+</head>
+<body>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="/" aria-label="VigorBuy"><img src="/brand/vigorbuy.png" width="150" height="44" alt="VigorBuy" /></a>
+      <nav class="main-nav" aria-label={t.nav} data-label="nav">
+        {navigation.map(([key, url]) => (
+          <a href={url} aria-current={active === key ? 'page' : undefined} data-text={key}>{t[key]}</a>
+        ))}
+      </nav>
+      <div class="header-actions">
+        <select id="languages" aria-label={t.language} data-label="language">
+          {Object.entries(languages).map(([code, {label}]) => (
+            <option value={code} lang={code}>{label} · {code.toUpperCase()}</option>
+          ))}
+        </select>
+        <a class="signup button" href={signUpUrl} data-text="signup">{t.signup}</a>
+      </div>
+    </div>
+    <p class="language-error" id="language-error" role="status" hidden></p>
+  </header>
+  <slot />
+  <footer>
+    <div class="frame footer-inner">
+      <span data-text="independent">{t.independent}</span>
+      <span><span data-text="source">{t.source}</span> <a href={origin}>CNFansSP</a></span>
+    </div>
+  </footer>
+  <script>
+    import '../lib/switch-language';
+  </script>
+</body>
+</html>

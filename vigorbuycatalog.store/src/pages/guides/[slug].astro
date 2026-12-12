@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import SourceLinks from '../../components/SourceLinks.astro';
+import { articleMessage, articles, relatedGuideSlugs } from '../../lib/editorial.js';
+import { english as t } from '../../lib/messages.js';
+
+export function getStaticPaths() {
+  return articles.map((article) => ({params: {slug:article.slug}, props:{article}}));
+}
+const {article} = Astro.props;
+const {slug, title, summary, sections, refs} = article;
+const related = relatedGuideSlugs[slug].map((id) => articles.find((guide) => guide.slug === id));
+const titleKey = articleMessage(slug, 'title');
+const descriptionKey = articleMessage(slug, 'summary');
+---
+<Base titleKey={titleKey} descriptionKey={descriptionKey} active="guides">
+  <main class="frame inner-page reading">
+    <a class="back-link" href="/guides/" data-text="allGuides">{t.allGuides}</a>
+    <article class="guide-article">
+      <div class="page-heading">
+        <h1 data-text={titleKey}>{title}</h1>
+        <p data-text={descriptionKey}>{summary}</p>
+      </div>
+      {sections.map(([heading, body], index) => (
+        <section class="guide-section">
+          <h2 data-text={articleMessage(slug, 'heading' + index)}>{heading}</h2>
+          <p data-text={articleMessage(slug, 'body' + index)}>{body}</p>
+        </section>
+      ))}
+    </article>
+    <SourceLinks refs={refs} />
+    <section class="related-guides">
+      <h2 data-text="guides">{t.guides}</h2>
+      <div class="guide-grid">
+        {related.map(({slug: id, title, summary}) => (
+          <a class="editorial-card" href={'/guides/' + id + '/'}>
+            <h3 data-text={articleMessage(id, 'title')}>{title}</h3>
+            <p data-text={articleMessage(id, 'summary')}>{summary}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</Base>

@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+import ProductSearch from '../components/ProductSearch.astro';
+import { getCatalog, listingUrl } from '../lib/catalog.js';
+import { english as t } from '../lib/messages.js';
+const { feature, products } = await getCatalog();
+---
+<Base titleKey="catalog" descriptionKey="browseIntro" active="catalog">
+  <main class="frame inner-page">
+    <div class="page-heading">
+      <h1 data-text="catalog">{t.catalog}</h1>
+      <p data-text="browseIntro">{t.browseIntro}</p>
+      <ProductSearch productNames={[feature, ...products].map(({name}) => name)} />
+    </div>
+    <ProductGrid products={[feature, ...products]} />
+    <a class="inline-action" href={listingUrl} data-text="all">{t.all}</a>
+  </main>
+</Base>

@@ -1,0 +1,8 @@
+---
+import { categoryMessages } from '../lib/catalog.js';
+import { english as t } from '../lib/messages.js';
+const { categories, tiles = false } = Astro.props;
+---
+<div class:list={['category-list', {tiles}]}>
+  {categories.map(({url, name}) => <a href={url} data-text={categoryMessages[name]}>{t[categoryMessages[name]] ?? name}</a>)}
+</div>

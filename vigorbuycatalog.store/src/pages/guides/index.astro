@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { articleMessage, articles } from '../../lib/editorial.js';
+import { english as t } from '../../lib/messages.js';
+---
+<Base titleKey="guides" descriptionKey="guidesIntro" active="guides">
+  <main class="frame inner-page">
+    <div class="page-heading">
+      <h1 data-text="guides">{t.guides}</h1>
+      <p data-text="guidesIntro">{t.guidesIntro}</p>
+    </div>
+    <div class="guide-grid">
+      {articles.map(({slug, title, summary}) => (
+        <a class="editorial-card" href={'/guides/' + slug + '/'}>
+          <h2 data-text={articleMessage(slug, 'title')}>{title}</h2>
+          <p data-text={articleMessage(slug, 'summary')}>{summary}</p>
+        </a>
+      ))}
+    </div>
+  </main>
+</Base>

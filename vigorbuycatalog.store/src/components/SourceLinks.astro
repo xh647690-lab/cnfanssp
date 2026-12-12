@@ -1,0 +1,12 @@
+---
+import { sources } from '../lib/editorial.js';
+import { english as t } from '../lib/messages.js';
+const { refs } = Astro.props;
+const labels = {signup:'signupSource', catalog:'catalogSource'};
+---
+<aside class="source-links">
+  <h2 data-text="refs">{t.refs}</h2>
+  <ul>
+    {refs.map((key) => <li><a href={sources[key]} data-text={labels[key] ?? key}>{t[labels[key] ?? key]}</a></li>)}
+  </ul>
+</aside>

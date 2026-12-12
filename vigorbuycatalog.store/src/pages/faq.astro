@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import SourceLinks from '../components/SourceLinks.astro';
+import { faqGroups, faqMessage } from '../lib/editorial.js';
+import { english as t } from '../lib/messages.js';
+---
+<Base titleKey="faq" descriptionKey="faqIntro" active="faq">
+  <main class="frame inner-page reading">
+    <div class="page-heading">
+      <h1 data-text="faq">{t.faq}</h1>
+      <p data-text="faqIntro">{t.faqIntro}</p>
+    </div>
+    {faqGroups.map(({key, entries}) => (
+      <section class="faq-group" aria-labelledby={'topic-' + key}>
+        <h2 id={'topic-' + key} data-text={key}>{t[key]}</h2>
+        {entries.map(([id, question, answer], index) => (
+          <details id={id} open={index === 0}>
+            <summary data-text={faqMessage(id, 'question')}>{question}</summary>
+            <p data-text={faqMessage(id, 'answer')}>{answer}</p>
+          </details>
+        ))}
+      </section>
+    ))}
+    <SourceLinks refs={['official', 'help', 'estimate', 'sample']} />
+  </main>
+</Base>

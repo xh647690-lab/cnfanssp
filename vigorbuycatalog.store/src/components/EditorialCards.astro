@@ -1,0 +1,22 @@
+---
+import { articleMessage, articles, faqMessage, latestQuestionIds } from '../lib/editorial.js';
+import { english as t } from '../lib/messages.js';
+---
+<section class="listings">
+  <div class="section-heading">
+    <h2 data-text="latestFaq">{t.latestFaq}</h2>
+    <a href="/faq/" data-text="allFaq">{t.allFaq}</a>
+  </div>
+  <div class="editorial-grid">
+    {latestQuestionIds.map((id) => <a href={'/faq/#' + id} class="editorial-card"><span data-text={faqMessage(id, 'question')}>{t[faqMessage(id, 'question')]}</span></a>)}
+  </div>
+</section>
+<section class="listings">
+  <div class="section-heading">
+    <h2 data-text="latestGuides">{t.latestGuides}</h2>
+    <a href="/guides/" data-text="allGuides">{t.allGuides}</a>
+  </div>
+  <div class="editorial-grid">
+    {articles.slice(0, 3).map(({slug, title}) => <a href={'/guides/' + slug + '/'} class="editorial-card"><span data-text={articleMessage(slug, 'title')}>{title}</span></a>)}
+  </div>
+</section>

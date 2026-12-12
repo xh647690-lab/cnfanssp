@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import CategoryLinks from '../components/CategoryLinks.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+import { getCatalog, listingUrl } from '../lib/catalog.js';
+import { english as t } from '../lib/messages.js';
+const { categories, products } = await getCatalog();
+---
+<Base titleKey="categories" descriptionKey="categoriesIntro" active="categories">
+  <main class="frame inner-page">
+    <div class="page-heading">
+      <h1 data-text="categories">{t.categories}</h1>
+      <p data-text="categoriesIntro">{t.categoriesIntro}</p>
+    </div>
+    <CategoryLinks categories={categories} tiles />
+    <section class="listings">
+      <div class="section-heading">
+        <h2 data-text="latest">{t.latest}</h2>
+        <a href={listingUrl} data-text="all">{t.all}</a>
+      </div>
+      <ProductGrid products={products} />
+    </section>
+  </main>
+</Base>

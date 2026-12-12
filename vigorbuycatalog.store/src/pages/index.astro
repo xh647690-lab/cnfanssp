@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductSearch from '../components/ProductSearch.astro';
+import CategoryLinks from '../components/CategoryLinks.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+import EditorialCards from '../components/EditorialCards.astro';
+import { getCatalog, listingUrl, formatPrice as price } from '../lib/catalog.js';
+import { english as t } from '../lib/messages.js';
+const { categories, feature, products } = await getCatalog();
+---
+<Base titleKey="title" descriptionKey="intro" active="home">
+  <main>
+    <section class="hero">
+      <div class="frame hero-inner">
+        <div class="hero-copy">
+          <h1 data-text="title">{t.title}</h1>
+          <p data-text="intro">{t.intro}</p>
+          <ProductSearch productNames={[feature, ...products].map(({name}) => name)} />
+          <a class="catalog-link" href="/catalog/" data-text="browse">{t.browse}</a>
+        </div>
+        <article class="feature">
+          <a class="feature-image" href={feature.url}><img src={feature.image} alt={feature.name} data-product-name={feature.name} fetchpriority="high" width="969" height="1280" /></a>
+          <div class="feature-info">
+            <span class="feature-tag" data-text="featured">{t.featured}</span>
+            <div class="feature-name"><h2><a href={feature.url} data-product-name={feature.name}>{feature.name}</a></h2><span class="price" data-price={feature.price}>{price(feature.price)}</span></div>
+            <p class="item-id"><span data-marketplace="Weidian">Weidian</span> · {feature.itemId}</p>
+            <div class="feature-actions">
+              <a class="button buy" href={feature.buyUrl} data-text="buy">{t.buy}</a>
+              <a class="feature-details" href={feature.url} data-text="details">{t.details}</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <div class="frame main-content">
+      <section id="categories">
+        <div class="section-heading"><h2 data-text="categories">{t.categories}</h2><a href="/categories/" data-text="categories">{t.categories}</a></div>
+        <CategoryLinks categories={categories} />
+      </section>
+      <section class="listings" aria-labelledby="listings-title">
+        <div class="section-heading">
+          <h2 id="listings-title" data-text="latest">{t.latest}</h2>
+          <a href={listingUrl} data-text="all">{t.all}</a>
+        </div>
+        <ProductGrid products={products.slice(0, 8)} />
+      </section>
+      <EditorialCards />
+    </div>
+  </main>
+</Base>

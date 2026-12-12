@@ -1,0 +1,36 @@
+---
+import { origin } from '../lib/catalog.js';
+import { english as t } from '../lib/messages.js';
+const { productNames } = Astro.props;
+---
+<form class="search" action={origin + '/search.html'} method="get" role="search" data-product-names={JSON.stringify(productNames)}>
+  <input type="hidden" name="channelid" value="2" />
+  <input type="search" name="keywords" maxlength="120" required aria-label={t.searchLabel} data-label="searchLabel" placeholder={t.placeholder} data-placeholder="placeholder" />
+  <button type="submit" data-text="searchLabel">{t.searchLabel}</button>
+</form>
+<script>
+  import { sourceSearchTerm } from '../lib/product-language.js';
+  document.querySelectorAll<HTMLFormElement>('form.search').forEach((form) => {
+    const keyword = form.querySelector<HTMLInputElement>('input[type=search]')!;
+    const names: string[] = JSON.parse(form.dataset.productNames ?? '[]');
+    form.addEventListener('submit', (event) => {
+      keyword.value = keyword.value.trim();
+      if (!keyword.value) {
+        event.preventDefault();
+        keyword.reportValidity();
+        return;
+      }
+      const sourceQuery = sourceSearchTerm(keyword.value, document.documentElement.lang, names);
+      if (sourceQuery !== keyword.value) {
+        event.preventDefault();
+        const destination = new URL(form.action);
+        const params = new URLSearchParams();
+        for (const [name, value] of new FormData(form)) {
+          params.append(name, name === keyword.name ? sourceQuery : String(value));
+        }
+        destination.search = params.toString();
+        location.assign(destination);
+      }
+    });
+  });
+</script>
