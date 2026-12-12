@@ -1,0 +1,8 @@
+---
+import Site from '../layouts/Site.astro';
+import Search from '../components/Search.astro';
+import LiveCatalog from '../components/LiveCatalog.astro';
+---
+<Site page="/catalog/" title="Product catalog | BBDBuy Spreadsheet" descriptionKey="m.catalog" description="Search CNFansSP or browse its latest product listings.">
+  <div class="wrap inner"><LiveCatalog mode="products"><Search /></LiveCatalog></div>
+</Site>

@@ -1,0 +1,19 @@
+---
+const { mode, home = false } = Astro.props;
+const categories = mode === 'categories';
+const id = categories ? 'categories' : 'catalog';
+const key = categories ? 'categories' : 'latest';
+const label = categories ? 'Categories' : 'Latest products';
+const Heading = home ? 'h2' : 'h1';
+---
+<section id={id} aria-labelledby={id + '-title'} data-live={mode} data-limit={home ? '4' : undefined}>
+  <div class="section-head">
+    <Heading id={id + '-title'} data-t={key}>{label}</Heading>
+    <a href={home ? '/' + id + '/' : 'https://cnfanssp.com/AllProducts/'} data-internal={home ? true : undefined} data-t={home ? 'view' : 'viewAll'}>{home ? 'View all' : 'View all on CNFansSP'}</a>
+  </div>
+  {!home && mode === 'products' && <div class="catalog-search"><slot /></div>}
+  <p class="catalog-status" role="status" data-t="loading">Loading products from CNFansSP…</p>
+  <button class="retry" type="button" hidden data-t="retry">Retry</button>
+  <div class={categories ? 'categories' : 'products'} data-results></div>
+  {!home && mode === 'products' && <button class="pagination" type="button" data-more hidden data-t="more">Show more</button>}
+</section>

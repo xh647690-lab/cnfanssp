@@ -1,0 +1,14 @@
+---
+import Site from '../../layouts/Site.astro';
+import { guides } from '../../content/guides.js';
+---
+<Site page="/guides/" title="BBDBuy Guides | Ordering, QC and shipping" descriptionKey="m.guides" titleKey="m.guides-title" description="Read BBDBuy guides on spreadsheets, ordering, Weidian product links, QC photos, shipping, returns and tracking.">
+  <div class="wrap inner reading">
+    <h1 data-t="guides">Guides</h1>
+    <div class="entry-list guide-index">
+      {guides.map(guide => <a class="entry-card" href={'/guides/' + guide.slug + '/'} data-internal>
+        <strong data-copy={'g.' + guide.slug + '.t'}>{guide.en[0]}</strong><span data-copy={'g.' + guide.slug + '.i'}>{guide.en[1]}</span>
+      </a>)}
+    </div>
+  </div>
+</Site>

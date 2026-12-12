@@ -1,0 +1,26 @@
+---
+import Site from '../layouts/Site.astro';
+import { faq } from '../content/faq.js';
+import { sources } from '../content/guides.js';
+---
+<Site page="/faq/" title="BBDBuy FAQ | Product links, QC and shipping" descriptionKey="m.faq" titleKey="m.faq-title" description="Answers about BBDBuy registration, marketplace links, warehouse checks, parcel tracking and shipping estimates.">
+  <div class="wrap inner reading">
+    <h1 data-t="faq">FAQ</h1>
+    <div class="faq-list" data-faq-list>
+      {faq.map(([question, answer], index) => (
+        <details id={'q-' + (index + 1)}>
+          <summary data-copy={'q' + (index + 1)}>{question}</summary>
+          <p data-copy={'a' + (index + 1)}>{answer}</p>
+        </details>
+      ))}
+    </div>
+    <div class="pager" data-faq-pager hidden>
+      <button class="pagination" type="button" data-previous data-t="previous">Previous</button>
+      <span data-page-count aria-live="polite"></span>
+      <button class="pagination" type="button" data-next data-t="next">Next</button>
+    </div>
+    <div class="references"><span data-t="references">Sources</span>
+      {['home','help','estimate','faq','order'].map(key => <a href={sources[key][1]} data-copy={'s.' + key}>{sources[key][0]}</a>)}
+    </div>
+  </div>
+</Site>

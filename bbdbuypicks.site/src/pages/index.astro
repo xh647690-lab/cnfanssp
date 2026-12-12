@@ -1,0 +1,48 @@
+---
+import Site from '../layouts/Site.astro';
+import Search from '../components/Search.astro';
+import LiveCatalog from '../components/LiveCatalog.astro';
+import { faq } from '../content/faq.js';
+import { guides } from '../content/guides.js';
+const latestQuestions = faq.map((entry, index) => ({ entry, index })).slice(-3).reverse();
+const latestGuides = guides.slice(-3).reverse();
+---
+<Site title="BBDBuy Spreadsheet" descriptionKey="m.home" description="Browse the BBDBuy Spreadsheet with live listings from CNFansSP.">
+  <section class="hero">
+    <div class="wrap hero-layout">
+      <div>
+        <h1>BBDBuy<br/><span data-t="sheet">Spreadsheet</span></h1>
+        <p class="intro" data-t="intro">Find products in the CNFansSP catalog and open the original listings.</p>
+        <Search />
+        <a class="hero-link" href="/catalog/" data-internal data-t="browse">Browse latest products</a>
+      </div>
+      <aside class="sample">
+        <span class="sample-label" data-t="sample">Sample product</span>
+        <h2 data-source-name="Jersey-60">Jersey-60</h2>
+        <p><span data-t="item">Weidian ID</span> <span>7632511460</span></p>
+        <div class="sample-links">
+          <a class="buy" href="https://www.bbdbuy.com/goods/WEIDIAN/7632511460?from=search" data-t="buy">Open in BBDBuy</a>
+          <a class="detail" href="https://cnfanssp.com/AllProducts/6667.html" data-t="details">CNFansSP details</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <div class="wrap sections">
+    <LiveCatalog mode="categories" home />
+    <LiveCatalog mode="products" home />
+    <div class="editorial-home">
+      <section aria-labelledby="recent-faq">
+        <div class="section-head"><h2 id="recent-faq" data-t="faq">FAQ</h2><a href="/faq/" data-internal data-t="view">View all</a></div>
+        <div class="entry-list">
+          {latestQuestions.map(({ entry, index }) => <a class="entry-card" href={'/faq/#q-' + (index + 1)} data-internal data-copy={'q' + (index + 1)}>{entry[0]}</a>)}
+        </div>
+      </section>
+      <section aria-labelledby="recent-guides">
+        <div class="section-head"><h2 id="recent-guides" data-t="guides">Guides</h2><a href="/guides/" data-internal data-t="view">View all</a></div>
+        <div class="entry-list">
+          {latestGuides.map(guide => <a class="entry-card" href={'/guides/' + guide.slug + '/'} data-internal data-copy={'g.' + guide.slug + '.t'}>{guide.en[0]}</a>)}
+        </div>
+      </section>
+    </div>
+  </div>
+</Site>

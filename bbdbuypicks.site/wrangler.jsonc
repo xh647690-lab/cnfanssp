@@ -1,0 +1,7 @@
+{
+  "name": "bbdbuypicks-site",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-12-12",
+  "keep_vars": true,
+  "build": { "command": "npm run build" }
+}

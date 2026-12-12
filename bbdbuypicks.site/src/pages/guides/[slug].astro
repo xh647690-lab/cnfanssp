@@ -1,0 +1,24 @@
+---
+import Site from '../../layouts/Site.astro';
+import { guides, sources } from '../../content/guides.js';
+export function getStaticPaths() {
+  return guides.map(guide => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+const { guide } = Astro.props;
+const [title, intro, sections] = guide.en;
+const copyKey = 'g.' + guide.slug + '.';
+---
+<Site page={'/guides/' + guide.slug + '/'} title={title + ' | BBDBuy Guides'} titleKey={copyKey + 't'} descriptionKey={copyKey + 'i'} description={intro}>
+  <article class="wrap inner reading article">
+    <a class="back" href="/guides/" data-internal data-t="allGuides">All guides</a>
+    <h1 data-copy={copyKey + 't'}>{title}</h1>
+    <p class="article-intro" data-copy={copyKey + 'i'}>{intro}</p>
+    {sections.map(([heading, content], index) => <section>
+      <h2 data-copy={copyKey + 'h' + index}>{heading}</h2>
+      <p data-copy={copyKey + 'p' + index}>{content}</p>
+    </section>)}
+    <div class="references"><span data-t="references">Sources</span>
+      {guide.refs.map(key => <a href={sources[key][1]} data-copy={'s.' + key}>{sources[key][0]}</a>)}
+    </div>
+  </article>
+</Site>

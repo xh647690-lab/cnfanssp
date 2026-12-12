@@ -1,0 +1,12 @@
+{
+  "name": "bbdbuypicks-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/package-worker.mjs"
+  },
+  "dependencies": {
+    "astro": "5.18.2"
+  }
+}
