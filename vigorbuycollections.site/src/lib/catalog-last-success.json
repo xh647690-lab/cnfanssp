@@ -1,0 +1,97 @@
+{
+  "products": [
+    {
+      "url": "https://www.cnfanssp.com/AllProducts/6676.html",
+      "image": "https://www.cnfanssp.com/uploads/allimg/20260802/1-260P2105302546.jpg",
+      "name": "Electronics-1",
+      "price": "288"
+    },
+    {
+      "url": "https://www.cnfanssp.com/AllProducts/6675.html",
+      "image": "https://www.cnfanssp.com/uploads/allimg/20260622/1-26062210434O09.gif",
+      "name": "Sweatshirts-1",
+      "price": "238"
+    },
+    {
+      "url": "https://www.cnfanssp.com/AllProducts/6674.html",
+      "image": "https://www.cnfanssp.com/uploads/allimg/20260622/1-260622104102I7.webp",
+      "name": "Other Stuff-1",
+      "price": "79"
+    },
+    {
+      "url": "https://www.cnfanssp.com/AllProducts/6673.html",
+      "image": "https://www.cnfanssp.com/uploads/allimg/20260529/1-26052913233NI.webp",
+      "name": "shoes-1",
+      "price": "345"
+    },
+    {
+      "url": "https://www.cnfanssp.com/AllProducts/6672.html",
+      "image": "https://www.cnfanssp.com/uploads/allimg/20260529/1-26052913212RY.webp",
+      "name": "Shorts-1",
+      "price": "159"
+    },
+    {
+      "url": "https://www.cnfanssp.com/AllProducts/6671.html",
+      "image": "https://www.cnfanssp.com/uploads/allimg/20260512/1-26051211134T20.webp",
+      "name": "Shorts-1",
+      "price": "275"
+    },
+    {
+      "url": "https://www.cnfanssp.com/AllProducts/6670.html",
+      "image": "https://www.cnfanssp.com/uploads/allimg/20260512/1-260512105I5203.webp",
+      "name": "Sweatshirts-1",
+      "price": "219"
+    },
+    {
+      "url": "https://www.cnfanssp.com/AllProducts/6669.html",
+      "image": "https://www.cnfanssp.com/uploads/allimg/20260506/1-260506104514J0.webp",
+      "name": "Pants/Shorts-1",
+      "price": "189"
+    },
+    {
+      "url": "https://www.cnfanssp.com/AllProducts/6668.html",
+      "image": "https://www.cnfanssp.com/uploads/allimg/20260506/1-26050610431M04.webp",
+      "name": "Sweatshirts-1",
+      "price": "169"
+    },
+    {
+      "url": "https://www.cnfanssp.com/AllProducts/6667.html",
+      "image": "https://www.cnfanssp.com/uploads/allimg/20260430/1-26043021142K50.jpg",
+      "name": "Jersey-60",
+      "price": "99"
+    },
+    {
+      "url": "https://www.cnfanssp.com/AllProducts/6666.html",
+      "image": "https://www.cnfanssp.com/uploads/allimg/20260430/1-260430211425539.jpg",
+      "name": "Jersey-59",
+      "price": "99"
+    },
+    {
+      "url": "https://www.cnfanssp.com/AllProducts/6665.html",
+      "image": "https://www.cnfanssp.com/uploads/allimg/20260430/1-260430211423422.jpg",
+      "name": "Jersey-58",
+      "price": "99"
+    }
+  ],
+  "categories": {
+    "shoes": "https://www.cnfanssp.com/shoes/",
+    "hoodies-sweaters": "https://www.cnfanssp.com/hoodies-sweaters/",
+    "t-shirts": "https://www.cnfanssp.com/t-shirts/",
+    "jackets": "https://www.cnfanssp.com/jackets/",
+    "pants-shorts": "https://www.cnfanssp.com/pants-shorts/",
+    "jersey": "https://www.cnfanssp.com/jersey/",
+    "accessories": "https://www.cnfanssp.com/accessories/",
+    "headwear": "https://www.cnfanssp.com/headwear/",
+    "short-sets": "https://www.cnfanssp.com/short-sets/",
+    "electronics": "https://www.cnfanssp.com/electronics/",
+    "other-stuff": "https://www.cnfanssp.com/other-stuff/"
+  },
+  "feature": {
+    "id": "7632511460",
+    "image": "https://www.cnfanssp.com/uploads/allimg/20260430/1-26043021142K50.jpg",
+    "name": "Jersey-60",
+    "url": "https://www.cnfanssp.com/AllProducts/6667.html",
+    "weidian": "https://weidian.com/item.html?itemID=7632511460",
+    "buy": "https://vigorbuy.com/product/2/7632511460"
+  }
+}

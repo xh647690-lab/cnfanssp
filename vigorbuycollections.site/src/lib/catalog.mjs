@@ -1,4 +1,5 @@
 import { load } from 'cheerio';
+import lastSuccessfulCatalog from './catalog-last-success.json' with { type: 'json' };
 
 export const source = 'https://www.cnfanssp.com';
 export const catalog = source + '/AllProducts/';
@@ -11,17 +12,24 @@ function sourceUrl(path, pattern) {
 }
 
 async function readPage(url) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(18000) });
-  if (!response.ok) throw new Error(`CNFansSP returned ${response.status} for ${url}`);
-  return load(await response.text());
+  for (const attempt of [1, 2]) {
+    try {
+      const response = await fetch(url, { signal: AbortSignal.timeout(12000) });
+      if (response.ok) return load(await response.text());
+      throw new Error(`CNFansSP returned ${response.status} for ${url}`);
+    } catch (error) {
+      if (attempt === 2) throw error;
+      await new Promise(resolve => setTimeout(resolve, 800));
+    }
+  }
 }
 
 let catalogRequest;
 
 export function loadCatalog() {
   return catalogRequest ??= fetchCatalog().catch(error => {
-    catalogRequest = undefined;
-    throw error;
+    console.warn(`CNFansSP fetch failed, using the last verified CNFansSP build data: ${error.message}`);
+    return lastSuccessfulCatalog;
   });
 }
 
