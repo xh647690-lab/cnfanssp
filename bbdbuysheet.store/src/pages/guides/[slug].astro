@@ -1,0 +1,34 @@
+---
+import Layout from '../../components/Layout.astro';
+import EditorialText from '../../components/EditorialText.astro';
+import { articles, sourceLabelsZh } from '../../lib/editorial.mjs';
+export function getStaticPaths() {
+  return articles.map((article,index) => ({
+    params: {slug:article.slug},
+    props: {article, related: articles[(index + 1) % articles.length]},
+  }));
+}
+const { article, related } = Astro.props;
+const [title, intro, ...sections] = article.en;
+const [titleZh, introZh, ...sectionsZh] = article.zh;
+---
+<Layout page="guides" title={title} description={intro} descriptionZh={introZh}>
+  <main class="wrap sub-page reading">
+    <a class="back-link" href="/guides/" data-copy="allGuides">All guides</a>
+    <article>
+      <div class="page-intro article-intro">
+        <h1><EditorialText en={title} zh={titleZh} /></h1>
+        <p><EditorialText en={intro} zh={introZh} /></p>
+      </div>
+      {sections.map(([heading,body],index) => <section class="article-section">
+        <h2><EditorialText en={heading} zh={sectionsZh[index][0]} /></h2>
+        <p><EditorialText en={body} zh={sectionsZh[index][1]} /></p>
+      </section>)}
+      <aside class="references">
+        <h2 data-copy="sources">Sources</h2>
+        <ul>{article.sources.map(([label,url]) => <li><a href={url}><EditorialText en={label} zh={sourceLabelsZh[label]} /></a></li>)}</ul>
+      </aside>
+    </article>
+    <p class="related"><a href={'/guides/' + related.slug + '/'}><EditorialText en={related.en[0]} zh={related.zh[0]} /></a></p>
+  </main>
+</Layout>

@@ -1,0 +1,32 @@
+---
+import Layout from '../../components/Layout.astro';
+import EditorialText from '../../components/EditorialText.astro';
+import { faqGroups, faqSources, sourceLabelsZh } from '../../lib/editorial.mjs';
+import { main } from '../../lib/navigation.mjs';
+const groups = [
+  ['browseFaq','Browse'],
+  ['orderFaq','Ordering'],
+  ['qcFaq','QC & storage'],
+  ['shipFaq','Shipping'],
+];
+---
+<Layout page="faq" title="BBDBUY FAQ | Search, orders, QC and shipping" titleKey="faq">
+  <main class="wrap sub-page reading">
+    <div class="page-intro"><h1 data-copy="faq">FAQ</h1></div>
+    <nav class="faq-nav" id="faq-topics">
+      {groups.map(([key,label],index) => <a href={'#topic-' + index} data-topic={index} data-copy={key} aria-current={index === 0 ? 'true' : undefined}>{label}</a>)}
+    </nav>
+    {faqGroups.map((group,index) => <section id={'topic-' + index} class="faq-group">
+      <h2 class="sr-only" data-copy={groups[index][0]}>{groups[index][1]}</h2>
+      {group.map(item => <details id={item.id}>
+        <summary><EditorialText en={item.en[0]} zh={item.zh[0]} /></summary>
+        <p><EditorialText en={item.en[1]} zh={item.zh[1]} /></p>
+        {item.id === 'sample' && <a href="https://weidian.com/item.html?itemID=7632511460"><EditorialText en="Weidian · 7632511460" zh="微店 · 7632511460" /></a>}
+        {item.id === 'two-ids' && <a href={main + '/AllProducts/6667.html'}>CNFansSP · 6667</a>}
+      </details>)}
+    </section>)}
+    <div class="references"><h2 data-copy="sources">Sources</h2><ul>
+      {faqSources.map(([label,url]) => <li><a href={url}><EditorialText en={label} zh={sourceLabelsZh[label]} /></a></li>)}
+    </ul></div>
+  </main>
+</Layout>

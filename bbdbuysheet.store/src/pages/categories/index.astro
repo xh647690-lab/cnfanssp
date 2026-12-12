@@ -1,0 +1,11 @@
+---
+import Layout from '../../components/Layout.astro';
+import CategoryGrid from '../../components/CategoryGrid.astro';
+import Search from '../../components/Search.astro';
+---
+<Layout page="categories" title="Product categories | BBDBUY" titleKey="categories">
+  <main class="wrap sub-page">
+    <div class="page-intro"><h1 data-copy="categories">Categories</h1><Search /></div>
+    <CategoryGrid />
+  </main>
+</Layout>

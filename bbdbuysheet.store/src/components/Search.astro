@@ -1,0 +1,9 @@
+---
+import { main } from '../lib/navigation.mjs';
+---
+<form class="search" action={main + '/search.html'} method="get">
+          <input type="hidden" name="channelid" value="2" />
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m16 16 4 4"></path></svg>
+          <input type="search" name="keywords" id="keywords" data-placeholder="searchPlaceholder" aria-label="Search products" placeholder="Search products" required maxlength="100" />
+          <button class="button" data-copy="search">Search</button>
+        </form>

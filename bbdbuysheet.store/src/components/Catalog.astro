@@ -1,0 +1,8 @@
+---
+import { main } from '../lib/navigation.mjs';
+---
+<section id="products" class="section products" aria-labelledby="product-title">
+      <div class="section-head"><h2 id="product-title" data-copy="latest">Latest products</h2><a href={main + '/AllProducts/'} data-copy="all">All products</a></div>
+      <div id="catalog-status" class="catalog-status" role="status"><p id="status-text" data-copy="loading">Loading CNFansSP catalog…</p><button type="button" class="secondary" id="retry" data-copy="retry" hidden>Retry</button></div>
+      <div id="catalog" class="product-grid"></div>
+    </section>

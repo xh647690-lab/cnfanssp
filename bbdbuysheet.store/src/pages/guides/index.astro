@@ -1,0 +1,13 @@
+---
+import Layout from '../../components/Layout.astro';
+import EditorialText from '../../components/EditorialText.astro';
+import { articles } from '../../lib/editorial.mjs';
+---
+<Layout page="guides" title="BBDBUY Guides | Ordering, QC and Shipping" titleKey="guides">
+  <main class="wrap sub-page">
+    <div class="page-intro"><h1 data-copy="guides">Guides</h1></div>
+    <div class="editorial-cards guide-index">
+      {articles.map(article => <a class="editorial-card" href={'/guides/' + article.slug + '/'}><strong><EditorialText en={article.en[0]} zh={article.zh[0]} /></strong><p><EditorialText en={article.en[1]} zh={article.zh[1]} /></p></a>)}
+    </div>
+  </main>
+</Layout>

@@ -1,0 +1,16 @@
+---
+import { latestArticles, latestFaqs } from '../lib/editorial.mjs';
+import EditorialText from './EditorialText.astro';
+---
+<section class="section home-editorial" aria-labelledby="home-faq-title">
+  <div class="section-head"><h2 id="home-faq-title" data-copy="faq">FAQ</h2><a href="/faq/" data-copy="allFaq">All questions</a></div>
+  <div class="editorial-cards">
+    {latestFaqs.map(item => <a class="editorial-card" href={'/faq/#' + item.id}><strong><EditorialText en={item.en[0]} zh={item.zh[0]} /></strong><p><EditorialText en={item.en[1]} zh={item.zh[1]} /></p></a>)}
+  </div>
+</section>
+<section class="section home-editorial">
+  <div class="section-head"><h2 data-copy="guides">Guides</h2><a href="/guides/" data-copy="allGuides">All guides</a></div>
+  <div class="editorial-cards">
+    {latestArticles.map(article => <a class="editorial-card" href={'/guides/' + article.slug + '/'}><strong><EditorialText en={article.en[0]} zh={article.zh[0]} /></strong><p><EditorialText en={article.en[1]} zh={article.zh[1]} /></p></a>)}
+  </div>
+</section>

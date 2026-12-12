@@ -1,0 +1,7 @@
+---
+import { editorialIds } from '../lib/editorial.mjs';
+const { en, zh } = Astro.props;
+const id = editorialIds.get(en);
+if (id === undefined) throw new Error('Editorial text is missing from the localization catalog.');
+---
+<span data-editorial-id={id} data-editorial-zh={zh ?? en}>{en}</span>

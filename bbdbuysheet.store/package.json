@@ -1,0 +1,13 @@
+{
+  "name": "bbdbuysheet-store",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build && node build-worker.mjs",
+    "dev": "astro dev --host 0.0.0.0"
+  },
+  "dependencies": {
+    "astro": "5.18.2"
+  }
+}

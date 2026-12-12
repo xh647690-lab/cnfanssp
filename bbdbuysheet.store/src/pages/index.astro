@@ -1,0 +1,36 @@
+---
+import Layout from '../components/Layout.astro';
+import CategoryGrid from '../components/CategoryGrid.astro';
+import Search from '../components/Search.astro';
+import Catalog from '../components/Catalog.astro';
+import HomeEditorial from '../components/HomeEditorial.astro';
+import { main, purchase } from '../lib/navigation.mjs';
+---
+<Layout titleKey="title">
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-main">
+        <div class="eyebrow"><span></span>CNFansSP <span class="eyebrow-dot">·</span> BBDBUY</div>
+        <h1 id="hero-title" data-copy="title">BBDBUY Spreadsheet</h1>
+        <p data-copy="intro">Browse products from CNFansSP and open your next find in BBDBUY.</p>
+        <Search />
+      </div>
+      <aside class="hero-aside">
+        <div class="reference">
+          <span class="ref-label" data-copy="sample">Product link</span>
+          <p class="ref-id">7632511460</p>
+          <div class="ref-actions">
+            <a class="button buy" href={purchase} data-copy="buy">Open in BBDBUY</a>
+            <a class="detail" href={main + '/AllProducts/6667.html'} data-copy="detail">View details</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+    <section id="categories" class="section" aria-labelledby="category-title">
+      <div class="section-head"><h2 id="category-title" data-copy="categories">Categories</h2><a href="/categories/" data-copy="allCategories">All categories</a></div>
+      <CategoryGrid />
+    </section>
+    <Catalog />
+    <HomeEditorial />
+  </main>
+</Layout>

@@ -1,0 +1,39 @@
+---
+import { main, register } from '../lib/navigation.mjs';
+import { defaultDescription, editorialIds, editorialStrings, editorialVersion } from '../lib/editorial.mjs';
+const { title = 'BBDBUY Spreadsheet', description = defaultDescription, descriptionZh = '搜索 CNFansSP 商品、浏览分类和阅读 BBDBUY 购买指南。', page = 'home', titleKey } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href={canonical.href} />
+  <meta name="theme-color" content="#f7f7fb" />
+  <title>{title}</title>
+  <meta name="description" content={description} data-editorial-id={editorialIds.get(description)} data-editorial-zh={descriptionZh} />
+  <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+  <link rel="stylesheet" href="/site.css" />
+  <script type="module" src="/site.js"></script>
+</head>
+<body data-title-key={titleKey} data-locale-version={editorialVersion} data-locale-count={editorialStrings.length}>
+  <header>
+    <div class="wrap header">
+      <a class="brand" href="/" aria-label="BBDBUY"><img src="/brand/bbdbuy-logo.png" width="1086" height="228" alt="BBDBUY" /></a>
+      <nav class="main-nav"><a href="/" aria-current={page === "home" ? "page" : undefined} data-copy="home">Home</a><a href="/spreadsheet/" aria-current={page === "spreadsheet" ? "page" : undefined} data-copy="spreadsheet">Spreadsheet</a><a href="/categories/" aria-current={page === "categories" ? "page" : undefined} data-copy="categories">Categories</a><a href="/faq/" aria-current={page === "faq" ? "page" : undefined} data-copy="faq">FAQ</a><a href="/guides/" aria-current={page === "guides" ? "page" : undefined} data-copy="guides">Guides</a></nav>
+      <div class="actions">
+        <div class="language">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"></path></svg>
+          <select id="language" aria-label="Language"><option value="en">English</option></select>
+        </div>
+        <span class="sr-only" id="language-status" role="status"></span>
+        <a class="button sign-up" href={register} data-copy="register">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <slot />
+  <footer><div class="wrap foot"><span>BBDBUY</span><a href={main} data-copy="source">Product source: CNFansSP</a></div></footer>
+</body>
+</html>
