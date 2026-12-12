@@ -1,0 +1,21 @@
+---
+import Site from '../views/Site.astro';
+import { articles } from '../content/editorial.js';
+
+export function getStaticPaths() {
+  return [
+    {params:{route:'categories'},props:{view:'categories'}},
+    {params:{route:'catalog'},props:{view:'catalog'}},
+    ...Array.from({length:4}, (_,index) => ({
+      params:{route:index ? 'faq/' + (index+1) : 'faq'},
+      props:{view:'faq',page:index+1},
+    })),
+    ...Array.from({length:2}, (_,index) => ({
+      params:{route:index ? 'articles/' + (index+1) : 'articles'},
+      props:{view:'articles',page:index+1},
+    })),
+    ...articles.map(article => ({params:{route:'articles/' + article.slug},props:{view:'article',article}})),
+  ];
+}
+---
+<Site {...Astro.props} />

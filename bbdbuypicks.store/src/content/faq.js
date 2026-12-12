@@ -1,0 +1,25 @@
+const data = `What is this BBDBuy spreadsheet?|This catalog reads listings from CNFansSP and links to their original details. Registration and ordering take place on BBDBuy.|这个 BBDBuy 清单是什么？|目录从 CNFansSP 读取商品并链接到原始详情，注册与下单在 BBDBuy 完成。
+How do I search for a product?|Enter a product name in the search field. The search form opens CNFansSP with the keyword you submitted.|如何搜索商品？|在搜索框输入商品名，提交后打开带有该关键词的 CNFansSP 搜索页面。
+Where does a category link go?|Category links open the corresponding category at CNFansSP. The Categories page lists the available shortcuts.|分类链接会打开哪里？|分类链接打开 CNFansSP 对应分类。分类页面集中列出各分类入口。
+What does item ID 7632511460 identify?|It identifies the Weidian listing behind the Jersey-60 example. The CNFansSP detail page uses its separate page number 6667.|商品编号 7632511460 对应什么？|它是 Jersey-60 示例的微店商品编号，CNFansSP 详情使用独立页面编号 6667。
+Where can I create an account?|Use the registration link to open BBDBuy’s account form. Review the terms and any invitation field there.|在哪里注册？|通过注册链接打开 BBDBuy 账户表单，页面上可查看条款及邀请码字段。
+Why does the buy link open sign-in?|BBDBuy may require sign-in to view the item. After signing in, reopen the original product link or paste the seller address into BBDBuy.|为什么购买链接跳到登录页？|BBDBuy 可能要求登录才能查看商品。登录后重新打开商品链接，或在 BBDBuy 粘贴原卖家地址。
+How do I import a Weidian product?|Paste the full seller URL into BBDBuy. Check the imported store, product ID and selected variant against the original.|如何导入微店商品？|把完整卖家链接粘贴到 BBDBuy，对照原页面核查店铺、商品编号及选中规格。
+Can I import a Taobao or 1688 URL?|Try the full listing URL. Confirm the option names and any minimum order quantity in the seller listing and order form.|可以导入淘宝和 1688 吗？|使用完整的商品链接，并在卖家页和订单表单核对选项名称及起订量。
+What if a short link fails?|Open it in a browser and copy the final product address. If the seller page no longer exists, check for an active replacement.|遇到短链接失效怎么办？|在浏览器打开短链接并复制最终商品地址。原商品页已失效时，查找仍在售的替代商品。
+What if the agent cannot import an item?|Check the original listing and retry with the full URL. If available, ask support about the custom order workflow.|代购平台识别不了商品怎么办？|先检查卖家原页，再用完整链接重试；也可询问客服是否支持手工下单。
+Where do catalog prices come from?|Prices are shown as supplied by CNFansSP. Confirm the amount for your selected option and quantity on BBDBuy before paying.|目录价格来自哪里？|目录展示 CNFansSP 提供的价格，付款前以 BBDBuy 所选规格和数量的报价为准。
+Is shipping included in the catalog price?|Review domestic delivery at the order stage and the available international parcel quote separately.|目录价格包含运费吗？|国内配送费用在下单时核对，国际运费则查看打包包裹对应的线路报价。
+What do QC photos show?|When available, warehouse inspection photos show the received item. Use them to check the tag, color, printing and visible condition.|QC 照片能查看什么？|仓库提供验货照片时，可用来核对实物标签、颜色、印字与外观状况。
+Can I request a measurement photo?|Check your order’s inspection options. Name the exact dimension and the points you want measured if a supplementary photo is offered.|可以申请尺量照片吗？|查看订单是否提供补充验货。可补拍时，请写明需要测量的尺寸和起止位置。
+How should I choose a size?|Compare a garment that fits with the seller’s chart using the same measuring points and units.|怎么买合适的尺码？|用合身衣物与卖家尺码表对比，使用相同测量位置和单位。
+Where can I see the warehouse status?|Open your BBDBuy order list to check receipt and inspection status. Review the specific item before adding it to a parcel.|在哪里看入库状态？|在 BBDBuy 订单列表查看签收及验货状态；加入包裹前核对商品条目。
+Can several orders share one parcel?|Compare the warehouse’s available selection, route eligibility and packed measurements before creating a combined parcel.|多个订单可以合包吗？|创建合包前，查看可选入库商品、线路是否允许及预计打包尺寸。
+How do I compare shipping routes?|Use the same destination, item type, dimensions and packed weight. Review restrictions and estimated delivery windows for each quote.|如何比较国际线路？|用相同目的地、商品类型、尺寸和包裹重量，对比各报价的限制与预计时效。
+Why did the shipping estimate change?|Compare the final packed dimensions, billed weight and selected services with your earlier inputs.|为什么预估运费变了？|将最终打包尺寸、计费重量及所选服务与之前的估算条件对照。
+What if the warehouse receives the wrong variant?|Save the order number, chosen options and photos. Ask BBDBuy support which remedies are available before shipping the parcel.|入库的规格不对怎么办？|保存订单号、所选规格及照片，寄出包裹前联系 BBDBuy 客服确认可选处理方式。
+Where do I track international delivery?|Use the carrier and tracking number shown in the international parcel record. The domestic seller shipment has a different tracking record.|在哪里查国际物流？|使用国际包裹记录里的承运商和运单号。卖家到仓库的国内运输是另一条记录。
+What details should I send to support?|Send the relevant order or parcel ID, the seller URL when applicable, and a concise description with supporting images.|联系客服需要提供什么？|根据问题提供商品订单号或包裹编号、适用的卖家链接，以及简要说明与图片。
+What if CNFansSP fails to load?|Use the original source link to check the listing later. Registering and ordering remain separate steps on BBDBuy.|CNFansSP 商品加载失败怎么办？|稍后通过主站原链接重试。注册和购买可以通过独立的 BBDBuy 入口处理。
+How do I report a stale catalog link?|Record the CNFansSP detail address and the marketplace listing ID. Include the destination you reached and what was unexpected.|发现目录链接过期怎么办？|记录 CNFansSP 详情地址和卖家商品编号，反馈实际跳转目的地与看到的异常现象。`;
+export const faqs = data.split('\n').map(line => line.split('|'));

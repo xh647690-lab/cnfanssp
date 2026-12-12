@@ -1,6 +1,6 @@
 {
   "name": "bbdbuypicks-store",
-  "main": "worker.mjs",
+  "main": "dist/server/index.js",
   "compatibility_date": "2026-12-12",
   "workers_dev": true
 }

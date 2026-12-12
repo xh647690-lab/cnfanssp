@@ -1,0 +1,138 @@
+---
+import { articles } from '../content/editorial.js';
+import { faqs } from '../content/faq.js';
+const { view='home', page=1, article } = Astro.props;
+const documentTitle = ({home:'Spreadsheet',categories:'Categories',catalog:'Catalog',faq:'FAQ',articles:'Articles',article:article?.en})[view];
+const nav = [['/','home','Home'],['/categories/','categories','Categories'],['/catalog/','catalog','Catalog'],['/faq/','faq','FAQ'],['/articles/','articles','Articles']];
+const translations = import.meta.glob('../translations/*.json', {eager:true, import:'default'});
+function localized(en, zh) {
+  return JSON.stringify(Object.fromEntries([
+    ['en',en], ['zh-CN',zh],
+    ...Object.entries(translations).map(([path, dictionary]) => [path.split('/').at(-1).slice(0,-5), dictionary[en]]),
+  ]));
+}
+const description = article?.sections[0][1] ?? 'Browse the BBDBuy Spreadsheet, CNFansSP categories, FAQ and shopping guides.';
+const chineseDescription = article?.sections[0][2] ?? '浏览 BBDBuy 好物清单、CNFansSP 商品分类、常见问题和购物指南。';
+const chunk = (items, size) => items.slice((page-1)*size, page*size);
+const faqLink = index => '/faq/' + (index < 6 ? '' : (Math.floor(index/6)+1) + '/') + '#q' + (index+1);
+const articleLink = slug => '/articles/' + slug + '/';
+const pagination = (path,count) => Array.from({length:count}, (_,index) => ({number:index+1, href:path + (index ? (index+1) + '/' : '')}));
+const zhHeadings = {
+  'Start from CNFansSP':'从 CNFansSP 找到原链接','Review the product order':'核对商品订单','Review the parcel as a separate step':'单独确认国际包裹',
+  'Identify the seller ID':'辨认卖家商品编号','Check the import':'核对导入结果','Recover a broken link':'处理失效链接',
+  'Resolve the share link':'打开分享链接','Check variant and quantity terms':'确认规格与数量要求','Handle an incomplete import':'处理导入信息缺失',
+  'Check the order and option first':'先核对订单和规格','Ask for a specific view':'说明需要补拍的角度','Act before the parcel leaves':'出库之前处理差异',
+  'Prepare the same inputs for every quote':'用同一组条件估算','Compare which weight is billed':'确认计费重量','Confirm the packed quote':'核对打包后报价',
+  'Track the product stage separately':'记录商品阶段费用','Track the parcel stage separately':'记录包裹阶段费用','Reconcile the estimate':'对照最终账单',
+  'Confirm the items are ready':'确认商品已可发货','Compare one parcel with a split shipment':'对比合包与拆包','Review packing options before you submit':'提交前检查包装选项',
+  'Find the correct tracking number':'找到正确的运单号','Read the scan in context':'结合线路时效查看扫描','Make a useful support request':'整理好客服需要的资料',
+  'Record the difference':'记录商品差异','Check the order’s options and dates':'核对期限与可选处理方式','Follow the case through':'跟进处理结果',
+  'Read the seller’s measurement method':'看懂卖家的量法','Save the exact option label':'保存选项原文','Check what the warehouse can show':'核对仓库能提供的图片',
+};
+const origin = 'https://www.cnfanssp.com';
+const categories = [
+  ['Shoes','shoes','/shoes/'],['Sweatshirts','hoodies','/hoodies-sweaters/'],['T-shirts','shirts','/t-shirts/'],
+  ['Jackets','jackets','/jackets/'],['Pants & shorts','pants','/pants-shorts/'],['Headwear','headwear','/headwear/'],
+  ['Accessories','accessories','/accessories/'],['Short sets','sets','/short-sets/'],['Electronics','electronics','/electronics/'],
+  ['Jerseys','jerseys','/Jersey/'],['Other','other','/other-stuff/'],
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{documentTitle} · BBDBuy</title>
+  <meta name="description" content={description} data-copy={localized(description,chineseDescription)} />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="stylesheet" href="/site.css" />
+  <script is:inline type="module" src="/app.js"></script>
+</head>
+<body data-view={view}>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="official-brand" href="/" aria-label="BBDBuy"><img src="/bbdbuy-logo.png" alt="BBDBuy" width="153" height="32" /></a>
+      <nav class="top" aria-label="Navigation" data-ar="nav">
+        {nav.map(([href,key,label]) => <a href={href} data-t={key} aria-current={view===key || key==='articles' && view==='article' ? 'page' : undefined}>{label}</a>)}
+      </nav>
+      <div class="controls">
+        <select id="locale" aria-label="Language" data-ar="language"><option value="en">English</option></select>
+        <a class="button register" href="https://www.bbdbuy.com/register" data-t="register">Sign up</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    {view === 'home' && <section class="hero">
+      <div class="hero-copy">
+        <h1>BBDBuy<br /><span data-t="sheet">Spreadsheet</span></h1>
+        <p data-t="intro">Browse products from CNFansSP and open your picks in BBDBuy.</p>
+        <form class="search" action={origin + '/search.html'} method="get">
+          <input type="hidden" name="channelid" value="2" />
+          <input data-ar="placeholder" data-placeholder="placeholder" type="search" name="keywords" placeholder="Search CNFansSP products" aria-label="Search CNFansSP products" required />
+          <button data-t="search">Search</button>
+        </form>
+      </div>
+      <div class="art" aria-hidden="true"><div class="orb"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="label"><span class="pin"></span><b>BBD</b><i></i><em></em></div></div>
+    </section>}
+    {(view === 'home' || view === 'categories') && <section class="section" id="categories" aria-labelledby="categories-title">
+      <div class="section-head">{view === 'home' ? <h2 id="categories-title" data-t="categories">Categories</h2> : <h1 id="categories-title" class="page-title" data-t="categories">Categories</h1>}<a href={origin + '/AllProducts/'} data-t="viewAll">View all on CNFansSP</a></div>
+      <div class="category-grid">
+        {categories.map(([name, key, path]) => <a href={origin + path}><span class="category-icon" aria-hidden="true"></span><span data-cat={key}>{name}</span></a>)}
+      </div>
+    </section>}
+    {(view === 'home' || view === 'catalog') && <section class="section" id="products" aria-labelledby="catalog-title">
+      <div class="section-head">{view === 'home' ? <h2 id="catalog-title" data-t="catalog">Catalog</h2> : <h1 id="catalog-title" class="page-title" data-t="catalog">Catalog</h1>}<a href={origin + '/AllProducts/'}>CNFansSP</a></div>
+      <div id="products-status" class="status" role="status" data-t="loading">Loading the CNFansSP catalog…</div>
+      <div id="product-grid" class="products"></div>
+    </section>}
+    {(view === 'home' || view === 'catalog') && <section class="sample" aria-labelledby="sample-title">
+      <div><h2 id="sample-title" data-t="sample">Try a product link</h2><p><span data-t="item">Product ID</span> <code>7632511460</code></p></div>
+      <div class="sample-actions"><a class="button subtle" href={origin + '/AllProducts/6667.html'} data-t="details">View details</a><a class="button" href="https://www.bbdbuy.com/goods/WEIDIAN/7632511460" data-t="buy">Open in BBDBuy</a></div>
+    </section>}
+    {view === 'home' && <div class="home-editorial">
+      <section aria-labelledby="recent-faq">
+        <div class="section-head"><h2 id="recent-faq" data-t="faq">FAQ</h2><a href="/faq/" data-t="all">View all</a></div>
+        {faqs.slice(-3).reverse().map(([en,,zh], offset) => <a class="editor-card" href={faqLink(faqs.length-1-offset)}>
+          <span data-copy={localized(en,zh)}>{en}</span>
+        </a>)}
+      </section>
+      <section aria-labelledby="recent-articles">
+        <div class="section-head"><h2 id="recent-articles" data-t="articles">Articles</h2><a href="/articles/" data-t="all">View all</a></div>
+        {articles.slice(-3).reverse().map(({slug,en,zh}) => <a class="editor-card" href={articleLink(slug)}>
+          <span data-copy={localized(en,zh)}>{en}</span>
+        </a>)}
+      </section>
+    </div>}
+    {view === 'faq' && <section class="reading">
+      <h1 class="page-title" data-t="faq">FAQ</h1>
+      <div class="entries">
+        {chunk(faqs,6).map(([en,answer,zh,zhAnswer], index) => <details id={'q'+((page-1)*6+index+1)}>
+          <summary><span data-copy={localized(en,zh)}>{en}</span></summary>
+          <p data-copy={localized(answer,zhAnswer)}>{answer}</p>
+        </details>)}
+      </div>
+      <nav class="pager" data-ar="nav" aria-label="Navigation">{pagination('/faq/',4).map(({number,href}) => <a href={href} aria-current={page===number ? 'page' : undefined}>{number}</a>)}</nav>
+    </section>}
+    {view === 'articles' && <section class="reading">
+      <h1 class="page-title" data-t="articles">Articles</h1>
+      <div class="entries">
+        {chunk([...articles].reverse(),5).map(({slug,en,zh,sections}) => <a class="editor-card" href={articleLink(slug)}>
+          <strong><span data-copy={localized(en,zh)}>{en}</span></strong>
+          <small><span data-copy={localized(sections[0][0],zhHeadings[sections[0][0]])}>{sections[0][0]}</span></small>
+        </a>)}
+      </div>
+      <nav class="pager" data-ar="nav" aria-label="Navigation">{pagination('/articles/',2).map(({number,href}) => <a href={href} aria-current={page===number ? 'page' : undefined}>{number}</a>)}</nav>
+    </section>}
+    {view === 'article' && <article class="reading">
+      <a class="back" href="/articles/" data-t="articles">Articles</a>
+      <h1 class="page-title"><span data-copy={localized(article.en,article.zh)}>{article.en}</span></h1>
+      {article.sections.map(([heading,en,zh]) => <section class="article-section">
+        <h2><span data-copy={localized(heading,zhHeadings[heading])}>{heading}</span></h2>
+        <p data-copy={localized(en,zh)}>{en}</p>
+      </section>)}
+      <div class="article-sources"><a href="https://www.bbdbuy.com/help" data-t="officialHelp">BBDBuy Help Center</a><a href={article.source} data-t="references">Reference</a></div>
+    </article>}
+  </main>
+  <footer class="wrap footer"><strong>BBDBuy <span data-t="sheet">Spreadsheet</span></strong><a href={origin} data-t="source">Product source: CNFansSP</a></footer>
+</body>
+</html>
