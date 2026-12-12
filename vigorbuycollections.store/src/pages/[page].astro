@@ -1,0 +1,9 @@
+---
+import Site from '../Site.astro';
+import { routes } from '../lib/routes.mjs';
+export function getStaticPaths() {
+  return Object.keys(routes).filter((page) => page !== 'home').map((page) => ({ params: { page }, props: { page } }));
+}
+const { page } = Astro.props;
+---
+<Site page={page} />

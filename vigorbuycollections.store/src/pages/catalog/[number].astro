@@ -1,0 +1,13 @@
+---
+import Site from '../../Site.astro';
+import { catalog } from '../../lib/catalog.mjs';
+import { productsPerPage } from '../../lib/routes.mjs';
+export async function getStaticPaths() {
+  const { products } = await catalog;
+  return products.filter((_, index) => index > 0 && index % productsPerPage === 0).map((_, index) => ({
+    params: { number: String(index + 2) }, props: { number: index + 2 },
+  }));
+}
+const { number } = Astro.props;
+---
+<Site page="catalog" number={number} />

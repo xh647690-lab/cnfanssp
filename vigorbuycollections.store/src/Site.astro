@@ -1,0 +1,246 @@
+---
+import { catalog, register, source, featuredId } from './lib/catalog.mjs';
+import { copy, categoryName } from './lib/languages.js';
+import { guides, questions } from './lib/editorial.mjs';
+import { editorialCopy } from './lib/editorial-copy.mjs';
+import { catalogPage, productsPerPage, routes } from './lib/routes.mjs';
+import './style.css';
+
+const { page, guide, number = 1 } = Astro.props;
+const { latest, categories, products, featured } = await catalog;
+const t = { ...copy.en, ...editorialCopy };
+const active = page === 'article' ? 'articles' : page;
+const titleKey = page === 'article' ? guide.slug + '.title' : page;
+const languageNames = Object.keys(copy).map((locale) => [locale, new Intl.DisplayNames([locale], { type: 'language' }).of(locale)]);
+const pageCount = Math.ceil(products.length / productsPerPage);
+const prices = page === 'catalog' ? products.slice((number - 1) * productsPerPage, number * productsPerPage) : latest;
+const favicon = '/brand/favicon.ico';
+const logo = '/brand/vigorbuy-logo.png';
+const searchable = page === 'home' || page === 'catalog' ? [...new Set([featured.name, ...products.map(({ name }) => name)])] : [];
+const descriptionKey = guide ? guide.slug + '.intro' : page === 'faq' ? 'faqIntro' : page === 'articles' ? 'guidesIntro' : 'subtitle';
+---
+<!doctype html>
+<html lang="en" data-page={page} data-title={titleKey}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>
+      if (location.hostname === 'vigorbuycollections.store') {
+        const measurementId = 'G-JXPQ92W69Q';
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { window.dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', measurementId);
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+        document.head.append(tag);
+      }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta name="description" content={t[descriptionKey]} data-description={descriptionKey} />
+    <link rel="icon" href={favicon} />
+    <title>{page === 'home' ? t.siteName : `${t[titleKey]} · ${t.siteName}`}</title>
+  </head>
+  <body>
+    <header class="top">
+      <div class="shell top-inner">
+        <a class="brand" href="/" aria-label={t.siteName} data-label="siteName"><img src={logo} width="120" height="34" alt="VigorBuy" /></a>
+        <nav aria-label={t.catalog} data-label="catalog">
+          {Object.entries(routes).map(([key, href]) => <a href={href} aria-current={active === key ? 'page' : undefined} data-t={key}>{t[key]}</a>)}
+        </nav>
+        <div class="top-actions">
+          <select id="language" aria-label={t.language} data-label="language">
+            {languageNames.map(([locale, name]) => <option value={locale} lang="en">{new Intl.DisplayNames(['en'], { type: 'language' }).of(locale) ?? name}</option>)}
+          </select>
+          <a class="button signup" data-t="register" href={register}>{t.register}</a>
+        </div>
+      </div>
+    </header>
+    <main class="shell" data-searchable={searchable.length ? JSON.stringify(searchable) : undefined}>
+      {page === 'home' && <section class="hero">
+        <div class="hero-body">
+          <h1 data-t="headline">{t.headline}</h1>
+          <p data-t="subtitle">{t.subtitle}</p>
+          <form class="search" action={source + '/search.html'} method="get" role="search">
+            <input type="hidden" name="channelid" value="2" />
+            <input required type="search" name="keywords" placeholder={t.placeholder} aria-label={t.search} data-placeholder="placeholder" data-label="search" />
+            <button class="button" type="submit" data-t="search">{t.search}</button>
+          </form>
+          <a class="hero-link" href="/catalog/" data-t="all">{t.all}</a>
+        </div>
+        <article class="feature">
+          <div class="feature-heading"><span data-t="featured">{t.featured}</span><span class="market" data-t="weidian">{t.weidian}</span></div>
+          <a class="feature-image" href={featured.link}><img src={featured.image} alt={featured.name} data-product-alt={featured.name} fetchpriority="high" /></a>
+          <div class="feature-info">
+            <div><a class="feature-title" href={featured.link} data-product-name={featured.name}>{featured.name}</a><span class="id">#{featuredId}</span></div>
+            <a href={featured.buy} class="button buy" data-t="buy">{t.buy}</a>
+          </div>
+        </article>
+      </section>}
+      {page === 'catalog' && <section class="intro">
+        <h1 data-t="catalog">{t.catalog}</h1>
+        <p data-t="subtitle">{t.subtitle}</p>
+        <form class="search" action={source + '/search.html'} method="get" role="search">
+          <input type="hidden" name="channelid" value="2" />
+          <input required type="search" name="keywords" placeholder={t.placeholder} aria-label={t.search} data-placeholder="placeholder" data-label="search" />
+          <button class="button" type="submit" data-t="search">{t.search}</button>
+        </form>
+      </section>}
+      {(page === 'home' || page === 'categories') && <section class="section">
+        <div class="section-title">
+          {page === 'categories' ? <h1 data-t="categories">{t.categories}</h1> : <h2 data-t="categories">{t.categories}</h2>}
+          {page === 'home' && <a href="/categories/" data-t="allCategories">{t.allCategories}</a>}
+        </div>
+        <div class:list={['categories', page === 'categories' && 'category-directory']}>
+          {categories.map(({ href, name }) => <a href={href} data-category data-source-name={name}>{categoryName('en', href, name)}</a>)}
+        </div>
+      </section>}
+      {(page === 'home' || page === 'catalog') && <section class="section products">
+        <div class="section-title">
+          <h2 data-t={page === 'catalog' ? 'all' : 'latest'}>{page === 'catalog' ? t.all : t.latest}</h2>
+          <a href={page === 'home' ? '/catalog/' : source + '/AllProducts/'} data-t={page === 'home' ? 'all' : 'source'}>{page === 'home' ? t.all : t.source}</a>
+        </div>
+        <div class="grid">
+          {prices.map(({ name, image, link, price }) => <article class="product">
+            <a class="product-image" href={link}><img src={image} alt={name} data-product-alt={name} loading="lazy" /></a>
+            <div class="product-info">
+              <h3><a href={link} data-product-name={name}>{name}</a></h3>
+              {price && <p><span data-t="price">{t.price}</span> <strong>{price}</strong></p>}
+              <a class="product-link" href={link} data-t="view">{t.view}</a>
+            </div>
+          </article>)}
+        </div>
+        {page === 'catalog' && pageCount > 1 && <div class="pager">
+          {number > 1 && <a href={catalogPage(number - 1)} rel="prev" data-t="previous">{t.previous}</a>}
+          <span>{number} / {pageCount}</span>
+          {number < pageCount && <a href={catalogPage(number + 1)} rel="next" data-t="next">{t.next}</a>}
+        </div>}
+      </section>}
+      {(page === 'home' || page === 'faq') && <section class:list={['section', page === 'faq' ? 'questions editorial' : 'home-editorial']}>
+        <div class="section-title">
+          {page === 'faq' ? <h1 data-t="faq">{t.faq}</h1> : <h2 data-t="faq">{t.faq}</h2>}
+          {page === 'home' && <a href="/faq/" data-t="allFaq">{t.allFaq}</a>}
+        </div>
+        {page === 'faq' ? <>
+          <p class="description" data-t="faqIntro">{t.faqIntro}</p>
+          {questions.map(({ slug, title, answer, guide }) => <details id={slug}>
+            <summary data-t={`faq.${slug}.title`}>{title}</summary>
+            <p data-t={`faq.${slug}.answer`}>{answer}</p>
+            <a href={`/articles/${guide}/`} data-t="relatedGuide">{t.relatedGuide}</a>
+          </details>)}
+        </> : <div class="editorial-grid">
+          {questions.slice(0, 3).map(({ slug, title }) => <a class="editorial-card" href={`/faq/#${slug}`}>
+            <h3 data-t={`faq.${slug}.title`}>{title}</h3>
+          </a>)}
+        </div>}
+      </section>}
+      {(page === 'home' || page === 'articles') && <section class="section home-editorial">
+        <div class="section-title">
+          {page === 'articles' ? <h1 data-t="articles">{t.articles}</h1> : <h2 data-t="articles">{t.articles}</h2>}
+          {page === 'home' && <a href="/articles/" data-t="allGuides">{t.allGuides}</a>}
+        </div>
+        {page === 'articles' && <p class="description" data-t="guidesIntro">{t.guidesIntro}</p>}
+        <div class:list={['editorial-grid', page === 'articles' && 'guide-directory']}>
+          {(page === 'home' ? guides.slice(0, 3) : guides).map(({ slug, title, intro }) => <a class="editorial-card" href={`/articles/${slug}/`}>
+            <h3 data-t={slug + '.title'}>{title}</h3>
+            <p data-t={slug + '.intro'}>{intro}</p>
+          </a>)}
+        </div>
+      </section>}
+      {page === 'article' && <article class="section editorial article">
+        <a class="breadcrumb" href="/articles/" data-t="allGuides">{t.allGuides}</a>
+        <h1 data-t={guide.slug + '.title'}>{guide.title}</h1>
+        <p class="description" data-t={guide.slug + '.intro'}>{guide.intro}</p>
+        {guide.sections.map(([heading, paragraph], index) => <section>
+          <h2 data-t={`${guide.slug}.section.${index}`}>{heading}</h2>
+          <p data-t={`${guide.slug}.body.${index}`}>{paragraph}</p>
+        </section>)}
+        <aside class="sources">
+          <h2 data-t="references">{t.references}</h2>
+          <ul>{guide.references.map(([label, url], index) => <li><a href={url} data-t={`${guide.slug}.source.${index}`}>{label}</a></li>)}</ul>
+        </aside>
+      </article>}
+    </main>
+    <footer><div class="shell footer-inner"><strong data-t="siteName">{t.siteName}</strong><a href={source} data-t="source">{t.source}</a></div></footer>
+  </body>
+</html>
+<script>
+  import { copy, categoryName, productName } from './lib/languages.js';
+  import { editorialCopy } from './lib/editorial-copy.mjs';
+  const select = document.querySelector('#language') as HTMLSelectElement;
+  const { page, title } = document.documentElement.dataset;
+  const dictionaries = import.meta.glob('./lib/translations/*.json', { query: '?url', import: 'default', eager: true });
+  const cache = new Map([['en', editorialCopy]]);
+  const languageOptions = [...select.options];
+  const description = document.querySelector<HTMLMetaElement>('[data-description]');
+  const products = JSON.parse(document.querySelector<HTMLElement>('[data-searchable]')?.dataset.searchable ?? '[]') as string[];
+  let requestedLocale = 'en';
+  const labels = <T extends HTMLElement>(attribute: string) => document.querySelectorAll<T>(`[data-${attribute}]`);
+
+  async function setLocale(locale: string) {
+    requestedLocale = locale;
+    let editorial = cache.get(locale);
+    if (!editorial) {
+      const response = await fetch(dictionaries[`./lib/translations/${locale}.json`] as string);
+      if (!response.ok) throw new Error('Translation unavailable');
+      editorial = await response.json();
+      if (!editorial || Object.keys(editorialCopy).some((key) => typeof editorial[key] !== 'string' || !editorial[key])) {
+        throw new Error('Translation incomplete');
+      }
+      cache.set(locale, editorial);
+    }
+    if (requestedLocale !== locale) return;
+    const text = { ...copy[locale], ...editorial };
+    document.documentElement.lang = locale;
+    document.title = page === 'home' ? text.siteName : text[title] + ' · ' + text.siteName;
+    if (description) description.content = text[description.dataset.description];
+    for (const element of labels('t')) {
+      const key = element.dataset.t;
+      const label = text[key];
+      element.textContent = key.includes('.source.')
+        ? label.replaceAll('Jersey-60', productName(locale, 'Jersey-60'))
+        : label;
+    }
+    for (const element of labels('label')) element.setAttribute('aria-label', text[element.dataset.label]);
+    for (const element of labels('placeholder')) element.setAttribute('placeholder', text[element.dataset.placeholder]);
+    for (const element of labels<HTMLAnchorElement>('category')) element.textContent = categoryName(locale, element.href, element.dataset.sourceName);
+    for (const element of labels('product-name')) element.textContent = productName(locale, element.dataset.productName);
+    for (const image of labels<HTMLImageElement>('product-alt')) image.alt = productName(locale, image.dataset.productAlt);
+    const displayNames = new Intl.DisplayNames([locale], { type: 'language' });
+    for (const option of languageOptions) {
+      option.textContent = displayNames.of(option.value) ?? option.value;
+      option.lang = locale;
+    }
+    select.value = locale;
+    try { localStorage.setItem('vigorbuycollections.language', locale); } catch {}
+  }
+
+  function changeLocale(locale: string) {
+    setLocale(locale).catch(() => {
+      if (requestedLocale === locale) select.value = document.documentElement.lang;
+    });
+  }
+  try {
+    const saved = localStorage.getItem('vigorbuycollections.language');
+    if (saved && Object.hasOwn(copy, saved)) changeLocale(saved);
+  } catch {}
+  select.addEventListener('change', () => changeLocale(select.value));
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('form.search')) {
+    form.addEventListener('formdata', ({ formData }) => {
+      const query = String(formData.get('keywords') ?? '').trim();
+      const locale = document.documentElement.lang;
+      const original = products.find((name) => productName(locale, name).toLocaleLowerCase(locale) === query.toLocaleLowerCase(locale));
+      if (original) formData.set('keywords', original);
+    });
+  }
+
+  function openLinkedQuestion() {
+    if (page !== 'faq') return;
+    const question = document.getElementById(location.hash.slice(1));
+    if (question instanceof HTMLDetailsElement) question.open = true;
+  }
+  openLinkedQuestion();
+  window.addEventListener('hashchange', openLinkedQuestion);
+</script>

@@ -1,0 +1,9 @@
+---
+import Site from '../../Site.astro';
+import { guides } from '../../lib/editorial.mjs';
+export function getStaticPaths() {
+  return guides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+const { guide } = Astro.props;
+---
+<Site page="article" guide={guide} />
