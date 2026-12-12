@@ -1,0 +1,123 @@
+---
+import '../styles/site.css';
+import { languages, messages } from '../copy.mjs';
+import { editorialLabels as e } from '../editorial.mjs';
+
+const { title = messages.en.title, titleKey = 'title', description = messages.en.intro, descriptionKey = 'intro', active = 'home' } = Astro.props;
+const t = messages.en;
+const nav = [
+  ['home', '/', e.home], ['catalog', '/catalog/', t.catalog], ['categories', '/categories/', t.categories],
+  ['faq', '/faq/', e.faq], ['guides', '/guides/', e.guides],
+];
+---
+<!doctype html>
+<html lang="en" data-title-key={titleKey} data-description-key={descriptionKey}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, 'https://bbdbuystyle.site')} />
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <title>{title}</title>
+    <script is:inline define:vars={{ supported: Object.keys(languages) }}>
+      let preferred = navigator.language;
+      try { preferred = localStorage.getItem('bbdbuy-language') || preferred; } catch {}
+      if (!supported.includes(preferred)) preferred = preferred.split('-')[0].toLowerCase();
+      if (preferred !== 'en' && supported.includes(preferred)) {
+        document.documentElement.dataset.languagePending = preferred;
+        setTimeout(() => { delete document.documentElement.dataset.languagePending; }, 3000);
+      }
+    </script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="container top-inner">
+        <a class="brand" href="/" aria-label={t.title} data-label="title"><img src="/brand/bbdbuy.png" width="256" height="54" alt="BBDBuy" /></a>
+        <nav class="nav" aria-label={e.navigation} data-label="navigation">
+          {nav.map(([key, href, label]) => <a href={href} aria-current={active === key ? 'page' : undefined} data-copy={key}>{label}</a>)}
+        </nav>
+        <div class="top-actions">
+          <div class="language">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+            <select id="language" aria-label={t.language} data-label="language">
+              {Object.entries(languages).map(([code, label]) => <option value={code} lang={code}>{label} · {code.toUpperCase()}</option>)}
+            </select>
+          </div>
+          <a class="button register" href="https://www.bbdbuy.com/register" data-copy="register">{t.register}</a>
+        </div>
+      </div>
+      <p id="locale-status" class="container locale-status" role="status" hidden></p>
+    </header>
+    <main><slot /></main>
+    <footer>
+      <div class="container footer-inner">
+        <span data-copy="independent">{e.independent}</span><a href="https://www.cnfanssp.com/">CNFansSP</a>
+      </div>
+    </footer>
+    <script>
+      import { messages } from '../copy.mjs';
+
+      const select = document.querySelector('#language');
+      const root = document.documentElement;
+      const status = document.querySelector('#locale-status');
+      const textElements = [...document.querySelectorAll('[data-copy]')];
+      const labels = [...document.querySelectorAll('[data-label]')];
+      const placeholders = [...document.querySelectorAll('[data-placeholder]')];
+      const desc = document.querySelector('meta[name="description"]');
+      const english = {
+        ...Object.fromEntries(textElements.map(node => [node.dataset.copy, node.textContent])),
+        ...Object.fromEntries(labels.map(node => [node.dataset.label, node.getAttribute('aria-label')])),
+        ...Object.fromEntries(placeholders.map(node => [node.dataset.placeholder, node.placeholder])),
+        [root.dataset.titleKey]: document.title,
+        [root.dataset.descriptionKey]: desc.content,
+        workingLanguage: 'Loading this language…',
+        languageError: 'Could not load that language. Please try again.',
+      };
+      const files = import.meta.glob('../locales/*.json', { import: 'default' });
+      const locales = new Map([['en', {}]]);
+      let revision = 0;
+
+      async function applyLanguage(language, remember = false) {
+        if (!Object.hasOwn(messages, language)) language = 'en';
+        const request = ++revision;
+        try {
+          if (!locales.has(language)) {
+            status.textContent = locales.get(root.lang)?.workingLanguage ?? english.workingLanguage;
+            status.hidden = false;
+            const load = files['../locales/' + language + '.json'];
+            locales.set(language, await load());
+          }
+          if (request !== revision) return;
+          const copy = { ...english, ...messages[language], ...locales.get(language) };
+          root.lang = language;
+          select.value = language;
+          document.title = copy[root.dataset.titleKey];
+          desc.content = copy[root.dataset.descriptionKey];
+          for (const node of textElements) {
+            const key = node.dataset.copy;
+            node.textContent = copy[key] ?? messages[language][key];
+          }
+          for (const node of labels) node.setAttribute('aria-label', copy[node.dataset.label]);
+          for (const node of placeholders) node.placeholder = copy[node.dataset.placeholder];
+          status.hidden = true;
+          delete root.dataset.languagePending;
+          document.dispatchEvent(new CustomEvent('bbdbuy:language', { detail: language }));
+          if (remember) {
+            try { localStorage.setItem('bbdbuy-language', language); } catch {}
+          }
+        } catch {
+          if (request !== revision) return;
+          select.value = root.lang;
+          delete root.dataset.languagePending;
+          status.textContent = locales.get(root.lang)?.languageError ?? english.languageError;
+          status.hidden = false;
+        }
+      }
+
+      select.addEventListener('change', () => applyLanguage(select.value, true));
+      let preferred = navigator.language;
+      try { preferred = localStorage.getItem('bbdbuy-language') || preferred; } catch {}
+      applyLanguage(Object.hasOwn(messages, preferred) ? preferred : preferred.split('-')[0].toLowerCase());
+    </script>
+  </body>
+</html>

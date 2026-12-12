@@ -1,0 +1,114 @@
+---
+import { messages } from '../copy.mjs';
+const { mode = 'both' } = Astro.props;
+const t = messages.en;
+const main = 'https://www.cnfanssp.com';
+---
+        {(mode === "both" || mode === "categories") && <section id="categories" aria-labelledby="category-heading">
+          <div class="section-title"><h2 id="category-heading" data-copy="categories">{t.categories}</h2><a href={main + '/AllProducts/'} data-copy="viewAll">{t.viewAll}</a></div>
+          <ul id="category-list" class="category-list" hidden></ul>
+          <p id="category-status" data-copy="loading">{t.loading}</p>
+        </section>}
+        {(mode === "both" || mode === "catalog") && <section id="products" aria-labelledby="products-heading">
+          <div class="section-title"><h2 id="products-heading" data-copy="latest">{t.latest}</h2></div>
+          <ul id="product-list" class="product-list" hidden></ul>
+          <div id="catalog-status" class="status" role="status">
+            <div class="status-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16v13H4zM3 4h18v3H3zM9 11h6"/></svg></div>
+            <p id="product-status" data-copy="loading">{t.loading}</p>
+            <button id="retry" class="button secondary" type="button" hidden data-copy="retry">{t.retry}</button>
+          </div>
+        </section>}
+    <script>
+      import { messages } from '../copy.mjs';
+      import { catalogName } from '../catalog-copy.mjs';
+
+      const productList = document.querySelector('#product-list');
+      const categoryList = document.querySelector('#category-list');
+      const productStatus = document.querySelector('#product-status');
+      const categoryStatus = document.querySelector('#category-status');
+      const catalogStatus = document.querySelector('#catalog-status');
+      const retry = document.querySelector('#retry');
+      let catalog;
+
+      function renderStatus(element, key) {
+        if (!element) return;
+        element.dataset.copy = key;
+        element.textContent = messages[document.documentElement.lang][key];
+      }
+
+      function linkItem(name, url) {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = url;
+        link.dataset.catalogName = name;
+        link.textContent = catalogName(name, document.documentElement.lang);
+        item.append(link);
+        return item;
+      }
+
+      function productCard(product) {
+        const item = linkItem(product.name, product.detail);
+        const link = item.firstElementChild;
+        const name = document.createElement('strong');
+        delete link.dataset.catalogName;
+        name.dataset.catalogName = product.name;
+        name.dataset.numbered = 'true';
+        name.textContent = catalogName(product.name, document.documentElement.lang, true);
+        link.replaceChildren();
+        if (product.image) {
+          const image = document.createElement('img');
+          image.src = product.image;
+          image.alt = '';
+          image.loading = 'lazy';
+          image.addEventListener('error', () => image.remove(), { once: true });
+          link.append(image);
+        }
+        link.append(name);
+        if (product.price) {
+          const price = document.createElement('span');
+          price.textContent = product.price;
+          link.append(price);
+        }
+        return item;
+      }
+
+      function renderCatalog() {
+        if (categoryList) {
+          categoryList.replaceChildren(...catalog.categories.map(category => linkItem(category.name, category.url)));
+          categoryList.hidden = !catalog.categories.length;
+          categoryStatus.hidden = !categoryList.hidden;
+        }
+        if (productList) {
+          productList.replaceChildren(...catalog.products.map(productCard));
+          catalogStatus.hidden = !!catalog.products.length;
+          productList.hidden = !catalogStatus.hidden;
+        }
+        renderStatus(categoryStatus, 'unavailable');
+        renderStatus(productStatus, 'unavailable');
+      }
+
+      async function loadCatalog() {
+        if (retry) retry.hidden = true;
+        renderStatus(productStatus, 'loading');
+        renderStatus(categoryStatus, 'loading');
+        try {
+          const response = await fetch('/api/catalog');
+          if (!response.ok) throw new Error('CNFansSP unavailable');
+          catalog = await response.json();
+          renderCatalog();
+          if (retry) retry.hidden = !!catalog.products.length;
+        } catch {
+          renderStatus(productStatus, 'unavailable');
+          renderStatus(categoryStatus, 'unavailable');
+          if (retry) retry.hidden = false;
+        }
+      }
+
+      document.addEventListener('bbdbuy:language', event => {
+        for (const node of document.querySelectorAll('[data-catalog-name]')) {
+          node.textContent = catalogName(node.dataset.catalogName, event.detail, node.dataset.numbered === 'true');
+        }
+      });
+      retry?.addEventListener('click', loadCatalog);
+      loadCatalog();
+    </script>

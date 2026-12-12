@@ -1,0 +1,28 @@
+---
+import { messages } from '../copy.mjs';
+import { editorialLabels as e } from '../editorial.mjs';
+const t = messages.en;
+const main = 'https://www.cnfanssp.com';
+const purchase = 'https://www.bbdbuy.com/goods/WEIDIAN/7632511460?from=search';
+---
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-main">
+            <a class="source" href={main}><span></span> CNFansSP</a>
+            <h1 data-copy="title">{t.title}</h1>
+            <p data-copy="intro">{t.intro}</p>
+            <form class="search" action={main + '/search.html'} method="get">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m15.4 15.4 4.5 4.5"/></svg>
+              <input name="keywords" type="search" required maxlength="100" placeholder={t.placeholder} aria-label={t.placeholder} data-placeholder="placeholder" data-label="placeholder" />
+              <button class="button" type="submit" data-copy="search">{t.search}</button>
+            </form>
+          </div>
+          <aside class="buy" aria-labelledby="buy-heading">
+            <h2 id="buy-heading" data-copy="buy">{t.buy}</h2>
+            <dl><div><dt data-copy="itemId">{t.itemId}</dt><dd>7632511460</dd></div><div><dt data-copy="market">{t.market}</dt><dd data-copy="weidian">{t.weidian}</dd></div></dl>
+            <a class="button buy-button" href={purchase} data-copy="openBuy">{t.openBuy}</a>
+            <a class="seller" href={main + '/AllProducts/6667.html'} data-copy="openMainDetail">{e.openMainDetail}</a>
+            <a class="seller" href="https://weidian.com/item.html?itemID=7632511460" data-copy="seller">{t.seller}</a>
+          </aside>
+        </div>
+      </section>

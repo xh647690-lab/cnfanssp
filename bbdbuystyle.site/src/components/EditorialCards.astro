@@ -1,0 +1,16 @@
+---
+import { editorialLabels as e, faq, guides } from '../editorial.mjs';
+const { mode, latest = false } = Astro.props;
+const isFaq = mode === 'faq';
+const items = (isFaq ? faq : guides).slice(0, latest ? 3 : undefined);
+const section = isFaq ? 'faq' : 'guides';
+const all = isFaq ? 'allFaq' : 'allGuides';
+---
+<section class="editorial-section">
+  {latest && <div class="section-title"><h2 data-copy={section}>{e[section]}</h2><a data-copy={all} href={'/' + section + '/'}>{e[all]}</a></div>}
+  <ul class:list={['editorial-cards', { compact: latest }]}>
+    {items.map(([id, groupOrTitle, question]) => (
+      <li><a href={isFaq ? '/faq/#' + id : '/guides/' + id + '/'}><strong data-copy={id + '-title'}>{isFaq ? question : groupOrTitle}</strong></a></li>
+    ))}
+  </ul>
+</section>

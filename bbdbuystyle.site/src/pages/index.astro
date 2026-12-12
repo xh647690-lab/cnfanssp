@@ -1,0 +1,14 @@
+---
+import Layout from '../components/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Catalog from '../components/Catalog.astro';
+import EditorialCards from '../components/EditorialCards.astro';
+---
+<Layout>
+  <Hero />
+  <div class="container content">
+    <Catalog />
+    <EditorialCards mode="faq" latest />
+    <EditorialCards mode="guides" latest />
+  </div>
+</Layout>

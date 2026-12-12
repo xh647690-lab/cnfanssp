@@ -1,0 +1,71 @@
+---
+import Layout from '../components/Layout.astro';
+import Catalog from '../components/Catalog.astro';
+import EditorialCards from '../components/EditorialCards.astro';
+import { messages } from '../copy.mjs';
+import { editorialLabels as e, faq, guides, sourcePages } from '../editorial.mjs';
+
+export function getStaticPaths() {
+  return [
+    ...['catalog', 'categories', 'faq', 'guides'].map(route => ({ params: { route }, props: { route } })),
+    ...guides.map(guide => ({ params: { route: 'guides/' + guide[0] }, props: { route: 'article', guide } })),
+  ];
+}
+
+const { route, guide } = Astro.props;
+const keys = { catalog: 'catalog', categories: 'categories', faq: 'faqTitle', guides: 'guideTitle' };
+const titleKey = guide ? guide[0] + '-title' : keys[route];
+const title = guide ? guide[1] : e[titleKey] ?? messages.en[titleKey];
+const description = guide ? guide[2][0] : undefined;
+const descriptionKey = guide ? guide[0] + '-0' : undefined;
+const groups = ['catalog', 'ordering', 'warehouse', 'tracking'];
+const main = 'https://www.cnfanssp.com';
+---
+<Layout title={title} titleKey={titleKey} description={description} descriptionKey={descriptionKey} active={guide ? 'guides' : route}>
+  <div class="container subpage">
+    {guide && <a class="crumb" href="/guides/" data-copy="guides">{e.guides}</a>}
+    <h1 data-copy={titleKey}>{title}</h1>
+    {(route === 'catalog' || route === 'categories') &&
+      <>
+        {route === 'catalog' && <form class="search" action={main + '/search.html'} method="get">
+          <input name="keywords" type="search" required maxlength="100" placeholder={messages.en.placeholder} data-placeholder="placeholder" data-label="placeholder" aria-label={messages.en.placeholder} />
+          <button class="button" type="submit" data-copy="search">{messages.en.search}</button>
+        </form>}
+        <Catalog mode={route} />
+      </>}
+    {route === 'faq' && <div class="faq-groups">
+      {groups.map(group => (
+        <section class="faq-section">
+          <h2 data-copy={group}>{e[group] ?? messages.en[group]}</h2>
+          {faq.filter(([, category]) => category === group).map(([id, , question, answer]) => (
+            <details id={id} name="faq">
+              <summary data-copy={id + '-title'}>{question}</summary>
+              <p data-copy={id + '-0'}>{answer}</p>
+            </details>
+          ))}
+        </section>
+      ))}
+      <a href={sourcePages.help} class="crumb" data-copy="helpCenter">{e.helpCenter}</a>
+    </div>}
+    {route === 'guides' && <EditorialCards mode="guides" />}
+    {guide && <article class="article">
+      {guide[2].map((paragraph, index) => <p data-copy={guide[0] + '-' + index}>{paragraph}</p>)}
+      <div class="article-sources"><strong data-copy="relatedSources">{e.relatedSources}</strong>
+        <ul><li><a href={sourcePages.help} data-copy="helpCenter">{e.helpCenter}</a></li>
+          {guide[3] !== 'help' && <li><a href={sourcePages[guide[3]]}>{new URL(sourcePages[guide[3]]).hostname}</a></li>}</ul>
+      </div>
+    </article>}
+  </div>
+</Layout>
+<script>
+  function openQuestion() {
+    const id = location.hash.slice(1);
+    const question = document.getElementById(id);
+    if (question instanceof HTMLDetailsElement) {
+      question.open = true;
+      question.scrollIntoView({ block: 'start' });
+    }
+  }
+  window.addEventListener('hashchange', openQuestion);
+  openQuestion();
+</script>
