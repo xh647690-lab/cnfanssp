@@ -1,0 +1,27 @@
+---
+import Shell from '../../components/Shell.astro';
+import EditorialText from '../../components/EditorialText.astro';
+import { guides, sources } from '../../editorial.mjs';
+export function getStaticPaths() {
+  return guides.map(guide => ({params:{slug:guide[0]},props:{guide}}));
+}
+const { guide } = Astro.props;
+const [slug, title, translatedTitle, source, sections] = guide;
+const [sourceName, sourceUrl, sourceNameZh] = sources[source];
+const official = {
+  registration: 'https://www.bbdbuy.com/register',
+  'custom-order': 'https://www.bbdbuy.com/diy',
+  'shipping-estimate': 'https://www.bbdbuy.com/estimation',
+  'parcel-forwarding': 'https://www.bbdbuy.com/forwarding',
+}[slug] || 'https://www.bbdbuy.com/help';
+const related = guides[(guides.findIndex(item => item[0] === slug) + 1) % guides.length];
+---
+<Shell title={title} description={sections[0][1]}>
+  <article class="reading">
+    <a class="text-link" href="/guides/" data-chrome="allGuides">All guides</a>
+    <h1><EditorialText en={title} zh={translatedTitle} /></h1>
+    {sections.map(([heading, body, zhHeading, zhBody]) => <section><h2><EditorialText en={heading} zh={zhHeading} /></h2><p><EditorialText en={body} zh={zhBody} /></p></section>)}
+    <p><a class="text-link" href={sourceUrl}><EditorialText en={sourceName} zh={sourceNameZh} /></a> · <a class="text-link" href={official}>BBDBuy</a></p>
+    <a class="related" href={'/guides/' + related[0] + '/'}><EditorialText en={related[1]} zh={related[2]} /></a>
+  </article>
+</Shell>

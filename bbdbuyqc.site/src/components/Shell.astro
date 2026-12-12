@@ -1,0 +1,36 @@
+---
+import '../style.css';
+import EditorialText from './EditorialText.astro';
+const { title = 'BBDBuy Spreadsheet', description = 'Browse the CNFansSP catalog and read BBDBuy buying guides.' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href={new URL(Astro.url.pathname, "https://bbdbuyqc.site").href} />
+  <meta name="description" content={description} data-editorial-description={description} />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <title>{title}</title>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a href="/" class="brand"><img src="/bbdbuy-logo.png" width="142" height="30" alt="BBDBuy" /></a>
+    <nav>
+      <a aria-current={Astro.url.pathname.startsWith("/catalog") ? "page" : undefined} href="/catalog/" data-copy="catalog">Catalog</a>
+      <a aria-current={Astro.url.pathname.startsWith("/categories") ? "page" : undefined} href="/categories/" data-copy="categories">Categories</a>
+      <a aria-current={Astro.url.pathname.startsWith("/faq") ? "page" : undefined} href="/faq/"><EditorialText en="Frequently asked questions" zh="常见问题" /></a>
+      <a aria-current={Astro.url.pathname.startsWith("/guides") ? "page" : undefined} href="/guides/" data-chrome="guides">Guides</a>
+    </nav>
+    <div class="actions">
+      <select id="language" aria-label="Language" data-editorial-label="Language" data-zh="语言"><option value="en">English</option></select>
+      <a class="button signup" href="/account/" data-chrome="account">Account</a>
+    </div>
+  </div>
+</header>
+<main class="wrap"><slot /></main>
+<footer class="wrap footer"><span>BBDBuy</span><a href="https://www.cnfanssp.com/" data-copy="source">Data source: CNFansSP</a></footer>
+<script src="../catalog.ts"></script>
+</body>
+</html>

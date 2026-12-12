@@ -1,0 +1,11 @@
+---
+const categories = [
+  ['shoes','Shoes'], ['hoodies-sweaters','Hoodies & sweaters'], ['t-shirts','T-shirts'],
+  ['jackets','Jackets'], ['pants-shorts','Pants & shorts'], ['headwear','Headwear'],
+  ['accessories','Accessories'], ['jersey','Jerseys'], ['short-sets','Short sets'],
+  ['electronics','Electronics'], ['other-stuff','Other finds'],
+];
+---
+<div class="categories">
+  {categories.map(([slug, title], index) => <a href={'https://www.cnfanssp.com/' + slug + '/'} data-category={index}>{title}</a>)}
+</div>

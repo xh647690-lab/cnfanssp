@@ -1,0 +1,13 @@
+---
+import Shell from '../../components/Shell.astro';
+import EditorialText from '../../components/EditorialText.astro';
+import { guides } from '../../editorial.mjs';
+---
+<Shell title="BBDBuy buying and shipping guides">
+  <section class="reading">
+    <h1 data-chrome="guides">Guides</h1>
+    <div class="editorial-cards guide-list">
+      {[...guides].reverse().map(([slug, en, zh]) => <a href={'/guides/' + slug + '/'}><EditorialText en={en} zh={zh} /></a>)}
+    </div>
+  </section>
+</Shell>
