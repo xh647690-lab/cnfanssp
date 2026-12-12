@@ -1,0 +1,148 @@
+export const sources = {
+  official: ['BBDBuy Help Center', 'https://www.bbdbuy.com/help', 'BBDBuy 帮助中心'],
+  reference: ['Repsheet · BBDBuy Spreadsheet', 'https://repsheet.net/spreadsheet/bbdbuy', 'Repsheet 的 BBDBuy 商品目录'],
+  ordering: ['BBDbuy.net · Beginner buying guide', 'https://bbdbuy.net/guide/', 'BBDbuy.net 新手下单指南'],
+  links: ['BBDBuye · Product link formats', 'https://bbdbuye.com/liens-bbdbuy', 'BBDBuye 商品链接格式'],
+  shipping: ['BBDBuye · Shipping calculator', 'https://bbdbuye.com/en/tools/bbdbuy-shipping-calculator', 'BBDBuye 运费计算器'],
+  process: ['BBDBuye · Order and warehouse workflow', 'https://bbdbuye.com/en/how-to-order-bbdbuy', 'BBDBuye 下单和仓库流程'],
+};
+const record = (slug, keyword, refs, en, zh) => ({ slug, keyword, refs, en, zh });
+export const articles = [
+  record('bbdbuy-spreadsheet', 'BBDBuy spreadsheet', ['reference','links'], [
+    'How to use a BBDBuy spreadsheet', 'Find an item, keep its seller link and check the current options before ordering.',
+    ['Start with a reliable identifier', 'Search the CNFansSP directory by an item name, recognizable model or product category. Open the detail page and save the seller link alongside your preferred color and size. This is especially useful when the directory uses short titles or when two listings have similar photos.'],
+    ['Compare like for like', 'Put the seller link, exact option, listed price and any domestic shipping quote in one list. Compare the same option across sellers. A listing’s starting price can belong to a smaller size, a different bundle or a different version. Use the current seller page and BBDBuy checkout to confirm the price.'],
+    ['Keep the two product IDs separate', 'Jersey-60 illustrates the difference. CNFansSP uses 6667 for its detail page and Weidian uses 7632511460 for the seller listing. Use the Weidian number or original URL when importing an item into BBDBuy. If the listing disappears, search again and verify the replacement seller and options.'],
+  ], [
+    'BBDBuy Spreadsheet 商品目录怎么用', '从目录找到商品，保存原卖家链接，再核对当前规格。',
+    ['用可核对的线索搜索', '在 CNFansSP 输入品名、型号或分类。进商品详情后，把卖家链接和所选颜色、尺码一起保存。目录有时使用简短标题，相似照片也可能对应不同卖家，把链接和选项记在一起能减少误选。'],
+    ['按同一规格比较', '记录卖家链接、具体选项、商品价和中国境内运费。比价要选同样的尺码和版本。展示的起始价可能对应另一种规格、套装或版本，最终报价以当前卖家页面和 BBDBuy 结算页为准。'],
+    ['区分两个编号', 'Jersey-60 的 CNFansSP 详情页编号是 6667，微店原商品编号是 7632511460。导入 BBDBuy 时使用微店编号或原链接。卖家链接失效后，重新搜索并核对新的卖家和规格。'],
+  ]),
+  record('how-to-buy-on-bbdbuy','how to buy on BBDBuy',['official','ordering','process'],[
+    'How to buy on BBDBuy', 'Follow one item from the seller listing to warehouse inspection and parcel dispatch.',
+    ['Submit the right item', 'Open the seller listing in BBDBuy after signing in. Match the color, size, quantity and version against the original listing. If the product uses a measurement chart, save the chart and the specific option you chose before putting the item in your cart.'],
+    ['Check what the first payment covers', 'Review item charges and any domestic freight in the order summary. After BBDBuy purchases the item, monitor the order as it travels from the seller to the warehouse. Keep the order number for support questions about that item.'],
+    ['Inspect and submit a parcel', 'When the warehouse record appears, look at the QC photos and match them to the order. Resolve missing items or the wrong color before combining items in a parcel. Enter your destination and compare the displayed shipping options using the packed measurements when available. Save the parcel number for international tracking.'],
+  ],[
+    'BBDBuy 怎么下单', '从卖家商品页开始，依次核对采购、仓库验货和寄出。',
+    ['确认下单规格', '登入 BBDBuy 后打开卖家商品。逐项核对颜色、尺码、数量和版本。若卖家提供尺寸表，把尺寸表和你实际选择的选项一起保存，再加入购物车。'],
+    ['确认首笔账单', '在订单确认页查看货款及中国境内运费。采购后，通过订单查看卖家发到仓库的进度。有关商品的问题，用对应订单编号向平台查询。'],
+    ['先验货再提交包裹', '仓库记录出现后，核对 QC 照片和订单选项。少件或颜色有误时，先在订单内处理再合并包裹。填写目的地并比较线路，能查看实际包装尺寸时用它重新核价。保留国际包裹编号。'],
+  ]),
+  record('weidian-link-to-bbdbuy','BBDBuy Weidian link converter',['links','reference'],[
+    'Convert a Weidian link to BBDBuy', 'Use the marketplace and item ID to check that a converted link opens the right listing.',
+    ['Find the original item ID', 'Open the original Weidian listing and read the itemID field. The reference item uses 7632511460. If a share link hides the ID, open it first and use the destination URL. Save that original link so you can compare the result later.'],
+    ['Open the BBDBuy route', 'BBDBuy product URLs use a marketplace segment and the item number. For this item the path is /goods/WEIDIAN/7632511460. The direct link may take you to sign-in first. If the listing does not reappear after login, paste the original Weidian URL into the BBDBuy search box.'],
+    ['Verify the imported listing', 'Compare seller, product photos and the requested variant before adding anything to your cart. When two platforms use different names for the same option, compare the original listing’s option photos. If the seller link has gone offline, verify an updated seller link before trying again.'],
+  ],[
+    '微店链接怎么转换成 BBDBuy 链接', '同时核对市场和商品编号，避免转换后打开其他商品。',
+    ['找到微店商品编号', '打开微店原商品，从网址的 itemID 参数读取编号。示例商品编号为 7632511460。分享短链接看不到编号时，先打开短链接再复制跳转后的商品地址。'],
+    ['打开 BBDBuy 商品路径', 'BBDBuy 商品地址包含市场和商品编号，本例路径为 /goods/WEIDIAN/7632511460。未登录时可能先显示登录页。登录后如果未返回商品，可将微店原址粘贴到 BBDBuy 搜索框。'],
+    ['核对导入结果', '加购物车前，对照卖家、图片和规格。不同平台对颜色或版本的名称不同时，按卖家规格图核对。原链接打不开时，取得并核对卖家新链接再尝试。'],
+  ]),
+  record('taobao-1688-links','BBDBuy Taobao and 1688 links',['links','ordering'],[
+    'Open Taobao and 1688 links in BBDBuy', 'Keep seller options, minimum quantities and source IDs attached to imported links.',
+    ['Resolve links before importing', 'Open short share links and copy the full seller address. Taobao listings commonly carry a numeric id parameter and 1688 listings often hold the ID in the offer path. Keep the entire original address if the marketplace uses a different format.'],
+    ['Check pack sizes and minimum quantities', 'Read option prices after selecting the exact variant. For a 1688 offer, compare the minimum quantity, units per bundle and tier price with the quantity you actually want. A low unit price can depend on committing to a larger quantity.'],
+    ['Handle a failed import', 'Check whether the original listing still opens. If only the automatic import fails, use BBDBuy’s manual ordering flow if offered. Copy the current seller URL, enter the specific color and size and clearly express the number of pieces or bundles you are requesting.'],
+  ],[
+    '在 BBDBuy 打开淘宝和 1688 商品链接', '导入后核对规格、起订量和每组件数。',
+    ['展开分享链接', '先打开分享短链接，复制完整的原始商品地址。淘宝常用 id 参数，1688 常把编号放在 offer 路径中。看到其他格式时，保留完整地址。'],
+    ['核对单位和起订量', '选中具体规格后再记价格。对于 1688 商品，核对最低起订量、每套件数和阶梯价适用数量。较低单价可能要求购买更多件。'],
+    ['排查导入失败', '先看原卖家链接能否打开。若只有自动导入失败，并且 BBDBuy 提供手工下单，可以输入原址、颜色和尺码，并明确所需件数或套数。'],
+  ]),
+  record('bbdbuy-qc-photos','BBDBuy QC photos',['official','reference','process'],[
+    'How to check BBDBuy QC photos', 'Review visible differences while you can still link them to a specific warehouse order.',
+    ['Match the order first', 'Open the inspection photos attached to the order in your account. Compare the number of visible items, option labels and color with your saved order. Lighting can change the appearance of color, so use packaging labels or another angle where available.'],
+    ['Ask for a targeted view', 'For size, ask for a photo showing the tape’s zero point and endpoint together. For an apparent defect, request a close view and a wider view that shows where it is on the item. Give support the order number and identify the photo.'],
+    ['Decide before shipping', 'If the item differs from the order, record what you observed and check return or exchange options promptly. Photos from other buyers can help you shortlist a seller. Use the inspection on your own order to make the shipping decision.'],
+  ],[
+    'BBDBuy QC 验货照片怎么看', '用自己的仓库订单核对可见差异，确认后再发货。',
+    ['先对订单', '打开账号里对应订单的验货照片，对照件数、规格标签和颜色。光线会影响画面里的色调，可以同时看包装标签或其他角度。'],
+    ['提出具体补拍要求', '核对尺寸时，可要求同一张图拍到卷尺零点和测量终点。发现疑似缺陷时，要求同时拍局部和能看清位置的全景。联系支持时附订单编号和对应照片。'],
+    ['发货前处理差异', '发现款式、数量或尺寸有误时先留存照片，尽快查看退换选项。别人的验货图可用于初筛，发货决定应根据自己订单的验货结果。'],
+  ]),
+  record('bbdbuy-shipping-cost','BBDBuy shipping calculator',['shipping','official','process'],[
+    'Estimate BBDBuy shipping costs', 'Compare line quotes on the same parcel and keep landed cost separate from the postage quote.',
+    ['Gather matching inputs', 'Use one delivery country and the same packed measurements for every shipping quote. Record length, width, height and actual packed weight. If a line bills by volumetric weight, use the divisor and rounding rules shown for that line.'],
+    ['Build a cost comparison', 'Record the line quote, packing options, any insurance and the import charges shown for your route. Keep item cost and domestic freight in your total budget so you can compare the full spend. Compare lines at the same currency and exchange-rate date.'],
+    ['Recheck after packing', 'An early estimate can move after the warehouse packs your items. Recheck the final billed weight, parcel size, available routes and whether duties or taxes are collected at checkout or separately. Use the account’s current quote before submitting the parcel.'],
+  ],[
+    'BBDBuy 运费怎么估算', '用同一个包裹比较线路，并计算包含商品在内的总成本。',
+    ['统一估算条件', '用同一个收货国家、实际包裹重量和长宽高比较各线路。若线路采用体积重，按该线路显示的换算系数与进位规则计算。'],
+    ['列出要比较的费用', '记录线路报价、打包服务、保险及该线路显示的进口相关费用。总预算中也应加入货款和境内运费。比较金额时统一币种和汇率日期。'],
+    ['打包后再核价', '仓库实际打包后，早期估价可能变化。提交前再次核对计费重量、尺寸、可选线路，以及税费在结算时还是到货时处理。以账号中当时的报价为准。'],
+  ]),
+  record('bbdbuy-warehouse','BBDBuy warehouse storage and consolidation',['official','ordering','process'],[
+    'Plan BBDBuy warehouse storage and consolidation', 'Track the storage deadline for each item and decide which orders can ship together.',
+    ['Group by readiness', 'Write down each warehouse order number, QC status and storage deadline. The oldest item can drive the ship date even if the newest item has just been ordered. Check the dates shown against each item in your account.'],
+    ['Compare one parcel with two', 'Before consolidating, check whether a single oversized item changes the available routes or price band. Compare separate parcels against a combined parcel using the same destination and package measurements where available. Include any packing or service charges in both totals.'],
+    ['Resolve outstanding orders', 'A return, pending photo or delayed seller shipment can hold up a group. Decide whether to wait, separate that item or check a storage extension. Save the final parcel record and its item list so you can reconcile what actually shipped.'],
+  ],[
+    'BBDBuy 仓库储存和合箱怎么安排', '按单件储存期限和验货状态规划哪些订单一起发。',
+    ['建立待发清单', '记录每个入库订单编号、验货状态和储存期限。最早入库的商品可能决定最晚发货日，即使另一个商品刚下单。逐件查看账号显示的日期。'],
+    ['比较一箱和两箱', '合箱前看超大物品是否改变可选线路或计费档位。用同一目的地和可获得的包裹尺寸，比较拆发与合发总费，把包装或服务费用都算进去。'],
+    ['处理延迟商品', '退换、补拍或卖家延迟会拖慢整批。按情况决定等待、分开发送，或查看能否延长储存。保留最终包裹编号及实际合箱物品清单。'],
+  ]),
+  record('track-bbdbuy-parcel','BBDBuy tracking number',['official','ordering'],[
+    'Track a BBDBuy order and parcel', 'Find the right number for the seller-to-warehouse or international leg.',
+    ['Identify the leg with the delay', 'The seller’s domestic shipment and your international parcel have separate records. For a product still on the way to the warehouse, check the order timeline. For a parcel you already submitted, check its parcel details and carrier.'],
+    ['Read scans in order', 'Save the last scan, its time and the tracking number. A label creation status can appear before the carrier records collection. Cross-border transfers may also change carriers. Use the carrier shown in the latest parcel record and capture conflicting statuses if you see them.'],
+    ['Give support the relevant record', 'For a domestic delay, send the product order number. For an international delay, send the parcel number, tracking number and latest scan. Include the tracking dates and describe the issue clearly so support can distinguish a missing scan from a delivery problem.'],
+  ],[
+    'BBDBuy 订单和国际包裹怎么查物流', '区分中国境内运单和国际包裹编号，找到对应进度。',
+    ['先确定卡在哪一段', '卖家到仓库和仓库到收件地分属两段。未入库商品先看采购订单时间线。已提交的国际包裹，进入包裹详情查看承运方。'],
+    ['按时间读物流状态', '记下最后一条扫描、时间和追踪号。生成标签可早于承运商揽收，跨境接力也可能换承运商。以最新包裹记录显示的承运方查询，状态冲突时保留截图。'],
+    ['向客服提供对应编号', '境内延误提供商品订单编号。国际延误提供包裹编号、追踪号和最后一条扫描。附上日期和问题，帮助区分漏扫和实际配送异常。'],
+  ]),
+  record('bbdbuy-returns-exchanges','BBDBuy returns and exchanges',['official','process'],[
+    'Handle a BBDBuy return or exchange', 'Document the mismatch and look up eligibility before the parcel leaves the warehouse.',
+    ['Capture the condition and the expectation', 'Save the order option and original listing details, then capture the warehouse QC view that shows the problem. Describe the specific mismatch, such as the size label on the item or a missing piece from a multipack.'],
+    ['Check the order’s available actions', 'Open the support or after-sales entry for the affected order. Review the current seller and platform eligibility, deadlines and quoted domestic return charges. State whether you want a replacement or a return so support can check the right option.'],
+    ['Keep the disputed item out of the parcel', 'While the request is being reviewed, check which other goods are ready to ship. Review the parcel’s item list before submitting payment. If the affected item has already shipped internationally, use the parcel’s support entry and keep your delivery evidence.'],
+  ],[
+    'BBDBuy 退货和换货怎么处理', '先记录不符之处，再在仓库发货前核对退换条件。',
+    ['保存实物和下单依据', '保存所选规格和原商品信息，再截取能看出问题的仓库照片。描述具体差异，例如尺码标签不符、套装少件。'],
+    ['查看当前订单可用操作', '通过对应订单的售后或支持入口，核对卖家和平台当时适用的条件、期限和境内退货费用。说明要换货还是退款，以便客服查看对应选项。'],
+    ['有争议的商品先不要合箱', '等待处理时可以查看其他可发商品。付款前复核包裹清单。如果问题商品已经寄出，使用国际包裹的支持入口，保留签收证据。'],
+  ]),
+  record('bbdbuy-custom-order','BBDBuy custom order',['official','ordering','links'],[
+    'When to use BBDBuy Custom Order', 'Prepare complete seller details when the platform cannot import a listing automatically.',
+    ['Check the source link', 'Try the original seller URL in the platform search, especially if you began with a shortened link or another agent’s address. Open the seller page independently to confirm that the item still exists and the desired option is listed.'],
+    ['Write the order so it is actionable', 'Include the seller URL, exact variant label, quantity and shown item price. When options look alike, point to the specific seller photo or option name. Specify what to do if the seller has no stock or proposes a substitute.'],
+    ['Review the quote before payment', 'Check the price, domestic freight, any special service charges and the purchase notes attached to the order. If the returned quote describes a different option or number of pieces, resolve the discrepancy before paying. Keep the seller link and the final order confirmation.'],
+  ],[
+    '什么时候用 BBDBuy 手工下单', '自动导入失败时，整理卖家原址、规格和购买要求。',
+    ['先验证原链接', '如果拿到的是短链接或其他代购网址，先找到卖家原链接，再到平台搜索尝试导入。单独打开卖家页确认商品以及所需规格仍在售。'],
+    ['写明可执行的采购要求', '填写卖家链接、原规格名称、数量和显示价格。选项相近时标明具体图片或名称。说明缺货或卖家建议替换时，需要先联系确认还是取消。'],
+    ['付款前核对报价', '复核商品价、境内运费、可能的特殊服务费用以及订单备注。如果报价中的规格或件数和要求不同，先澄清再付款。保存原链接和最终确认记录。'],
+  ]),
+];
+
+export const faq = [
+  ['Where does this spreadsheet get its listings?','The preview reads the live CNFansSP catalogue. Product cards open the corresponding CNFansSP detail.','商品目录的数据来自哪里？','预览实时读取 CNFansSP 目录，点击商品卡片打开主站对应详情。'],
+  ['What happens when I search for a product?','The search form opens CNFansSP results using the words you entered. Start with the item name or a distinctive model.','搜索商品会去哪里？','搜索框把你输入的关键词带到 CNFansSP 结果页。可以先用商品名或具体型号。'],
+  ['Where do category links go?','Each category opens its matching section on CNFansSP.','分类链接跳到哪里？','每个分类链接打开 CNFansSP 对应分类。'],
+  ['Why do Jersey-60 listings show two IDs?','6667 is the CNFansSP page number. 7632511460 is the Weidian seller’s item number.','Jersey-60 为什么有两个编号？','6667 是 CNFansSP 的详情页编号，7632511460 是微店商品编号。'],
+  ['Where do I register?','Use Register on this site and open the BBDBuy official signup page.','在哪里注册？','打开本站的注册页面，再点 BBDBuy 官方注册按钮。'],
+  ['Why does my purchase link open a sign-in page?','The BBDBuy product route may require sign-in. If login does not reopen the item, paste the original seller link into BBDBuy search.','购买链接为什么先打开登录页？','BBDBuy 商品页可能需要登录。登录后若未返回商品，把原卖家链接粘贴到 BBDBuy 搜索框。'],
+  ['Can I import a Weidian link?','Use the full original seller URL. Confirm that the marketplace and itemID match the result.','可以导入微店链接吗？','可以用完整的卖家原链接导入，再检查返回的市场和 itemID。'],
+  ['How do I import a Taobao share link?','Open the share link to its full listing address, then paste that address into BBDBuy.','如何导入淘宝分享链接？','先打开分享链接得到完整商品地址，再复制到 BBDBuy。'],
+  ['What should I check on 1688?','Check the minimum order, pack size and price for the quantity you selected.','1688 商品要核对什么？','核对起订量、每组件数以及你所选数量对应的价格。'],
+  ['What can I do when automatic import fails?','Check whether the original seller listing still opens. If it does, look for BBDBuy’s manual order option.','自动导入失败怎么办？','先确定卖家原链接能打开。若原链接可用，再查看 BBDBuy 手工下单入口。'],
+  ['How do I choose a size?','Compare the exact seller option and size chart. Save the measurements and the variant you selected.','如何选尺码？','对照卖家的选项和尺寸表，保存尺寸依据及实际选择的规格。'],
+  ['Does the catalogue price include shipping?','Check the BBDBuy order summary for item and domestic charges. Review international shipping in your parcel quote.','目录标价包含运费吗？','在 BBDBuy 订单里核对货款和境内运费，国际运费从包裹报价查看。'],
+  ['What are QC photos?','They are warehouse inspection images for an item that arrived. Use your own order’s photos to check visible details.','QC 照片是什么？','是商品入库后拍摄的验货照片，可以用自己订单的图核对可见细节。'],
+  ['Can I request more inspection photos?','Look for photo options on the order, and describe the view or measurement you need.','可以申请补拍吗？','查看订单可用的拍照选项，说明需要哪一个角度或哪处尺寸。'],
+  ['What if the warehouse finds the wrong variant?','Save the QC image and order option, then contact the support entry on that order before shipping.','仓库收到的规格不对怎么办？','保存验货图和下单选项，发货之前通过对应订单联系支持。'],
+  ['When should I check the storage deadline?','Check it as items enter the warehouse and again before waiting for additional orders.','什么时候查看储存期限？','商品入库时查看一次，为了等其他商品而推迟寄出时再核对一次。'],
+  ['Can I consolidate orders?','Check which items are eligible in the warehouse, verify their QC and compare the combined parcel quote.','多个订单能合箱吗？','查看仓库里哪些商品可以合箱，先确认验货，再比较合箱报价。'],
+  ['What is volumetric weight?','It is a billable-weight calculation based on package dimensions. Check the divisor and rules on the shipping line you choose.','什么是体积重？','是按包裹尺寸换算的计费重量。以所选线路的换算系数和规则为准。'],
+  ['Why did my shipping price change?','Check whether the warehouse updated the actual dimensions or weight after packing, and compare the final line quote.','运费为什么变化？','查看仓库是否在打包后更新了实际重量或尺寸，再比较线路最终报价。'],
+  ['Where do I find international tracking?','Open the international parcel details and use the carrier and tracking number shown there.','在哪里看国际物流？','打开国际包裹详情，使用显示的承运商和追踪号查询。'],
+  ['What should I do when tracking stops updating?','Save the last scan, carrier and tracking number. Check the parcel timeline and contact parcel support if needed.','物流长时间不更新怎么办？','保存最后一条扫描、承运商和追踪号。核对包裹时间线，需要时联系包裹客服。'],
+  ['How do I request a return?','Check eligibility on the affected order and attach evidence of the issue. Ask about the deadline and return charges before shipping.','怎么申请退货？','在对应订单查看资格并附上问题证据，寄出之前确认申请期限和费用。'],
+  ['Can the catalogue show my private order photos?','Open your BBDBuy account to view inspection photos attached to your own order.','能在本站查看我的订单照片吗？','请打开自己的 BBDBuy 账号，查看该订单附带的验货照片。'],
+  ['Who can help with a paid order?','Use BBDBuy’s support for the order or parcel and provide the corresponding reference number.','已经付款的订单找谁处理？','通过 BBDBuy 的订单或包裹支持入口处理，并提供对应编号。'],
+];

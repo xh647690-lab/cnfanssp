@@ -1,0 +1,8 @@
+---
+const {main} = Astro.props;
+---
+  <form class="search" action={main + '/search.html'} method="get">
+    <input name="channelid" type="hidden" value="2" />
+    <input name="keywords" type="search" aria-label="Search products" placeholder="Search products" required />
+    <button data-t="7">Search</button>
+  </form>

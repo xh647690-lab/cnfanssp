@@ -1,0 +1,6 @@
+---
+const {main, paths, categories} = Astro.props;
+---
+  <div class="categories">
+    {paths.map((path,index) => <a href={main + '/' + path + '/'} data-category={index}>{categories[index]}</a>)}
+  </div>

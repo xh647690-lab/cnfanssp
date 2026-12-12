@@ -1,0 +1,191 @@
+---
+import CategoryLinks from '../components/CategoryLinks.astro';
+import SearchBox from '../components/SearchBox.astro';
+import { translations } from '../../public/locale.js';
+import { articles, faq, sources } from '../editorial.js';
+
+export function getStaticPaths() {
+  return [
+    { params: { page: undefined } },
+    ...['catalog','categories','register','buy','faq','guides'].map(page => ({ params: { page } })),
+    ...articles.map(guide => ({ params: { page: 'guides/' + guide.slug }, props: { guide } })),
+  ];
+}
+
+const { guide } = Astro.props;
+const page = Astro.params.page ?? '';
+const paths = ['shoes','hoodies-sweaters','t-shirts','jackets','pants-shorts','headwear','accessories','Jersey','electronics','other-stuff'];
+const categories = ['Shoes','Sweatshirts','T-shirts','Jackets','Pants & shorts','Headwear','Accessories','Jerseys','Electronics','Other'];
+const main = 'https://www.cnfanssp.com';
+const listing = main + '/AllProducts/';
+const signup = 'https://www.bbdbuy.com/register';
+const purchase = 'https://www.bbdbuy.com/goods/WEIDIAN/7632511460?from=search';
+const original = 'https://weidian.com/item.html?itemID=7632511460';
+const detail = listing + '6667.html';
+const nav = [
+  ['/', '0', 'Home'], ['/catalog/', '8', 'Browse catalog'], ['/categories/', '1', 'Categories'],
+  ['/buy/', 'buy', 'Buy'], ['/faq/', 'faq', 'FAQ'], ['/guides/', 'guides', 'Guides'],
+];
+const titleForPage = nav.find(([path]) => path === Astro.url.pathname)?.[2];
+const title = guide?.en[0] ?? (page === 'register' ? 'Register' : page ? titleForPage : 'BBDBuy Spreadsheet');
+const recentQuestions = faq.slice(-3).reverse();
+const recentGuides = articles.slice(-3).reverse();
+const allEditorialLocales = import.meta.glob('../locales/*.json', {eager: true, import: 'default'});
+const faqKeys = indexes => indexes.flatMap(index => ['faq-' + index + '-q', 'faq-' + index + '-a']);
+const blurbKeys = list => list.flatMap(item => [item.slug + '-0', item.slug + '-1']);
+const copyKeys = guide
+  ? [...guide.en.flat().map((_, index) => guide.slug + '-' + index), ...guide.refs.map(ref => 'source-' + ref)]
+  : page === 'faq' ? faqKeys(faq.map((_, index) => index))
+  : page === 'guides' ? blurbKeys(articles)
+  : page === '' ? [...faqKeys(recentQuestions.map((_, index) => faq.length - 1 - index)), ...blurbKeys(recentGuides)]
+  : [];
+const copyByLanguage = {};
+if (copyKeys.length) {
+  for (const code of Object.keys(translations).filter(code => code !== 'en' && code !== 'zh')) {
+    const dictionary = allEditorialLocales['../locales/' + code + '.json'];
+    if (!dictionary) throw new Error('Missing editorial locale ' + code);
+    copyByLanguage[code] = Object.fromEntries(copyKeys.map(key => {
+      if (typeof dictionary[key] !== 'string' || !dictionary[key].trim()) {
+        throw new Error('Missing editorial translation ' + code + ': ' + key);
+      }
+      return [key, dictionary[key]];
+    }));
+  }
+}
+const serializedCopy = JSON.stringify(copyByLanguage).replaceAll('<', '\\u003c');
+
+
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="canonical" href={new URL(Astro.url.pathname, "https://bbdbuysheet.site").href} />
+<title>{page ? title + ' | BBDBuy Spreadsheet' : title}</title>
+{guide && <meta name="description" content={guide.en[1]} />}
+<link rel="icon" href="/favicon.ico" />
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body data-page={page}>
+<header class="top">
+<div class="wrap nav">
+  <a href="/" class="brand" aria-label="BBDBuy Spreadsheet"><img src="/bbdbuy-logo.png" alt="BBDBuy" width="120" height="32"></a>
+  <nav>
+    {nav.map(([href,key,label]) => <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined} data-t={/^\d+$/.test(key) ? key : undefined} data-ui={/^\d+$/.test(key) ? undefined : key}>{label}</a>)}
+  </nav>
+  <div class="actions">
+    <select id="language" aria-label="Language">
+      {Object.entries(translations).map(([id,[name]]) => <option value={id}>{name}</option>)}
+    </select>
+    <a class="register" href="/register/" data-t="3">Sign up</a>
+  </div>
+</div>
+</header>
+<main class="wrap">
+  {!page && <>
+    <section class="hero">
+      <div>
+        <p class="eyebrow" data-app-name>BBDBUY SPREADSHEET</p>
+        <h1 data-t="4">Find your next pickup.</h1>
+        <p class="intro" data-t="5">Browse CNFansSP listings and open your finds on BBDBuy.</p>
+        <SearchBox main={main} />
+      </div>
+      <article class="example">
+        <p class="eyebrow">WEIDIAN</p>
+        <h2>Jersey-60</h2>
+        <p class="itemid">#7632511460</p>
+        <a class="buy" href="/buy/" data-t="13">Buy on BBDBuy</a>
+        <a class="detail" href={detail} data-t="12">View details</a>
+      </article>
+    </section>
+    <section>
+      <div class="section-heading"><h2 data-t="9">Shop by category</h2><a href="/categories/" data-t="11">See all</a></div>
+      <CategoryLinks main={main} paths={paths} categories={categories} />
+    </section>
+  </>}
+  {page === 'catalog' && <section class="page-head"><h1 data-t="8">Browse catalog</h1><SearchBox main={main} /></section>}
+  {page === 'categories' && <section class="page-head"><h1 data-t="1">Categories</h1><CategoryLinks main={main} paths={paths} categories={categories} /></section>}
+  {(!page || page === 'catalog') && <section id="catalog">
+    <div class="section-heading">
+      <h2 data-t="10">Latest products</h2><a href={listing} data-t="11">See all</a>
+    </div>
+    <p id="status" role="status"></p>
+    <div class="products" id="products"></div>
+  </section>}
+  {page === 'register' && <section class="page-head panel">
+    <h1 data-t="3">Sign up</h1>
+    <a class="primary" href={signup} data-ui="official">BBDBuy official site</a>
+  </section>}
+  {page === 'buy' && <section class="page-head panel">
+    <p class="eyebrow">WEIDIAN</p>
+    <h1>Jersey-60</h1>
+    <p class="case-id">#7632511460</p>
+    <div class="link-row">
+      <a class="primary" href={purchase} data-t="13">Buy on BBDBuy</a>
+      <a href={detail} data-t="12">View details</a>
+      <a href={original} data-ui="seller">Original seller</a>
+    </div>
+  </section>}
+  {page === 'faq' && <section class="page-head">
+    <h1 data-ui="faq">FAQ</h1>
+    <div class="questions" data-pager="6">
+      {faq.map(([en, answer, zh, answerZh],index) => <details id={'question-' + (index + 1)} data-entry>
+        <summary><span data-copy-lang="en" data-copy-key={'faq-' + index + '-q'}>{en}</span><span data-copy-lang="zh">{zh}</span></summary>
+        <p><span data-copy-lang="en" data-copy-key={'faq-' + index + '-a'}>{answer}</span><span data-copy-lang="zh">{answerZh}</span></p>
+      </details>)}
+    </div>
+  </section>}
+  {page === 'guides' && <section class="page-head">
+    <h1 data-ui="guides">Guides</h1>
+    <div class="editorial-grid guide-index" data-pager="5">
+      {articles.map(article => <a class="editorial-card" data-entry href={'/guides/' + article.slug + '/'}>
+        <h2><span data-copy-lang="en" data-copy-key={article.slug + '-0'}>{article.en[0]}</span><span data-copy-lang="zh">{article.zh[0]}</span></h2>
+        <p><span data-copy-lang="en" data-copy-key={article.slug + '-1'}>{article.en[1]}</span><span data-copy-lang="zh">{article.zh[1]}</span></p>
+      </a>)}
+    </div>
+  </section>}
+  {guide && <article class="page-head article">
+    <a href="/guides/" data-ui="guides">Guides</a>
+    {['en','zh'].map(lang => <div data-copy-lang={lang}>
+      <h1 data-copy-key={lang === 'en' ? guide.slug + '-0' : undefined}>{guide[lang][0]}</h1>
+      <p class="deck" data-copy-key={lang === 'en' ? guide.slug + '-1' : undefined}>{guide[lang][1]}</p>
+      {guide[lang].slice(2).map(([heading, copy], index) => <section>
+        <h2 data-copy-key={lang === 'en' ? guide.slug + '-' + (2 + index * 2) : undefined}>{heading}</h2>
+        <p data-copy-key={lang === 'en' ? guide.slug + '-' + (3 + index * 2) : undefined}>{copy}</p>
+      </section>)}
+    </div>)}
+    <section class="references">
+      <h2 data-ui="sources">Sources</h2>
+      <ul>{guide.refs.map(ref => <li><a href={sources[ref][1]}>
+        <span data-copy-lang="en" data-copy-key={'source-' + ref}>{sources[ref][0]}</span>
+        <span data-copy-lang="zh">{sources[ref][2]}</span>
+      </a></li>)}</ul>
+    </section>
+  </article>}
+  {!page && <>
+    <section>
+      <div class="section-heading"><h2 data-ui="faq">FAQ</h2><a href="/faq/" data-t="11">See all</a></div>
+      <div class="editorial-grid">
+        {recentQuestions.map(([en, answer, zh, answerZh],index) => <a class="editorial-card" href={'/faq/#question-' + (faq.length - index)}>
+          <h3><span data-copy-lang="en" data-copy-key={'faq-' + (faq.length - 1 - index) + '-q'}>{en}</span><span data-copy-lang="zh">{zh}</span></h3>
+          <p><span data-copy-lang="en" data-copy-key={'faq-' + (faq.length - 1 - index) + '-a'}>{answer}</span><span data-copy-lang="zh">{answerZh}</span></p>
+        </a>)}
+      </div>
+    </section>
+    <section>
+      <div class="section-heading"><h2 data-ui="guides">Guides</h2><a href="/guides/" data-t="11">See all</a></div>
+      <div class="editorial-grid">
+        {recentGuides.map(article => <a class="editorial-card" href={'/guides/' + article.slug + '/'}>
+          <h3><span data-copy-lang="en" data-copy-key={article.slug + '-0'}>{article.en[0]}</span><span data-copy-lang="zh">{article.zh[0]}</span></h3>
+          <p><span data-copy-lang="en" data-copy-key={article.slug + '-1'}>{article.en[1]}</span><span data-copy-lang="zh">{article.zh[1]}</span></p>
+        </a>)}
+      </div>
+    </section>
+  </>}
+</main>
+<footer class="wrap"><a href="https://cnfanssp.com" data-t="14">Catalogue by CNFansSP</a></footer>
+{copyKeys.length > 0 && <script is:inline type="application/json" id="editorial-locales" set:html={serializedCopy}></script>}
+<script is:inline type="module" src="/app.js"></script>
+</body>
+</html>

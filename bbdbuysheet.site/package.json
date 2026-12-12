@@ -1,0 +1,11 @@
+{
+  "name": "bbdbuysheet-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build && node scripts/package.mjs"
+  },
+  "dependencies": {
+    "astro": "5.18.1"
+  }
+}
