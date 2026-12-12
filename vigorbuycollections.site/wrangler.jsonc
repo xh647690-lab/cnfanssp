@@ -1,0 +1,8 @@
+{
+  "name": "vigorbuycollections-site",
+  "compatibility_date": "2026-12-12",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "force-trailing-slash"
+  }
+}
