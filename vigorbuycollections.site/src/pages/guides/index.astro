@@ -1,0 +1,14 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import GuideCard from '../../components/GuideCard.astro';
+import { guides, labels } from '../../lib/editorial.mjs';
+---
+<SiteLayout title={labels.guidesTitle} description={labels.guidesIntro} route="/guides/" titleKey="guidesTitle" descriptionKey="guidesIntro">
+  <section class="page-heading">
+    <h1 data-editorial="guidesTitle">{labels.guidesTitle}</h1>
+    <p data-editorial="guidesIntro">{labels.guidesIntro}</p>
+  </section>
+  <div class="page-content editorial-grid guides-grid">
+    {guides.map(guide => <GuideCard {guide} />)}
+  </div>
+</SiteLayout>

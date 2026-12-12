@@ -1,0 +1,19 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import CategoryLinks from '../components/CategoryLinks.astro';
+import { catalog, loadCatalog } from '../lib/catalog.mjs';
+import { labels } from '../lib/editorial.mjs';
+import { languages } from '../lib/locales.mjs';
+const { categories } = await loadCatalog();
+const { copy } = languages.en;
+---
+<SiteLayout title={copy.categories} description={labels.categoriesIntro} route="/categories/" titleKey="categories" descriptionKey="categoriesIntro">
+  <section class="page-heading">
+    <h1 data-copy="categories">{copy.categories}</h1>
+    <p data-editorial="categoriesIntro">{labels.categoriesIntro}</p>
+  </section>
+  <div class="page-content">
+    <CategoryLinks {categories} full />
+    <a class="button section-button" href={catalog} data-editorial="officialCatalog">{labels.officialCatalog}</a>
+  </div>
+</SiteLayout>

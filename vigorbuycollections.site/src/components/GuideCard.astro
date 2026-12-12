@@ -1,0 +1,7 @@
+---
+const { guide } = Astro.props;
+---
+<a class="editorial-card" href={`/guides/${guide.slug}/`}>
+  <h3 data-editorial={`title-${guide.slug}`}>{guide.title}</h3>
+  <p data-editorial={`summary-${guide.slug}`}>{guide.summary}</p>
+</a>

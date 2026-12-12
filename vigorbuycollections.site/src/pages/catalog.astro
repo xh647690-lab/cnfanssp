@@ -1,0 +1,21 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+import SearchForm from '../components/SearchForm.astro';
+import { catalog, loadCatalog } from '../lib/catalog.mjs';
+import { labels } from '../lib/editorial.mjs';
+import { languages } from '../lib/locales.mjs';
+const { products } = await loadCatalog();
+const { copy } = languages.en;
+---
+<SiteLayout title={copy.catalog} description={labels.catalogIntro} route="/catalog/" titleKey="catalog" descriptionKey="catalogIntro">
+  <section class="page-heading">
+    <h1 data-copy="catalog">{copy.catalog}</h1>
+    <p data-editorial="catalogIntro">{labels.catalogIntro}</p>
+    <SearchForm />
+  </section>
+  <div class="page-content">
+    <ProductGrid products={products.slice(0,12)} />
+    <a class="button section-button" href={catalog} data-editorial="officialCatalog">{labels.officialCatalog}</a>
+  </div>
+</SiteLayout>

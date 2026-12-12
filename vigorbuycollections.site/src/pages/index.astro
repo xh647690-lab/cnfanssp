@@ -1,0 +1,63 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SearchForm from '../components/SearchForm.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+import CategoryLinks from '../components/CategoryLinks.astro';
+import GuideCard from '../components/GuideCard.astro';
+import { loadCatalog } from '../lib/catalog.mjs';
+import { faqs, guides, labels } from '../lib/editorial.mjs';
+import { languages } from '../lib/locales.mjs';
+
+const { categories, feature, products } = await loadCatalog();
+const { copy } = languages.en;
+---
+<SiteLayout title={labels.siteName} description={copy.intro} titleKey="siteName" descriptionKey="intro">
+  <section class="hero">
+    <div class="intro">
+      <h1 data-copy="headline">{copy.headline}</h1>
+      <p data-copy="intro">{copy.intro}</p>
+      <SearchForm />
+    </div>
+    <article class="feature">
+      <a class="feature-photo" href={feature.url}>
+        <img src={feature.image} alt={feature.name} data-product-alt={feature.name} width="330" height="250" fetchpriority="high" referrerpolicy="no-referrer" />
+      </a>
+      <div class="feature-content">
+        <span class="feature-label" data-copy="featured">{copy.featured}</span>
+        <div class="feature-title"><a href={feature.url} data-product-title={feature.name}>{feature.name}</a><span translate="no">#{feature.id}</span></div>
+        <div class="feature-actions">
+          <a class="button buy" href={feature.buy} data-copy="buy">{copy.buy}</a>
+          <a class="textlink" href={feature.weidian} data-copy="weidian">{copy.weidian}</a>
+        </div>
+      </div>
+    </article>
+  </section>
+  <section class="categories" aria-labelledby="categories-title">
+    <div class="section-header">
+      <h2 id="categories-title" data-copy="categories">{copy.categories}</h2>
+      <a class="textlink" href="/categories/" data-editorial="allCategories">{labels.allCategories}</a>
+    </div>
+    <CategoryLinks {categories} />
+  </section>
+  <section class="catalog" aria-labelledby="catalog-title">
+    <div class="section-header">
+      <h2 id="catalog-title" data-copy="latest">{copy.latest}</h2>
+      <a class="textlink" href="/catalog/" data-copy="viewAll">{copy.viewAll}</a>
+    </div>
+    <ProductGrid products={products.slice(0,8)} />
+  </section>
+  <div class="editorial-home">
+    <section aria-labelledby="latest-faq">
+      <div class="section-header"><h2 id="latest-faq" data-editorial="recentFaq">{labels.recentFaq}</h2><a class="textlink" href="/faq/" data-editorial="allFaq">{labels.allFaq}</a></div>
+      <div class="editorial-grid home-faq">
+        {faqs.slice(-3).reverse().map(([id, question, answer]) => <a class="editorial-card" href={`/faq/#${id}`}><h3 data-editorial={`q-${id}`}>{question}</h3><p data-editorial={`a-${id}`}>{answer}</p></a>)}
+      </div>
+    </section>
+    <section aria-labelledby="latest-guides">
+      <div class="section-header"><h2 id="latest-guides" data-editorial="recentGuides">{labels.recentGuides}</h2><a class="textlink" href="/guides/" data-editorial="allGuides">{labels.allGuides}</a></div>
+      <div class="editorial-grid">
+        {guides.slice(0,3).map(guide => <GuideCard {guide} />)}
+      </div>
+    </section>
+  </div>
+</SiteLayout>

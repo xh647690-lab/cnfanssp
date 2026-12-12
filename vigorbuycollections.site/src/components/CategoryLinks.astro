@@ -1,0 +1,16 @@
+---
+import { labels } from '../lib/editorial.mjs';
+import { languages } from '../lib/locales.mjs';
+const { categories, full = false } = Astro.props;
+const { copy } = languages.en;
+const links = [
+  ['shoes','shoes'],['sweaters','hoodies-sweaters'],['shirts','t-shirts'],['jackets','jackets'],
+  ['pants','pants-shorts'],['jersey','jersey'],['accessories','accessories'],
+  ['headwear','headwear'],['shortSets','short-sets'],['electronics','electronics'],['other','other-stuff'],
+].slice(0, full ? undefined : 7).filter(([,slug]) => categories[slug]);
+---
+<div class:list={['category-list', { 'category-grid': full }]}>
+  {links.map(([key,slug]) => (
+    <a href={categories[slug]} data-copy={copy[key] ? key : undefined} data-editorial={labels[key] ? key : undefined}>{copy[key] ?? labels[key]}</a>
+  ))}
+</div>

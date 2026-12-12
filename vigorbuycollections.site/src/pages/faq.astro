@@ -1,0 +1,41 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { faqs, groups, labels, references } from '../lib/editorial.mjs';
+---
+<SiteLayout title={labels.faqTitle} description={labels.faqIntro} route="/faq/" titleKey="faqTitle" descriptionKey="faqIntro">
+  <section class="page-heading">
+    <h1 data-editorial="faqTitle">{labels.faqTitle}</h1>
+    <p data-editorial="faqIntro">{labels.faqIntro}</p>
+  </section>
+  <div class="page-content reading">
+    {groups.map((group,index) => (
+      <section class="faq-group" aria-labelledby={`faq-group-${index}`}>
+        <h2 id={`faq-group-${index}`} data-editorial={`group-${index}`}>{group}</h2>
+        {faqs.slice(index * 6, index * 6 + 6).map(([id, question, answer]) => (
+          <details name="faq" id={id}>
+            <summary><span data-editorial={`q-${id}`}>{question}</span></summary>
+            <p data-editorial={`a-${id}`}>{answer}</p>
+          </details>
+        ))}
+      </section>
+    ))}
+    <section class="sources">
+      <h2 data-editorial="sources">{labels.sources}</h2>
+      <ul>
+        <li><a href={references.catalog} data-editorial="officialCatalog">{labels.officialCatalog}</a></li>
+        {['example','beginner','estimator','help'].map(key => <li><a href={references[key]} data-editorial={key}>{labels[key]}</a></li>)}
+      </ul>
+    </section>
+  </div>
+  <script>
+    function openQuestion() {
+      const match = document.getElementById(location.hash.slice(1));
+      if (match instanceof HTMLDetailsElement) {
+        match.open = true;
+        match.scrollIntoView({block:'start'});
+      }
+    }
+    openQuestion();
+    addEventListener('hashchange', openQuestion);
+  </script>
+</SiteLayout>

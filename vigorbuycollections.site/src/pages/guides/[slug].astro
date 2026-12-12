@@ -1,0 +1,35 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import GuideCard from '../../components/GuideCard.astro';
+import { guides, labels, references } from '../../lib/editorial.mjs';
+
+export function getStaticPaths() {
+  return guides.map((guide,index) => ({params:{slug:guide.slug},props:{
+    guide, related:[guides[(index + 1) % guides.length], guides[(index + 2) % guides.length]]
+  }}));
+}
+
+const { guide, related } = Astro.props;
+---
+<SiteLayout title={guide.title} description={guide.summary} route="/guides/" titleKey={`title-${guide.slug}`} descriptionKey={`summary-${guide.slug}`}>
+  <header class="page-heading article-heading">
+    <a class="textlink" href="/guides/" data-editorial="allGuides">{labels.allGuides}</a>
+    <h1 data-editorial={`title-${guide.slug}`}>{guide.title}</h1>
+    <p data-editorial={`summary-${guide.slug}`}>{guide.summary}</p>
+  </header>
+  <div class="page-content reading article">
+    <article>
+      {guide.sections.map(([heading,body], index) => <section><h2 data-editorial={`h-${guide.slug}-${index}`}>{heading}</h2><p data-editorial={`p-${guide.slug}-${index}`}>{body}</p></section>)}
+    </article>
+    <section class="sources">
+      <h2 data-editorial="sources">{labels.sources}</h2>
+      <ul>
+        {guide.refs.map(key => <li><a href={references[key]} data-editorial={key === 'catalog' ? 'officialCatalog' : key}>{labels[key === 'catalog' ? 'officialCatalog' : key]}</a></li>)}
+      </ul>
+    </section>
+    <section class="related">
+      <h2 data-editorial="related">{labels.related}</h2>
+      <div class="editorial-grid">{related.map(item => <GuideCard guide={item} />)}</div>
+    </section>
+  </div>
+</SiteLayout>

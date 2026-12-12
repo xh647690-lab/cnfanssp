@@ -1,0 +1,137 @@
+---
+import { registration, source } from '../lib/catalog.mjs';
+import { labels } from '../lib/editorial.mjs';
+import { languages } from '../lib/locales.mjs';
+import '../styles.css';
+
+const { title, description, route = '/', titleKey, descriptionKey } = Astro.props;
+const { copy } = languages.en;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const measurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
+const navigation = [
+  {href:'/catalog/', key:'catalog', text:copy.catalog, editorial:false},
+  {href:'/categories/', key:'categories', text:copy.categories, editorial:false},
+  {href:'/faq/', key:'faq', text:labels.faq, editorial:true},
+  {href:'/guides/', key:'guides', text:labels.guides, editorial:true},
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="canonical" href={canonical.href} />
+    <meta name="description" content={description} data-description-key={descriptionKey} />
+    {[16,32,48,64].map(size => <link rel="icon" sizes={`${size}x${size}`} type="image/x-icon" href={`/brand/favicon-${size}.ico`} />)}
+    <title data-title-key={titleKey}>{title}</title>
+    {/^G-[A-Z0-9]+$/.test(measurementId ?? '') && (
+      <Fragment>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}></script>
+        <script is:inline define:vars={{ measurementId, expectedHost: canonical.hostname }}>
+          if (location.hostname === expectedHost) {
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { window.dataLayer.push(arguments); }
+            gtag('js', new Date());
+            gtag('config', measurementId);
+          }
+        </script>
+      </Fragment>
+    )}
+  </head>
+  <body>
+    <a class="skip" href="#main" data-editorial="skip">{labels.skip}</a>
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="wordmark" href="/" aria-label={labels.home} data-editorial-aria="home"><img src="/brand/logo.png" alt="VigorBuy" width="144" height="37" /></a>
+        <nav aria-label={labels.nav} data-editorial-aria="nav">
+          {navigation.map(({href,key,text,editorial}) => (
+            <a href={href} aria-current={route.startsWith(href) ? 'page' : undefined} data-copy={editorial ? undefined : key} data-editorial={editorial ? key : undefined}>{text}</a>
+          ))}
+        </nav>
+        <div class="toolbar">
+          <select id="language" aria-label={copy.language} data-aria="language">
+            {Object.entries(languages).map(([code,{name}]) => <option value={code} lang={code}>{name}</option>)}
+          </select>
+          <a class="button signup" href={registration} data-copy="register">{copy.register}</a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="main"><slot /></main>
+    <footer class="footer">
+      <div class="wrap"><strong data-editorial="siteName">{labels.siteName}</strong><span><span data-copy="source">{copy.source}</span> <a href={source}>CNFansSP</a></span></div>
+    </footer>
+    <script>
+      import { languages } from '../lib/locales.mjs';
+      import english from '../lib/translations/en.json';
+      import { localizeProductTitle } from '../lib/product-titles.mjs';
+      const editorialFiles = import.meta.glob(['../lib/translations/*.json','!../lib/translations/en.json'], {import:'default'});
+      const select = document.querySelector<HTMLSelectElement>('#language')!;
+      const title = document.querySelector('title')!;
+      const description = document.querySelector<HTMLMetaElement>('meta[name="description"]')!;
+      const storageKey = 'vigorbuy-238-language';
+      let revision = 0;
+
+      function saveLanguage(code: string) {
+        try { localStorage.setItem(storageKey, code); } catch {}
+      }
+
+      function replace(selector: string, key: string, dictionary: Record<string,string>, attribute?: string) {
+        document.querySelectorAll<HTMLElement>(selector).forEach((element) => {
+          const text = dictionary[element.dataset[key]!];
+          if (text === undefined) return;
+          if (attribute) element.setAttribute(attribute, text);
+          else element.textContent = text;
+        });
+      }
+
+      async function applyLanguage(code: string) {
+        if (!Object.hasOwn(languages, code)) return;
+        const current = ++revision;
+        let editorial;
+        try {
+          editorial = code === 'en' ? english : await editorialFiles[`../lib/translations/${code}.json`]();
+        } catch {
+          if (current === revision) {
+            select.value = document.documentElement.lang;
+            saveLanguage(select.value);
+          }
+          return;
+        }
+        if (current !== revision) return;
+
+        const copy = languages[code as keyof typeof languages].copy;
+        const editorialCopy = editorial as Record<string,string>;
+        const productTitle = (name: string) => localizeProductTitle(name, code, copy, editorialCopy);
+        const dictionary = Object.fromEntries(Object.entries(editorialCopy).map(([key, value]) => [
+          key, value.replace(/Jersey-60/g, () => productTitle('Jersey-60'))
+        ]));
+        document.documentElement.lang = code;
+        select.value = code;
+        replace('[data-copy]', 'copy', copy);
+        replace('[data-aria]', 'aria', copy, 'aria-label');
+        replace('[data-placeholder]', 'placeholder', copy, 'placeholder');
+        replace('[data-editorial]', 'editorial', dictionary);
+        replace('[data-editorial-aria]', 'editorialAria', dictionary, 'aria-label');
+        document.querySelectorAll<HTMLElement>('[data-product-title]').forEach(el => {
+          el.textContent = productTitle(el.dataset.productTitle!);
+        });
+        document.querySelectorAll<HTMLImageElement>('[data-product-alt]').forEach(img => {
+          img.alt = productTitle(img.dataset.productAlt!);
+        });
+        const titleKey = title.dataset.titleKey;
+        if (titleKey) document.title = dictionary[titleKey] ?? copy[titleKey] ?? document.title;
+        const descriptionKey = description.dataset.descriptionKey;
+        if (descriptionKey) description.content = dictionary[descriptionKey] ?? copy[descriptionKey] ?? description.content;
+      }
+
+      try {
+        const preferred = localStorage.getItem(storageKey);
+        if (preferred && preferred !== 'en') void applyLanguage(preferred);
+      } catch {}
+      select.addEventListener('change', () => {
+        saveLanguage(select.value);
+        void applyLanguage(select.value);
+      });
+    </script>
+  </body>
+</html>
