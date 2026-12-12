@@ -1,0 +1,75 @@
+---
+import { availability, languages } from '../lib/locales.mjs';
+import categoryCopy from '../lib/category-copy.json';
+import { buyUrl, catalogUrl, categoryLabels, loadCatalog, registration, source } from '../lib/catalog.mjs';
+import Site from '../layouts/Site.astro';
+import EditorialCards from '../components/EditorialCards.astro';
+import { faq, guides } from '../lib/editorial.mjs';
+
+const { copy } = languages.en;
+const { products, categories, feature, usingSnapshot } = await loadCatalog();
+const categoryGlyphs = ['◒', '▥', '◇', '◫', '◧', '▤', '◎', '◓', '▦', '▣', '⊞'];
+---
+<Site title="Catalog" titleKey="catalog" active="home">
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-content">
+        <h1>BBDBuy<br/><span data-copy="catalog">{copy.catalog}</span></h1>
+        <p data-copy="intro">{copy.intro}</p>
+        <form action={source + '/search.html'} method="get" role="search">
+          <input type="hidden" name="channelid" value="2" />
+          <input type="search" name="keywords" required placeholder={copy.placeholder} aria-label={copy.placeholder} data-placeholder="placeholder" data-aria="placeholder" />
+          <button class="button primary" data-copy="search">{copy.search}</button>
+        </form>
+        <a class="browse" href="/categories/" data-copy="categories">{copy.categories}</a>
+      </div>
+      <article class="feature">
+        <a class="feature-photo" href={feature.url}>
+          <img src={feature.image} alt={feature.name} id="feature-image" fetchpriority="high" referrerpolicy="no-referrer" />
+        </a>
+        <div class="feature-info">
+          <div>
+            <p class="feature-label" data-copy="featured">{copy.featured}</p>
+            <h2 id="feature-name" data-name={feature.name}>{feature.name}</h2>
+            {feature.price && <strong>¥{feature.price}</strong>}
+          </div>
+          <div class="feature-actions">
+            <a class="button primary" href={buyUrl} data-copy="buy">{copy.buy}</a>
+            <a class="details" href={feature.url} data-copy="details">{copy.details}</a>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section class="section category-section" id="categories">
+      <h2 data-copy="categories">{copy.categories}</h2>
+      <div class="category-list">
+        {Object.entries(categoryLabels).map(([slug, key], index) => (
+          <a href={categories[slug]}>
+            <span aria-hidden="true" class="glyph">{categoryGlyphs[index]}</span>
+            <span data-copy={key}>{copy[key] ?? categoryCopy.en[key]}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+    <section class="section" id="catalog">
+      <div class="section-heading">
+        <h2 data-copy="latest">{copy.latest}</h2>
+        <a href={catalogUrl} data-copy="viewAll">{copy.viewAll}</a>
+      </div>
+      {usingSnapshot && <p class="notice" data-copy="availability" role="status">{availability.en}</p>}
+      <div class="product-grid">
+        {products.map(product => (
+          <a class="product" href={product.url}>
+            <img src={product.image} alt="" loading="lazy" referrerpolicy="no-referrer" width="300" height="260" />
+            <div class="product-meta">
+              <h3 data-name={product.name}>{product.name}</h3>
+              {product.price && <strong>¥{product.price}</strong>}
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+    <EditorialCards title="FAQ" keyName="faq" target="/faq/" entries={faq.slice(0, 3).map(item => ({...item, url:'/faq/#'+item.id}))} />
+    <EditorialCards title="Guides" keyName="guides" target="/guides/" entries={guides.slice(0, 3).map(item => ({...item, url:'/guides/'+item.slug+'/'}))} />
+  </main>
+</Site>

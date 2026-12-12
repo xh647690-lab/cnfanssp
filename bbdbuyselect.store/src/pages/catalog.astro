@@ -1,0 +1,31 @@
+---
+import { availability, languages } from '../lib/locales.mjs';
+import categoryCopy from '../lib/category-copy.json';
+import { catalogUrl, categoryLabels, loadCatalog } from '../lib/catalog.mjs';
+import Site from '../layouts/Site.astro';
+const { copy } = languages.en;
+const { products, categories, usingSnapshot } = await loadCatalog();
+const categoryGlyphs = ['◒', '▥', '◇', '◫', '◧', '▤', '◎', '◓', '▦', '▣', '⊞'];
+---
+<Site title="Catalog" titleKey="catalog" active="catalog">
+  <main class="shell">
+    <section class="standalone section" id="catalog">
+      <div class="section-heading">
+        <h2 data-copy="latest">{copy.latest}</h2>
+        <a href={catalogUrl} data-copy="viewAll">{copy.viewAll}</a>
+      </div>
+      {usingSnapshot && <p class="notice" data-copy="availability" role="status">{availability.en}</p>}
+      <div class="product-grid">
+        {products.map(product => (
+          <a class="product" href={product.url}>
+            <img src={product.image} alt="" loading="lazy" referrerpolicy="no-referrer" width="300" height="260" />
+            <div class="product-meta">
+              <h3 data-name={product.name}>{product.name}</h3>
+              {product.price && <strong>¥{product.price}</strong>}
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</Site>

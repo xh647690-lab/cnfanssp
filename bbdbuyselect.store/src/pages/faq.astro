@@ -1,0 +1,25 @@
+---
+import Site from '../layouts/Site.astro';
+import { faq, help } from '../lib/editorial.mjs';
+---
+<Site title="FAQ" titleKey="faq" active="faq" description="Answers to common BBDBuy questions about catalog searches, product links, QC, shipping and returns.">
+  <main class="shell reading">
+    <h1 data-copy="faq">FAQ</h1>
+    <div class="questions">
+      {faq.map(item => <details id={item.id}>
+        <summary><span lang="en" data-editorial="en" data-editorial-text>{item.title}</span><span lang="zh-CN" data-editorial="zh-CN" hidden>{item.zh}</span></summary>
+        <p lang="en" data-editorial="en" data-editorial-text>{item.answer}</p><p lang="zh-CN" data-editorial="zh-CN" hidden>{item.zhAnswer}</p>
+        <a href={'/guides/'+item.guide+'/'} data-copy="guides">Guides</a>
+      </details>)}
+    </div>
+    <a class="source-link" href={help[1]} data-editorial-text data-zh="BBDBuy 帮助中心">{help[0]}</a>
+  </main>
+  <script>
+    function expandLinkedQuestion() {
+      const item = document.getElementById(location.hash.slice(1));
+      if (item instanceof HTMLDetailsElement) item.open = true;
+    }
+    expandLinkedQuestion();
+    addEventListener('hashchange', expandLinkedQuestion);
+  </script>
+</Site>

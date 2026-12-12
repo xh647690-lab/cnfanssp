@@ -1,0 +1,137 @@
+---
+import { languages } from '../lib/locales.mjs';
+import { registration, source } from '../lib/catalog.mjs';
+import '../style.css';
+const { copy } = languages.en;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const gaId = import.meta.env.PUBLIC_GA4_ID;
+const analyticsEnabled = /^G-[A-Z0-9]+$/.test(gaId ?? '');
+const analyticsSetup = [
+  'window.dataLayer = window.dataLayer || [];',
+  'function gtag(){window.dataLayer.push(arguments);}',
+  "gtag('js', new Date());",
+  "gtag('config', " + JSON.stringify(gaId) + ");",
+].join(' ');
+
+const { title, titleKey, description = 'Browse CNFansSP products and follow the BBDBuy buying guides.', active = '' } = Astro.props;
+const nav = [['/','home','Home'], ['/catalog/','catalog',copy.catalog], ['/categories/','categories',copy.categories], ['/faq/','faq','FAQ'], ['/guides/','guides','Guides']];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href={canonical.href} />
+  {analyticsEnabled && <script async is:inline src={'https://www.googletagmanager.com/gtag/js?id=' + gaId}></script>}
+  {analyticsEnabled && <script is:inline set:html={analyticsSetup}></script>}
+  <meta name="description" content={description} />
+  <link rel="icon" href="/favicon.ico" />
+  <title>{title} · BBDBuy</title>
+</head>
+<body data-title-key={titleKey}>
+  <header>
+    <div class="shell header-inner">
+      <a href="/" class="brand" aria-label="BBDBuy"><img src="/bbdbuy-logo.png" alt="BBDBuy" /></a>
+      <nav aria-label={copy.catalog} data-aria="catalog">
+        {nav.map(([url,key,label]) => <a href={url} data-copy={key} aria-current={active === key ? 'page' : undefined}>{label}</a>)}
+      </nav>
+      <div class="actions">
+        <select id="language" aria-label={copy.language} data-aria="language">
+          {Object.entries(languages).map(([code, { name }]) => <option value={code}>{name}</option>)}
+        </select>
+        <a class="button primary register" href={registration} data-copy="register">{copy.register}</a>
+      </div>
+    </div>
+  </header>
+  <slot />
+  <footer class="shell">
+    <a href="/" class="brand" aria-label="BBDBuy"><img src="/bbdbuy-logo.png" alt="BBDBuy" /></a>
+    <div><span data-copy="source">{copy.source}</span> <a href={source}>CNFansSP</a></div>
+  </footer>
+  <script>
+    import { availability, languages } from '../lib/locales.mjs';
+    import { navigation } from '../lib/navigation.mjs';
+    import categoryCopy from '../lib/category-copy.json';
+    import { localizeProductTitle } from '../lib/product-titles.mjs';
+
+    const dictionaries = import.meta.glob('../lib/editorial-locales/*.json', { import: 'default' });
+    const select = document.querySelector<HTMLSelectElement>('#language')!;
+    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    const sourceDescription = description?.content ?? '';
+    const editorialNodes = [...document.querySelectorAll<HTMLElement>('[data-editorial]')];
+    const texts = [...document.querySelectorAll<HTMLElement>('[data-editorial-text]')].map(element => ({
+      element,
+      source: element.textContent?.trim() ?? '',
+    }));
+    let selectedLanguage = 'en';
+
+    async function applyLanguage(language: string) {
+      const request = language;
+      selectedLanguage = request;
+      const load = dictionaries['../lib/editorial-locales/' + language + '.json'];
+      const dictionary = load ? await load() as Record<string, string> : {};
+      if (selectedLanguage !== request) return false;
+
+      const { copy } = languages[language];
+      const extra = categoryCopy[language] ?? {};
+      const strings = { ...extra, ...copy, ...navigation[language], availability: availability[language] };
+      document.documentElement.lang = language;
+      select.value = language;
+
+      const editorialLanguage = language === 'zh-CN' ? 'zh-CN' : 'en';
+      for (const node of editorialNodes) {
+        node.hidden = node.dataset.editorial !== editorialLanguage;
+        if (node.dataset.editorial === 'en') node.lang = node.hidden ? 'en' : language;
+      }
+      for (const { element, source } of texts) {
+        if (language === 'zh-CN' && element.dataset.zh) {
+          element.textContent = element.dataset.zh;
+        } else {
+          element.textContent = dictionary[source] ?? source;
+        }
+      }
+      const titleKey = document.body.dataset.titleKey;
+      const title = titleKey ? strings[titleKey] : document.querySelector<HTMLElement>('h1 [data-editorial]:not([hidden])')?.textContent;
+      if (title) document.title = title + ' · BBDBuy';
+      if (description) {
+        description.content = language === 'zh-CN'
+          ? (document.querySelector<HTMLElement>('article[lang="zh-CN"] p')?.textContent ?? '浏览 CNFansSP 商品，查看 BBDBuy 购物、质检和物流指南。')
+          : (dictionary[sourceDescription] ?? sourceDescription);
+      }
+
+      for (const element of document.querySelectorAll<HTMLElement>('[data-copy]')) {
+        const key = element.dataset.copy!;
+        element.textContent = strings[key] ?? element.textContent;
+      }
+      for (const element of document.querySelectorAll<HTMLElement>('[data-aria]')) {
+        element.setAttribute('aria-label', strings[element.dataset.aria!]);
+      }
+      for (const element of document.querySelectorAll<HTMLInputElement>('[data-placeholder]')) {
+        element.placeholder = strings[element.dataset.placeholder!];
+      }
+      for (const element of document.querySelectorAll<HTMLElement>('[data-name]')) {
+        element.textContent = localizeProductTitle(element.dataset.name, language, copy, extra);
+      }
+      const featured = document.querySelector<HTMLImageElement>('#feature-image');
+      if (featured) featured.alt = document.querySelector('#feature-name')?.textContent ?? '';
+      return true;
+    }
+
+    let initial = navigator.languages.map(locale => Object.keys(languages).find(code => code === locale || code.split('-')[0] === locale.split('-')[0])).find(Boolean) ?? 'en';
+    try {
+      const stored = localStorage.getItem('bbdbuyselect-store-language');
+      if (stored && Object.hasOwn(languages, stored)) initial = stored;
+    } catch {}
+    async function switchLanguage(language: string, persist = false) {
+      try {
+        const applied = await applyLanguage(language);
+        if (applied && persist) localStorage.setItem('bbdbuyselect-store-language', language);
+      } catch {
+        if (selectedLanguage === language) select.value = document.documentElement.lang;
+      }
+    }
+    void switchLanguage(initial);
+    select.addEventListener('change', () => void switchLanguage(select.value, true));
+  </script>
+</body>
+</html>

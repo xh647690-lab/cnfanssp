@@ -1,0 +1,11 @@
+---
+const { title, keyName, target, entries } = Astro.props;
+---
+<section class="section editorial-section" data-editorial-section={keyName}>
+  <div class="section-heading"><h2><a href={target} data-copy={keyName}>{title}</a></h2></div>
+  <div class="editorial-grid">
+    {entries.map(entry => <a class="editorial-card" href={entry.url}>
+      <h3><span lang="en" data-editorial="en" data-editorial-text>{entry.title}</span><span lang="zh-CN" data-editorial="zh-CN" hidden>{entry.zh}</span></h3>
+    </a>)}
+  </div>
+</section>

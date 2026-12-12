@@ -1,0 +1,156 @@
+{
+  "bg": {
+    "home": "Начало",
+    "headwear": "Шапки",
+    "shortSets": "Кратки комплекти",
+    "electronics": "електроника",
+    "other": "Други продукти"
+  },
+  "cs": {
+    "home": "Domů",
+    "headwear": "Pokrývky hlavy",
+    "shortSets": "Krátké sety",
+    "electronics": "Elektronika",
+    "other": "Ostatní produkty"
+  },
+  "da": {
+    "home": "Hjem",
+    "headwear": "Hovedbeklædning",
+    "shortSets": "Korte sæt",
+    "electronics": "Elektronik",
+    "other": "Andre produkter"
+  },
+  "de": {
+    "home": "Zuhause",
+    "headwear": "Kopfbedeckung",
+    "shortSets": "Kurze Sets",
+    "electronics": "Elektronik",
+    "other": "Andere Produkte"
+  },
+  "el": {
+    "home": "Σπίτι",
+    "headwear": "Καπέλα",
+    "shortSets": "Σύντομα σύνολα",
+    "electronics": "Ηλεκτρονικά",
+    "other": "Άλλα προϊόντα"
+  },
+  "en": {
+    "home": "Home",
+    "headwear": "Headwear",
+    "shortSets": "Short sets",
+    "electronics": "Electronics",
+    "other": "Other products"
+  },
+  "es": {
+    "home": "Inicio",
+    "headwear": "Sombreros",
+    "shortSets": "series cortas",
+    "electronics": "Electrónica",
+    "other": "Otros productos"
+  },
+  "fi": {
+    "home": "Kotiin",
+    "headwear": "Päähineet",
+    "shortSets": "Lyhyet setit",
+    "electronics": "Elektroniikka",
+    "other": "Muut tuotteet"
+  },
+  "fr": {
+    "home": "Accueil",
+    "headwear": "Chapeaux",
+    "shortSets": "Ensembles courts",
+    "electronics": "Électronique",
+    "other": "Autres produits"
+  },
+  "hr": {
+    "home": "Dom",
+    "headwear": "Pokrivala za glavu",
+    "shortSets": "Kratki setovi",
+    "electronics": "Elektronika",
+    "other": "Ostali proizvodi"
+  },
+  "hu": {
+    "home": "Otthon",
+    "headwear": "Fejfedők",
+    "shortSets": "Rövid készletek",
+    "electronics": "Elektronika",
+    "other": "Egyéb termékek"
+  },
+  "it": {
+    "home": "Casa",
+    "headwear": "Copricapo",
+    "shortSets": "Set brevi",
+    "electronics": "Elettronica",
+    "other": "Altri prodotti"
+  },
+  "ja": {
+    "home": "ホーム",
+    "headwear": "帽子",
+    "shortSets": "ショートセット",
+    "electronics": "エレクトロニクス",
+    "other": "その他の製品"
+  },
+  "ko": {
+    "home": "홈",
+    "headwear": "모자",
+    "shortSets": "짧은 세트",
+    "electronics": "전자제품",
+    "other": "기타 제품"
+  },
+  "nl": {
+    "home": "Thuis",
+    "headwear": "Hoofddeksels",
+    "shortSets": "Korte setjes",
+    "electronics": "Elektronica",
+    "other": "Andere producten"
+  },
+  "pl": {
+    "home": "Dom",
+    "headwear": "Nakrycia głowy",
+    "shortSets": "Krótkie zestawy",
+    "electronics": "Elektronika",
+    "other": "Inne produkty"
+  },
+  "pt": {
+    "home": "Página inicial",
+    "headwear": "Chapéus",
+    "shortSets": "Conjuntos curtos",
+    "electronics": "Eletrônica",
+    "other": "Outros produtos"
+  },
+  "ro": {
+    "home": "Acasă",
+    "headwear": "Articole pentru cap",
+    "shortSets": "Seturi scurte",
+    "electronics": "Electronice",
+    "other": "Alte produse"
+  },
+  "sk": {
+    "home": "Domov",
+    "headwear": "Pokrývky hlavy",
+    "shortSets": "Krátke súpravy",
+    "electronics": "Elektronika",
+    "other": "Ostatné produkty"
+  },
+  "sv": {
+    "home": "Hem",
+    "headwear": "Huvudbonader",
+    "shortSets": "Korta set",
+    "electronics": "Elektronik",
+    "other": "Andra produkter"
+  },
+  "tr": {
+    "home": "Ana sayfa",
+    "headwear": "Şapkalar",
+    "shortSets": "Kısa setler",
+    "electronics": "Elektronik",
+    "other": "Diğer ürünler"
+  },
+  "zh-CN": {
+    "home": "首页",
+    "headwear": "头饰",
+    "shortSets": "短组",
+    "electronics": "电子产品",
+    "other": "其他产品"
+  }
+}

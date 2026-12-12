@@ -1,0 +1,16 @@
+---
+import Site from '../../layouts/Site.astro';
+import { guides } from '../../lib/editorial.mjs';
+---
+<Site title="Guides" titleKey="guides" active="guides" description="BBDBuy guides for product links, QC photos, shipping estimates, dimensional weight, tracking and returns.">
+  <main class="shell reading">
+    <h1 data-copy="guides">Guides</h1>
+    <div class="guide-index">
+      {guides.map(guide => <a class="editorial-card" href={'/guides/'+guide.slug+'/'}>
+        <h2><span lang="en" data-editorial="en" data-editorial-text>{guide.title}</span><span lang="zh-CN" data-editorial="zh-CN" hidden>{guide.zh}</span></h2>
+        <p lang="en" data-editorial="en" data-editorial-text>{guide.sections[0][1].split(/(?<=\.) /)[0]}</p>
+          <p lang="zh-CN" data-editorial="zh-CN" hidden>{guide.zhSections[0][1].split("。")[0]}。</p>
+      </a>)}
+    </div>
+  </main>
+</Site>

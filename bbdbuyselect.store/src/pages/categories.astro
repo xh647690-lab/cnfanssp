@@ -1,0 +1,24 @@
+---
+import { availability, languages } from '../lib/locales.mjs';
+import categoryCopy from '../lib/category-copy.json';
+import { catalogUrl, categoryLabels, loadCatalog } from '../lib/catalog.mjs';
+import Site from '../layouts/Site.astro';
+const { copy } = languages.en;
+const { products, categories, usingSnapshot } = await loadCatalog();
+const categoryGlyphs = ['◒', '▥', '◇', '◫', '◧', '▤', '◎', '◓', '▦', '▣', '⊞'];
+---
+<Site title="Categories" titleKey="categories" active="categories">
+  <main class="shell">
+    <section class="standalone section category-section" id="categories">
+      <h2 data-copy="categories">{copy.categories}</h2>
+      <div class="category-list">
+        {Object.entries(categoryLabels).map(([slug, key], index) => (
+          <a href={categories[slug]}>
+            <span aria-hidden="true" class="glyph">{categoryGlyphs[index]}</span>
+            <span data-copy={key}>{copy[key] ?? categoryCopy.en[key]}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</Site>

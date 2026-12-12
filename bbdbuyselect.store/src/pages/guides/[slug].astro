@@ -1,0 +1,40 @@
+---
+import Site from '../../layouts/Site.astro';
+import { guides } from '../../lib/editorial.mjs';
+export function getStaticPaths() {
+  return guides.map((guide, index) => ({
+    params: { slug: guide.slug },
+    props: { guide, related: guides[(index + 1) % guides.length] },
+  }));
+}
+const { guide, related } = Astro.props;
+---
+<Site title={guide.title} active="guides" description={guide.sections[0][1].split(/(?<=\.) /)[0]}>
+  <main class="shell reading">
+    <a class="breadcrumb" href="/guides/" data-copy="guides">Guides</a>
+    <h1><span lang="en" data-editorial="en" data-editorial-text>{guide.title}</span><span lang="zh-CN" data-editorial="zh-CN" hidden>{guide.zh}</span></h1>
+    <article class="article" lang="en" data-editorial="en">
+      {guide.sections.map(([heading,text]) => <section><h2 data-editorial-text>{heading}</h2><p data-editorial-text>{text}</p></section>)}
+    </article>
+    <article class="article" lang="zh-CN" data-editorial="zh-CN" hidden>
+      {guide.zhSections.map(([heading,text]) => <section><h2>{heading}</h2><p>{text}</p></section>)}
+    </article>
+    <section class="sources">
+      <h2 data-copy="sources">Sources</h2>
+      <ul>{guide.sources.map(([label,url]) => <li><a href={url} data-editorial-text data-zh={{
+        'BBDBuy Help Center':'BBDBuy 帮助中心',
+        'CNFansSP · Jersey-60':'CNFansSP · 60 号球衣',
+        'BBDbuy.net · ordering tools':'BBDbuy.net · 下单工具',
+        'BBDbuy.net · buying guide':'BBDbuy.net · 购物流程',
+        'Repsheet · BBDBuy spreadsheet':'Repsheet · BBDBuy 商品目录',
+        'BBDBuy Sheet · shipping and tracking':'BBDBuy Sheet · 运费与物流跟踪',
+        'BBDbuy Spreadsheet · cost breakdown':'BBDbuy Spreadsheet · 费用明细',
+        'BBDbuy.net · returns and support':'BBDbuy.net · 退换货与客服',
+        'KakoBuy Picklist':'KakoBuy 商品目录',
+      }[label]}>{label}</a></li>)}</ul>
+    </section>
+    <a class="source-link" href={'/guides/'+related.slug+'/'}>
+      <span lang="en" data-editorial="en" data-editorial-text>{related.title}</span><span lang="zh-CN" data-editorial="zh-CN" hidden>{related.zh}</span>
+    </a>
+  </main>
+</Site>

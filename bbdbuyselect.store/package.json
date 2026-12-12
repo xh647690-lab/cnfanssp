@@ -1,0 +1,12 @@
+{
+  "name": "bbdbuyselect-store",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build"
+  },
+  "dependencies": {
+    "astro": "5.18.1",
+    "parse5": "8.1.1"
+  }
+}
