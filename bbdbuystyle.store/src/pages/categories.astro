@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Categories from '../components/Categories.astro';
+import { languages } from '../lib/locales.mjs';
+import { interfaceCopy } from '../lib/editorial.mjs';
+const { copy } = languages.en;
+---
+<Layout title="BBDBuy · Categories" titleKey="categories" description={interfaceCopy.categoriesIntro} descriptionKey="categoriesIntro" active="categories">
+  <section class="page-heading">
+    <h1 data-copy="categories">{copy.categories}</h1>
+    <p data-copy="categoriesIntro">{interfaceCopy.categoriesIntro}</p>
+  </section>
+  <section class="section category-page">
+    <Categories />
+  </section>
+  <script>
+    import '../catalog-client.mjs';
+  </script>
+</Layout>

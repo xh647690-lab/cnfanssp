@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { faqGroups, faqs, interfaceCopy, references } from '../lib/editorial.mjs';
+---
+<Layout title={interfaceCopy.faqHeading} titleKey="faqHeading" description={interfaceCopy.faqIntro} descriptionKey="faqIntro" active="faq">
+  <section class="page-heading">
+    <h1 data-copy="faqHeading">{interfaceCopy.faqHeading}</h1>
+    <p data-copy="faqIntro">{interfaceCopy.faqIntro}</p>
+  </section>
+  {faqGroups.map(([group, name]) => <section class="section faq-group">
+    <h2 data-copy={'group-' + group}>{name}</h2>
+    {faqs.filter(([, assigned]) => assigned === group).map(([id,, question, answer, ref]) => <details id={id} name="faq-answers">
+      <summary data-copy={'question-' + id}>{question}</summary>
+      <div class="faq-answer"><p data-copy={'answer-' + id}>{answer}</p><a href={references[ref][1]} data-copy={'ref-' + ref}>{references[ref][0]}</a></div>
+    </details>)}
+  </section>)}
+  <script>
+    function revealQuestion() {
+      const id = window.location.hash.slice(1);
+      const question = document.getElementById(id);
+      if (question instanceof HTMLDetailsElement) {
+        question.open = true;
+        requestAnimationFrame(() => question.scrollIntoView({ block: 'start' }));
+      }
+    }
+    revealQuestion();
+    window.addEventListener('hashchange', revealQuestion);
+  </script>
+</Layout>

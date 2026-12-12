@@ -1,0 +1,13 @@
+---
+import snapshot from '../lib/catalog-snapshot.json';
+const { products } = snapshot;
+---
+<p id="availability" data-copy="availability" role="status" hidden></p>
+<div class="grid" id="products">
+  {products.map(product => (
+    <a class="product" href={product.url}>
+      <img src={product.image} alt="" loading="lazy" referrerpolicy="no-referrer" />
+      <div class="product-meta"><h3 data-name={product.name}>{product.name}</h3><strong>¥{product.price}</strong></div>
+    </a>
+  ))}
+</div>

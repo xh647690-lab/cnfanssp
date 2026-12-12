@@ -1,0 +1,28 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { articles, interfaceCopy, references } from '../../lib/editorial.mjs';
+export function getStaticPaths() {
+  return articles.map(article => ({ params: { slug: article.slug }, props: { article } }));
+}
+const { article } = Astro.props;
+---
+<Layout title={article.title} titleKey={'title-' + article.slug} description={article.summary} descriptionKey={'summary-' + article.slug} active="guides">
+  <article class="article">
+    <div class="page-heading">
+      <a class="breadcrumb" href="/guides/" data-copy="guideBack">{interfaceCopy.guideBack}</a>
+      <h1 data-copy={'title-' + article.slug}>{article.title}</h1>
+      <p data-copy={'summary-' + article.slug}>{article.summary}</p>
+    </div>
+    <div class="article-body">
+      {article.sections.map(([heading, body], index) => <section>
+        <h2 data-copy={'heading-' + article.slug + '-' + index}>{heading}</h2>
+        <p data-copy={'body-' + article.slug + '-' + index}>{body}</p>
+      </section>)}
+      <section class="references">
+        <h2 data-copy="sources">{interfaceCopy.sources}</h2>
+        <ul>{article.refs.map(id => <li><a href={references[id][1]} data-copy={'ref-' + id}>{references[id][0]}</a></li>)}</ul>
+      </section>
+      <a class="breadcrumb" href="/faq/" data-copy="relatedQuestions">{interfaceCopy.relatedQuestions}</a>
+    </div>
+  </article>
+</Layout>

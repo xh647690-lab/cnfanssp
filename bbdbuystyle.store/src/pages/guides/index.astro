@@ -1,0 +1,16 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { articles, interfaceCopy } from '../../lib/editorial.mjs';
+---
+<Layout title={interfaceCopy.guidesHeading} titleKey="guidesHeading" description={interfaceCopy.guidesIntro} descriptionKey="guidesIntro" active="guides">
+  <section class="page-heading">
+    <h1 data-copy="guidesHeading">{interfaceCopy.guidesHeading}</h1>
+    <p data-copy="guidesIntro">{interfaceCopy.guidesIntro}</p>
+  </section>
+  <div class="section reading-grid guide-index">
+    {articles.map(article => <a class="reading-card" href={'/guides/' + article.slug + '/'}>
+      <h2 data-copy={'title-' + article.slug}>{article.title}</h2>
+      <p data-copy={'summary-' + article.slug}>{article.summary}</p>
+    </a>)}
+  </div>
+</Layout>

@@ -1,0 +1,12 @@
+---
+import { languages } from '../lib/locales.mjs';
+import extra from '../lib/category-copy.json';
+import snapshot from '../lib/catalog-snapshot.json';
+import { categoryLabels } from '../lib/settings.mjs';
+const { copy } = languages.en;
+---
+<div class="category-list">
+  {Object.entries(categoryLabels).filter(([slug]) => snapshot.categories[slug]).map(([slug, key]) => (
+    <a href={snapshot.categories[slug]} data-category={slug} data-copy={key}>{copy[key] ?? extra.en[key]}</a>
+  ))}
+</div>

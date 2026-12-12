@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { registration } from '../lib/settings.mjs';
+import { interfaceCopy, references } from '../lib/editorial.mjs';
+---
+<Layout title={interfaceCopy.registerHeading} titleKey="registerHeading" description={interfaceCopy.registerIntro} descriptionKey="registerIntro" active="register">
+  <section class="page-heading">
+    <h1 data-copy="registerHeading">{interfaceCopy.registerHeading}</h1>
+    <p data-copy="registerIntro">{interfaceCopy.registerIntro}</p>
+  </section>
+  <section class="section register-page">
+    <a class="action register" href={registration} data-copy="continueRegistration">{interfaceCopy.continueRegistration}</a>
+    <a href={references.beginner[1]} data-copy="supportLink">{interfaceCopy.supportLink}</a>
+  </section>
+</Layout>

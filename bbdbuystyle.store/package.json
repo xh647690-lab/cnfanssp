@@ -1,0 +1,12 @@
+{
+  "name": "bbdbuystyle-store",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build && node scripts/package-worker.mjs",
+    "dev": "astro dev --host 0.0.0.0"
+  },
+  "dependencies": {
+    "astro": "5.18.1"
+  }
+}

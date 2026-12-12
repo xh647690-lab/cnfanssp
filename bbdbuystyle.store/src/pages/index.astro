@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Search from '../components/Search.astro';
+import Categories from '../components/Categories.astro';
+import Products from '../components/Products.astro';
+import snapshot from '../lib/catalog-snapshot.json';
+import { languages } from '../lib/locales.mjs';
+import { articles, faqs, interfaceCopy } from '../lib/editorial.mjs';
+import { buyUrl } from '../lib/settings.mjs';
+const { copy } = languages.en;
+const { feature, products } = snapshot;
+const featurePrice = products.find(product => product.url === feature.url)?.price;
+---
+<Layout title="BBDBuy · Catalog" titleKey="catalog" description={copy.intro} descriptionKey="intro" active="home">
+  <section class="hero">
+    <div class="hero-copy">
+      <h1 data-copy="headline">{copy.headline}</h1>
+      <p data-copy="intro">{copy.intro}</p>
+      <Search />
+      <div class="hero-links">
+        <a class="action outline" href="/catalog/" data-copy="catalog">{copy.catalog}</a>
+        <a class="hero-category" href="/categories/" data-copy="categories">{copy.categories}</a>
+      </div>
+    </div>
+    <article class="feature">
+      <a class="feature-image" href={feature.url} id="feature-image-link">
+        <img src={feature.image} alt={feature.name} id="feature-image" referrerpolicy="no-referrer" fetchpriority="high" />
+      </a>
+      <div class="feature-info">
+        <div class="feature-top">
+          <div><p class="eyebrow" data-copy="featured">{copy.featured}</p><h2 id="feature-name" data-name={feature.name}>{feature.name}</h2></div>
+          <strong id="feature-price">{featurePrice && '¥' + featurePrice}</strong>
+        </div>
+        <div class="feature-bottom">
+          <a class="feature-detail" href={feature.url} id="feature-detail" data-copy="details">{copy.details}</a>
+          <a class="action lime" href={buyUrl(feature.id)} id="feature-buy" data-copy="buy">{copy.buy}</a>
+        </div>
+      </div>
+    </article>
+  </section>
+  <section class="categories section">
+    <h2 data-copy="categories">{copy.categories}</h2>
+    <Categories />
+  </section>
+  <section class="section catalog">
+    <div class="section-title">
+      <h2 data-copy="latest">{copy.latest}</h2>
+      <a href="/catalog/" data-copy="viewAll">{copy.viewAll}</a>
+    </div>
+    <Products />
+  </section>
+  <section class="section">
+    <div class="section-title"><h2 data-copy="latestFaq">{interfaceCopy.latestFaq}</h2><a href="/faq/" data-copy="allFaq">{interfaceCopy.allFaq}</a></div>
+    <div class="reading-grid">
+      {faqs.slice(0, 3).map(([id,, question, answer]) => <a class="reading-card" href={'/faq/#' + id}><h3 data-copy={'question-' + id}>{question}</h3><p data-copy={'answer-' + id}>{answer}</p></a>)}
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-title"><h2 data-copy="latestGuides">{interfaceCopy.latestGuides}</h2><a href="/guides/" data-copy="allGuides">{interfaceCopy.allGuides}</a></div>
+    <div class="reading-grid">
+      {articles.slice(0, 3).map(article => <a class="reading-card" href={'/guides/' + article.slug + '/'}><h3 data-copy={'title-' + article.slug}>{article.title}</h3><p data-copy={'summary-' + article.slug}>{article.summary}</p></a>)}
+    </div>
+  </section>
+  <script>
+    import '../catalog-client.mjs';
+  </script>
+</Layout>

@@ -1,0 +1,58 @@
+---
+import { languages } from '../lib/locales.mjs';
+import { interfaceCopy } from '../lib/editorial.mjs';
+import { siteOrigin, source } from '../lib/settings.mjs';
+import '../style.css';
+
+const { title, titleKey, description, descriptionKey, active = '' } = Astro.props;
+const { copy } = languages.en;
+const navigation = [
+  ['home', '/', interfaceCopy.home],
+  ['catalog', '/catalog/', copy.catalog],
+  ['categories', '/categories/', copy.categories],
+  ['faq', '/faq/', interfaceCopy.faq],
+  ['guides', '/guides/', interfaceCopy.guides],
+];
+---
+<!doctype html>
+<html lang="en" data-page-title={titleKey}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {active === "register" && <meta name="robots" content="noindex,follow" />}
+  <link rel="canonical" href={new URL(Astro.url.pathname, siteOrigin).href} />
+  <meta name="google" content="notranslate" />
+  <meta name="description" content={description} data-copy-content={descriptionKey} />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <title>{title}</title>
+</head>
+<body>
+  <a class="skip" href="#main" data-copy="skip">{interfaceCopy.skip}</a>
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="BBDBuy">
+        <img src="/brand/logo.png" alt="BBDBuy" width="1086" height="228" />
+      </a>
+      <nav aria-label="BBDBuy" data-aria="navigationLabel">
+        {navigation.map(([key, href, label]) => <a href={href} data-copy={key} aria-current={active === key ? 'page' : undefined}>{label}</a>)}
+      </nav>
+      <div class="header-actions">
+        <label class="lang"><span class="globe" aria-hidden="true"></span>
+          <select id="language" aria-label={copy.language} data-aria="language">
+            {Object.entries(languages).map(([code, {name}]) => <option lang={code} value={code}>{name} · {code.toUpperCase()}</option>)}
+          </select>
+        </label>
+        <span id="language-status" class="language-status" role="status"></span>
+        <a class="action register" href="/register/" aria-current={active === 'register' ? 'page' : undefined} data-copy="register">{copy.register}</a>
+      </div>
+    </div>
+  </header>
+  <main id="main" class:list={['shell', active !== 'home' && 'interior']}>
+    <slot />
+  </main>
+  <footer class="shell footer"><span data-copy="source">{copy.source}</span> <a href={source}>CNFansSP</a></footer>
+  <script>
+    import '../language-client.mjs';
+  </script>
+</body>
+</html>

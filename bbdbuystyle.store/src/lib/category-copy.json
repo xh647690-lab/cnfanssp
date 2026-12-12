@@ -1,0 +1,222 @@
+{
+  "bg": {
+    "headwear": "Шапки",
+    "shortSets": "Кратки комплекти",
+    "electronics": "електроника",
+    "other": "Други продукти",
+    "shorts": "Къси панталони",
+    "navigationLabel": "Основна навигация",
+    "socks": "Чорапи",
+    "languageUnavailable": "Езикът не може да се зареди. Опитайте отново."
+  },
+  "cs": {
+    "headwear": "Pokrývky hlavy",
+    "shortSets": "Krátké sety",
+    "electronics": "Elektronika",
+    "other": "Ostatní produkty",
+    "shorts": "Kraťasy",
+    "navigationLabel": "Hlavní navigace",
+    "socks": "Ponožky",
+    "languageUnavailable": "Jazyk se nepodařilo načíst. Zkuste to znovu."
+  },
+  "da": {
+    "headwear": "Hovedbeklædning",
+    "shortSets": "Korte sæt",
+    "electronics": "Elektronik",
+    "other": "Andre produkter",
+    "shorts": "Shorts",
+    "navigationLabel": "Hovednavigation",
+    "socks": "Strømper",
+    "languageUnavailable": "Sproget kunne ikke indlæses. Prøv igen."
+  },
+  "de": {
+    "headwear": "Kopfbedeckung",
+    "shortSets": "Kurze Sets",
+    "electronics": "Elektronik",
+    "other": "Andere Produkte",
+    "shorts": "Shorts",
+    "navigationLabel": "Hauptnavigation",
+    "socks": "Socken",
+    "languageUnavailable": "Die Sprache konnte nicht geladen werden. Versuchen Sie es erneut."
+  },
+  "el": {
+    "headwear": "Καπέλα",
+    "shortSets": "Σύντομα σύνολα",
+    "electronics": "Ηλεκτρονικά",
+    "other": "Άλλα προϊόντα",
+    "shorts": "Σορτς",
+    "navigationLabel": "Κύρια πλοήγηση",
+    "socks": "Κάλτσες",
+    "languageUnavailable": "Δεν ήταν δυνατή η φόρτωση της γλώσσας. Δοκιμάστε ξανά."
+  },
+  "en": {
+    "headwear": "Headwear",
+    "shortSets": "Short sets",
+    "electronics": "Electronics",
+    "other": "Other products",
+    "shorts": "Shorts",
+    "navigationLabel": "Main navigation",
+    "socks": "Socks",
+    "languageUnavailable": "Could not load the language. Try again."
+  },
+  "es": {
+    "headwear": "Sombreros",
+    "shortSets": "series cortas",
+    "electronics": "Electrónica",
+    "other": "Otros productos",
+    "shorts": "Pantalones cortos",
+    "navigationLabel": "Navegación principal",
+    "socks": "Calcetines",
+    "languageUnavailable": "No se pudo cargar el idioma. Inténtalo de nuevo."
+  },
+  "fi": {
+    "headwear": "Päähineet",
+    "shortSets": "Lyhyet setit",
+    "electronics": "Elektroniikka",
+    "other": "Muut tuotteet",
+    "shorts": "Shortsit",
+    "navigationLabel": "Päävalikko",
+    "socks": "Sukat",
+    "languageUnavailable": "Kieltä ei voitu ladata. Yritä uudelleen."
+  },
+  "fr": {
+    "headwear": "Chapeaux",
+    "shortSets": "Ensembles courts",
+    "electronics": "Électronique",
+    "other": "Autres produits",
+    "shorts": "Shorts",
+    "navigationLabel": "Navigation principale",
+    "socks": "Chaussettes",
+    "languageUnavailable": "Impossible de charger la langue. Réessayez."
+  },
+  "hr": {
+    "headwear": "Pokrivala za glavu",
+    "shortSets": "Kratki setovi",
+    "electronics": "Elektronika",
+    "other": "Ostali proizvodi",
+    "shorts": "Kratke hlače",
+    "navigationLabel": "Glavna navigacija",
+    "socks": "Čarape",
+    "languageUnavailable": "Jezik nije učitan. Pokušajte ponovno."
+  },
+  "hu": {
+    "headwear": "Fejfedők",
+    "shortSets": "Rövid készletek",
+    "electronics": "Elektronika",
+    "other": "Egyéb termékek",
+    "shorts": "Rövidnadrágok",
+    "navigationLabel": "Fő navigáció",
+    "socks": "Zoknik",
+    "languageUnavailable": "Nem sikerült betölteni a nyelvet. Próbálja újra."
+  },
+  "it": {
+    "headwear": "Copricapo",
+    "shortSets": "Set brevi",
+    "electronics": "Elettronica",
+    "other": "Altri prodotti",
+    "shorts": "Pantaloncini",
+    "navigationLabel": "Navigazione principale",
+    "socks": "Calzini",
+    "languageUnavailable": "Impossibile caricare la lingua. Riprova."
+  },
+  "ja": {
+    "headwear": "帽子",
+    "shortSets": "ショートセット",
+    "electronics": "エレクトロニクス",
+    "other": "その他の製品",
+    "shorts": "ショートパンツ",
+    "navigationLabel": "メインナビゲーション",
+    "socks": "靴下",
+    "languageUnavailable": "言語を読み込めませんでした。もう一度お試しください。"
+  },
+  "ko": {
+    "headwear": "모자",
+    "shortSets": "짧은 세트",
+    "electronics": "전자제품",
+    "other": "기타 제품",
+    "shorts": "반바지",
+    "navigationLabel": "주 메뉴",
+    "socks": "양말",
+    "languageUnavailable": "언어를 불러오지 못했습니다. 다시 시도해 주세요."
+  },
+  "nl": {
+    "headwear": "Hoofddeksels",
+    "shortSets": "Korte setjes",
+    "electronics": "Elektronica",
+    "other": "Andere producten",
+    "shorts": "Korte broeken",
+    "navigationLabel": "Hoofdnavigatie",
+    "socks": "Sokken",
+    "languageUnavailable": "De taal kon niet worden geladen. Probeer het opnieuw."
+  },
+  "pl": {
+    "headwear": "Nakrycia głowy",
+    "shortSets": "Krótkie zestawy",
+    "electronics": "Elektronika",
+    "other": "Inne produkty",
+    "shorts": "Szorty",
+    "navigationLabel": "Menu główne",
+    "socks": "Skarpety",
+    "languageUnavailable": "Nie udało się wczytać języka. Spróbuj ponownie."
+  },
+  "pt": {
+    "headwear": "Chapéus",
+    "shortSets": "Conjuntos curtos",
+    "electronics": "Eletrônica",
+    "other": "Outros produtos",
+    "shorts": "Calções",
+    "navigationLabel": "Navegação principal",
+    "socks": "Meias",
+    "languageUnavailable": "Não foi possível carregar o idioma. Tente novamente."
+  },
+  "ro": {
+    "headwear": "Articole pentru cap",
+    "shortSets": "Seturi scurte",
+    "electronics": "Electronice",
+    "other": "Alte produse",
+    "shorts": "Pantaloni scurți",
+    "navigationLabel": "Navigare principală",
+    "socks": "Șosete",
+    "languageUnavailable": "Limba nu a putut fi încărcată. Încearcă din nou."
+  },
+  "sk": {
+    "headwear": "Pokrývky hlavy",
+    "shortSets": "Krátke súpravy",
+    "electronics": "Elektronika",
+    "other": "Ostatné produkty",
+    "shorts": "Krátke nohavice",
+    "navigationLabel": "Hlavná navigácia",
+    "socks": "Ponožky",
+    "languageUnavailable": "Jazyk sa nepodarilo načítať. Skúste to znova."
+  },
+  "sv": {
+    "headwear": "Huvudbonader",
+    "shortSets": "Korta set",
+    "electronics": "Elektronik",
+    "other": "Andra produkter",
+    "shorts": "Shorts",
+    "navigationLabel": "Huvudnavigering",
+    "socks": "Strumpor",
+    "languageUnavailable": "Språket kunde inte läsas in. Försök igen."
+  },
+  "tr": {
+    "headwear": "Şapkalar",
+    "shortSets": "Kısa setler",
+    "electronics": "Elektronik",
+    "other": "Diğer ürünler",
+    "shorts": "Şortlar",
+    "navigationLabel": "Ana gezinme menüsü",
+    "socks": "Çoraplar",
+    "languageUnavailable": "Dil yüklenemedi. Tekrar deneyin."
+  },
+  "zh-CN": {
+    "headwear": "头饰",
+    "shortSets": "短裤套装",
+    "electronics": "电子产品",
+    "other": "其他产品",
+    "shorts": "短裤",
+    "navigationLabel": "主导航",
+    "socks": "袜子",
+    "languageUnavailable": "语言加载失败，请重试。"
+  }
+}

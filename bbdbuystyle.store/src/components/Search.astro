@@ -1,0 +1,13 @@
+---
+import { source } from '../lib/settings.mjs';
+import { languages } from '../lib/locales.mjs';
+const { copy } = languages.en;
+---
+<form action={source + '/search.html'} method="get" role="search">
+  <input type="hidden" name="channelid" value="2" />
+  <label class="search-box">
+    <span class="magnifier" aria-hidden="true"></span>
+    <input type="search" name="keywords" required placeholder={copy.placeholder} aria-label={copy.placeholder} data-placeholder="placeholder" data-aria="placeholder" />
+  </label>
+  <button class="action lime" data-copy="search">{copy.search}</button>
+</form>

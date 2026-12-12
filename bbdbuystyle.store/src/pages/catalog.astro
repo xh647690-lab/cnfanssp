@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Search from '../components/Search.astro';
+import Products from '../components/Products.astro';
+import { catalogUrl } from '../lib/settings.mjs';
+import { languages } from '../lib/locales.mjs';
+import { interfaceCopy } from '../lib/editorial.mjs';
+const { copy } = languages.en;
+---
+<Layout title={interfaceCopy.catalogHeading} titleKey="catalogHeading" description={interfaceCopy.catalogIntro} descriptionKey="catalogIntro" active="catalog">
+  <section class="page-heading">
+    <h1 data-copy="catalogHeading">{interfaceCopy.catalogHeading}</h1>
+    <p data-copy="catalogIntro">{interfaceCopy.catalogIntro}</p>
+    <Search />
+  </section>
+  <section class="section">
+    <div class="section-title"><h2 data-copy="latest">{copy.latest}</h2><a href={catalogUrl} data-copy="viewAll">{copy.viewAll}</a></div>
+    <Products />
+  </section>
+  <script>
+    import '../catalog-client.mjs';
+  </script>
+</Layout>
