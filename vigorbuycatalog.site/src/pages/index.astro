@@ -1,0 +1,33 @@
+---
+import Site from '../layouts/Site.astro';
+import Search from '../components/Search.astro';
+import Catalog from '../components/Catalog.astro';
+import Localized from '../components/Localized.astro';
+import {faq} from '../content/faq.mjs';
+import {guides} from '../content/guides.mjs';
+---
+<Site>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="source"><span></span> CNFansSP</p>
+      <h1>VigorBuy <span data-i="spreadsheet">Spreadsheet</span></h1>
+      <p class="intro" data-i="intro">Find products and seller listings from the CNFansSP catalog.</p>
+      <Search />
+      <a class="browse" href="/spreadsheet/" data-i="browse">Browse all products</a>
+    </div>
+    <div id="feature" class="feature" hidden>
+      <div class="feature-images" aria-hidden="true"><img id="feature-image" alt=""></div>
+      <div class="feature-info"><a id="feature-detail"></a><span id="feature-id"></span></div>
+      <a class="feature-buy" id="feature-buy" data-i="buy">Buy on VigorBuy</a>
+    </div>
+  </section>
+  <Catalog />
+  <section class="catalog-section">
+    <div class="section-heading"><h2 data-i="faq">FAQ</h2><a href="/faq/" data-i="viewAll">View all</a></div>
+    <div class="editorial-grid">{faq.slice(0,3).map(([id,,qEN,qZH,aEN,aZH])=><a class="editorial-card" href={'/faq/#'+id}><h3><Localized text={[qEN,qZH]} /></h3><p><Localized text={[aEN,aZH]} /></p></a>)}</div>
+  </section>
+  <section class="catalog-section">
+    <div class="section-heading"><h2 data-i="guides">Guides</h2><a href="/guides/" data-i="viewAll">View all</a></div>
+    <div class="editorial-grid">{guides.slice(0,3).map(guide=><a class="editorial-card" href={`/guides/${guide.slug}/`}><h3><Localized text={guide.title} /></h3><p><Localized text={guide.summary} /></p></a>)}</div>
+  </section>
+</Site>

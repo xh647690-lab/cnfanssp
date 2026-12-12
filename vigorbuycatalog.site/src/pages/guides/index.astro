@@ -1,0 +1,9 @@
+---
+import Site from '../../layouts/Site.astro';
+import Localized from '../../components/Localized.astro';
+import {guides} from '../../content/guides.mjs';
+---
+<Site page="guides" title="VigorBuy Guides" description="Ten guides to VigorBuy product links, checkout, quality checks, freight, tracking and more.">
+  <div class="page-heading"><h1>VigorBuy <span data-i="guides">Guides</span></h1></div>
+  <div class="editorial-grid guide-grid">{guides.map(guide=><a class="editorial-card" href={`/guides/${guide.slug}/`}><h2><Localized text={guide.title} /></h2><p><Localized text={guide.summary} /></p></a>)}</div>
+</Site>

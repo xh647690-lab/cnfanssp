@@ -1,0 +1,12 @@
+---
+const {categories=true, products=true} = Astro.props;
+---
+{categories && <section id="categories" class="catalog-section">
+  <div class="section-heading"><h2 data-i="categories">Categories</h2><a href="https://www.cnfanssp.com/AllProducts/" data-i="viewAll">View all</a></div>
+  <div class="category-list" id="category-list"></div>
+</section>}
+{products && <section id="latest" class="catalog-section">
+  <div class="section-heading"><h2 data-i="latest">Latest finds</h2><a href="https://www.cnfanssp.com/AllProducts/" data-i="viewAll">View all</a></div>
+  <div id="products" class="product-grid"></div>
+</section>}
+<p id="status" role="status" data-i="loading">Loading catalog…</p>

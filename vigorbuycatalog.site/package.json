@@ -1,0 +1,11 @@
+{
+  "name": "vigorbuycatalog.site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build && node worker/build.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.16.0"
+  }
+}

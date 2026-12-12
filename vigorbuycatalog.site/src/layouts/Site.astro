@@ -1,0 +1,41 @@
+---
+const {page='home', title='VigorBuy Spreadsheet', description='Browse the CNFansSP catalog and open VigorBuy shopping links.'} = Astro.props;
+const origin = 'https://www.cnfanssp.com';
+const nav = [
+  ['spreadsheet','/spreadsheet/','Spreadsheet'],
+  ['categories','/categories/','Categories'],
+  ['faq','/faq/','FAQ'],
+  ['guides','/guides/','Guides'],
+];
+const favicon = 'https://cdn.static.vigorbuy.com/assets/favicon/favicon_32.ico';
+const logo = 'https://vigorbuy.com/_nuxt/logo_ws.CqDtHTpO.png';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href={new URL(Astro.url.pathname, "https://vigorbuycatalog.site").href}>
+  <meta name="description" content={description}>
+  <title>{title}</title>
+  <link rel="icon" href={favicon} sizes="32x32">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/catalog.js" type="module" is:inline></script>
+</head>
+<body data-page={page}>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="VigorBuy Spreadsheet">
+        <img class="brand-logo" src={logo} alt="VigorBuy" width="300" height="88">
+      </a>
+      <nav aria-label="Navigation">
+        {nav.map(([key,url,label])=><a href={url} data-i={key} aria-current={page === key ? 'page' : undefined}>{label}</a>)}
+      </nav>
+      <label class="language"><span aria-hidden="true">◎</span><select id="language" aria-label="Language"><option value="en">English</option></select></label><span class="sr-only" id="language-status" role="status"></span>
+      <a class="button register" href="https://vigorbuy.com/signUp" data-i="register">Register</a>
+    </div>
+  </header>
+  <main class="shell"><slot /></main>
+  <footer><div class="shell footer-inner"><span>VigorBuy Spreadsheet</span><a href={origin} data-i="source">Catalog source: CNFansSP</a></div></footer>
+</body>
+</html>

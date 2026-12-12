@@ -1,0 +1,9 @@
+---
+import Site from '../layouts/Site.astro';
+import Search from '../components/Search.astro';
+import Catalog from '../components/Catalog.astro';
+---
+<Site page="categories" title="VigorBuy Categories">
+  <div class="page-heading"><h1 data-i="categories">Categories</h1><p data-i="intro">Find products and seller listings from the CNFansSP catalog.</p><Search /></div>
+  <Catalog products={false} />
+</Site>

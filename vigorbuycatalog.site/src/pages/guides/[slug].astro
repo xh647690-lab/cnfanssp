@@ -1,0 +1,17 @@
+---
+import Site from '../../layouts/Site.astro';
+import Localized from '../../components/Localized.astro';
+import {guides} from '../../content/guides.mjs';
+export function getStaticPaths() {
+  return guides.map(guide=>({params:{slug:guide.slug},props:{guide}}));
+}
+const {guide}=Astro.props;
+---
+<Site page="guides" title={guide.title[0]} description={guide.summary[0]}>
+  <article class="reading guide">
+    <a class="back-link" href="/guides/" data-i="guides">Guides</a>
+    <div class="page-heading"><h1><Localized text={guide.title} /></h1><p><Localized text={guide.summary} /></p></div>
+    {guide.sections.map(([hEN,hZH,pEN,pZH])=><section><h2><Localized text={[hEN,hZH]} /></h2><p><Localized text={[pEN,pZH]} /></p></section>)}
+    <aside class="references"><h2 data-i="references">Sources</h2><ul>{guide.sources.map(([label,url])=><li><a href={url}>{label.split(' · ')[0]}{label.includes(' · ') && <> · {label.endsWith(' · Jersey-60') ? 'Jersey-60' : <Localized text={[label.split(' · ')[1]]} />}</>}</a></li>)}</ul></aside>
+  </article>
+</Site>

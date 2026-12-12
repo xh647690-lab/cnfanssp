@@ -1,0 +1,15 @@
+---
+import Site from '../layouts/Site.astro';
+import Localized from '../components/Localized.astro';
+import {faq, groups} from '../content/faq.mjs';
+---
+<Site page="faq" title="VigorBuy FAQ" description="Common VigorBuy questions about CNFansSP product links, orders, QC, shipping and returns.">
+  <div class="page-heading"><h1>VigorBuy <span data-i="faq">FAQ</span></h1></div>
+  <div class="reading">
+    {groups.map(([group,en,zh])=><section class="faq-group">
+      <h2><Localized text={[en,zh]} /></h2>
+      {faq.filter(item=>item[1]===group).map(([id,,qEN,qZH,aEN,aZH])=><details id={id}><summary><Localized text={[qEN,qZH]} /></summary><p><Localized text={[aEN,aZH]} /></p></details>)}
+    </section>)}
+    <p class="references"><a href="https://vigorbuy.com/help-center" data-i="support">VigorBuy Help Center</a></p>
+  </div>
+</Site>
