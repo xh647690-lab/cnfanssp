@@ -1,0 +1,26 @@
+---
+import Shell from './Shell.astro';
+import EditorialText from './EditorialText.astro';
+import { faq, sources } from '../editorial.mjs';
+const { page = 0 } = Astro.props;
+const groups = [
+  ['/faq/','Catalog & account','目录与账户',0,8],
+  ['/faq/orders/','Ordering & QC','下单与验货',8,15],
+  ['/faq/shipping/','Shipping & tracking','运输与追踪',15,22],
+];
+const [, label, , start, end] = groups[page];
+---
+<Shell title={'BBDBuy FAQ · ' + label}>
+  <section class="reading">
+    <h1 data-editorial="Frequently asked questions">Frequently asked questions</h1>
+    <nav class="categories" aria-label="Frequently asked questions" data-editorial-label="Frequently asked questions">
+      {groups.map(([href,en], index) => <a href={href} aria-current={index === page ? 'page' : undefined}><EditorialText en={en} /></a>)}
+    </nav>
+    <h2><EditorialText en={label} /></h2>
+    {faq.slice(start,end).map(([question, answer, , , source], index) => <details id={'q-' + (start + index + 1)}>
+      <summary><EditorialText en={question} /></summary>
+      <p><EditorialText en={answer} /></p>
+      <p><a class="text-link" href={sources[source][1]} data-editorial={sources[source][0]}>{sources[source][0]}</a></p>
+    </details>)}
+  </section>
+</Shell>

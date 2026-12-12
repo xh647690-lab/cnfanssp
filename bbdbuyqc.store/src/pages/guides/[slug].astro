@@ -1,0 +1,21 @@
+---
+import Shell from '../../components/Shell.astro';
+import EditorialText from '../../components/EditorialText.astro';
+import { guides, sources } from '../../editorial.mjs';
+export function getStaticPaths() {
+  return guides.map(guide => ({params:{slug:guide[0]},props:{guide}}));
+}
+const { guide } = Astro.props;
+const [slug, title, , source, sections] = guide;
+const [sourceName, sourceUrl] = sources[source];
+const related = guides[(guides.findIndex(item => item[0] === slug) + 1) % guides.length];
+---
+<Shell title={title} description={sections[0][1]}>
+  <article class="reading">
+    <a class="text-link" href="/guides/" data-chrome="allGuides">All guides</a>
+    <h1><EditorialText en={title} /></h1>
+    {sections.map(([heading, body]) => <section><h2><EditorialText en={heading} /></h2><p><EditorialText en={body} /></p></section>)}
+    <p><a class="text-link" href={sourceUrl} data-editorial={sourceName}>{sourceName}</a> · <a class="text-link" href="https://www.bbdbuy.com/help" data-editorial="BBDBuy Help">BBDBuy Help</a></p>
+    <a class="related" href={'/guides/' + related[0] + '/'}><EditorialText en={related[1]} /></a>
+  </article>
+</Shell>

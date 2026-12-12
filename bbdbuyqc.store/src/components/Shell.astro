@@ -1,0 +1,35 @@
+---
+import '../style.css';
+const { title = 'BBDBuy Spreadsheet', description = 'Browse the CNFansSP catalog and read BBDBuy buying guides.' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href={new URL(Astro.url.pathname, "https://bbdbuyqc.store").href} />
+  <meta name="description" content={description} />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <title>{title}</title>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a href="/" class="brand" aria-label="BBDBuy Spreadsheet" data-copy-label="title"><img src="/bbdbuy-logo.png" width="142" height="30" alt="BBDBuy" /></a>
+    <nav aria-label="Navigation" data-editorial-label="Navigation">
+      <a href="/catalog/" data-copy="catalog">Catalog</a>
+      <a href="/categories/" data-copy="categories">Categories</a>
+      <a href="/faq/" data-editorial="Frequently asked questions">Frequently asked questions</a>
+      <a href="/guides/" data-chrome="guides">Guides</a>
+    </nav>
+    <div class="actions">
+      <select id="language" aria-label="Language"><option value="en">English</option></select>
+      <a class="button signup" href="/account/" data-chrome="account">Account</a>
+    </div>
+  </div>
+</header>
+<main class="wrap"><slot /></main>
+<footer class="wrap footer"><span data-copy="title">BBDBuy Spreadsheet</span><a href="https://www.cnfanssp.com/" data-copy="source">Data source: CNFansSP</a></footer>
+<script src="../catalog.ts"></script>
+</body>
+</html>

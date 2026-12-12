@@ -1,0 +1,17 @@
+---
+import Shell from '../components/Shell.astro';
+import Search from '../components/Search.astro';
+import Featured from '../components/Featured.astro';
+import Products from '../components/Products.astro';
+---
+<Shell title="BBDBuy product catalog">
+  <section class="hero">
+    <div>
+      <h1 data-copy="catalog">Catalog</h1>
+      <p class="intro" data-copy="intro">Browse products from CNFansSP and open supported listings in BBDBuy.</p>
+      <Search />
+    </div>
+    <Featured />
+  </section>
+  <section class="section"><Products /></section>
+</Shell>
