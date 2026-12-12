@@ -1,0 +1,109 @@
+---
+import '../site.css';
+import catalog from '../catalog.generated.json';
+import { translations, interfaceCopy } from '../locale.js';
+const { title = 'VigorBuy Spreadsheet', description = 'Browse products sourced from CNFansSP and open selected finds on VigorBuy.', vocabulary = {} } = Astro.props;
+const messages = interfaceCopy('en');
+const path = Astro.url.pathname;
+const analyticsId = import.meta.env.PUBLIC_GA4_ID;
+const analyticsEnabled = /^G-[A-Z0-9]+$/.test(analyticsId ?? '');
+const canonical = new URL(path, Astro.site).href;
+const navigation = [['/',0],['/categories/',1],['/catalog/',2],['/faq/',15],['/guides/',16]];
+const vocabularyJson = JSON.stringify(vocabulary).replaceAll('<', '\\u003c');
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href={canonical} />
+  <meta name="description" content={description} />
+  <link rel="icon" href="/brand/favicon.ico" sizes="16x16 32x32" />
+  <title>{title}</title>
+  {analyticsEnabled && <>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${analyticsId}`}></script>
+    <script define:vars={{analyticsId}}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', analyticsId);
+    </script>
+  </>}
+</head>
+<body>
+  <header class="top">
+    <div class="shell toolbar">
+      <a class="brand" href="/"><img src="/brand/vigorbuy.png" width="150" height="44" alt="VigorBuy" /></a>
+      <nav>
+        {navigation.map(([url, index]) => <a href={url} aria-current={url === '/' ? path === '/' ? 'page' : undefined : path.startsWith(url) ? 'page' : undefined} data-copy={index}>{messages[index]}</a>)}
+      </nav>
+      <div class="tools">
+        <select id="language" aria-label="Language">
+          {Object.entries(translations).map(([code, [label]]) => <option value={code}>{label}</option>)}
+        </select>
+        <a class="button signup" href="/register/" data-copy="3">{messages[3]}</a>
+      </div>
+    </div>
+  </header>
+  <slot />
+  <footer><div class="shell"><a href={catalog.origin} data-copy="14">{messages[14]}</a></div></footer>
+  <script type="application/json" id="editorial-vocabulary" is:inline set:html={vocabularyJson}></script>
+  <script>
+    import { categoryNames, interfaceCopy, productTitle, referenceLabel, translations } from '../locale.js';
+    const selector = document.querySelector<HTMLSelectElement>('#language')!;
+    const search = document.querySelector<HTMLInputElement>('[name="keywords"]');
+    const labels = Array.from(document.querySelectorAll<HTMLElement>('[data-copy]'));
+    const categories = Array.from(document.querySelectorAll<HTMLElement>('[data-category]'));
+    const originalCategories = categories.map(node => node.textContent);
+    const editorial = Array.from(document.querySelectorAll<HTMLElement>('[data-editorial]'));
+    const originals = editorial.map(node => node.textContent);
+    const products = Array.from(document.querySelectorAll<HTMLElement>('[data-product-title]'));
+    const references = Array.from(document.querySelectorAll<HTMLElement>('[data-reference]'));
+    const pageHeading = document.querySelector('main h1');
+    const articleLede = document.querySelector('main .lede');
+    const pageDescription = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    const initialDescription = pageDescription?.content;
+    const initialTitle = document.title;
+    const home = location.pathname === '/';
+    const dictionary = JSON.parse(document.querySelector('#editorial-vocabulary')?.textContent || '{}');
+    function applyLanguage(code: string) {
+      const messages = interfaceCopy(code);
+      const names = categoryNames[code]?.split('|') ?? originalCategories;
+      document.documentElement.lang = code;
+      selector.value = code;
+      selector.setAttribute('aria-label', messages[21]);
+      labels.forEach(node => { node.textContent = messages[Number(node.dataset.copy)]; });
+      categories.forEach((node, index) => { node.textContent = names[index] ?? originalCategories[index]; });
+      editorial.forEach((node, index) => {
+        const copy = dictionary[code]?.[node.dataset.editorial!] ?? originals[index];
+        node.textContent = copy?.replace(/\bJersey-\d+\b/gi, title => productTitle(title, code)) ?? '';
+      });
+      products.forEach(node => {
+        const title = productTitle(node.dataset.productTitle!, code);
+        const attribute = node.dataset.productAttribute;
+        if (attribute) node.setAttribute(attribute, title);
+        else node.textContent = title;
+      });
+      references.forEach(node => {
+        node.textContent = referenceLabel(node.dataset.reference, code, messages);
+      });
+      if (search) {
+        search.placeholder = messages[6];
+        search.setAttribute('aria-label', messages[6]);
+      }
+      const siteTitle = code === 'en' ? 'VigorBuy Spreadsheet' : 'VigorBuy · ' + messages[22];
+      document.title = code === 'en' ? initialTitle : home ? siteTitle : pageHeading?.textContent + ' | ' + siteTitle;
+      if (pageDescription) {
+        pageDescription.content = code === 'en' ? initialDescription ?? '' : articleLede?.textContent ?? messages[5];
+      }
+    }
+    let language: string | null = null;
+    try { language = localStorage.getItem('vigorbuy-236-language'); } catch {}
+    if (language && Object.hasOwn(translations, language)) applyLanguage(language);
+    selector.addEventListener('change', () => {
+      applyLanguage(selector.value);
+      try { localStorage.setItem('vigorbuy-236-language', selector.value); } catch {}
+    });
+  </script>
+</body>
+</html>

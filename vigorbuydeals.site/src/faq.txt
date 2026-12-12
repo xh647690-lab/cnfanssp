@@ -1,0 +1,23 @@
+How does the catalog search work?|It submits your keywords directly to CNFansSP. A short term such as Jersey can be easier to match.|目录搜索怎么用？|搜索框把关键词直接提交给 CNFansSP。可以先用 Jersey 等简短词试搜。|catalog
+Why are there two numbers for Jersey-60?|7632511460 identifies the Weidian listing. 6667 is the CNFansSP detail page number.|Jersey-60 为什么有两个编号？|7632511460 是微店商品 ID，6667 是 CNFansSP 的详情页编号。|jersey
+Where can I register for VigorBuy?|Use Sign up to open the official registration form. This preview link has no invite code.|在哪里注册 VigorBuy？|点击注册打开官网表单。此预览链接不带邀请码。|signup
+Where do category buttons go?|The category list contains direct links to the corresponding CNFansSP listings, including shoes and jerseys.|点分类之后到哪里？|前往 CNFansSP 对应分类，包括鞋履和球衣。|catalog
+Where does a product card lead?|The image, name and details link all open the CNFansSP product page. Jersey-60 also has a separate VigorBuy purchase button.|商品卡片会打开哪里？|图片、名称和详情链接均通往 CNFansSP 详情。Jersey-60 另有 VigorBuy 购买按钮。|jersey
+Where do the catalog pictures come from?|The product photos are served by CNFansSP. Use the item page to see which pictures are available for that listing.|商品图片从哪里来？|商品图片来自 CNFansSP。点进详情可查看该条目提供的图片。|catalog
+Can I paste a Weidian URL into VigorBuy?|Use the official search box and paste the complete seller URL. Match the original listing before selecting a variant.|可以把微店网址粘贴进 VigorBuy 吗？|可以，把完整卖家网址粘贴到官网搜索框。确认匹配后再选规格。|official
+How do I check the Jersey-60 purchase link?|Open the VigorBuy item and compare its Product Link with Weidian item 7632511460.|怎样验证 Jersey-60 的购买链接？|打开 VigorBuy 商品页，核对 Product Link 是否指向微店 7632511460。|item
+Do I need an account to browse this catalog?|You can browse and follow catalog links without signing in here. Use your official VigorBuy account for orders.|浏览目录需要登录吗？|目录可以直接访问。下单使用 VigorBuy 官网账户。|official
+What if a seller link is unavailable?|Check the original seller URL and ask the seller for a current listing if it has been removed.|卖家链接失效怎么办？|先单独打开原链接。若商品已下架，请向卖家索取新链接。|help
+Is the directory price the final order total?|Compare it with the actual variant quote on VigorBuy. Item and international parcel payments are separate stages.|目录价就是最终总价吗？|以 VigorBuy 实际规格报价核对。商品支付和国际运费属于不同阶段。|official
+How do I choose a size?|Use the listing’s measurements and compare a similar garment you already own. Check the exact option before paying.|怎么选尺码？|看卖家尺寸表，与自己已有的同类衣服实测对比，支付前核对选项。|item
+What are QC photos?|They are warehouse inspection photos. In your VigorBuy account, check the photos for your own warehouse item before shipping it.|什么是 QC 验货图？|是仓库验货照片。发包裹前在 VigorBuy 账户里检查自己订单的照片。|official
+What should I check first in warehouse photos?|Start with color, quantity, size label and visible condition. Match the photos to your saved variant.|验货图先看什么？|先核对颜色、件数、尺标和外观状态，再与下单规格对照。|help
+What if a QC photo is unclear?|Identify the label, angle or measurement you need when contacting the warehouse through the official order tools.|验货图看不清怎么办？|联系仓库时说清要补拍的标签、视角或尺寸，走官方订单入口。|help
+Where can I compare international shipping?|Use VigorBuy Estimation with the destination, packed weight and any other fields the route requires.|在哪里比较国际运费？|在 VigorBuy 运费估算工具填写目的地、包裹重量和线路所需参数。|estimator
+Can package dimensions affect the cost?|Yes. Check whether the route uses volumetric weight, a size limit or its own billing increments.|包裹尺寸会影响运费吗？|会。检查线路是否使用体积重、是否有尺寸限制或计费档位。|estimator
+Can I combine more than one item?|VigorBuy explains parcel consolidation on its site. Compare combined and separate parcel estimates and check which items are eligible.|能合并多件商品发货吗？|VigorBuy 官网介绍了合包流程。对比单独与合包运费，并检查商品是否适用。|official
+Where can I find my warehouse deadline?|Check the stocked item and current storage notice inside the official account before delaying shipment.|在哪里看仓储期限？|延后发货前，在官方账户查看该入库商品和仓储通知中的截止日。|help
+What if the warehouse item is the wrong variant?|Save the order ID, selected option and QC photo, then contact official support before submitting that item in a parcel.|到仓规格不符怎么办？|保存订单号、下单选项和验货图，在提交该件包裹之前联系官方客服。|help
+Are returns automatic after QC?|Review the seller and agent after-sales terms on your order and ask support to confirm eligibility before packing.|验货后会自动退货吗？|请先查看订单里的卖家和代购售后条件，打包前由客服确认能否办理。|help
+Which tracking number is for international delivery?|Use the tracking number in the dispatched international parcel record. Seller-to-warehouse shipments have their own records.|国际配送该查哪个物流单号？|使用已发出的国际包裹单号。卖家发往仓库的记录独立显示。|help
+Will switching languages change the product name?|Yes. The catalog translates numbered product names. Open the item on CNFansSP to see its original title.|切换语言会改商品名吗？|会。目录会翻译带编号的商品名称。打开 CNFansSP 的商品详情可以查看原名。|catalog

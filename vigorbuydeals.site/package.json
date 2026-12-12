@@ -1,0 +1,1 @@
+{"name":"vigorbuy-236-preview","private":true,"type":"module","scripts":{"build":"node scripts/catalog.mjs && astro build"},"dependencies":{"astro":"5.18.1","cheerio":"1.1.2"}}

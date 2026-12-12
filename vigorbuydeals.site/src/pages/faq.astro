@@ -1,0 +1,45 @@
+---
+import { editorialCopy, faq, references } from '../editorial.js';
+import { interfaceCopy } from '../locale.js';
+import Layout from '../components/Layout.astro';
+const m = interfaceCopy('en');
+const groups = [faq.slice(0,9),faq.slice(9,16),faq.slice(16)];
+---
+<Layout title="VigorBuy FAQ | VigorBuy Spreadsheet" description="Answers about product links, VigorBuy orders, QC photos, shipping and returns." vocabulary={editorialCopy(faq)}>
+  <main class="shell inner-page">
+    <h1 class="page-title" data-copy="15">{m[15]}</h1>
+    <div class="faq-section">
+      {groups.map((group, index) => (
+        <details class="faq-group" open={index === 0}>
+          {index === 0
+            ? <summary class="primary-questions" data-copy="15">{m[15]}</summary>
+            : <summary><span data-copy="20">{m[20]}</span> · {index === 1 ? '10–16' : '17–23'}</summary>}
+          {group.map(entry => (
+            <details class="faq-answer" id={entry.id}>
+              <summary data-editorial={entry.id + '.title'}>{entry.en.title}</summary>
+              <p data-editorial={entry.id + '.answer'}>{entry.en.answer}</p>
+              <a href={references[entry.source][1]} data-reference={entry.source}>{references[entry.source][0]}</a>
+            </details>
+          ))}
+        </details>
+      ))}
+    </div>
+  </main>
+</Layout>
+<style>
+  .primary-questions{display:none}
+  .faq-group:first-child{border-bottom:0}
+</style>
+<script>
+  function revealQuestion() {
+    if (!/^#q\d+$/.test(location.hash)) return;
+    const answer = document.getElementById(location.hash.slice(1));
+    if (!(answer instanceof HTMLDetailsElement)) return;
+    const parent = answer.closest('.faq-group');
+    if (parent instanceof HTMLDetailsElement) parent.open = true;
+    answer.open = true;
+    answer.scrollIntoView();
+  }
+  revealQuestion();
+  window.addEventListener('hashchange', revealQuestion);
+</script>

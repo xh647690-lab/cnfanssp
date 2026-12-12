@@ -1,0 +1,24 @@
+---
+import catalog from '../catalog.generated.json';
+import { interfaceCopy } from '../locale.js';
+const {products,sample,itemId} = catalog;
+const messages = interfaceCopy('en');
+const shopLink = `https://vigorbuy.com/product/2/${itemId}`;
+---
+<div class="grid">
+        {products.map((product, index) => (
+          <article class="product">
+            <a class="product-image" href={product.href}>
+              <img src={product.picture} alt={product.title} data-product-title={product.title} data-product-attribute="alt" loading={index < 4 ? 'eager' : 'lazy'} referrerpolicy="no-referrer" />
+            </a>
+            <div class="product-info">
+              <div class="product-title">
+                <h3><a href={product.href} data-product-title={product.title}>{product.title}</a></h3>
+                {product.price && <span class="price">¥{product.price}</span>}
+              </div>
+              <a href={product.href} data-copy="12">{messages[12]}</a>
+              {product.href === sample.href && <a href={shopLink} class="buy" data-copy="13">{messages[13]}</a>}
+            </div>
+          </article>
+        ))}
+      </div>

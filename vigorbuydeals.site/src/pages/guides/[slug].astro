@@ -1,0 +1,31 @@
+---
+import { editorialCopy, guides, references } from '../../editorial.js';
+import { interfaceCopy } from '../../locale.js';
+import Layout from '../../components/Layout.astro';
+
+export function getStaticPaths() {
+  return guides.map(guide => ({params: {slug: guide.slug}, props: {guide}}));
+}
+const {guide} = Astro.props;
+const {slug, en} = guide;
+const m = interfaceCopy('en');
+---
+<Layout title={en.title + ' | VigorBuy Spreadsheet'} description={en.intro} vocabulary={editorialCopy([guide])}>
+  <main class="shell inner-page">
+    <a class="back-link" href="/guides/" data-copy="19">{m[19]}</a>
+    <article class="guide-copy">
+      <h1 class="page-title" data-editorial={slug + '.title'}>{en.title}</h1>
+      <p class="lede" data-editorial={slug + '.intro'}>{en.intro}</p>
+      {en.sections.map(([title, body], index) => (
+        <section>
+          <h2 data-editorial={slug + '.section.' + index + '.title'}>{title}</h2>
+          <p data-editorial={slug + '.section.' + index + '.body'}>{body}</p>
+        </section>
+      ))}
+      <details class="sources">
+        <summary data-copy="17">{m[17]}</summary>
+        <ul>{guide.sources.map(key => <li><a href={references[key][1]} data-reference={key}>{references[key][0]}</a></li>)}</ul>
+      </details>
+    </article>
+  </main>
+</Layout>

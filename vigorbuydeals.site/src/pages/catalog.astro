@@ -1,0 +1,19 @@
+---
+import catalog from '../catalog.generated.json';
+import Layout from '../components/Layout.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+import { interfaceCopy } from '../locale.js';
+const m = interfaceCopy('en');
+---
+<Layout title="Latest Products | VigorBuy Spreadsheet">
+  <main class="shell inner-page">
+    <h1 class="page-title" data-copy="10">{m[10]}</h1>
+    <form class="catalog-form" method="get" action={catalog.origin + '/search.html'}>
+      <input type="hidden" name="channelid" value="2" />
+      <input name="keywords" type="search" required placeholder={m[6]} aria-label={m[6]} />
+      <button class="button" data-copy="7">{m[7]}</button>
+    </form>
+    <ProductGrid />
+    <a class="button full-catalog" href={catalog.origin + '/AllProducts/'} data-copy="11">{m[11]}</a>
+  </main>
+</Layout>

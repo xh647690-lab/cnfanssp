@@ -1,0 +1,14 @@
+---
+import { editorialCopy, faq, references } from '../editorial.js';
+import { interfaceCopy } from '../locale.js';
+import Layout from '../components/Layout.astro';
+const m = interfaceCopy('en');
+const registration = faq[2];
+---
+<Layout title="Create an account | VigorBuy Spreadsheet" vocabulary={editorialCopy([registration])}>
+  <main class="shell inner-page">
+    <h1 class="page-title" data-editorial={registration.id + '.title'}>{registration.en.title}</h1>
+    <p class="lede" data-editorial={registration.id + '.answer'}>{registration.en.answer}</p>
+    <a class="button register-link" href={references.signup[1]} data-copy="3">{m[3]}</a>
+  </main>
+</Layout>

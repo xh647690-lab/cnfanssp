@@ -1,0 +1,60 @@
+---
+import catalog from '../catalog.generated.json';
+import { interfaceCopy } from '../locale.js';
+import Layout from '../components/Layout.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+import { editorialCopy, faq, guides } from '../editorial.js';
+
+const { origin, hero, categories } = catalog;
+const messages = interfaceCopy('en');
+---
+<Layout vocabulary={editorialCopy([...faq.slice(0, 3), ...guides.slice(0, 3)])}>
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1 data-copy="4">{messages[4]}</h1>
+        <p data-copy="5">{messages[5]}</p>
+        <form method="get" action={origin + '/search.html'}>
+          <input type="hidden" name="channelid" value="2" />
+          <input name="keywords" type="search" required placeholder={messages[6]} aria-label={messages[6]} />
+          <button class="button" data-copy="7">{messages[7]}</button>
+        </form>
+        <a href={origin + '/AllProducts/'} class="catalog-link" data-copy="8">{messages[8]}</a>
+      </div>
+      <a class="cover" href={hero.href} aria-label={hero.title} data-product-title={hero.title} data-product-attribute="aria-label">
+        <img src={hero.picture} alt={hero.title} data-product-title={hero.title} data-product-attribute="alt" fetchpriority="high" referrerpolicy="no-referrer" />
+      </a>
+    </section>
+    <section id="categories" class="catalog-section">
+      <h2 data-copy="9">{messages[9]}</h2>
+      <div class="categories">
+        {categories.map((category, index) => <a href={category.href} data-category={index}>{category.label}</a>)}
+      </div>
+    </section>
+    <section id="latest" class="catalog-section">
+      <div class="section-head">
+        <h2 data-copy="10">{messages[10]}</h2>
+        <a href={origin + '/AllProducts/'} data-copy="11">{messages[11]}</a>
+      </div>
+      <ProductGrid />
+    </section>
+    <section class="catalog-section">
+      <div class="section-head"><h2 data-copy="15">{messages[15]}</h2><a href="/faq/" data-copy="18">{messages[18]}</a></div>
+      <div class="editorial-grid">{faq.slice(0, 3).map(entry => (
+        <a class="editorial-card" href={`/faq/#${entry.id}`}>
+          <h3 data-editorial={entry.id + '.title'}>{entry.en.title}</h3>
+          <p data-editorial={entry.id + '.answer'}>{entry.en.answer}</p>
+        </a>
+      ))}</div>
+    </section>
+    <section class="catalog-section">
+      <div class="section-head"><h2 data-copy="16">{messages[16]}</h2><a href="/guides/" data-copy="19">{messages[19]}</a></div>
+      <div class="editorial-grid">{guides.slice(0, 3).map(entry => (
+        <a class="editorial-card" href={`/guides/${entry.slug}/`}>
+          <h3 data-editorial={entry.slug + '.title'}>{entry.en.title}</h3>
+          <p data-editorial={entry.slug + '.intro'}>{entry.en.intro}</p>
+        </a>
+      ))}</div>
+    </section>
+  </main>
+</Layout>

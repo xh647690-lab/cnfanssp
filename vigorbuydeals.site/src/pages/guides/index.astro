@@ -1,0 +1,16 @@
+---
+import { editorialCopy, guides } from '../../editorial.js';
+import { interfaceCopy } from '../../locale.js';
+import Layout from '../../components/Layout.astro';
+const m = interfaceCopy('en');
+---
+<Layout title="VigorBuy Shopping Guides | VigorBuy Spreadsheet" description="Ten shopping guides on VigorBuy product links, warehouse inspection, shipping and more." vocabulary={editorialCopy(guides)}>
+  <main class="shell inner-page">
+    <h1 class="page-title" data-copy="16">{m[16]}</h1>
+    <div class="guide-index">
+      {guides.map(guide => <a class="editorial-card" href={`/guides/${guide.slug}/`}>
+        <h3 data-editorial={guide.slug + '.title'}>{guide.en.title}</h3>
+      </a>)}
+    </div>
+  </main>
+</Layout>
