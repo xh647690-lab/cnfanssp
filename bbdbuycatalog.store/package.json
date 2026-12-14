@@ -1,0 +1,11 @@
+{
+  "dependencies": {
+    "astro": "^5.18.2"
+  },
+  "name": "bbdbuy-259-preview",
+  "scripts": {
+    "dev": "astro dev --host 0.0.0.0",
+    "build": "astro build",
+    "preview": "astro preview --host 0.0.0.0"
+  }
+}

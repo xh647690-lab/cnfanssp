@@ -1,0 +1,9 @@
+---
+import { search } from '../lib/catalog.mjs';
+---
+<form class="search" role="search" method={search.method} action={search.action}>
+  {search.hidden.map(({ name, value }) => <input type="hidden" name={name} value={value} />)}
+  <label class="sr-only" for="product-search" data-i18n="searchLabel">Search CNFansSP</label>
+  <input id="product-search" name={search.name} required type="search" placeholder="Search CNFansSP" data-placeholder="searchLabel" />
+  <button type="submit" data-i18n="search">Search</button>
+</form>

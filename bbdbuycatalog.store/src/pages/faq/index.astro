@@ -1,0 +1,41 @@
+---
+import Site from '../../layouts/Site.astro';
+import Copy from '../../components/Copy.astro';
+import { faq, faqGroups } from '../../lib/editorial.mjs';
+---
+<Site titleKey="faq" title="BBDBuy FAQ | BBDBuy Spreadsheet" description="24 sourced answers about CNFansSP search, Weidian links, QC, shipping and BBDBuy returns." active="/faq/">
+  <section class="page-section reading">
+    <div class="page-title">
+      <h1 data-i18n="faq">FAQ</h1>
+      <p data-i18n="faqIntro">Find answers about the catalog, ordering, warehouse photos and shipping.</p>
+    </div>
+    <div class="faq-groups">
+      {faqGroups.map(({ id, title }, index) => (
+        <details class="faq-group" name="faq-group" open={index === 0}>
+          <summary><Copy {...title} /></summary>
+          {faq.filter((entry) => entry.group === id).map(({ id, question, answer, source }) => (
+            <details class="faq-item" id={id} name="faq-question">
+              <summary><Copy {...question} /></summary>
+              <div class="faq-answer"><p><Copy {...answer} /></p>
+                <a href={source.url}><Copy {...source.title} /></a>
+              </div>
+            </details>
+          ))}
+        </details>
+      ))}
+    </div>
+  </section>
+  <script>
+    function openQuestion() {
+      const id = window.location.hash.slice(1);
+      const question = document.getElementById(id);
+      if (!(question instanceof HTMLDetailsElement)) return;
+      const group = question.closest<HTMLDetailsElement>('.faq-group');
+      if (group) group.open = true;
+      question.open = true;
+      question.scrollIntoView({ block: 'nearest' });
+    }
+    openQuestion();
+    window.addEventListener('hashchange', openQuestion);
+  </script>
+</Site>

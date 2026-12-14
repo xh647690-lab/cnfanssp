@@ -1,0 +1,55 @@
+---
+import Site from '../layouts/Site.astro';
+import Categories from '../components/Categories.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+import Search from '../components/Search.astro';
+import Copy from '../components/Copy.astro';
+import { mainSite, sampleId, buyUrl, featured } from '../lib/catalog.mjs';
+import { faq, guides } from '../lib/editorial.mjs';
+---
+<Site preloadImage={featured.image}>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="source"><span aria-hidden="true"></span> CNFansSP × BBDBuy</p>
+      <h1 id="hero-title" data-i18n="headline">Find your next pick.</h1>
+      <p class="intro" data-i18n="intro">Browse the CNFansSP catalog, compare product details and open listings in BBDBuy.</p>
+      <Search />
+    </div>
+    <article class="feature">
+      <div class="feature-image">
+        <img src={featured.image} alt={featured.name} fetchpriority="high" />
+        <span class="market"><Copy en="Weidian" zh="微店" /></span>
+      </div>
+      <div class="feature-caption">
+        <div>
+          <p class="eyebrow" data-i18n="featured">Featured listing</p>
+          <h2><a href={featured.url}>{featured.name}</a></h2>
+          <p class="item-id"><Copy en="ID" zh="商品编号" /> {sampleId}</p>
+        </div>
+        <a class="button lime" href={buyUrl} data-i18n="buy">Open in BBDBuy</a>
+      </div>
+    </article>
+  </section>
+  <section class="category-section" aria-labelledby="category-title">
+    <div class="section-head"><h2 id="category-title" data-i18n="categories">Categories</h2><a href="/categories/" class="text-link" data-i18n="allCategories">All categories</a></div>
+    <Categories />
+  </section>
+  <section class="catalog-section" aria-labelledby="catalog-title">
+    <div class="section-head"><div><p class="eyebrow">CNFansSP</p><h2 id="catalog-title" data-i18n="recent">Recently added</h2></div><a href={mainSite + '/AllProducts/'} class="text-link" data-i18n="allProducts">View all products</a></div>
+    <ProductGrid />
+  </section>
+  <div class="home-editorial">
+    <section aria-labelledby="home-faq">
+      <div class="section-head"><h2 id="home-faq" data-i18n="faq">FAQ</h2><a class="text-link" href="/faq/" data-i18n="allFaq">All questions</a></div>
+      <div class="editorial-cards">
+        {faq.slice(0, 3).map(({ id, question }) => <a class="editorial-card" href={`/faq/#${id}`}><Copy {...question} /></a>)}
+      </div>
+    </section>
+    <section aria-labelledby="home-guides">
+      <div class="section-head"><h2 id="home-guides" data-i18n="guides">Guides</h2><a class="text-link" href="/guides/" data-i18n="allGuides">All guides</a></div>
+      <div class="editorial-cards">
+        {guides.slice(0, 3).map(({ id, title }) => <a class="editorial-card" href={`/guides/${id}/`}><Copy {...title} /></a>)}
+      </div>
+    </section>
+  </div>
+</Site>

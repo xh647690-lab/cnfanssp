@@ -1,0 +1,17 @@
+---
+import Site from '../layouts/Site.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+import Search from '../components/Search.astro';
+import { mainSite } from '../lib/catalog.mjs';
+---
+<Site titleKey="browse" title="Catalog | BBDBuy Spreadsheet" active="/spreadsheet/">
+  <section class="page-section">
+    <div class="page-title">
+      <h1 data-i18n="browse">Browse catalog</h1>
+      <p data-i18n="intro">Browse the CNFansSP catalog, compare product details and open listings in BBDBuy.</p>
+      <Search />
+    </div>
+    <ProductGrid includeFeatured />
+    <a class="button dark page-action" href={mainSite + '/AllProducts/'} data-i18n="allProducts">View all products</a>
+  </section>
+</Site>

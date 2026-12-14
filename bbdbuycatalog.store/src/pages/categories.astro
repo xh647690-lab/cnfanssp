@@ -1,0 +1,15 @@
+---
+import Site from '../layouts/Site.astro';
+import Categories from '../components/Categories.astro';
+import { mainSite } from '../lib/catalog.mjs';
+---
+<Site titleKey="categories" title="Categories | BBDBuy Spreadsheet" active="/categories/">
+  <section class="page-section">
+    <div class="page-title">
+      <h1 data-i18n="categories">Categories</h1>
+      <p data-i18n="categoryIntro">Choose a category to browse matching listings on CNFansSP.</p>
+    </div>
+    <Categories grid />
+    <a class="button dark page-action" href={mainSite + '/AllProducts/'} data-i18n="allProducts">View all products</a>
+  </section>
+</Site>

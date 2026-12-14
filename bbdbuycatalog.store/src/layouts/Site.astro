@@ -1,0 +1,155 @@
+---
+import { mainSite, signup } from '../lib/catalog.mjs';
+import { languages } from '../lib/languages.mjs';
+import '../styles/site.css';
+
+interface Props {
+  title?: string;
+  titleKey?: string;
+  localizedTitle?: { en: string; zh: string };
+  localizedDescription?: { en: string; zh: string };
+  description?: string;
+  active?: string;
+  preloadImage?: string;
+}
+
+const {
+  title = 'BBDBuy Spreadsheet',
+  titleKey = 'directory',
+  localizedTitle,
+  localizedDescription,
+  description = 'Browse the CNFansSP catalog and read original BBDBuy buying, QC, and shipping guides.',
+  active = '/',
+  preloadImage,
+} = Astro.props;
+const configuredAnalyticsId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
+const analyticsId = /^G-[A-Z0-9]+$/.test(configuredAnalyticsId ?? "") ? configuredAnalyticsId : undefined;
+const nav = [
+  { path: '/spreadsheet/', key: 'browse', label: 'Browse catalog' },
+  { path: '/categories/', key: 'categories', label: 'Categories' },
+  { path: '/faq/', key: 'faq', label: 'FAQ' },
+  { path: '/guides/', key: 'guides', label: 'Guides' },
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <meta name="description" content={description} data-copy-key={localizedDescription?.en} data-copy-zh={localizedDescription?.zh} />
+  <title data-title-key={titleKey} data-copy-key={localizedTitle?.en} data-copy-zh={localizedTitle?.zh}>{title}</title>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  {preloadImage && <link rel="preload" as="image" href={preloadImage} />}
+  {analyticsId && <>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${analyticsId}`}></script>
+    <script is:inline define:vars={{ analyticsId }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', analyticsId);
+    </script>
+  </>}
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="/" aria-label="BBDBuy Spreadsheet">
+        <img src="/bbdbuy-logo.png" alt="BBDBuy" width="128" height="27" />
+        <small data-i18n="directory">Spreadsheet</small>
+      </a>
+      <nav aria-label="Main navigation" data-aria="navigation">
+        {nav.map(({ path, key, label }) => (
+          <a href={path} aria-current={active === path ? 'page' : undefined} data-i18n={key}>{label}</a>
+        ))}
+      </nav>
+      <div class="header-actions">
+        <select id="language" class="language" aria-label="Language" data-aria="language">
+          {languages.map(({ code, label }) => <option value={code}>{label}</option>)}
+        </select>
+        <a class="button dark register" href={signup} data-i18n="register">Sign up</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap"><slot /></main>
+  <footer>
+    <div class="wrap footer-inner">
+      <a href="/">BBDBuy <span data-i18n="directory">Spreadsheet</span></a>
+      <p><span data-i18n="source">Catalog source</span> <a href={mainSite}>CNFansSP</a></p>
+      <a href="https://www.bbdbuy.com/help" data-i18n="officialHelp">BBDBuy Help Center</a>
+    </div>
+  </footer>
+  <script>
+    import { languages } from '../lib/languages.mjs';
+
+    const selector = document.querySelector<HTMLSelectElement>('#language')!;
+
+    const dictionaries = import.meta.glob<Record<string, string>>('../lib/translations/*.json', { import: 'default' });
+    let selectionRevision = 0;
+    const pageTitle = document.querySelector<HTMLTitleElement>('title')!;
+    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]')!;
+
+    async function setLanguage(code: string) {
+      const revision = ++selectionRevision;
+      let language = languages.find((entry) => entry.code === code) ?? languages[0];
+      let dictionary: Record<string, string> = {};
+      if (language.code !== 'en' && language.code !== 'zh-CN') {
+        try {
+          dictionary = await dictionaries[`../lib/translations/${language.code}.json`]();
+        } catch {
+          language = languages[0];
+        }
+      }
+      if (revision !== selectionRevision) return;
+
+      const editorialLanguage = language.code === 'zh-CN' ? 'zh-CN' : 'en';
+      document.documentElement.lang = language.code;
+      document.documentElement.dir = language.code === 'ar' ? 'rtl' : 'ltr';
+      selector.value = language.code;
+      document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((element) => {
+        const translated = language.ui[element.dataset.i18n!];
+        if (translated) element.textContent = translated;
+      });
+      document.querySelectorAll<HTMLInputElement>('[data-placeholder]').forEach((element) => {
+        element.placeholder = language.ui[element.dataset.placeholder!];
+      });
+      document.querySelectorAll<HTMLElement>('[data-aria]').forEach((element) => {
+        element.setAttribute('aria-label', language.ui[element.dataset.aria!]);
+      });
+      document.querySelectorAll<HTMLElement>('[data-category]').forEach((element) => {
+        element.textContent = language.categories[element.dataset.category!] ?? element.textContent;
+      });
+      document.querySelectorAll<HTMLElement>('[data-copy-lang]').forEach((element) => {
+        element.hidden = element.dataset.copyLang !== editorialLanguage;
+        const original = element.dataset.copyKey;
+        if (original) {
+          element.textContent = dictionary[original] ?? original;
+          element.lang = dictionary[original] ? language.code : 'en';
+          element.dir = element.lang === 'ar' ? 'rtl' : 'ltr';
+        }
+      });
+      const sectionTitle = pageTitle.dataset.copyKey
+        ? (language.code === 'zh-CN' ? pageTitle.dataset.copyZh : dictionary[pageTitle.dataset.copyKey] ?? pageTitle.dataset.copyKey)
+        : language.ui[pageTitle.dataset.titleKey!];
+      const brandTitle = `BBDBuy ${language.ui.directory}`;
+      document.querySelector('.brand')?.setAttribute('aria-label', brandTitle);
+      document.title = pageTitle.dataset.titleKey === 'directory' && !pageTitle.dataset.copyKey
+        ? brandTitle
+        : `${sectionTitle} | ${brandTitle}`;
+      if (description.dataset.copyKey) {
+        description.content = language.code === 'zh-CN'
+          ? description.dataset.copyZh!
+          : dictionary[description.dataset.copyKey] ?? description.dataset.copyKey;
+      }
+      try { localStorage.setItem('bbdbuy-language', selector.value); } catch { /* Storage is optional. */ }
+    }
+
+    let savedLanguage = 'en';
+    try { savedLanguage = localStorage.getItem('bbdbuy-language') ?? 'en'; } catch { /* Storage is optional. */ }
+    setLanguage(savedLanguage);
+    selector.addEventListener('change', () => {
+      setLanguage(selector.value);
+    });
+  </script>
+</body>
+</html>

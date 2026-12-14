@@ -1,0 +1,22 @@
+---
+import Site from '../../layouts/Site.astro';
+import Copy from '../../components/Copy.astro';
+import { guides } from '../../lib/editorial.mjs';
+---
+<Site titleKey="guides" title="BBDBuy Guides | BBDBuy Spreadsheet" description="Original buying guides for BBDBuy product links, QC photos, first orders, parcel shipping, returns and tracking." active="/guides/">
+  <section class="page-section">
+    <div class="page-title">
+      <h1 data-i18n="guides">Guides</h1>
+      <p data-i18n="guidesIntro">Read practical guides for ordering, quality checks and shipping with BBDBuy.</p>
+    </div>
+    <div class="guide-grid">
+      {guides.map(({ id, title, intro }) => (
+        <article class="guide-card">
+          <h2><a href={`/guides/${id}/`}><Copy {...title} /></a></h2>
+          <p><Copy {...intro} /></p>
+          <a class="text-link" href={`/guides/${id}/`} data-i18n="readGuide">Read guide</a>
+        </article>
+      ))}
+    </div>
+  </section>
+</Site>

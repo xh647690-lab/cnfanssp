@@ -1,0 +1,7 @@
+---
+import { categories } from '../lib/catalog.mjs';
+const { grid = false } = Astro.props;
+---
+<div class:list={['category-list', { 'category-grid': grid }]}>
+  {categories.map(({ key, name, url }) => <a href={url} data-category={key}>{name}</a>)}
+</div>

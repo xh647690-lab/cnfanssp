@@ -1,0 +1,103 @@
+{
+  "source": "https://www.cnfanssp.com/",
+  "featured": {
+    "name": "Jersey-60",
+    "url": "https://www.cnfanssp.com/AllProducts/6667.html",
+    "image": "https://www.cnfanssp.com/uploads/allimg/20260430/1-26043021142K50.jpg",
+    "seller": "https://weidian.com/item.html?itemID=7632511460"
+  },
+  "products": [
+    {
+      "name": "Jersey-59",
+      "price": "¥99",
+      "url": "https://www.cnfanssp.com/AllProducts/6666.html",
+      "image": "https://www.cnfanssp.com/uploads/allimg/20260430/1-260430211425539.jpg"
+    },
+    {
+      "name": "Jersey-58",
+      "price": "¥99",
+      "url": "https://www.cnfanssp.com/AllProducts/6665.html",
+      "image": "https://www.cnfanssp.com/uploads/allimg/20260430/1-260430211423422.jpg"
+    },
+    {
+      "name": "Jersey-57",
+      "price": "¥99",
+      "url": "https://www.cnfanssp.com/AllProducts/6664.html",
+      "image": "https://www.cnfanssp.com/uploads/allimg/20260430/1-2604302114224a.jpg"
+    },
+    {
+      "name": "Jersey-56",
+      "price": "¥180",
+      "url": "https://www.cnfanssp.com/AllProducts/6663.html",
+      "image": "https://www.cnfanssp.com/uploads/allimg/20260430/1-260430211421Z1.jpg"
+    }
+  ],
+  "categories": [
+    {
+      "key": "shoes",
+      "name": "Shoes",
+      "url": "https://www.cnfanssp.com/shoes/"
+    },
+    {
+      "key": "hoodies",
+      "name": "Hoodies & sweaters",
+      "url": "https://www.cnfanssp.com/hoodies-sweaters/"
+    },
+    {
+      "key": "shirts",
+      "name": "T-shirts",
+      "url": "https://www.cnfanssp.com/t-shirts/"
+    },
+    {
+      "key": "jackets",
+      "name": "Jackets",
+      "url": "https://www.cnfanssp.com/jackets/"
+    },
+    {
+      "key": "pants",
+      "name": "Pants & shorts",
+      "url": "https://www.cnfanssp.com/pants-shorts/"
+    },
+    {
+      "key": "accessories",
+      "name": "Accessories",
+      "url": "https://www.cnfanssp.com/accessories/"
+    },
+    {
+      "key": "headwear",
+      "name": "Headwear",
+      "url": "https://www.cnfanssp.com/headwear/"
+    },
+    {
+      "key": "sets",
+      "name": "Short sets",
+      "url": "https://www.cnfanssp.com/short-sets/"
+    },
+    {
+      "key": "jersey",
+      "name": "Jerseys",
+      "url": "https://www.cnfanssp.com/Jersey/"
+    },
+    {
+      "key": "electronics",
+      "name": "Electronics",
+      "url": "https://www.cnfanssp.com/electronics/"
+    },
+    {
+      "key": "other",
+      "name": "Other",
+      "url": "https://www.cnfanssp.com/other-stuff/"
+    }
+  ],
+  "search": {
+    "method": "get",
+    "action": "https://www.cnfanssp.com/search.html",
+    "name": "keywords",
+    "hidden": [
+      {
+        "name": "channelid",
+        "value": "2"
+      }
+    ]
+  }
+}
