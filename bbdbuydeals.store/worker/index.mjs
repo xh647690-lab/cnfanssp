@@ -26,7 +26,7 @@ export default {
     const asset = Object.hasOwn(assets, pathname) ? assets[pathname] : null;
     if (asset) {
       let body = asset.binary ? Uint8Array.from(atob(asset.body), character => character.charCodeAt(0)) : asset.body;
-      const measurementId = env.GA_MEASUREMENT_ID;
+      const measurementId = env.GA_MEASUREMENT_ID ?? 'G-CGWYMW9525';
       if (primary && asset.type.startsWith('text/html') && /^G-[A-Z0-9]{4,20}$/.test(measurementId ?? '')) {
         body = body.replace('</head>', '<script async src="https://www.googletagmanager.com/gtag/js?id='+measurementId+'"></script>'
           + '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","'+measurementId+'");</script></head>');
