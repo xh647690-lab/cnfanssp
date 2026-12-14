@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bbdbuylist.store/sitemap.xml

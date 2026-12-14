@@ -1,0 +1,39 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import Localized from '../../components/Localized.astro';
+import Question from '../../components/Question.astro';
+import {faq, guides, research} from '../../editorial.mjs';
+
+export function getStaticPaths() {
+  return guides.map(guide => ({params: {slug: guide[0]}, props: {guide}}));
+}
+const {guide} = Astro.props;
+const [slug, title, titleZh, , sections] = guide;
+const [, competitorSource, primarySource, relatedQuestions] = research[slug];
+const external = [primarySource, competitorSource];
+const citationHost = url => new URL(url).host.replace(/^www\./, '');
+---
+<Shell title={title} titleZh={titleZh} active="/guides/" description={sections[0][1]}>
+  <article class="article readable">
+    <header class="page-heading article-heading">
+      <a class="inline-link" href="/guides/" data-i="allGuides">All guides</a>
+      <h1><Localized en={title} zh={titleZh}/></h1>
+    </header>
+    <div class="article-sections">
+      {sections.map(([h,p,hZh,pZh]) => (
+        <section>
+          <h2><Localized en={h} zh={hZh}/></h2>
+          <p><Localized en={p} zh={pZh}/></p>
+        </section>
+      ))}
+    </div>
+    <aside class="article-extra">
+      <h2 data-i="faq">FAQ</h2>
+      {relatedQuestions.map((i) => <Question item={faq[i]} />)}
+      <div class="source-links">
+        <span data-i="sources">Sources</span>
+        {external.map(url => <a href={url}>{citationHost(url)}</a>)}
+      </div>
+    </aside>
+  </article>
+</Shell>

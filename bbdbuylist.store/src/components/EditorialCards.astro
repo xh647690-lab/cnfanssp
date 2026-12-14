@@ -1,0 +1,12 @@
+---
+import Localized from './Localized.astro';
+import {faq, guides} from '../editorial.mjs';
+const {kind, limit} = Astro.props;
+const isFaq = kind === 'faq';
+const entries = isFaq ? faq.map((item, i) => ({en:item[0],zh:item[2],href:'/faq/#q-' + (i+1)}))
+  : guides.map(([slug,en,zh]) => ({en,zh,href:'/guides/' + slug + '/'}));
+const cards = [...entries].reverse().slice(0, limit);
+---
+<div class="editorial-cards" data-kind={kind}>
+  {cards.map(({en,zh,href}) => <a class="editorial-card" href={href}><Localized en={en} zh={zh}/></a>)}
+</div>

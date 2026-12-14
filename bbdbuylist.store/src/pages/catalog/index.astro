@@ -1,0 +1,16 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import Search from '../../components/Search.astro';
+import Products from '../../components/Products.astro';
+---
+<Shell title="BBDBuy Spreadsheet Catalog" active="/catalog/">
+  <section class="page-heading">
+    <h1 data-i="catalog">Catalog</h1>
+    <p data-i="intro">Browse products from CNFansSP and open supported listings in BBDBuy.</p>
+    <Search />
+  </section>
+  <section class="section compact-grid">
+    <div class="section-head"><h2 data-i="latest">Latest products</h2><a href="https://www.cnfanssp.com/AllProducts/" data-i="browse">Browse CNFansSP</a></div>
+    <Products limit={10} />
+  </section>
+</Shell>

@@ -1,0 +1,45 @@
+---
+import Shell from '../layouts/Shell.astro';
+import Search from '../components/Search.astro';
+import Categories from '../components/Categories.astro';
+import Products from '../components/Products.astro';
+import EditorialCards from '../components/EditorialCards.astro';
+---
+<Shell>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="source-line"><span></span><a href="https://www.cnfanssp.com/">CNFansSP</a></p>
+      <h1 id="hero-title"><span>BBDBuy</span><span>Spreadsheet</span></h1>
+      <p class="lede" data-i="intro">Browse the CNFansSP catalog, check original product photos, and open items in BBDBuy.</p>
+      <Search />
+      <a class="hero-link" href="/catalog/" data-i="catalog">Catalog</a>
+    </div>
+    <article class="feature">
+      <a id="featured-image-link" class="feature-image" href="https://www.cnfanssp.com/AllProducts/6667.html" aria-label="Jersey-60" data-product-label="Jersey-60">
+        <img id="featured-image" src="https://www.cnfanssp.com/uploads/allimg/20260430/1-26043021142K50.jpg" alt="Jersey-60" data-product-alt="Jersey-60" fetchpriority="high" referrerpolicy="no-referrer">
+      </a>
+      <div class="feature-info">
+        <div><span class="eyebrow" data-i="featured">Featured listing</span><h2 id="featured-name" data-product-name="Jersey-60">Jersey-60</h2><span class="item-id"><span data-i="weidian">Weidian</span> · 7632511460</span></div>
+        <a class="button outline" href="https://www.bbdbuy.com/goods/WEIDIAN/7632511460" data-i="buy">Open in BBDBuy</a>
+      </div>
+      <div class="feature-note"><a href="https://weidian.com/item.html?itemID=7632511460" data-i="seller">Original seller</a><small data-i="signin">BBDBuy sign-in required</small></div>
+    </article>
+  </section>
+
+  <section class="section categories-section">
+    <div class="section-head"><h2 data-i="categories">Categories</h2><a href="/categories/" data-i="categories">Categories</a></div>
+    <Categories />
+  </section>
+  <section class="section catalog-section">
+    <div class="section-head"><h2 data-i="latest">Latest products</h2><a href="/catalog/" data-i="catalog">Catalog</a></div>
+    <Products limit={4} />
+  </section>
+  <section class="section">
+    <div class="section-head"><h2 data-i="faq">FAQ</h2><a href="/faq/" data-i="allFaq">All FAQs</a></div>
+    <EditorialCards kind="faq" limit={3} />
+  </section>
+  <section class="section">
+    <div class="section-head"><h2 data-i="guides">Guides</h2><a href="/guides/" data-i="allGuides">All guides</a></div>
+    <EditorialCards kind="guides" limit={3} />
+  </section>
+</Shell>

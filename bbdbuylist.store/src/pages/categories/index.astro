@@ -1,0 +1,15 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import Categories from '../../components/Categories.astro';
+import Search from '../../components/Search.astro';
+---
+<Shell title="BBDBuy Spreadsheet Categories" active="/categories/">
+  <section class="page-heading">
+    <h1 data-i="categories">Categories</h1>
+    <p data-i="intro">Browse products from CNFansSP and open supported listings in BBDBuy.</p>
+    <Search />
+  </section>
+  <section class="section">
+    <Categories />
+  </section>
+</Shell>

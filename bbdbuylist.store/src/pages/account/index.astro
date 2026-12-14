@@ -1,0 +1,20 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import Localized from '../../components/Localized.astro';
+import {faq} from '../../editorial.mjs';
+---
+<Shell title="BBDBuy Account and Registration" active="/account/">
+  <section class="page-heading">
+    <h1 data-i="account">Account</h1>
+    <p><Localized en={faq[6][1]} zh={faq[6][3]} /></p>
+    <div class="page-actions">
+      <a class="button primary" href="https://www.bbdbuy.com/register" data-i="register">Sign up</a>
+      <a class="button outline" href="https://www.bbdbuy.com/login" data-i="login">Log in</a>
+    </div>
+  </section>
+  <section class="section readable">
+    <h2><Localized en={faq[7][0]} zh={faq[7][2]}/></h2>
+    <p><Localized en={faq[7][1]} zh={faq[7][3]}/></p>
+    <a class="inline-link" href="/guides/registration/"><Localized en={faq[5][0]} zh={faq[5][2]}/></a>
+  </section>
+</Shell>

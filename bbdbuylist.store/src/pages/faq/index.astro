@@ -1,0 +1,14 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import Question from '../../components/Question.astro';
+import {faq} from '../../editorial.mjs';
+---
+<Shell title="BBDBuy Frequently Asked Questions" active="/faq/">
+  <section class="page-heading">
+    <h1 data-i="faq">Frequently asked questions</h1>
+    <a class="inline-link" href="/guides/" data-i="allGuides">All guides</a>
+  </section>
+  <section class="section question-list">
+    {faq.map((item,i) => <Question item={item} id={'q-' + (i + 1)}/>)}
+  </section>
+</Shell>

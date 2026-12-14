@@ -1,0 +1,5 @@
+---
+const {limit = 12} = Astro.props;
+---
+<p class="status" id="catalog-status" role="status" data-i="loading">Loading CNFansSP listings…</p>
+<div class="products" id="products" data-limit={limit}></div>

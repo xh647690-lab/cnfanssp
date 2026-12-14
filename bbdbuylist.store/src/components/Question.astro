@@ -1,0 +1,8 @@
+---
+import Localized from './Localized.astro';
+const {item, id} = Astro.props;
+---
+<details class="question" id={id}>
+  <summary><Localized en={item[0]} zh={item[2]} /></summary>
+  <p><Localized en={item[1]} zh={item[3]} /></p>
+</details>
