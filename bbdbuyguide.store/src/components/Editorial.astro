@@ -1,0 +1,116 @@
+---
+import copy from '../../public/translations/en.json';
+import { faqIds, guides, sources } from '../sources/editorial.js';
+import { locales } from '../sources/locales.js';
+
+const dictionaries = import.meta.glob('../../public/translations/*.json', { eager: true, import: 'default' });
+
+const { page, guide, messages } = Astro.props;
+const recentFaqs = faqIds.slice(-3).reverse();
+const recentGuides = guides.slice(-3).reverse();
+const prefix = guide ? 'g.' + guide.slug + '.' : '';
+const guideKeys = prefix ? Object.keys(copy).filter(key => key.startsWith(prefix)) : [];
+const sectionKeys = guideKeys.filter(key => key.startsWith(prefix + 'h'));
+const faqRefs = ['register', 'help', 'estimate', 'sample'];
+const guideTitleKeys = entries => entries.map(entry => 'g.' + entry.slug + '.t');
+const pageKeys = {
+  home: [...recentFaqs.map(id => 'q' + id), ...guideTitleKeys(recentGuides)],
+  faq: ['m.faq-title', 'm.faq', ...faqIds.flatMap(id => ['q' + id, 'a' + id]), ...faqRefs.map(id => 's.' + id)],
+  guides: guide
+    ? [...guideKeys, ...guide.refs.map(id => 's.' + id)]
+    : ['m.guides-title', 'm.guides', ...guides.flatMap(entry => ['g.' + entry.slug + '.t', 'g.' + entry.slug + '.i'])]
+};
+const translationEntries = pageKeys[page] ?? [];
+const pageCopy = Object.fromEntries(Object.keys(locales).map(locale => {
+  const dictionary = dictionaries['../../public/translations/' + locale + '.json'];
+  const entries = translationEntries.map(key => {
+    if (typeof dictionary?.[key] !== 'string' || !dictionary[key].trim()) {
+      throw new Error('Missing copy for ' + page + ', ' + locale + ', ' + key);
+    }
+    return [key, dictionary[key]];
+  });
+  return [locale, Object.fromEntries(entries)];
+}));
+---
+{translationEntries.length > 0 &&
+  <script is:inline id="page-copy" type="application/json" set:html={JSON.stringify(pageCopy).replace(/</g, '\\u003c')} />}
+{page === 'home' &&
+  <div class="editorial-home">
+    <section aria-labelledby="faq-preview">
+      <div class="section-head">
+        <h2 id="faq-preview" data-t="faq">{messages.faq}</h2>
+        <a href="/faq/" data-local data-t="view">{messages.view}</a>
+      </div>
+      <ul class="editorial-cards">
+        {recentFaqs.map(id => <li><a href={'/faq/#q-' + id} data-local data-copy={'q' + id}>{copy['q' + id]}</a></li>)}
+      </ul>
+    </section>
+    <section aria-labelledby="guide-preview">
+      <div class="section-head">
+        <h2 id="guide-preview" data-t="guides">{messages.guides}</h2>
+        <a href="/guides/" data-local data-t="view">{messages.view}</a>
+      </div>
+      <ul class="editorial-cards">
+        {recentGuides.map(entry => <li><a href={'/guides/' + entry.slug + '/'} data-local data-copy={'g.' + entry.slug + '.t'}>{copy['g.' + entry.slug + '.t']}</a></li>)}
+      </ul>
+    </section>
+  </div>
+}
+{page === 'faq' &&
+  <section class="editorial-page">
+    <h1 data-copy="m.faq-title">{copy['m.faq-title']}</h1>
+    <p class="editorial-intro" data-copy="m.faq">{copy['m.faq']}</p>
+    <div class="faq-list" data-faq>
+      {faqIds.map(id => <details id={'q-' + id} name="faq">
+        <summary data-copy={'q' + id}>{copy['q' + id]}</summary>
+        <p data-copy={'a' + id}>{copy['a' + id]}</p>
+      </details>)}
+    </div>
+    <div class="pager" data-pager hidden>
+      <button class="button quiet" type="button" data-prev data-t="previous">{messages.previous}</button>
+      <span data-page-count aria-live="polite"></span>
+      <button class="button quiet" type="button" data-next data-t="next">{messages.next}</button>
+    </div>
+    <div class="refs">
+      <h2 data-t="references">{messages.references}</h2>
+      <ul>
+        {faqRefs.map(id => <li><a href={sources[id]} data-copy={'s.' + id}>{copy['s.' + id]}</a></li>)}
+      </ul>
+    </div>
+  </section>
+}
+{page === 'guides' && !guide &&
+  <section class="editorial-page">
+    <h1 data-copy="m.guides-title">{copy['m.guides-title']}</h1>
+    <p class="editorial-intro" data-copy="m.guides">{copy['m.guides']}</p>
+    <ul class="guide-grid">
+      {guides.map(entry => {
+        const prefix = 'g.' + entry.slug;
+        return <li><a href={'/guides/' + entry.slug + '/'} data-local>
+          <strong data-copy={prefix + '.t'}>{copy[prefix + '.t']}</strong>
+          <span data-copy={prefix + '.i'}>{copy[prefix + '.i']}</span>
+        </a></li>;
+      })}
+    </ul>
+  </section>
+}
+{guide &&
+  <article class="editorial-page article">
+    <a class="article-back" href="/guides/" data-local data-t="allGuides">{messages.allGuides}</a>
+    <h1 data-copy={'g.' + guide.slug + '.t'}>{copy['g.' + guide.slug + '.t']}</h1>
+    <p class="editorial-intro" data-copy={'g.' + guide.slug + '.i'}>{copy['g.' + guide.slug + '.i']}</p>
+    {sectionKeys.map(key => {
+      const paragraph = key.replace(/\.h(\d+)$/, '.p$1');
+      return <section class="article-section">
+        <h2 data-copy={key}>{copy[key]}</h2>
+        <p data-copy={paragraph}>{copy[paragraph]}</p>
+      </section>;
+    })}
+    <div class="refs">
+      <h2 data-t="references">{messages.references}</h2>
+      <ul>
+        {guide.refs.map(id => <li><a href={sources[id]} data-copy={'s.' + id}>{copy['s.' + id]}</a></li>)}
+      </ul>
+    </div>
+  </article>
+}

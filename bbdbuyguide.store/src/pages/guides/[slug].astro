@@ -1,0 +1,8 @@
+---
+import Shelf from '../../components/Shelf.astro';
+import { guides } from '../../sources/editorial.js';
+export function getStaticPaths() {
+  return guides.map(guide => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+---
+<Shelf page="guides" guide={Astro.props.guide} />

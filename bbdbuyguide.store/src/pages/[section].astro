@@ -1,0 +1,7 @@
+---
+import Shelf from '../components/Shelf.astro';
+export function getStaticPaths() {
+  return ['catalog', 'categories', 'faq', 'guides'].map(section => ({ params: { section } }));
+}
+---
+<Shelf page={Astro.params.section} />

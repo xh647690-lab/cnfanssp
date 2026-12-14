@@ -1,0 +1,3 @@
+name = "bbdbuyguide-store"
+main = "dist/_worker.js"
+compatibility_date = "2026-12-14"

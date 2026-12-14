@@ -1,0 +1,110 @@
+---
+import { keys, locales, extraKeys, extra } from '../sources/locales.js';
+import { featured, snapshot, upstream } from '../sources/cnfanssp.js';
+import '../shelf.css';
+import Editorial from './Editorial.astro';
+import copy from '../../public/translations/en.json';
+
+const { page, guide } = Astro.props;
+const messages = Object.fromEntries([...keys, ...extraKeys].map((key, index) =>
+  [key, [...locales.en[1].split('|'), ...extra.en.split('|')][index]]));
+const navigation = [['home', '/'], ['catalog', '/catalog/'], ['categories', '/categories/'], ['faq', '/faq/'], ['guides', '/guides/']];
+const titleKey = guide ? 'g.' + guide.slug + '.t' : (page === 'faq' || page === 'guides' ? 'm.' + page + '-title' : '');
+const descriptionKey = guide ? 'g.' + guide.slug + '.i' : (page === 'faq' || page === 'guides' ? 'm.' + page : '');
+const title = titleKey ? copy[titleKey] : (page === 'home' ? 'BBDBuy Spreadsheet' : messages[page] + ' | BBDBuy');
+const isHome = page === 'home';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <meta name="description" content={copy[descriptionKey] || messages.intro} data-description={descriptionKey} />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <title data-title={titleKey}>{title}</title>
+</head>
+<body data-page={page}>
+  <a class="skip" href="#main" data-t="skip">{messages.skip}</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="/" data-local><img src="/bbdbuy-logo.png" width="116" height="24" alt="BBDBuy" /><span data-t="sheet">{messages.sheet}</span></a>
+      <nav aria-label={messages.navigation} data-label="navigation">
+        {navigation.map(([key, href]) => <a href={href} data-local aria-current={page === key ? 'page' : undefined} data-t={key}>{messages[key]}</a>)}
+      </nav>
+      <div class="actions">
+        <select id="locale" data-label="language" aria-label={messages.language}>
+          {Object.entries(locales).map(([code, [name]]) => <option value={code} lang={code}>{name}</option>)}
+        </select>
+        <a class="button register" href="https://www.bbdbuy.com/register" data-t="register">{messages.register}</a>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    {isHome && <section class="hero">
+      <div class="hero-copy">
+        <h1>BBDBuy<br/><span data-t="sheet">{messages.sheet}</span></h1>
+        <p data-t="intro">{messages.intro}</p>
+        <a class="button primary" href="/catalog/" data-local data-t="browse">{messages.browse}</a>
+      </div>
+      <article class="feature">
+        <a class="feature-photo" href={featured.url} aria-label={featured.title} data-source-name={featured.title} data-source-attr="aria-label">
+          <img src={featured.image} alt={featured.title} data-source-name={featured.title} data-source-attr="alt" fetchpriority="high" width="740" height="540" />
+        </a>
+        <div class="feature-info">
+          <div class="feature-name">
+            <p><span data-t="item">{messages.item}</span> {featured.id}</p>
+            <h2 data-source-name={featured.title}>{featured.title}</h2>
+          </div>
+          <div class="feature-actions">
+            <a class="button primary" href={featured.buy} data-t="buy">{messages.buy}</a>
+            <a class="button quiet" href={featured.url} data-t="details">{messages.details}</a>
+          </div>
+        </div>
+      </article>
+    </section>}
+
+    {(isHome || page === 'catalog') && <form class="search" action={upstream + '/search.html'} method="get" role="search">
+      <label class="sr-only" for="keyword" data-t="searchLabel">{messages.searchLabel}</label>
+      <span class="search-icon" aria-hidden="true"></span>
+      <input type="hidden" name="channelid" value="2" />
+      <input id="keyword" name="keywords" type="search" maxlength="100" required placeholder={messages.placeholder} />
+      <button class="button" type="submit" data-t="search">{messages.search}</button>
+    </form>}
+
+    {(isHome || page === 'categories') && <section class="shelf" aria-labelledby="category-title" data-feed="categories">
+      <div class="section-head">
+        {isHome ? <h2 id="category-title" data-t="categories">{messages.categories}</h2> : <h1 id="category-title" data-t="categories">{messages.categories}</h1>}
+        <a href={isHome ? '/categories/' : upstream + '/AllProducts/'} data-local={isHome ? true : undefined} data-t={isHome ? 'view' : 'viewAll'}>{messages[isHome ? 'view' : 'viewAll']}</a>
+      </div>
+      <div class="category-grid" data-results>
+        {snapshot.categories.map(category => <a class="category" href={category.url} data-source-name={category.title} data-source-type="category">{category.title}</a>)}
+      </div>
+    </section>}
+
+    {(isHome || page === 'catalog') && <section class="shelf" aria-labelledby="product-title" data-feed="products">
+      <div class="section-head">
+        {isHome ? <h2 id="product-title" data-t="catalog">{messages.catalog}</h2> : <h1 id="product-title" data-t="catalog">{messages.catalog}</h1>}
+        <a href={isHome ? '/catalog/' : upstream + '/AllProducts/'} data-local={isHome ? true : undefined} data-t={isHome ? 'view' : 'viewAll'}>{messages[isHome ? 'view' : 'viewAll']}</a>
+      </div>
+      <div class="product-grid" data-results>
+        {snapshot.products.map(product => <a class="product" href={product.url}>
+          <div class="product-photo">{product.image && <img src={product.image} alt="" loading="lazy" width="360" height="360" />}</div>
+          <div class="product-copy"><strong data-source-name={product.title}>{product.title}</strong><span class="price">{product.price}</span></div>
+        </a>)}
+      </div>
+      {!isHome && <div class="feed-actions">
+        <button class="button quiet" type="button" data-more hidden data-t="more">{messages.more}</button>
+        <button class="button quiet" type="button" data-retry hidden data-t="retry">{messages.retry}</button>
+      </div>}
+    </section>}
+    <Editorial page={page} guide={guide} messages={messages} />
+  </main>
+  <footer>
+    <div class="wrap foot"><a class="brand" href="/" data-local><img src="/bbdbuy-logo.png" width="116" height="24" alt="BBDBuy" /></a><p data-t="source">{messages.source}</p><a href={upstream}>CNFansSP</a></div>
+  </footer>
+  <script>
+    import '../shelf.js';
+  </script>
+</body>
+</html>
