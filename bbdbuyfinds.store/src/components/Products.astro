@@ -1,0 +1,49 @@
+---
+import { listings } from '../catalog.mjs';
+import { languages } from '../languages.mjs';
+const { limit = 8, home = false } = Astro.props;
+const t = languages.en.messages;
+---
+<div class:list={['product-grid', { 'home-grid': home }]} id="products" data-limit={limit}>
+  {listings.slice(0, limit).map(item => <article class="product">
+    <a class="product-photo" href={item.detail}><img src={item.image} alt={item.name} data-product-name={item.name} loading="lazy" /></a>
+    <div class="product-info">
+      <a class="product-title" href={item.detail} data-product-name={item.name}>{item.name}</a>
+      <strong>{'$' + item.price}</strong>
+      <a class="detail" href={item.detail} data-t="details">{t.details}</a>
+    </div>
+  </article>)}
+</div>
+<template id="product-template"><article class="product">
+  <a class="product-photo"><img loading="lazy" alt="" /></a>
+  <div class="product-info"><a class="product-title"></a><strong></strong><a class="detail" data-t="details"></a></div>
+</article></template>
+<script>
+  import { languages } from '../languages.mjs';
+  import { productLabel } from '../product-language.mjs';
+  const grid = document.querySelector<HTMLElement>('#products')!;
+  const template = document.querySelector<HTMLTemplateElement>('#product-template')!;
+  let items: Array<{ image: string; detail: string; name: string; price: string; currency: string }> = [];
+  function renderProducts() {
+    if (items.length < 4) return;
+    const locale = document.documentElement.lang;
+    const cards = items.slice(0, Number(grid.dataset.limit)).map(item => {
+      const card = template.content.firstElementChild!.cloneNode(true) as HTMLElement;
+      const image = card.querySelector('img')!;
+      image.src = item.image;
+      image.alt = productLabel(item.name, locale);
+      card.querySelectorAll('a').forEach(anchor => { anchor.href = item.detail; });
+      card.querySelector('.product-title')!.textContent = productLabel(item.name, locale);
+      card.querySelector('strong')!.textContent = new Intl.NumberFormat(locale, { style: 'currency', currency: item.currency, currencyDisplay: 'narrowSymbol' }).format(Number(item.price));
+      card.querySelector('.detail')!.textContent = languages[locale].messages.details;
+      return card;
+    });
+    grid.replaceChildren(...cards);
+  }
+  document.addEventListener('catalog-language', renderProducts);
+  fetch('/catalog.json', { signal: AbortSignal.timeout(22000) }).then(async response => {
+    if (!response.ok) return;
+    const result = await response.json();
+    if (Array.isArray(result)) { items = result; renderProducts(); }
+  }).catch(() => {});
+</script>

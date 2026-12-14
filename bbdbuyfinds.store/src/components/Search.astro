@@ -1,0 +1,24 @@
+---
+import { origin } from '../catalog.mjs';
+import { languages } from '../languages.mjs';
+const t = languages.en.messages;
+---
+<form class="search" action={origin + '/search.html'} method="get" role="search">
+  <label class="sr" for="query" data-t="search">{t.search}</label>
+  <span class="magnifier" aria-hidden="true"></span>
+  <input id="query" name="keywords" placeholder={t.placeholder} data-placeholder="placeholder" type="search" required />
+  <input type="hidden" name="channelid" value="" />
+  <button class="button primary" type="submit" data-t="search">{t.search}</button>
+</form>
+<script>
+  import { exampleId, examplePage, origin } from '../catalog.mjs';
+  document.querySelector<HTMLFormElement>('.search')?.addEventListener('submit', event => {
+    const input = document.querySelector<HTMLInputElement>('#query')!;
+    input.value = input.value.trim();
+    if (!input.value) { event.preventDefault(); return; }
+    if (input.value === exampleId) {
+      event.preventDefault();
+      location.assign(origin + examplePage);
+    }
+  });
+</script>

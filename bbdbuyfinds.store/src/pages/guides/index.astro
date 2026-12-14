@@ -1,0 +1,18 @@
+---
+import Frame from '../../components/Frame.astro';
+import Localized from '../../components/Localized.astro';
+import { guides } from '../../editorial.mjs';
+const description = 'Step-by-step BBDBuy guides for seller links, ordering, warehouse inspection and parcels.';
+const descriptionZh = '卖家链接、下单、仓库验货和包裹的 BBDBuy 操作指南。';
+---
+<Frame title="BBDBuy Guides" titleZh="BBDBuy 购买指南" description={description} descriptionZh={descriptionZh} page="/guides/">
+  <section class="inner-hero"><h1><Localized en="BBDBuy Guides" zh="BBDBuy 购买指南" /></h1><p><Localized en={description} zh={descriptionZh} /></p></section>
+  <section class="inner-section">
+    <ol class="guide-list">
+      {guides.map(item => <li><a href={'/guides/' + item.slug + '/'}>
+        <h2><Localized en={item.title} zh={item.titleZh} /></h2>
+        <p><Localized en={item.summary} zh={item.summaryZh} /></p>
+      </a></li>)}
+    </ol>
+  </section>
+</Frame>

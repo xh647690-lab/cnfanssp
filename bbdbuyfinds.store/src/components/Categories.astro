@@ -1,0 +1,8 @@
+---
+import { categoryPaths, origin } from '../catalog.mjs';
+import { languages } from '../languages.mjs';
+const icons = ['◒','♧','◈','◇','≋','◠','✦','✚','⊞','⊟','⊕'];
+---
+<div class="categories">
+  {categoryPaths.map((path, i) => <a href={origin + path}><span class="category-icon" aria-hidden="true">{icons[i]}</span><span data-category={i}>{languages.en.categories[i]}</span></a>)}
+</div>

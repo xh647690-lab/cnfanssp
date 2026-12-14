@@ -1,0 +1,15 @@
+{
+  "name": "bbdbuyfinds-store",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build && node build-worker.mjs"
+  },
+  "dependencies": {
+    "astro": "5.18.2",
+    "htmlparser2": "^10.1.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.7"
+  }
+}

@@ -1,0 +1,18 @@
+---
+import Frame from '../../components/Frame.astro';
+import Categories from '../../components/Categories.astro';
+import Search from '../../components/Search.astro';
+import { origin } from '../../catalog.mjs';
+import { languages } from '../../languages.mjs';
+const t = languages.en.messages;
+---
+<Frame title={t.categories} headingKey="categories" description={t.intro} descriptionZh={languages.zh.messages.intro} page="/categories/">
+  <section class="inner-hero">
+    <h1 data-t="categories">{t.categories}</h1>
+    <Search />
+  </section>
+  <section class="inner-section">
+    <div class="section-head"><h2 data-t="browse">{t.browse}</h2><a class="button outline" href={origin + '/AllProducts/'} data-t="all">{t.all}</a></div>
+    <Categories />
+  </section>
+</Frame>

@@ -1,0 +1,62 @@
+.brand img { width: 128px; height: 37px; object-fit: contain; object-position: left center; }
+.nav a[aria-current="page"] { color: var(--blue); }
+.inner-hero {
+  margin-top: 28px; padding: 30px clamp(20px, 5vw, 64px); border: 1px solid #d5e3fb; border-radius: 20px;
+  background: linear-gradient(135deg, #e8f0ff, #f3f8ff);
+}
+.inner-hero h1, .article h1 { font-size: clamp(32px, 4.7vw, 55px); }
+.inner-hero p, .article-head p { color: var(--muted); margin-top: 10px; }
+.inner-hero .search { max-width: 540px; margin-top: 15px; }
+.inner-section { margin-block: 26px 38px; }
+.home-editorial { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; margin-bottom: 42px; }
+.home-editorial section { min-width: 0; }
+.home-editorial h2 { font-size: 25px; }
+.home-editorial .section-head { align-items: center; margin-bottom: 10px; }
+.editorial-list, .guide-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.editorial-list a, .guide-list a {
+  display: block; background: #fff; border-radius: 13px; border: 1px solid var(--line); padding: 13px 15px; overflow-wrap: anywhere;
+}
+.editorial-list a { font-weight: 650; }
+.editorial-list a:hover, .guide-list a:hover { border-color: #97b2ff; color: var(--blue); }
+.guide-list { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 11px; }
+.guide-list a { height: 100%; padding: 14px 16px; }
+.guide-list h2, .faq-group h2, .article h2 { font-size: clamp(17px, 2vw, 23px); letter-spacing: -.02em; }
+.guide-list p { margin-top: 4px; color: var(--muted); font-size: 14px; }
+.faq-layout { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; align-items: start; }
+.faq-group { background: white; border: 1px solid var(--line); border-radius: 13px; padding: 12px 14px; min-width: 0; }
+.faq-group h2 { padding: 3px 0 10px; }
+.faq-group details { border-top: 1px solid var(--line); scroll-margin-top: 12px; }
+.faq-group summary { padding-block: 9px; cursor: pointer; font-size: 15px; font-weight: 640; }
+.answer { padding-bottom: 10px; font-size: 15px; color: var(--muted); }
+.answer a, .references a, .article-head > a { color: var(--blue); text-decoration: underline; }
+.answer a { display: inline-block; margin-top: 5px; }
+.article { max-width: 760px; margin: 32px auto 44px; }
+.article-head { padding: 23px 25px; border-radius: 18px; background: #eaf2ff; border: 1px solid #d5e3fb; }
+.article h1 { margin-top: 10px; }
+.article section { margin-top: 20px; }
+.article section p { margin-top: 7px; }
+.references ul { padding-inline-start: 22px; margin-top: 6px; }
+.references li { overflow-wrap: anywhere; }
+@media (max-width: 970px) {
+  .nav { gap: 18px; }
+  .nav nav { gap: 11px; }
+  .brand img { width: 104px; height: 32px; }
+}
+@media (max-width: 740px) {
+  .nav nav { flex-wrap: wrap; gap: 5px 15px; }
+  .nav nav a { padding-block: 5px; }
+  .inner-hero { margin-top: 16px; padding: 17px; border-radius: 15px; }
+  .inner-section { margin-block: 18px 27px; }
+  .home-editorial, .guide-list, .faq-layout { grid-template-columns: 1fr; }
+  .home-editorial { gap: 16px; margin-bottom: 24px; }
+  .editorial-list a, .guide-list a { padding: 9px 11px; }
+  .home-grid .product:nth-child(n+5) { display: none; }
+  #products .product-photo { aspect-ratio: 1.6; }
+  #products .product-info { padding: 8px; gap: 3px; }
+  .faq-group { padding: 8px 10px; }
+  .faq-group summary { padding-block: 6px; }
+  .article { margin: 16px 0 25px; }
+  .article-head { padding: 15px; }
+  .article section { margin-top: 13px; }
+  .article h1 { font-size: clamp(29px, 8vw, 39px); }
+}

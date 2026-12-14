@@ -1,0 +1,142 @@
+---
+import { agent, origin } from '../catalog.mjs';
+import { siteOrigin } from '../site.mjs';
+import { languages } from '../languages.mjs';
+import { navigation } from '../navigation.mjs';
+import '../pages/page.css';
+import './editorial.css';
+const { title, titleZh, description, descriptionZh, page = '/', headingKey } = Astro.props;
+const t = languages.en.messages;
+const logo = agent + '_next/image?url=%2Fimages%2Fhome%2Flogo.png&w=640&q=75';
+const navItems = [
+  ['/', 'home', navigation.en.home], ['/catalog/', 'catalog', t.catalog],
+  ['/categories/', 'categories', t.categories], ['/faq/', 'faq', 'FAQ'],
+  ['/guides/', 'guides', navigation.en.guides],
+];
+---
+<!doctype html>
+<html lang="en" data-title={title} data-title-zh={titleZh} data-title-key={headingKey} data-description={description} data-description-zh={descriptionZh}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href={new URL(Astro.url.pathname, siteOrigin).href} />
+  <meta name="description" content={description} />
+  <link rel="icon" href={agent + 'favicon.ico'} />
+  <link rel="preconnect" href={origin} />
+  <title>{title}</title>
+</head>
+<body>
+  <header class="header">
+    <div class="shell nav">
+      <a class="brand" href="/" aria-label="BBDBuy"><img src={logo} alt="BBDBuy" width="132" height="40" /></a>
+      <nav>
+        {navItems.map(([href, key, text]) => <a href={href} aria-current={href === page ? 'page' : undefined} data-t={key || undefined}>{text}</a>)}
+      </nav>
+      <div class="header-tools">
+        <label class="locale">
+          <span class="sr" data-t="language">{t.language}</span><span aria-hidden="true">◎</span>
+          <select id="language">{Object.entries(languages).map(([code, language]) => <option value={code}>{language.label}</option>)}</select>
+        </label>
+        <a class="button primary" href={agent + 'register'} data-t="signup">{t.signup}</a>
+      </div>
+    </div>
+  </header>
+  <main class="shell"><slot /></main>
+  <footer><div class="shell foot"><a class="brand" href="/"><img src={logo} alt="BBDBuy" width="132" height="40" /></a><a href={origin} data-t="source">{t.source}</a></div></footer>
+  <script>
+    import { languages } from '../languages.mjs';
+    import { productLabel } from '../product-language.mjs';
+    import { navigation } from '../navigation.mjs';
+    const picker = document.querySelector<HTMLSelectElement>('#language')!;
+    const root = document.documentElement;
+    const editors = [...document.querySelectorAll<HTMLElement>('[data-editorial]')].map(el => ({ el, en: el.textContent || '', zh: el.dataset.zh }));
+    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]')!;
+    const dictionaries = new Map<string, Promise<Record<string, string>>>();
+    const hasLanguage = (value: string | null): value is string => Boolean(value && Object.hasOwn(languages, value));
+    let saved = '';
+    try { saved = localStorage.getItem('bbdbuy-language') || ''; } catch {}
+    const browserLocale = navigator.language.split('-')[0];
+    const urlLocale = new URL(location.href).searchParams.get('lang');
+    let activeLocale = 'en';
+    let revision = 0;
+
+    function applyLanguage(locale: string, editorial: Record<string, string>) {
+      const { messages, categories } = languages[locale];
+      const copy = {
+        ...messages, ...navigation[locale],
+        faq: locale === 'zh' ? '常见问题' : editorial['Frequently asked questions'] || 'FAQ',
+      };
+      const translate = (en: string, zh?: string) => locale === 'zh' ? zh || en : editorial[en] || en;
+      root.lang = locale;
+      picker.value = locale;
+      activeLocale = locale;
+      document.title = (root.dataset.titleKey && copy[root.dataset.titleKey]) || translate(root.dataset.title || '', root.dataset.titleZh);
+      description.content = translate(root.dataset.description || '', root.dataset.descriptionZh);
+      document.querySelectorAll<HTMLElement>('[data-t]').forEach(el => {
+        const text = copy[el.dataset.t || ''];
+        if (text) el.textContent = text;
+      });
+      document.querySelectorAll<HTMLElement>('[data-category]').forEach(el => { el.textContent = categories[Number(el.dataset.category)]; });
+      document.querySelectorAll<HTMLInputElement>('[data-placeholder]').forEach(el => { el.placeholder = copy[el.dataset.placeholder || '']; });
+      document.querySelectorAll<HTMLElement>('[data-product-name]').forEach(el => {
+        const name = productLabel(el.dataset.productName || '', locale);
+        if (el instanceof HTMLImageElement) el.alt = name;
+        else el.textContent = name;
+      });
+      editors.forEach(({ el, en, zh }) => {
+        el.removeAttribute('lang');
+        el.textContent = translate(en, zh);
+      });
+      document.dispatchEvent(new CustomEvent('catalog-language', { detail: copy }));
+    }
+
+    async function setLanguage(locale: string, remember = false) {
+      const request = ++revision;
+      picker.setAttribute('aria-busy', 'true');
+      try {
+        let editorial = {};
+        if (locale !== 'en' && locale !== 'zh') {
+          let pending = dictionaries.get(locale);
+          if (!pending) {
+            pending = fetch('/editorial/' + locale + '.json').then(response => {
+              if (!response.ok) throw new Error('Translation unavailable');
+              return response.json();
+            }).catch(error => {
+              dictionaries.delete(locale);
+              throw error;
+            });
+            dictionaries.set(locale, pending);
+          }
+          editorial = await pending;
+        }
+        if (request !== revision) return;
+        applyLanguage(locale, editorial);
+        if (remember) {
+          try { localStorage.setItem('bbdbuy-language', locale); } catch {}
+          const url = new URL(location.href);
+          url.searchParams.set('lang', locale);
+          history.replaceState(null, '', url);
+        }
+      } catch {
+        if (request === revision) picker.value = activeLocale;
+      } finally {
+        if (request === revision) picker.removeAttribute('aria-busy');
+      }
+    }
+
+    const initial = hasLanguage(urlLocale) ? urlLocale : hasLanguage(saved) ? saved : hasLanguage(browserLocale) ? browserLocale : 'en';
+    void setLanguage(initial, hasLanguage(urlLocale));
+    picker.addEventListener('change', () => {
+      const locale = picker.value;
+      if (hasLanguage(locale)) void setLanguage(locale, true);
+    });
+    if (location.hash.startsWith('#q-')) {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target instanceof HTMLDetailsElement) {
+        target.open = true;
+        target.scrollIntoView({ block: 'nearest' });
+      }
+    }
+  </script>
+</body>
+</html>

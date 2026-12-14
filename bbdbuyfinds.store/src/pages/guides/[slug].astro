@@ -1,0 +1,26 @@
+---
+import Frame from '../../components/Frame.astro';
+import Localized from '../../components/Localized.astro';
+import { guides, sourceLabelsZh, sources } from '../../editorial.mjs';
+export function getStaticPaths() {
+  return guides.map(guide => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+const { guide } = Astro.props;
+---
+<Frame title={guide.title} titleZh={guide.titleZh} description={guide.summary} descriptionZh={guide.summaryZh} page="/guides/">
+  <article class="article">
+    <header class="article-head">
+      <a href="/guides/" data-t="guides">Guides</a>
+      <h1><Localized en={guide.title} zh={guide.titleZh} /></h1>
+      <p><Localized en={guide.summary} zh={guide.summaryZh} /></p>
+    </header>
+    {guide.sections.map(([heading, text, headingZh, textZh]) => <section>
+      <h2><Localized en={heading} zh={headingZh} /></h2>
+      <p><Localized en={text} zh={textZh} /></p>
+    </section>)}
+    <section class="references">
+      <h2 data-t="sources">Sources</h2>
+      <ul>{guide.links.map(key => <li><a href={sources[key][1]}><Localized en={sources[key][0]} zh={sourceLabelsZh[key]} /></a></li>)}</ul>
+    </section>
+  </article>
+</Frame>

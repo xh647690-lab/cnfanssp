@@ -1,0 +1,83 @@
+---
+import Frame from '../components/Frame.astro';
+import Search from '../components/Search.astro';
+import Categories from '../components/Categories.astro';
+import Products from '../components/Products.astro';
+import Localized from '../components/Localized.astro';
+import { agent, exampleId, feature, listings, seller } from '../catalog.mjs';
+import { languages } from '../languages.mjs';
+import { recentFaq, recentGuides } from '../editorial.mjs';
+const t = languages.en.messages;
+const heroItems = [listings[3], feature, listings[0]];
+---
+<Frame title={t.title} headingKey="title" description={t.intro} descriptionZh={languages.zh.messages.intro}>
+  <section class="hero">
+    <div class="hero-copy">
+      <h1 data-t="title">{t.title}</h1>
+      <p data-t="intro">{t.intro}</p>
+      <Search />
+    </div>
+    <div class="hero-art">
+      {heroItems.map((item, index) => <a href={item.detail} class:list={['hero-photo', 'photo-' + index]}><img src={item.image} alt={item.name} data-product-name={item.name} fetchpriority={index === 1 ? 'high' : 'auto'} /></a>)}
+    </div>
+  </section>
+
+  <section class="category-section">
+    <h2 data-t="browse">{t.browse}</h2>
+    <Categories />
+  </section>
+  <section class="catalog">
+    <div class="section-head">
+      <div><h2 data-t="recent">{t.recent}</h2><p data-t="prices">{t.prices}</p></div>
+      <a class="button outline" href="/catalog/" data-t="all">{t.all}</a>
+    </div>
+    <Products home />
+  </section>
+
+  <section class="featured">
+    <a class="feature-image" href={feature.detail}><img src={feature.image} alt={feature.name} data-product-name={feature.name} loading="lazy" /></a>
+    <div>
+      <p class="feature-label" data-t="featured">{t.featured}</p>
+      <h2><a href={feature.detail} data-product-name={feature.name}>{feature.name}</a></h2>
+      <p class="sample-id"><Localized en="Weidian" zh="微店" /> · {exampleId}</p>
+      <div class="feature-actions">
+        <a class="button primary" href={agent} data-t="buy">{t.buy}</a>
+        <button id="copy" class="button outline" data-seller={seller} data-t="copy" type="button">{t.copy}</button>
+      </div>
+      <p id="copy-status" role="status" hidden></p>
+    </div>
+  </section>
+
+  <div class="home-editorial">
+    <section>
+      <div class="section-head"><h2 data-t="recentFaq">Latest FAQs</h2><a class="button outline" href="/faq/" data-t="faq">FAQ</a></div>
+      <ol class="editorial-list">
+        {recentFaq.map(item => <li><a href={'/faq/#q-' + item.id}><Localized en={item.q} zh={item.qZh} /></a></li>)}
+      </ol>
+    </section>
+    <section>
+      <div class="section-head"><h2 data-t="recentGuides">Latest guides</h2><a class="button outline" href="/guides/" data-t="guides">Guides</a></div>
+      <ol class="editorial-list">
+        {recentGuides.map(item => <li><a href={'/guides/' + item.slug + '/'}><Localized en={item.title} zh={item.titleZh} /></a></li>)}
+      </ol>
+    </section>
+  </div>
+</Frame>
+<script>
+  import { languages } from '../languages.mjs';
+  const status = document.querySelector<HTMLElement>('#copy-status')!;
+  const copy = document.querySelector<HTMLButtonElement>('#copy')!;
+  function statusText() {
+    const key = status.dataset.message;
+    if (key) status.textContent = languages[document.documentElement.lang].messages[key];
+  }
+  document.addEventListener('catalog-language', statusText);
+  copy.addEventListener('click', async () => {
+    let message = 'copied';
+    try { await navigator.clipboard.writeText(copy.dataset.seller!); }
+    catch { message = 'copyFailed'; }
+    status.dataset.message = message;
+    statusText();
+    status.hidden = false;
+  });
+</script>
