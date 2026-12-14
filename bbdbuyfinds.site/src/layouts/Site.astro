@@ -8,8 +8,7 @@ import '../style.css';
 const { title = 'BBDBuy Spreadsheet', description = 'Browse the CNFansSP catalog before ordering through BBDBuy.', page = '', copyKeys = [], descriptionKey } = Astro.props;
 const localizedCopy = JSON.stringify(pageCopy(copyKeys)).replaceAll('<','\\u003c');
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const measurementId = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID;
-const analytics = /^G-[A-Z0-9]+$/.test(measurementId || '') ? measurementId : '';
+const analytics = 'G-HCTTC0YPFG';
 const ui = {...english, ...editorialUi.en};
 const nav = [['/','home'],['/catalog/','catalog'],['/categories/','categories'],['/faq/','faq'],['/guides/','guides']];
 ---
@@ -19,15 +18,18 @@ const nav = [['/','home'],['/catalog/','catalog'],['/categories/','categories'],
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="canonical" href={canonical} />
-    {analytics && <>
-      <script is:inline async src={'https://www.googletagmanager.com/gtag/js?id=' + analytics}></script>
-      <script is:inline define:vars={{analytics}}>
+    <script is:inline define:vars={{analytics, productionHost:canonical.hostname}}>
+      if (window.location.hostname === productionHost) {
         window.dataLayer = window.dataLayer || [];
         function gtag() { window.dataLayer.push(arguments); }
         gtag('js', new Date());
         gtag('config', analytics);
-      </script>
-    </>}
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + analytics;
+        document.head.append(tag);
+      }
+    </script>
     <meta name="description" content={description} data-copy-description={descriptionKey} />
     <meta name="theme-color" content="#262019" />
     <link rel="icon" href="/favicon.ico" type="image/x-icon" />
