@@ -1,0 +1,111 @@
+---
+import { keys, languages } from '../locales';
+import '../style.css';
+import Reading from './Reading.astro';
+const { page, guide } = Astro.props;
+const origin = 'https://www.cnfanssp.com';
+const categoryPaths = ['shoes','hoodies-sweaters','t-shirts','jackets','pants-shorts','headwear','accessories','Jersey','','electronics','other-stuff'];
+const featured = origin + '/AllProducts/6667.html';
+const buy = 'https://www.bbdbuyeu.com/item/details?url=' + encodeURIComponent('https://weidian.com/item.html?itemID=7632511460');
+const copy = Object.fromEntries(keys.map((key, index) => [key, languages.en.text[index]]));
+const titleKey = page === 'home' ? 'title' : page;
+const editorialTitle = {
+  faq: 'Frequently asked questions',
+  guides: 'BBDBuy buying and shipping guides',
+  account: 'BBDBuy registration and login',
+  article: guide?.[1],
+}[page];
+const title = editorialTitle || copy[titleKey];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <meta name="description" content={copy.intro} />
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <title>{title}{page === 'home' ? '' : ' | BBDBuy'}</title>
+</head>
+<body>
+  <header>
+    <div class="mast wrap">
+      <a href="/" class="wordmark"><img src="/bbdbuy-logo.png" alt="BBDBuy" width="151" height="32" /></a>
+      <nav>
+        <a href="/catalog/" aria-current={page === 'catalog' ? 'page' : undefined} data-copy="catalog">{copy.catalog}</a>
+        <a href="/categories/" aria-current={page === 'categories' ? 'page' : undefined} data-copy="categories">{copy.categories}</a>
+        <a href="/faq/" aria-current={page === 'faq' ? 'page' : undefined} data-copy="faq">{copy.faq}</a>
+        <a href="/guides/" aria-current={['guides', 'article'].includes(page) ? 'page' : undefined} data-copy="guides">{copy.guides}</a>
+      </nav>
+      <div class="account">
+        <select id="language" aria-label={copy.language}>
+          {Object.entries(languages).map(([code, locale]) => <option value={code} lang={code}>{locale.name} · {code.toUpperCase()}</option>)}
+        </select>
+        <a class="button register" href="/account/" aria-current={page === 'account' ? 'page' : undefined} data-copy="account">{copy.account}</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    {page === 'home' ? (
+      <section class="hero">
+        <div class="hero-copy">
+          <a href={origin} class="source" data-copy="source">{copy.source}</a>
+          <h1 data-copy="title">{copy.title}</h1>
+          <p class="intro" data-copy="intro">{copy.intro}</p>
+          <form class="search" novalidate action={origin + '/search.html'} method="get" role="search">
+            <input type="hidden" name="channelid" value="2" />
+            <input type="search" name="keywords" maxlength="160" required placeholder={copy.searchLabel} aria-label={copy.searchLabel} data-placeholder="searchLabel" />
+            <button class="button search-button" data-copy="search">{copy.search}</button>
+          </form>
+          <div class="hero-links">
+            <a href="/catalog/" data-copy="catalog">{copy.catalog}</a>
+            <a href="/categories/" data-copy="categories">{copy.categories}</a>
+          </div>
+        </div>
+        <aside class="feature">
+          <a class="feature-photo" href={featured} aria-label="Jersey-60" data-product-label="Jersey-60">
+            <img src={origin + '/uploads/allimg/20260430/1-26043021142K50.jpg'} alt="" fetchpriority="high" />
+          </a>
+          <div class="feature-caption">
+            <div><p class="meta" data-copy="featured">{copy.featured}</p><h2><a href={featured} data-product-name="Jersey-60">Jersey-60</a></h2><span class="seller"><span data-copy="weidian">{copy.weidian}</span> · 7632511460</span></div>
+            <a class="button purchase" href={buy} data-copy="buy">{copy.buy}</a>
+          </div>
+        </aside>
+      </section>
+    ) : (
+      <section class="page-heading">
+        <a href={origin} class="source" data-copy="source">{copy.source}</a>
+        <h1 data-copy={editorialTitle ? undefined : titleKey} data-editorial={editorialTitle}>{title}</h1>
+        {page === 'catalog' && <form class="search" novalidate action={origin + '/search.html'} method="get" role="search">
+          <input type="hidden" name="channelid" value="2" />
+          <input type="search" name="keywords" maxlength="160" required placeholder={copy.searchLabel} aria-label={copy.searchLabel} data-placeholder="searchLabel" />
+          <button class="button search-button" data-copy="search">{copy.search}</button>
+        </form>}
+      </section>
+    )}
+    {['home', 'categories'].includes(page) && (
+      <section class="section categories">
+        {page === 'home' && <h2 data-copy="categories">{copy.categories}</h2>}
+        <div class="category-list">
+          {categoryPaths.map((slug, i) => slug && (
+            <a href={origin + '/' + slug + '/'} data-category={i}>{languages.en.categories[i]}</a>
+          ))}
+        </div>
+      </section>
+    )}
+    {['home', 'catalog'].includes(page) && (
+      <section class="section listings">
+        <div class="section-heading">
+          <h2 data-copy="latest">{copy.latest}</h2>
+          <a href={origin + '/AllProducts/'} data-copy="browse">{copy.browse}</a>
+        </div>
+        <p id="catalog-status" role="status" data-copy="loading">{copy.loading}</p>
+        <div id="products" class="product-grid" data-limit={12} data-home={page === 'home' ? 'true' : undefined}></div>
+      </section>
+    )}
+    <Reading page={page} guide={guide} />
+  </main>
+  <footer><div class="wrap end"><a class="wordmark" href="/"><img src="/bbdbuy-logo.png" alt="BBDBuy" width="126" height="27" /></a><a href={origin} data-copy="source">{copy.source}</a></div></footer>
+  <script src="../client.ts"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+---
+import { faq, guides, sources } from '../editorial.mjs';
+
+const { page, guide } = Astro.props;
+const groups = [
+  { title: 'Catalog & account', entries: faq.slice(0, 8), start: 0 },
+  { title: 'Ordering & QC', entries: faq.slice(8, 15), start: 8 },
+  { title: 'Shipping & tracking', entries: faq.slice(15), start: 15 },
+];
+const related = {
+  'bbdbuy-spreadsheet': [1, 2, 3],
+  'weidian-link': [3, 7, 8],
+  'taobao-and-1688': [9, 10, 11],
+  'registration': [5, 6, 7],
+  'how-to-order': [12, 13, 17],
+  'custom-order': [9, 10, 11],
+  'qc-photos': [13, 14, 18],
+  'shipping-estimate': [15, 16, 17],
+  'parcel-forwarding': [17, 19, 20],
+  'parcel-tracking': [19, 20, 21],
+};
+const relevant = guide && related[guide[0] as keyof typeof related];
+const references = guide && [...new Set<string>([guide[3], ...relevant.map((index: number) => faq[index][4])])];
+---
+{page === 'home' && (
+  <section class="section latest-reading">
+    <div>
+      <div class="section-heading"><h2><a href="/faq/" data-editorial="Frequently asked questions">Frequently asked questions</a></h2></div>
+      <ul class="reading-list">
+        {faq.slice(-3).reverse().map(([question], index) => (
+          <li><a href={'/faq/#faq-' + (faq.length - index)} data-editorial={question}>{question}</a></li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <div class="section-heading"><h2><a href="/guides/" data-editorial="BBDBuy buying and shipping guides">BBDBuy buying and shipping guides</a></h2></div>
+      <ul class="reading-list">
+        {guides.slice(-3).reverse().map(([slug, title]) => (
+          <li><a href={'/guides/' + slug + '/'} data-editorial={title}>{title}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+{page === 'faq' && (
+  <div class="editorial">
+    {groups.map(({ title, entries, start }) => (
+      <section class="faq-group">
+        <h2 data-editorial={title}>{title}</h2>
+        {entries.map(([question, answer, , , source], index) => (
+          <details id={'faq-' + (start + index + 1)} name={'faq-' + start}>
+            <summary data-editorial={question}>{question}</summary>
+            <div class="answer">
+              <p data-editorial={answer}>{answer}</p>
+              <a href={sources[source][1]} data-editorial={sources[source][0]}>{sources[source][0]}</a>
+            </div>
+          </details>
+        ))}
+      </section>
+    ))}
+  </div>
+)}
+{page === 'guides' && (
+  <div class="editorial">
+    <ul class="reading-list guide-index">
+      {guides.map(([slug, title]) => (
+        <li><a href={'/guides/' + slug + '/'} data-editorial={title}>{title}</a></li>
+      ))}
+    </ul>
+  </div>
+)}
+{page === 'article' && (
+  <article class="editorial article">
+    {guide[4].map(([heading, paragraph]: string[], index: number) => {
+      const copy = guide[0] === 'weidian-link' && index === 1 ? faq[8][1] : paragraph;
+      return <section><h2 data-editorial={heading}>{heading}</h2><p data-editorial={copy}>{copy}</p></section>;
+    })}
+    {guide[0] === 'weidian-link' && (
+      <div class="article-links">
+        <a href="https://www.cnfanssp.com/AllProducts/6667.html" data-product-name="Jersey-60">Jersey-60</a>
+        <a href="https://weidian.com/item.html?itemID=7632511460"><span data-copy="weidian">Weidian</span> · 7632511460</a>
+        <a href={'https://www.bbdbuyeu.com/item/details?url=' + encodeURIComponent('https://weidian.com/item.html?itemID=7632511460')}>BBDBuy</a>
+      </div>
+    )}
+    <section class="faq-group">
+      <h2 data-editorial="Frequently asked questions">Frequently asked questions</h2>
+      {relevant.map((index: number) => (
+        <details name="related-faq">
+          <summary data-editorial={faq[index][0]}>{faq[index][0]}</summary>
+          <div class="answer"><p data-editorial={faq[index][1]}>{faq[index][1]}</p></div>
+        </details>
+      ))}
+    </section>
+    <ul class="article-links">
+      {references.map((name: string) => <li><a href={sources[name][1]} data-editorial={sources[name][0]}>{sources[name][0]}</a></li>)}
+    </ul>
+  </article>
+)}
+{page === 'account' && (
+  <div class="editorial article">
+    <p data-editorial="Create an account or sign in on the BBDBuy website.">Create an account or sign in on the BBDBuy website.</p>
+    <div class="article-links">
+      <a class="button" href="https://www.bbdbuy.com/register" data-copy="register">Sign up</a>
+      <a class="button" href="https://www.bbdbuy.com/login" data-copy="login">Log in</a>
+    </div>
+    <section>
+      <h2 data-editorial="Opening a product after sign-in">Opening a product after sign-in</h2>
+      <p data-editorial="Keep the seller link or item ID, then return to the product and compare the variant before making an order.">Keep the seller link or item ID, then return to the product and compare the variant before making an order.</p>
+    </section>
+    <a href="/guides/registration/" data-editorial="Registration and invite code guide">Registration and invite code guide</a>
+  </div>
+)}

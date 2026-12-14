@@ -1,0 +1,9 @@
+---
+import Preview from '../../components/Preview.astro';
+import { guides } from '../../editorial.mjs';
+export function getStaticPaths() {
+  return guides.map(guide => ({ params: { slug: guide[0] }, props: { guide } }));
+}
+const { guide } = Astro.props;
+---
+<Preview page="article" guide={guide} />

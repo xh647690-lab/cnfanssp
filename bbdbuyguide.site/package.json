@@ -1,0 +1,11 @@
+{
+  "name": "bbdbuy-spreadsheet-preview",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build && node scripts/build-worker.mjs"
+  },
+  "dependencies": {
+    "astro": "5.18.2"
+  }
+}
