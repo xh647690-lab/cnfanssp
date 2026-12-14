@@ -1,0 +1,8 @@
+{
+  "name": "bbdbuydeals-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node worker/build.mjs"
+  }
+}

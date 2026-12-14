@@ -1,0 +1,32 @@
+export const groups = [
+  ['ordering', [
+    ['Where does the spreadsheet get its products?', 'Product records and photos come from CNFansSP. The product detail link opens the original CNFansSP record.', '目录商品来自哪里？', '商品资料和图片来自 CNFansSP。点击商品详情可打开主站原记录。'],
+    ['How do I search the BBDBuy spreadsheet?', 'Search by a product name or category in the catalog. Results open on CNFansSP. Enter 7632511460 to open the Jersey-60 detail directly.', '怎么搜索 BBDBuy 商品目录？', '在目录输入商品名称或类别，结果会在 CNFansSP 打开。输入 7632511460 可直达 Jersey-60 详情。'],
+    ['What does Weidian ID 7632511460 identify?', 'It identifies Jersey-60 on Weidian. CNFansSP uses page number 6667 for the same item.', '微店 ID 7632511460 对应哪件商品？', '它是 Jersey-60 的微店商品编号。同一件商品在 CNFansSP 的详情页编号为 6667。'],
+    ['Where do I create a BBDBuy account?', 'Select Sign up to open the BBDBuy registration page. If an item link sends you to login, sign in and reopen the original item link.', '在哪里注册 BBDBuy？', '点击注册进入 BBDBuy 注册页。如果商品链接跳到登录页，登录后重新打开商品链接。'],
+    ['What is a BBDBuy custom order?', 'It is a way to supply a seller URL, exact variant and purchase instructions when the standard import does not give you a usable listing. Review the quote before paying.', '什么是 BBDBuy 手动订单？', '当普通导入无法生成可用商品页时，可以提交卖家链接、具体规格与采购要求。付款前先核对报价。'],
+    ['How is forwarding different from a custom order?', 'Forwarding is for goods you purchased yourself. A custom order asks BBDBuy to buy the item. Get the warehouse address from your own forwarding account before placing the domestic order.', '转运和手动代购有什么区别？', '转运针对你自行购买的商品，手动代购由 BBDBuy 帮你采购。自行下单前，请从自己的转运页面获取仓库地址。'],
+    ['Is the displayed price the total cost?', 'The catalog shows the source listing price. Review the selected variant, domestic freight, service charges and the separate international parcel quote.', '页面标价就是总价吗？', '目录展示源商品标价。还需核对所选规格、国内运费、服务费用和国际包裹报价。'],
+    ['Can I buy directly on this website?', 'The website provides product discovery. Use the BBDBuy product link to continue with the agent and check availability there.', '可以直接在本站购买吗？', '本站用于浏览商品。点击 BBDBuy 商品链接，到代购平台查看可用状态并继续操作。'],
+  ]],
+  ['warehouse', [
+    ['What are warehouse QC photos?', 'They are inspection images of items received at the warehouse. Compare the photos for your own order with the option recorded in that order.', '什么是仓库 QC 照片？', '这是商品到仓后的验货照片。请将本人订单的照片与订单所选规格逐项核对。'],
+    ['What should I check in jersey QC photos?', 'Check the front, back, size label, print alignment and any requested lettering. If fit matters, ask about a photo with chest and length measurements.', '球衣 QC 照片应看哪些地方？', '查看正反面、尺码标、图案位置和定制字样。如在意合身程度，查询能否补拍胸围和衣长测量图。'],
+    ['Can I request extra inspection photos?', 'Check the available photo options in the order and specify the angle, marking or measurement you need. Review any fee before confirming.', '可以要求补拍验货照片吗？', '在订单里查看可用的拍照选项，说明所需角度、标记或测量位置，并在确认前查看费用。'],
+    ['When does my storage period end?', 'Use the deadline shown for the item in your BBDBuy account. Check each item separately before waiting for more orders.', '我的商品何时到仓储期限？', '以 BBDBuy 账户给该商品显示的截止日期为准。等待其他订单前逐件检查日期。'],
+    ['Can I combine several warehouse orders?', 'Select the eligible items and compare the estimated parcel sizes and shipping lines. Consolidation may reduce repeated fees, while a larger box can change the billed weight.', '多个到仓订单可以合箱吗？', '选取符合条件的商品后，对比包裹尺寸和物流线路。合箱可能减少重复费用，大箱也可能提高计费重量。'],
+    ['What if the delivered variant differs from my order?', 'Save the seller URL, order reference, requested option and QC photos. Report the difference through the order record before dispatch.', '到仓商品与我选的规格不符怎么办？', '保留卖家链接、订单编号、所选规格和 QC 图片，在包裹发运前通过对应订单反馈。'],
+    ['How do I request a return or exchange?', 'Open the affected BBDBuy order and ask support to confirm eligibility, the deadline and charges. Keep the item in the warehouse while you wait for instructions.', '怎样申请退换货？', '打开对应的 BBDBuy 订单，请客服确认资格、时限和费用。在收到处理说明前将商品留在仓库。'],
+    ['Can I use someone else’s QC as proof of condition?', 'Historical photos help compare variants and packaging. Check your own order photos before authorizing shipment.', '别人的 QC 照片能证明我的商品状态吗？', '历史照片有助于对比款式和包装。提交发货前，应检查自己订单的 QC 照片。'],
+  ]],
+  ['shipping', [
+    ['Where can I get a BBDBuy shipping estimate?', 'Use the BBDBuy estimator with your destination, packed weight and carton dimensions. Check route availability and handling fees in the parcel quote.', '在哪里估算 BBDBuy 运费？', '在 BBDBuy 运费估算页面输入目的地、包装后重量和外箱尺寸，再核对包裹报价中的线路和处理费。'],
+    ['What is volumetric weight?', 'It is a weight calculated from carton dimensions. The divisor and rounding depend on the chosen shipping line. Check the route rules before comparing quotes.', '什么是体积重量？', '这是按外箱尺寸换算的重量。除数和进位规则取决于线路，比价前先看线路规则。'],
+    ['Why can the final parcel charge differ from the estimate?', 'The warehouse measures the packed box before dispatch. Final dimensions, rounding or selected extras can change the amount on the parcel statement.', '为什么最终运费会和预估不同？', '仓库发运前会测量包裹。实际外箱尺寸、计费进位和你选择的附加服务都可能影响账单。'],
+    ['How do I choose a shipping line?', 'Compare delivery estimates, parcel limits, item eligibility, tracking and total charge for the same packed box and destination.', '怎么选国际物流线路？', '用同一箱子的尺寸和同一目的地，对比时效、包裹限制、货物适用范围、追踪服务及总费用。'],
+    ['Which tracking number should I use?', 'Use the seller shipment tracking for delivery to the Chinese warehouse. Open the BBDBuy parcel record for the international number after dispatch.', '应该使用哪个物流单号？', '国内入仓用卖家发货的单号。发运后，在 BBDBuy 包裹记录里查看国际单号。'],
+    ['What should I collect if tracking stops updating?', 'Record the carrier, last event, date and parcel reference. Check the latest carrier information, then use parcel support if the gap exceeds the stated window.', '追踪长时间不更新要收集什么？', '记录承运商、最后扫描事件、日期和包裹编号。先核对承运商最新信息，超过线路提示时限后向包裹客服查询。'],
+    ['Can packaging changes affect my shipping quote?', 'Removing optional boxes or selecting protective packing can change carton dimensions and weight. Compare the updated quote and protection needs before approving.', '改包装会影响运费报价吗？', '去掉可选外盒或加保护包装都会影响外箱尺寸和重量。确认前重新比价，并考虑需要的保护程度。'],
+    ['Are duties included in the shipping quote?', 'Check the selected route terms and the destination’s official customs guidance. Allow for possible charges whose inclusion is not stated in the quote.', '国际运费包含关税吗？', '请查看所选线路条款和目的地海关指引。报价未明确包含的费用，应留出预算。'],
+  ]],
+];

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#211946">
+<title>BBDBuy Spreadsheet</title>
+<link rel="icon" href="https://www.bbdbuy.com/favicon.ico" sizes="32x32">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" type="module"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/"><img src="https://www.bbdbuy.com/_next/image?url=%2Fimages%2Fhome%2Flogo.png&amp;w=640&amp;q=75" alt="BBDBuy" width="120" height="25"><span class="brand-sub sheet-name">Spreadsheet</span></a>
+    <nav class="site-nav"><a href="/" data-t="home">Home</a><a href="/catalog/" data-t="catalog">Catalog</a><a href="/categories/" data-t="categories">Categories</a><a href="/faq/" data-t="faq">FAQ</a><a href="/guides/" data-t="guides">Guides</a></nav>
+    <div class="header-actions"><select id="language" aria-label="Language"></select><a class="button primary" href="https://www.bbdbuy.com/register" data-t="register">Sign up</a></div>
+  </div>
+</header>
+<main class="container" data-page="home">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="source">CNFansSP</p>
+      <h1>BBDBuy<br><span class="sheet-name">Spreadsheet</span></h1>
+      <p class="intro" data-t="intro">Search the CNFansSP catalog, explore categories, and open the listing before you buy.</p>
+      <form id="search" action="https://cnfanssp.com/search.html" method="get" role="search">
+        <input type="hidden" name="channelid" value="2">
+        <input id="query" maxlength="100" name="keywords" type="search" required placeholder="Search products or enter an ID" aria-label="Search products or enter an ID">
+        <button class="button search-button" data-t="search">Search</button>
+      </form>
+      <a class="hero-link" href="https://www.cnfanssp.com/AllProducts/" data-t="browse">Browse the catalog</a>
+    </div>
+    <a class="hero-image" href="https://www.cnfanssp.com/AllProducts/6667.html" aria-label="Jersey-60" data-source-name="Jersey-60">
+      <img src="https://www.cnfanssp.com/uploads/allimg/20260430/1-26043021142K50.jpg" alt="Jersey-60" data-source-name="Jersey-60" fetchpriority="high">
+      <span class="image-label" data-source-name="Jersey-60">Jersey-60</span>
+    </a>
+  </section>
+  <section id="categories" class="section">
+    <div class="section-top"><h2 data-t="categories">Categories</h2><a href="https://www.cnfanssp.com/AllProducts/" data-t="browse">Browse the catalog</a></div>
+    <div class="category-grid" id="category-links"></div>
+  </section>
+  <section id="featured" class="section">
+    <div class="section-top"><h2 data-t="featured">Featured item</h2></div>
+    <article class="product">
+      <a class="product-image" href="https://www.cnfanssp.com/AllProducts/6667.html"><img src="https://www.cnfanssp.com/uploads/allimg/20260430/1-26043021142K50.jpg" loading="lazy" alt="Jersey-60" data-source-name="Jersey-60"></a>
+      <div class="product-copy">
+        <p class="market">Weidian</p>
+        <h3><a href="https://www.cnfanssp.com/AllProducts/6667.html" data-source-name="Jersey-60">Jersey-60</a></h3>
+        <div class="metadata"><strong>¥99</strong><span>ID 7632511460</span></div>
+        <div class="product-actions">
+          <a class="button outline" href="https://www.cnfanssp.com/AllProducts/6667.html" data-t="details">View details</a>
+          <a class="button primary" href="https://www.bbdbuyeu.com/goods/WEIDIAN/7632511460" data-t="buy">Open in BBDBuy</a>
+        </div>
+        <p class="note" data-t="note">BBDBuy may ask you to sign in before showing the item.</p>
+      </div>
+    </article>
+  </section>
+  <!-- live:start -->
+  <section class="section" id="live-catalog" hidden>
+    <div class="section-top"><h2 data-t="browse">Browse the catalog</h2><a href="https://www.cnfanssp.com/AllProducts/">CNFansSP</a></div>
+    <div id="live-products" class="live-products"></div>
+  </section>
+  <!-- live:end -->
+  <!-- latest -->
+</main>
+<footer class="container footer"><span>BBDBuy <span class="sheet-name">Spreadsheet</span></span><a href="https://www.cnfanssp.com/" data-t="origin">Product source · CNFansSP</a></footer>
+</body>
+</html>
