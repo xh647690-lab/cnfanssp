@@ -1,0 +1,11 @@
+---
+import Site from '../../layouts/Site.astro';
+import Localized from '../../components/Localized.astro';
+import { guides } from '../../guides-data.js';
+---
+<Site title="BBDBuy Buying Guides" description="Practical guides to BBDBuy spreadsheets, seller links, quality checks, sizing, shipping and returns.">
+ <header class="subpage"><h1 data-t="guidesHeading">BBDBuy buying guides</h1></header>
+ <div class="guide-index">
+  {guides.map(({slug,title,summary}) => <a class="editor-card" href={'/guides/' + slug + '/'}><h2><Localized values={title} /></h2><p><Localized values={summary} /></p></a>)}
+ </div>
+</Site>

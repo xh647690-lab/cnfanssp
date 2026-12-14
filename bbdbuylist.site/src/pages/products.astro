@@ -1,0 +1,9 @@
+---
+import Site from '../layouts/Site.astro';
+import Search from '../components/Search.astro';
+import Catalog from '../components/Catalog.astro';
+---
+<Site title="Browse products | BBDBuy Spreadsheet">
+ <header class="subpage"><h1 data-t="browse">Browse products</h1><Search /></header>
+ <Catalog limit={12} heading={false} />
+</Site>

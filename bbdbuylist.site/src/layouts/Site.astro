@@ -1,0 +1,48 @@
+---
+import { agent, main, officialLogo, officialIcon } from '../content-data.js';
+import { translationKey } from '../translation-copy.js';
+const { title = 'BBDBuy Spreadsheet', description = 'Browse the CNFansSP catalog and read BBDBuy buying guides.' } = Astro.props;
+const current = Astro.url.pathname;
+const titleKeys = title.split(' | ').map(translationKey).join(',');
+const navigation = [
+  ['/products/', 'browse', 'Products'],
+  ['/categories/', 'categories', 'Categories'],
+  ['/faq/', 'faq', 'FAQ'],
+  ['/guides/', 'guides', 'Guides'],
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href={new URL(current, "https://bbdbuylist.site")} />
+<meta name="theme-color" content="#f7f6f1">
+<meta name="description" content={description} data-content-meta={translationKey(description)}>
+<title data-content-title={titleKeys}>{title}</title>
+<link rel="icon" href={officialIcon} type="image/x-icon">
+<link rel="stylesheet" href="/catalog.css">
+<script src="/catalog.js" type="module" is:inline></script>
+</head>
+<body data-short-label={translationKey("Shorts")}>
+<header class="header">
+ <div class="shell bar">
+  <a class="brand" href="/" aria-label="BBDBuy"><img src={officialLogo} alt="BBDBuy" width="189" height="40"></a>
+  <nav aria-label="BBDBuy">
+   {navigation.map(([url, key, label]) => (
+      <a href={url} data-t={key} aria-current={current.startsWith(url) ? 'page' : undefined}>{label}</a>
+   ))}
+  </nav>
+  <div class="controls">
+   <select id="language" aria-label="Language"><option value="en">English</option></select>
+   <a class="button outline" href={agent + '/register'} data-t="register">Sign up</a>
+  </div>
+ </div>
+</header>
+<main class="shell">
+ <p id="language-status" class="language-note" role="status" data-content={translationKey("Could not load the selected language. Please try again.")} hidden>Could not load the selected language. Please try again.</p>
+ <slot />
+</main>
+<footer><div class="shell bar"><a class="brand" href="/" aria-label="BBDBuy"><img src={officialLogo} alt="BBDBuy" width="189" height="40"></a><span data-t="independent">Independent catalog</span><a href={main}>CNFansSP</a></div></footer>
+</body>
+</html>

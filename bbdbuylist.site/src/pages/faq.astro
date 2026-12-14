@@ -1,0 +1,22 @@
+---
+import Site from '../layouts/Site.astro';
+import Localized from '../components/Localized.astro';
+import { faq, sources, topics } from '../content-data.js';
+---
+<Site title="BBDBuy Frequently Asked Questions" description="Answers about BBDBuy product searches, Weidian links, warehouse QC, sizing, shipping and returns.">
+ <header class="subpage">
+  <h1 data-t="faqHeading">Frequently asked questions</h1>
+  <div class="topic-links">{topics.map(([id,en,zh]) => <a href={'#' + id}><Localized values={[en,zh]} /></a>)}</div>
+ </header>
+ <div class="reading faq-list">
+  {topics.map(([topic,title,translation]) => (
+   <section id={topic} class="faq-group">
+    <h2><Localized values={[title,translation]} /></h2>
+    {faq.filter((row) => row[1] === topic).map(([id,,en,zh,answer,translation,source]) => {
+      const [url, sourceEn, sourceZh] = sources[source];
+      return <details id={id} name="faq"><summary><Localized values={[en, zh]} /></summary><div><p><Localized values={[answer,translation]} /></p><a href={url}><Localized values={[sourceEn,sourceZh]} /></a></div></details>;
+    })}
+   </section>
+  ))}
+ </div>
+</Site>

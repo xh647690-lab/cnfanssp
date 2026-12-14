@@ -1,0 +1,5 @@
+---
+import { translationKey } from '../translation-copy.js';
+const { values } = Astro.props;
+---
+<span data-content={translationKey(values[0])}>{values[0]}</span>

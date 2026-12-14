@@ -1,0 +1,41 @@
+---
+import Site from '../layouts/Site.astro';
+import Search from '../components/Search.astro';
+import Categories from '../components/Categories.astro';
+import Catalog from '../components/Catalog.astro';
+import Localized from '../components/Localized.astro';
+import { agent, main, example, exampleImage, faq } from '../content-data.js';
+import { guides } from '../guides-data.js';
+---
+<Site>
+ <section class="hero">
+  <div class="intro">
+   <div class="eyebrow"><Localized values={["BBDBuy Spreadsheet", "BBDBuy 商品清单"]} /></div>
+   <h1 data-t="title">Find your next pick.</h1>
+   <p data-t="description">Browse the CNFansSP catalog and open the original listing when you find something you like.</p>
+   <Search />
+   <div class="source"><span></span><span data-t="source">Catalog source</span> <a href={main}>CNFansSP</a></div>
+  </div>
+  <div class="feature">
+   <a class="feature-image" href={example} aria-label="Jersey-60" data-product-label="Jersey-60"><img src={exampleImage} alt="Jersey-60" data-product-alt="Jersey-60" fetchpriority="high"></a>
+   <div class="feature-info">
+    <div><div class="feature-kicker" data-t="featured">Featured listing</div><a href={example} data-product-name="Jersey-60">Jersey-60</a><small><Localized values={["Weidian", "微店"]} /> · 7632511460</small></div>
+    <a class="button lime" href={agent + '/goods/WEIDIAN/7632511460'} data-t="buy">Open BBDBuy</a>
+   </div>
+  </div>
+ </section>
+ <Categories />
+ <Catalog />
+ <section class="section" id="faq-preview">
+  <div class="section-head"><h2 data-t="faq">FAQ</h2><a class="button outline" href="/faq/" data-t="allFaq">All questions</a></div>
+  <div class="preview-cards">
+   {faq.slice(-3).reverse().map(([id, , en, zh]) => <a class="editor-card" href={'/faq/#' + id}><h3><Localized values={[en, zh]} /></h3></a>)}
+  </div>
+ </section>
+ <section class="section" id="guides-preview">
+  <div class="section-head"><h2 data-t="guides">Guides</h2><a class="button outline" href="/guides/" data-t="allGuides">All guides</a></div>
+  <div class="preview-cards">
+   {guides.slice(0,3).map(({slug, title, summary}) => <a class="editor-card" href={'/guides/' + slug + '/'}><h3><Localized values={title}/></h3><p><Localized values={summary}/></p></a>)}
+  </div>
+ </section>
+</Site>

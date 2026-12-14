@@ -1,0 +1,9 @@
+---
+import { main } from '../content-data.js';
+const { limit = 8, heading = true } = Astro.props;
+---
+<section class="section" id="catalog" data-limit={limit}>
+ <div class="section-head">{heading && <h2 data-t="latest">Latest products</h2>}<a class="button outline" href={main + '/AllProducts/'} data-t="all">All products</a></div>
+ <p role="status" id="status" data-t="loading">Loading listings from CNFansSP…</p>
+ <div class="grid" id="products"></div>
+</section>

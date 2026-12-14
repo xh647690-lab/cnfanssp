@@ -1,0 +1,20 @@
+---
+import Site from '../../layouts/Site.astro';
+import Localized from '../../components/Localized.astro';
+import Sources from '../../components/Sources.astro';
+import { guides } from '../../guides-data.js';
+
+export function getStaticPaths() {
+  return guides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+const { guide } = Astro.props;
+---
+<Site title={guide.title[0] + ' | BBDBuy Guides'} description={guide.summary[0]}>
+ <article class="reading guide-detail">
+  <a class="text-link" href="/guides/" data-t="backGuides">All guides</a>
+  <h1><Localized values={guide.title} /></h1>
+  <p class="deck"><Localized values={guide.summary} /></p>
+  {guide.sections.map(([title, titleZh, body, bodyZh]) => <section><h2><Localized values={[title,titleZh]} /></h2><p><Localized values={[body,bodyZh]} /></p></section>)}
+  <Sources refs={guide.refs} />
+ </article>
+</Site>

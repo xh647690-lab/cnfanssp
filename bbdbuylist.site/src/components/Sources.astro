@@ -1,0 +1,12 @@
+---
+import Localized from './Localized.astro';
+import { sources } from '../content-data.js';
+const { refs } = Astro.props;
+---
+<div class="source-list">
+ <h2 data-t="references">Sources</h2>
+ <ul>{refs.map((ref) => {
+   const [url, en, zh] = sources[ref];
+   return <li><a href={url}><Localized values={[en, zh]} /></a></li>;
+ })}</ul>
+</div>

@@ -1,0 +1,10 @@
+---
+import { main } from '../content-data.js';
+---
+<form id="search" class="search-form" action={main + '/search.html'} method="get" role="search">
+ <label for="keyword" class="sr" data-t="placeholder">Search by name or item ID</label>
+ <span class="glass" aria-hidden="true"></span>
+ <input id="keyword" name="keywords" type="search" required maxlength="160" placeholder="Search by name or item ID">
+ <input type="hidden" name="channelid" value="2">
+ <button class="button lime" data-t="search">Search</button>
+</form>

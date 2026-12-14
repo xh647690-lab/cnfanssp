@@ -1,0 +1,7 @@
+---
+const { heading = true } = Astro.props;
+---
+<section class="section" id="categories">
+ {heading && <div class="section-head"><h2 data-t="categories">Categories</h2><a class="button outline" href="/categories/" data-t="allCategories">All categories</a></div>}
+ <div id="category-links" class="category-links"></div>
+</section>

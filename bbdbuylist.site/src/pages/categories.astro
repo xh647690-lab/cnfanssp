@@ -1,0 +1,9 @@
+---
+import Site from '../layouts/Site.astro';
+import Categories from '../components/Categories.astro';
+import Search from '../components/Search.astro';
+---
+<Site title="Categories | BBDBuy Spreadsheet">
+ <header class="subpage"><h1 data-t="categories">Categories</h1><Search /></header>
+ <div class="category-page"><Categories heading={false} /></div>
+</Site>
