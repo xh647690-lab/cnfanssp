@@ -9,7 +9,7 @@ const nav = [
 ];
 const pathname = Astro.url.pathname;
 const canonical = new URL(pathname, Astro.site);
-const measurementId = import.meta.env.GA4_MEASUREMENT_ID?.trim();
+const measurementId = import.meta.env.GA4_MEASUREMENT_ID?.trim() || 'G-2P0QH9QDPQ';
 const analyticsEnabled = /^G-[A-Z0-9]+$/.test(measurementId ?? '');
 ---
 <!doctype html>
