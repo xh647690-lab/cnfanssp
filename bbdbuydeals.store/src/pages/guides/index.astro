@@ -1,0 +1,13 @@
+---
+import Site from '../../layouts/Site.astro';
+import { guides, labels } from '../../content.mjs';
+---
+<Site title="Guides | BBDBuy" current="guides" titleKey="guides" description={labels.guideIntro} descriptionKey="guideIntro">
+<main class="wrap inner">
+<h1 data-t="guides">Guides</h1>
+<p class="lede" data-t="guideIntro">{labels.guideIntro}</p>
+<div class="editorial-grid guide-index">
+{guides.map(([slug,title,description]) => <a class="editorial-card" href={'/guides/'+slug+'/'}><h3 data-t={'g:'+slug}>{title}</h3><p data-t={'d:'+slug}>{description}</p></a>)}
+</div>
+</main>
+</Site>

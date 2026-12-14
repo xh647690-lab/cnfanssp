@@ -1,0 +1,12 @@
+{
+  "name": "bbdbuydeals-store",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build && node scripts/build.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.18.0"
+  }
+}
