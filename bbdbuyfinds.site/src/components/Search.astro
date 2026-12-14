@@ -1,0 +1,9 @@
+---
+import { english } from '../lib/languages.mjs';
+---
+<form class="product-search" action="https://www.cnfanssp.com/search.html" method="get" role="search">
+  <input type="hidden" name="channelid" value="2" />
+  <input name="keywords" type="search" aria-label={english.placeholder} data-label="placeholder"
+    data-placeholder="placeholder" placeholder={english.placeholder} required />
+  <button class="button" data-t="search">{english.search}</button>
+</form>

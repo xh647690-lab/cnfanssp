@@ -1,0 +1,129 @@
+---
+import { origin, register } from '../lib/catalog.mjs';
+import { english, languages } from '../lib/languages.mjs';
+import { editorialUi } from '../lib/editorial-ui.mjs';
+import { pageCopy } from '../lib/page-copy.mjs';
+import '../style.css';
+
+const { title = 'BBDBuy Spreadsheet', description = 'Browse the CNFansSP catalog before ordering through BBDBuy.', page = '', copyKeys = [], descriptionKey } = Astro.props;
+const localizedCopy = JSON.stringify(pageCopy(copyKeys)).replaceAll('<','\\u003c');
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const measurementId = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID;
+const analytics = /^G-[A-Z0-9]+$/.test(measurementId || '') ? measurementId : '';
+const ui = {...english, ...editorialUi.en};
+const nav = [['/','home'],['/catalog/','catalog'],['/categories/','categories'],['/faq/','faq'],['/guides/','guides']];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="canonical" href={canonical} />
+    {analytics && <>
+      <script is:inline async src={'https://www.googletagmanager.com/gtag/js?id=' + analytics}></script>
+      <script is:inline define:vars={{analytics}}>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { window.dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', analytics);
+      </script>
+    </>}
+    <meta name="description" content={description} data-copy-description={descriptionKey} />
+    <meta name="theme-color" content="#262019" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <title>{title}</title>
+  </head>
+  <body data-page={page}>
+    <header class="topbar">
+      <div class="wrap top-inner">
+        <a class="wordmark" href="/" aria-label="BBDBuy"><img src="/bbdbuy-logo.png" width="1086" height="228" alt="BBDBuy" /></a>
+        <nav aria-label="BBDBuy">
+          {nav.map(([href,key]) => <a href={href} aria-current={page === key ? 'page' : undefined} data-t={key}>{ui[key]}</a>)}
+        </nav>
+        <div class="header-actions">
+          <select id="locale" aria-label={ui.language} data-label="language">
+            {languages.map(([code,label]) => <option value={code}>{label}</option>)}
+          </select>
+          <a class="button register" href={register} data-t="register">{ui.register}</a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap"><slot /></main>
+    <footer><div class="wrap footer-inner"><span><bdi>BBDBuy</bdi> <span data-t="spreadsheet">Spreadsheet</span></span><a href={origin}>CNFansSP</a></div></footer>
+    <script is:inline type="application/json" id="localized-copy" set:html={localizedCopy}></script>
+    <script>
+      import { english, translations } from '../lib/languages.mjs';
+      import { editorialUi } from '../lib/editorial-ui.mjs';
+      import { productName } from '../lib/product-language.mjs';
+      const selector = document.querySelector<HTMLSelectElement>('#locale')!;
+      const copyByLocale = JSON.parse(document.querySelector('#localized-copy')!.textContent!);
+      const sourceContent = [...document.querySelectorAll<HTMLElement>('[data-copy]')].map(node => ({
+        node, key: node.dataset.copy!, english: node.textContent
+      }));
+      const page = document.body.dataset.page ?? '';
+      const description = document.querySelector<HTMLMetaElement>('meta[name="description"]')!;
+      const englishDescription = description.content;
+
+      function setLanguage(code: string) {
+        const labels = {...english, ...translations[code], ...editorialUi[code]};
+        labels.spreadsheet = code === 'en' ? 'Spreadsheet' : labels.catalog;
+        labels.weidian = code === 'zh' ? '微店' : 'Weidian';
+        const copy = copyByLocale[code] ?? {};
+        document.documentElement.lang = code;
+        document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+        for (const node of document.querySelectorAll<HTMLElement>('[data-t]')) {
+          node.textContent = labels[node.dataset.t!];
+        }
+        for (const node of document.querySelectorAll<HTMLElement>('[data-label]')) {
+          node.setAttribute('aria-label', labels[node.dataset.label!]);
+        }
+        for (const node of document.querySelectorAll<HTMLInputElement>('[data-placeholder]')) {
+          node.placeholder = labels[node.dataset.placeholder!];
+        }
+        for (const {node,key,english: text} of sourceContent) {
+          node.textContent = copy[key] ?? text;
+        }
+        for (const node of document.querySelectorAll<HTMLElement>('[data-product-name]')) {
+          const name = productName(node.dataset.productName, code, labels);
+          if (node instanceof HTMLImageElement) {
+            node.alt = name;
+          } else {
+            node.textContent = name;
+          }
+        }
+
+        const currency = new Intl.NumberFormat(code, {style:'currency',currency:'CNY',maximumFractionDigits:2});
+        for (const node of document.querySelectorAll<HTMLElement>('[data-price]')) {
+          node.textContent = currency.format(Number(node.dataset.price));
+        }
+        const siteTitle = 'BBDBuy ' + labels.spreadsheet;
+        const articleTitle = document.querySelector('[data-article-title]')?.textContent;
+        const pageTitle = articleTitle || (page === 'home' ? '' : labels[page]);
+        document.title = pageTitle ? pageTitle + ' | ' + siteTitle : siteTitle;
+        description.content = code === 'en' ? englishDescription : copy[description.dataset.copyDescription!] ?? labels.intro;
+        selector.value = code;
+      }
+
+      let language = 'en';
+      try {
+        const saved = localStorage.getItem('bbdbuy-language');
+        if (saved && [...selector.options].some(option => option.value === saved)) language = saved;
+      } catch {}
+      setLanguage(language);
+      selector.addEventListener('change', () => {
+        setLanguage(selector.value);
+        try { localStorage.setItem('bbdbuy-language', selector.value); } catch {}
+      });
+      for (const form of document.querySelectorAll<HTMLFormElement>('.product-search')) {
+        form.addEventListener('submit', event => {
+          const field = form.elements.namedItem('keywords') as HTMLInputElement;
+          field.value = field.value.trim();
+          if (!field.value) {
+            event.preventDefault();
+            field.reportValidity();
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

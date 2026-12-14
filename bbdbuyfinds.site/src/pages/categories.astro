@@ -1,0 +1,12 @@
+---
+import Site from '../layouts/Site.astro';
+import CategoryGrid from '../components/CategoryGrid.astro';
+import { english } from '../lib/languages.mjs';
+import { allProducts } from '../lib/catalog.mjs';
+---
+<Site title="Categories | BBDBuy Spreadsheet" page="categories">
+  <section class="subpage">
+    <header class="section-title"><h1 data-t="categories">{english.categories}</h1><a href={allProducts} class="subtle-link" data-t="all">{english.all}</a></header>
+    <CategoryGrid />
+  </section>
+</Site>

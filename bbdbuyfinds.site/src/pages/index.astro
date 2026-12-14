@@ -1,0 +1,73 @@
+---
+import Site from '../layouts/Site.astro';
+import Search from '../components/Search.astro';
+import Products from '../components/Products.astro';
+import CategoryGrid from '../components/CategoryGrid.astro';
+import { example, getCatalog, origin, allProducts } from '../lib/catalog.mjs';
+import { english } from '../lib/languages.mjs';
+import { editorialUi } from '../lib/editorial-ui.mjs';
+import { latestFaq, latestGuides, faqKey, guideKey } from '../lib/editorial.mjs';
+const catalog = await getCatalog();
+const copyKeys = [
+  ...latestFaq.map(([id]) => faqKey(id,'question')),
+  ...latestGuides.map(guide => guideKey(guide.slug,'title'))
+];
+---
+<Site page="home" copyKeys={copyKeys}>
+  <section class="hero">
+    <div class="hero-content">
+      <div class="source"><span></span><a href={origin}>CNFansSP</a></div>
+      <h1><bdi>BBDBuy</bdi><br /><span data-t="spreadsheet">Spreadsheet</span></h1>
+      <p data-t="intro">{english.intro}</p>
+      <Search />
+      <a href={allProducts} class="subtle-link" data-t="all">{english.all}</a>
+    </div>
+    <article class="featured">
+      <a class="feature-image" href={example.href}>
+        <img src={example.image} alt={example.title} data-product-name={example.title} fetchpriority="high" referrerpolicy="no-referrer" />
+      </a>
+      <div class="feature-info">
+        <div>
+          <span class="caption">CNFansSP · <span data-t="weidian">Weidian</span></span>
+          <h2><a href={example.href} data-product-name={example.title}>{example.title}</a></h2>
+          <span class="product-id">{example.itemId}</span>
+        </div>
+        <div class="feature-actions">
+          <strong class="price" data-price={example.price}>¥{example.price}</strong>
+          <a class="button buy" href={example.buy} data-t="buy">{english.buy}</a>
+        </div>
+      </div>
+    </article>
+  </section>
+  <section class="section">
+    <div class="section-title">
+      <h2 data-t="categories">{english.categories}</h2>
+    </div>
+    <CategoryGrid />
+  </section>
+  <section class="section">
+    <div class="section-title">
+      <h2 data-t="latest">{english.latest}</h2>
+      <a class="subtle-link" href={allProducts} data-t="all">{english.all}</a>
+    </div>
+    <Products products={catalog} />
+  </section>
+  <div class="home-editorial">
+    <section class="section">
+      <div class="section-title"><h2 data-t="faq">{english.faq}</h2></div>
+      <div class="resource-cards">
+        {latestFaq.map(([id,question]) => (
+          <article class="editor-card"><h3><a href={'/faq/#' + id} data-copy={faqKey(id,'question')}>{question}</a></h3></article>
+        ))}
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-title"><h2 data-t="guides">{editorialUi.en.guides}</h2></div>
+      <div class="resource-cards">
+        {latestGuides.map(guide => (
+          <article class="editor-card"><h3><a href={'/guides/' + guide.slug + '/'} data-copy={guideKey(guide.slug,'title')}>{guide.title}</a></h3></article>
+        ))}
+      </div>
+    </section>
+  </div>
+</Site>

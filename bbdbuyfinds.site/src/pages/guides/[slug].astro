@@ -1,0 +1,55 @@
+---
+import Site from '../../layouts/Site.astro';
+import { english } from '../../lib/languages.mjs';
+import { editorialUi } from '../../lib/editorial-ui.mjs';
+import { guides, guideKey } from '../../lib/editorial.mjs';
+export function getStaticPaths() {
+  return guides.map(guide => ({params:{slug:guide.slug},props:{guide}}));
+}
+const { guide } = Astro.props;
+const descriptionKey = guideKey(guide.slug,'intro');
+const copyKeys = [
+  guideKey(guide.slug,'title'), descriptionKey,
+  ...guide.sections.flatMap((_, index) => [
+    guideKey(guide.slug,'heading'+index),guideKey(guide.slug,'paragraph'+index)
+  ])
+];
+const sourceLabels = {
+  'CNFansSP · All Products': ['CNFansSP','catalog'],
+  'CNFansSP · Jersey-60': ['CNFansSP','details'],
+  'Weidian · Jersey-60': ['','weidian'],
+  'BBDBuy Help Center': ['BBDBuy','faq'],
+  'BBDBuy registration': ['BBDBuy','register'],
+  'BBDSpread · How to Buy': ['BBDSpread','guides'],
+  'BBDSpread · Track Parcel': ['BBDSpread',''],
+  'BBDBuy Spreadsheet · Tools': ['bbdbuy.net',''],
+  'BBDBuy Spreadsheet · Order Journey': ['bbdbuy.spreadsheet.tv','guides'],
+  'QCItems · BBDBuy QC Finder': ['QCItems',''],
+  'ImgQC · Agent Link Converter': ['ImgQC',''],
+  'Kakobuy Picklist · Catalog categories and search': ['Kakobuy Picklist','catalog']
+};
+---
+<Site title={guide.title + ' | BBDBuy Spreadsheet'} description={guide.intro} page="guides" copyKeys={copyKeys} descriptionKey={descriptionKey}>
+  <article class="subpage reading article">
+    <p><a class="subtle-link" href="/guides/" data-t="backGuides">{editorialUi.en.backGuides}</a></p>
+    <h1 data-copy={guideKey(guide.slug,'title')} data-article-title>{guide.title}</h1>
+    <p class="article-intro" data-copy={guideKey(guide.slug,'intro')}>{guide.intro}</p>
+    {guide.sections.map(([heading,paragraph],i) => (
+      <section>
+        <h2 data-copy={guideKey(guide.slug,'heading'+i)}>{heading}</h2>
+        <p data-copy={guideKey(guide.slug,'paragraph'+i)}>{paragraph}</p>
+      </section>
+    ))}
+    <section class="article-sources">
+      <h2 data-t="sources">{editorialUi.en.sources}</h2>
+      <ul>{guide.sources.map(([label,url]) => {
+        const [brand,key] = sourceLabels[label];
+        const text = key === 'weidian' ? 'Weidian' : english[key] ?? editorialUi.en[key];
+        return <li><a href={url} class="subtle-link">
+          {brand && <bdi>{brand}</bdi>}{brand && key && ' · '}
+          {key && <span data-t={key}>{text}</span>}
+        </a></li>;
+      })}</ul>
+    </section>
+  </article>
+</Site>

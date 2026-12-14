@@ -1,0 +1,15 @@
+---
+import Site from '../layouts/Site.astro';
+import Products from '../components/Products.astro';
+import Search from '../components/Search.astro';
+import { english } from '../lib/languages.mjs';
+import { allProducts, example, getCatalog } from '../lib/catalog.mjs';
+const products = [example, ...await getCatalog()];
+---
+<Site title="Catalog | BBDBuy Spreadsheet" page="catalog">
+  <section class="subpage">
+    <header class="section-title"><h1 data-t="catalog">{english.catalog}</h1><a href={allProducts} class="subtle-link" data-t="all">{english.all}</a></header>
+    <Search />
+    <Products products={products} />
+  </section>
+</Site>

@@ -1,0 +1,9 @@
+---
+import { categories, origin } from '../lib/catalog.mjs';
+import { english } from '../lib/languages.mjs';
+---
+<div class="category-grid">
+  {categories.map(([key,path]) => (
+    <a class="category" href={origin + path}><span data-t={key}>{english[key]}</span><span aria-hidden="true">›</span></a>
+  ))}
+</div>

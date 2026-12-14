@@ -1,0 +1,19 @@
+---
+import Site from '../../layouts/Site.astro';
+import { editorialUi } from '../../lib/editorial-ui.mjs';
+import { guides, guideKey } from '../../lib/editorial.mjs';
+const copyKeys = guides.flatMap(({slug}) => [guideKey(slug,'title'),guideKey(slug,'intro')]);
+---
+<Site title="Guides | BBDBuy Spreadsheet" page="guides" copyKeys={copyKeys}>
+  <section class="subpage">
+    <h1 data-t="guides">{editorialUi.en.guides}</h1>
+    <div class="guide-grid">
+      {guides.map(guide => (
+        <article class="editor-card">
+          <h2><a href={'/guides/' + guide.slug + '/'} data-copy={guideKey(guide.slug,'title')}>{guide.title}</a></h2>
+          <p data-copy={guideKey(guide.slug,'intro')}>{guide.intro}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</Site>

@@ -1,0 +1,18 @@
+---
+import { english } from '../lib/languages.mjs';
+const { products } = Astro.props;
+---
+<div class="products">
+  {products.map(product => (
+    <article class:list={["product", {"product-text": !product.image}]}>
+      {product.image && <a class="product-image" href={product.href}>
+        <img src={product.image} alt={product.title} data-product-name={product.title} loading="lazy" referrerpolicy="no-referrer" />
+      </a>}
+      <div class="product-info">
+        <h3><a href={product.href} data-product-name={product.title}>{product.title}</a></h3>
+        {product.price && <strong class="price" data-price={product.price}>¥{product.price}</strong>}
+        <a href={product.href} class="subtle-link" data-t="details">{english.details}</a>
+      </div>
+    </article>
+  ))}
+</div>
