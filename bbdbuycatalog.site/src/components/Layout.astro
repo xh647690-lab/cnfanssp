@@ -1,0 +1,56 @@
+---
+import {origin, brandLogo, favicon} from '../lib/catalog.mjs';
+const {title='BBDBuy Spreadsheet', zhTitle='BBDBuy 商品目录', description='Browse the CNFansSP catalog and BBDBuy buying guides.'} = Astro.props;
+const nav = [
+  ['/catalog/','catalogNav','Products'],
+  ['/categories/','categories','Categories'],
+  ['/faq/','faq','FAQ'],
+  ['/guides/','guides','Guides']
+];
+const pathname = Astro.url.pathname;
+const canonical = new URL(pathname, Astro.site);
+const measurementId = import.meta.env.GA4_MEASUREMENT_ID?.trim();
+const analyticsEnabled = /^G-[A-Z0-9]+$/.test(measurementId ?? '');
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href={canonical.href} />
+  {analyticsEnabled && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}></script>}
+  {analyticsEnabled && <script is:inline define:vars={{ measurementId }}>
+    if (location.hostname === 'bbdbuycatalog.site') {
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', measurementId);
+    }
+  </script>}
+  <meta name="description" content={description} />
+  <title data-en={title} data-zh={zhTitle}>{title}</title>
+  <link rel="icon" href={favicon} />
+  <link rel="stylesheet" href="/catalog.css" />
+</head>
+<body>
+  <header class="top"><div class="wrap bar">
+    <a href="/" class="brand"><img src={brandLogo} alt="BBDBUY" width="128" height="27" /></a>
+    <nav class="main-nav" aria-label="Main navigation" data-en-label="Main navigation" data-zh-label="主导航">
+      {nav.map(([href, key, label]) => <a href={href} aria-current={pathname.startsWith(href) ? 'page' : undefined} data-t={key}>{label}</a>)}
+    </nav>
+    <div class="actions">
+      <label class="lang">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18m0-18a15 15 0 000 18"/></svg>
+        <select id="language" aria-label="Language"><option value="en">English</option></select>
+      </label>
+      <a class="button signup" href="/register/" aria-current={pathname === '/register/' ? 'page' : undefined} data-t="register">Register</a>
+    </div>
+  </div></header>
+  <main class:list={['wrap', pathname === '/' ? 'home-main' : 'inside-main']}>
+    <p id="language-status" role="status" hidden></p>
+    <slot />
+  </main>
+  <footer><div class="wrap foot"><a href="/" class="footer-brand">BBDBUY <span data-t="brand">Spreadsheet</span></a><a href={origin} data-t="source">Product listings and images from CNFansSP.</a></div></footer>
+  <script is:inline type="module" src="/catalog.js"></script>
+</body>
+</html>

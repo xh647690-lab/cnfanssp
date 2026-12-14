@@ -1,0 +1,11 @@
+---
+import Layout from '../components/Layout.astro';
+import {register} from '../lib/catalog.mjs';
+---
+<Layout title="Register for BBDBuy" zhTitle="注册 BBDBuy">
+  <header class="inside-head">
+    <h1 data-t="register">Register</h1>
+    <p data-t="registerText">Create your account on the official BBDBuy website.</p>
+    <a class="button inside-action" href={register} data-t="registerOfficial">Continue to BBDBuy</a>
+  </header>
+</Layout>

@@ -1,0 +1,13 @@
+---
+import Layout from '../../components/Layout.astro';
+import {guides} from '../../lib/content.mjs';
+---
+<Layout title="BBDBuy buying guides" zhTitle="BBDBuy 购物指南" description="Practical BBDBuy guides covering links, registration, warehouse QC, shipping and returns.">
+  <header class="inside-head"><h1 data-t="guides">Guides</h1><p data-en="Buying, QC and shipping guides for BBDBuy." data-zh="BBDBuy 代购、验货和发货指南。">Buying, QC and shipping guides for BBDBuy.</p></header>
+  <div class="guide-index">
+    {guides.map(guide => <a class="reading-card guide-card" href={'/guides/' + guide.slug + '/'}>
+      <h2 data-en={guide.title} data-zh={guide.zhTitle}>{guide.title}</h2>
+      <p data-en={guide.summary} data-zh={guide.zhSummary}>{guide.summary}</p>
+    </a>)}
+  </div>
+</Layout>

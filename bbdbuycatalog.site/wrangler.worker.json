@@ -1,0 +1,10 @@
+{
+  "name": "bbdbuycatalog-site",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-14",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/catalog-source"]
+  }
+}

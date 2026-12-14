@@ -1,0 +1,17 @@
+---
+import Layout from '../components/Layout.astro';
+import Categories from '../components/Categories.astro';
+import Search from '../components/Search.astro';
+import {catalog} from '../lib/catalog.mjs';
+---
+<Layout title="BBDBuy categories" zhTitle="BBDBuy 商品分类">
+  <header class="inside-head">
+    <h1 data-t="categories">Categories</h1>
+    <p data-t="source">Product listings and images from CNFansSP.</p>
+    <Search />
+  </header>
+  <section class="inside-section">
+    <Categories />
+    <a class="button outlined inside-action" href={catalog} data-t="all">Browse all products</a>
+  </section>
+</Layout>
