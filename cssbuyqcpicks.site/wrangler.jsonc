@@ -1,0 +1,9 @@
+{
+  "name": "cssbuyqcpicks-site",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-15",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "cssbuyqcpicks.site", "custom_domain": true }
+  ]
+}
