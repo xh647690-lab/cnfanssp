@@ -1,0 +1,5 @@
+name = "cssbuycollections-site"
+main = "worker.js"
+compatibility_date = "2026-12-15"
+workers_dev = true
+routes = [{ pattern = "cssbuycollections.site", custom_domain = true }]
