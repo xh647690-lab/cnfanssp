@@ -1,0 +1,1 @@
+{"name":"cssbuycollections-store","private":true,"type":"module","scripts":{"build":"node build.mjs","deploy":"npx wrangler deploy"}}

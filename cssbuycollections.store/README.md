@@ -1,0 +1,2 @@
+# cssbuycollections.store
+Independent CSSBuy collection catalog using CNFansSP live upstream product data. 22 language dictionaries; 24 FAQs; 10 original guides. Build: node build.mjs. Deploy this folder only as cssbuycollections-store. Sitemap /sitemap.xml: 15 primary URLs. Optional per-site Worker variables GA_MEASUREMENT_ID, GSC_VERIFICATION and BING_VERIFICATION; never reuse these from another domain.
