@@ -2,3 +2,6 @@ name = "cssbuylist-store"
 main = "dist/server/index.js"
 compatibility_date = "2026-12-14"
 workers_dev = false
+
+[vars]
+GA4_MEASUREMENT_ID = "G-MSR03VYNM1"
