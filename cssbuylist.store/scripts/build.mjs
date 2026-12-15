@@ -1,6 +1,7 @@
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import english from '../src/english.mjs';
+import { featuredProducts } from '../src/content.mjs';
 import { locales } from '../src/localization.mjs';
 
 const editorialDictionaries = {};
@@ -55,7 +56,7 @@ assets['/robots.txt'] = {
   type:'text/plain; charset=utf-8',
   body:'User-agent: *\nDisallow: /api/\nSitemap: ' + siteOrigin + '/sitemap.xml\n',
 };
-const catalog = (await readFile('worker/catalog.mjs','utf8')).replaceAll('export function ', 'function ').replaceAll('export async function ', 'async function ');
+const catalog = (await readFile('worker/catalog.mjs','utf8')).replace("import { featuredProducts } from '../src/content.mjs';", '').replaceAll('export function ', 'function ').replaceAll('export async function ', 'async function ');
 const worker = (await readFile('worker/index.mjs','utf8')).replace("import { getCatalog } from './catalog.mjs';", '');
 await mkdir('dist/server',{recursive:true});
 const localization = (await readFile('src/localization.mjs','utf8')).replace(/^export /gm, '');
@@ -63,5 +64,6 @@ const localizePage = await readFile('worker/localization.mjs','utf8');
 await writeFile('dist/server/index.js', [
   'const assets = ' + JSON.stringify(assets) + ';',
   'const editorialDictionaries = ' + JSON.stringify(editorialDictionaries) + ';',
+  'const featuredProducts = ' + JSON.stringify(featuredProducts) + ';',
   catalog, localization, localizePage, worker,
 ].join('\n'));

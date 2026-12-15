@@ -115,19 +115,23 @@ function renderProducts(products) {
   });
   document.querySelector('#products').replaceChildren(...nodes);
 }
+const featuredImage = document.querySelector('[data-feature] img');
+featuredImage?.addEventListener('error', () => featuredImage.remove(), { once:true });
+
 const productGrid = document.querySelector('#products');
 if (productGrid) {
   const status = document.querySelector('#status');
   try {
     const response = await fetch('/api/catalog');
     if (!response.ok) throw new Error('Catalog unavailable');
-    const { products } = await response.json();
+    const { products, live } = await response.json();
     if (!products.length) throw new Error('Catalog empty');
-    renderProducts(products.slice(0, Number(productGrid.dataset.limit)));
-    status.hidden = true;
+    if (live) renderProducts(products.slice(0, Number(productGrid.dataset.limit)));
+    status.hidden = live;
+    status.dataset.t = 'fallback';
     const feature = document.querySelector('[data-feature]');
     const matchingProduct = feature && products.find(product => product.url === feature.href);
-    if (matchingProduct?.image) {
+    if (matchingProduct?.image && !feature.querySelector('img')) {
       const image = new Image();
       image.dataset.productName = matchingProduct.name;
       image.loading = 'eager';

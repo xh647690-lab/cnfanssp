@@ -1,6 +1,7 @@
 ---
 import Site from '../layouts/Site.astro';
 import Categories from '../components/Categories.astro';
+import Products from '../components/Products.astro';
 import Search from '../components/Search.astro';
 import { labels, main } from '../content.mjs';
 ---
@@ -10,6 +11,7 @@ import { labels, main } from '../content.mjs';
 <p class="lede" data-t="categoriesIntro">{labels.categoriesIntro}</p>
 <Search />
 <Categories />
+<section class="catalog"><h2 data-t="latest">Latest products</h2><Products limit={8} /></section>
 <p><a class="outline" href={main+'/AllProducts/'} data-t="all">View all products</a></p>
 </main>
 </Site>

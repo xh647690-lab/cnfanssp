@@ -3,6 +3,20 @@ export const register = "https://www.cssbuy.com/register";
 export const item = main + "/AllProducts/6667.html";
 export const buy = "https://www.cssbuy.com/shop/goodsDetail?type=micro&id=7632511460";
 
+// Previously observed CNFansSP listings and their original image URLs.
+export const featuredProducts = [
+  [6667, 'Jersey-60', 99, '1-26043021142K50.jpg'],
+  [6666, 'Jersey-59', 99, '1-260430211425539.jpg'],
+  [6665, 'Jersey-58', 99, '1-260430211423422.jpg'],
+  [6664, 'Jersey-57', 99, '1-2604302114224a.jpg'],
+  [6663, 'Jersey-56', 180, '1-260430211421Z1.jpg'],
+].map(([id,name,price,image]) => ({
+  url: main + '/AllProducts/' + id + '.html',
+  name,
+  price,
+  image: 'https://cnfanssp.com/uploads/allimg/20260430/' + image,
+}));
+
 export const categories = [
   ['shoes','Shoes'], ['hoodies-sweaters','Hoodies'], ['t-shirts','T-shirts'], ['jackets','Jackets'],
   ['pants-shorts','Pants'], ['headwear','Headwear'], ['accessories','Accessories'], ['Jersey','Jerseys'],

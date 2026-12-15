@@ -1,7 +1,15 @@
 ---
-import { main } from '../content.mjs';
+import { main, featuredProducts } from '../content.mjs';
 const { limit = 10 } = Astro.props;
 ---
 <p id="status" class="muted" aria-live="polite" data-t="loading">Loading catalog…</p>
-<div class="grid" id="products" data-limit={limit}></div>
+<div class="grid" id="products" data-limit={limit}>
+  {featuredProducts.slice(0, limit).map(product => (
+    <a class="product" href={product.url}>
+      <span class="media"><img src={product.image} alt="" loading="lazy" /></span>
+      <span class="info"><strong data-product-name={product.name}>{product.name}</strong><span class="price" data-price={product.price}>¥{product.price}</span></span>
+      <span class="detail" data-t="details">View details</span>
+    </a>
+  ))}
+</div>
 <noscript><a href={main+'/AllProducts/'}>CNFansSP</a></noscript>

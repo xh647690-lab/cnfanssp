@@ -3,7 +3,7 @@ import Site from '../layouts/Site.astro';
 import Search from '../components/Search.astro';
 import Categories from '../components/Categories.astro';
 import Products from '../components/Products.astro';
-import { item, buy, guides, faqs, labels } from '../content.mjs';
+import { item, buy, featuredProducts, guides, faqs, labels } from '../content.mjs';
 const latestFaq = faqs.slice(-3).reverse();
 const latestGuides = guides.slice(-3).reverse();
 ---
@@ -17,7 +17,7 @@ const latestGuides = guides.slice(-3).reverse();
 <a class="outline" href="/catalog/" data-t="browse">Browse products</a>
 </div>
 <figure class="feature">
-<a href={item} class="feature-img" data-feature data-product-name="Jersey-60" aria-label="Jersey-60"><span class="image-fallback" data-product-name="Jersey-60">Jersey-60</span></a>
+<a href={item} class="feature-img" data-feature data-product-name="Jersey-60" aria-label="Jersey-60"><span class="image-fallback" data-product-name="Jersey-60">Jersey-60</span><img src={featuredProducts[0].image} data-product-name="Jersey-60" alt="Jersey-60" width="400" height="300" fetchpriority="high" /></a>
 <figcaption><div><strong data-product-name="Jersey-60">Jersey-60</strong><small>CNFansSP · 7632511460</small></div><a href={buy} class="button small" data-t="buy">Buy on CSSBuy</a></figcaption>
 </figure>
 </section>
