@@ -2,7 +2,7 @@ import { buy, catalog, item, marketplace, register, searchURL } from './catalog.
 
 export const sources = {
   catalog: ['CNFansSP catalog', catalog, 'CNFansSP 商品目录'],
-  search: ['CSSBuy search example', searchURL('jersey'), 'CSSBuy 搜索示例'],
+  search: ['CNFansSP search example', searchURL('Jersey'), 'CNFansSP 搜索示例'],
   jersey: ['CNFansSP Jersey-60', item, 'CNFansSP Jersey-60 商品详情'],
   weidian: ['Weidian seller page', marketplace, '微店卖家页面'],
   help: ['CSSBuy Help Center', 'https://www.cssbuy.com/shop/helpCenter?id=77', 'CSSBuy 帮助中心'],
@@ -21,7 +21,7 @@ export const sources = {
 
 const faqRows = [
   ['What is the CSSBuy spreadsheet?', 'CSSBuy 商品目录是什么？', 'It is a browsing directory with CNFansSP listings. Review the source listing here, then use CSSBuy to manage any order.', '这是使用 CNFansSP 商品数据的浏览目录。先核对原始商品信息，再到 CSSBuy 管理订单。', 'catalog'],
-  ["Where do CSSBuy search results open?", "CSSBuy 搜索结果在哪里打开？", "The search box opens CSSBuy’s keyword results with your query filled in. CSSBuy may require sign-in and acceptance of its search conditions to display listings.", "输入关键词后会跳到 CSSBuy 对应结果页。展示具体商品前，CSSBuy 可能要求登录并同意搜索服务条款。", "search"],
+  ['Where do search results open?', '搜索结果在哪里打开？', 'The search box opens matching results on CNFansSP. Try Jersey for the sample product.', '搜索框会打开 CNFansSP 对应的结果页。可输入 Jersey 查找示例商品。', 'search'],
   ["Where do category links go?", "分类链接跳到哪里？", "They open the matching category on CNFansSP. Use the main catalog when you want to browse across categories.", "分类链接打开 CNFansSP 的对应分类。跨分类浏览时可以进入主站的全部商品。", "catalog"],
   ['Where do product details open?', '商品详情在哪里打开？', 'The product name and detail button open the CNFansSP page. Find the original marketplace link beside the product ID.', '点击商品名或详情按钮会打开 CNFansSP。商品 ID 附近可以查看原始平台链接。', 'jersey'],
   ['Which ID identifies Jersey-60?', 'Jersey-60 的商品 ID 是什么？', 'The Weidian item ID is 7632511460. CNFansSP uses 6667 in its own detail URL.', '微店商品 ID 是 7632511460。CNFansSP 详情页地址使用编号 6667。', 'jersey'],
@@ -55,7 +55,7 @@ export const guides = [
     title:'How to use the CSSBuy spreadsheet', zhTitle:'怎样用 CSSBuy 商品目录找货',
     summary:'Turn a product search into a verified shortlist using CNFansSP and the original seller listing.', zhSummary:'用 CNFansSP 搜索和卖家原页建立可核实的商品清单。',
     sections:[
-      ["Search by product type", "用商品类型搜索", "Search for jersey on CSSBuy and see that the result heading matches your keyword. Sign in if CSSBuy asks, then compare the marketplace tabs. If you already have a CNFansSP entry, use it to recover the seller URL and paste that URL into CSSBuy, which is useful when several listings use the same photos.", "在 CSSBuy 搜索 jersey，先核对结果页标题中的关键词。按官网提示登录后，可以在不同平台标签之间比较。手上已有 CNFansSP 条目时，可从中提取卖家链接，再粘贴到 CSSBuy，避免把使用同一张图片的其他商品当成目标。"],
+      ['Start with a short search','从短关键词开始','Enter an item type such as Jersey in the search box. CNFansSP opens a matching results page. If the query is broad, open the category first and compare a few listings. Save the individual product URLs so you can return to the same items after comparing images and prices.','在搜索框输入 Jersey 这样的商品类型，CNFansSP 会打开对应结果页。如果范围太宽，先进入对应分类，再选几件对比。保存各自的商品详情地址，方便看完图片和标价后回到同一件商品。'],
       ['Match the original seller listing','核对卖家原页','Use Jersey-60 as a worked example. The catalog detail page ends in 6667.html, while the original Weidian listing uses item ID 7632511460. Keep both URLs in your shortlist. This avoids sending a catalog page to a purchasing agent that expects a marketplace link.','以 Jersey-60 为例，目录详情页以 6667.html 结尾，微店商品 ID 则是 7632511460。把两条地址都保留在清单中，避免把目录页链接误填到需要原始卖家地址的代购平台。'],
       ['Compare before ordering','提交订单前做最后一次比对','Compare the seller name, current SKU, stock and shipping within China. A different color may have a different price. If a card shows an older price, replace it in your shortlist with the amount for the exact SKU and note when you checked it.','核对卖家、当前规格、库存和中国境内运费。不同颜色可能有不同价格。如果目录卡片显示较早的价格，就在清单中写下目标规格的现价和核对时间。']
     ], refs:['catalog','search','jersey','researchComparison']

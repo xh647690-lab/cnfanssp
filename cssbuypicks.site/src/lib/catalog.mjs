@@ -1,7 +1,8 @@
 export const origin = 'https://www.cnfanssp.com';
 export const cssbuyOrigin = 'https://www.cssbuy.com';
-export const search = cssbuyOrigin + '/shop/shopSearch';
-export const searchURL = (query) => search + '?' + new URLSearchParams({ search: query, type: 'text' });
+export const search = origin + '/search.html';
+export const searchChannel = '2';
+export const searchURL = (query) => search + '?' + new URLSearchParams({ channelid: searchChannel, keywords: query });
 export const catalog = origin + '/AllProducts/';
 export const register = cssbuyOrigin + '/login/register?pageType=create';
 export const brandLogo = 'https://assets.cssbuy.com/static/icon/logo.svg';

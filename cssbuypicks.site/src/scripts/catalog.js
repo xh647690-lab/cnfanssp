@@ -126,7 +126,7 @@ select.replaceChildren(...Object.entries(localeText).map(([code, words]) => new 
 
 for (const form of searchBoxes) {
   form.addEventListener('submit', event => {
-    const input = form.elements.search;
+    const input = form.elements.keywords;
     input.value = input.value.trim();
     if (!input.value) {
       event.preventDefault();
@@ -151,8 +151,8 @@ function setLanguage(code) {
   document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
   select.setAttribute('aria-label', words.language);
   for (const search of searchBoxes) {
-    search.elements.search.placeholder = words.placeholder;
-    search.elements.search.setAttribute('aria-label', words.search);
+    search.elements.keywords.placeholder = words.placeholder;
+    search.elements.keywords.setAttribute('aria-label', words.search);
   }
   for (const element of translatableText) {
     element.textContent = dictionary?.[element.dataset.en] ?? element.dataset[code] ?? element.dataset.en;
