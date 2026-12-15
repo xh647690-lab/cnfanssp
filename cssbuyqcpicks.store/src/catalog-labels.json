@@ -1,0 +1,20 @@
+{
+  "/shoes": ["Shoes", "鞋类"],
+  "/hoodies-sweaters": ["Hoodies and sweaters", "卫衣和毛衣"],
+  "/t-shirts": ["T-shirts", "T 恤"],
+  "/jackets": ["Jackets", "外套"],
+  "/pants-shorts": ["Pants and shorts", "长裤和短裤"],
+  "/headwear": ["Headwear", "帽饰"],
+  "/accessories": ["Accessories", "配饰"],
+  "/jersey": ["Jerseys", "球衣"],
+  "/electronics": ["Electronics", "电子产品"],
+  "/other-stuff": ["Other items", "其他商品"],
+  "/short-sets": ["Short sets", "短裤套装"],
+  "Jersey": ["Jersey", "球衣"],
+  "Shoes": ["Shoes", "鞋类"],
+  "Hoodie": ["Hoodie", "连帽卫衣"],
+  "T-Shirts": ["T-shirt", "T 恤"],
+  "Jackets": ["Jacket", "外套"],
+  "Electronics": ["Electronics", "电子产品"],
+  "Weidian": ["Weidian", "微店"]
+}

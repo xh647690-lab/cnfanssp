@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- production head -->
+<meta name="description" content="Browse the CNFansSP product catalog and open your selection on CSSBuy.">
+<title>CSSBuy Spreadsheet</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap header">
+    <a class="brand" href="/" aria-label="CSSBuy"><img src="/cssbuy-logo.svg" width="120" height="33" alt="CSSBuy"></a>
+    <nav><a href="/" data-i="home">Home</a><a href="/catalog/" data-i="catalog">Catalog</a><a href="/categories/" data-i="categories">Categories</a><a href="/faq/" data-i="faq">FAQ</a><a href="/guides/" data-i="guides">Guides</a></nav>
+    <div class="tools">
+      <select id="language" aria-label="Language"></select>
+      <a class="button register" href="/register/" data-i="register">Register</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section id="hero" class="hero">
+    <div class="hero-copy">
+      <h1 data-i="title">CSSBuy Spreadsheet</h1>
+      <p data-i="intro">Browse the CNFansSP catalog and open your picks on CSSBuy.</p>
+      <form action="https://www.cnfanssp.com/search.html" role="search">
+        <span class="search-icon" aria-hidden="true"></span>
+        <input type="search" name="keywords" required maxlength="200" placeholder="Search products" aria-label="Search products">
+        <input type="hidden" name="channelid" value="2">
+        <button class="button" data-i="search">Search</button>
+      </form>
+      <a class="quiet" href="https://www.cnfanssp.com/AllProducts/" data-i="all">View full catalog</a>
+    </div>
+    <div class="sample">
+      <p class="sample-label" data-i="example">Example listing</p>
+      <p id="sample-title" class="sample-title">7632511460</p>
+      <p id="sample-market" class="sample-market" data-local-text="Weidian">Weidian</p>
+      <div class="sample-actions">
+        <a href="https://www.cnfanssp.com/AllProducts/6667.html" data-i="detail">View details</a>
+        <a href="https://www.cssbuy.com/shop/goodsDetail?type=micro&amp;id=7632511460" data-i="buy">Open on CSSBuy</a>
+      </div>
+    </div>
+  </section>
+  <section id="category-section" class="listing">
+    <div class="section-head"><h2 id="category-heading" data-i="categories">Categories</h2><a href="https://www.cnfanssp.com/AllProducts/" data-i="all">View full catalog</a></div>
+    <div id="category-list" class="category-list"></div>
+  </section>
+  <section id="product-section" class="listing">
+    <div class="section-head"><h2 id="product-heading" data-i="featured">Featured products</h2><a href="https://www.cnfanssp.com/AllProducts/" data-i="all">View full catalog</a></div>
+    <div id="products" class="products"></div>
+    <div id="product-pages" class="pagination"></div>
+  </section>
+  <!-- editorial -->
+
+</main>
+<footer><div class="wrap"><a class="brand" href="/">CSSBuy</a><a href="https://www.cnfanssp.com/">CNFansSP</a></div></footer>
+</body>
+</html>

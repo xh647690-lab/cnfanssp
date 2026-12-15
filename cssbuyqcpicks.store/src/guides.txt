@@ -1,0 +1,99 @@
+cssbuy-spreadsheet|CSSBuy spreadsheet|https://cssbuy.org/faq|https://www.cnfanssp.com/AllProducts/
+CSSBuy Spreadsheet: From a CNFansSP Find to the Right Listing|CSSBuy 商品表格指南：从 CNFansSP 找到对应卖家商品
+Build a shortlist that keeps the seller link, SKU and reference price together.|把卖家原链接、规格和参考价一起记入选品清单。
+Start with the catalog and category|先用目录和分类定位
+Search Jersey-60 or select the jersey category. Open the matching card on CNFansSP and save its full detail URL. If two listings look alike, track them as separate candidates until you have read their original marketplace pages. This makes it easier to compare them later without relying on a thumbnail.|搜索 Jersey-60，或点进球衣分类。打开 CNFansSP 商品卡，保存完整详情地址。两款商品外观相似时，分别记为候选，再逐条核对原平台页面，方便后续比价。
+Keep the two identifiers visible|记清主站编号与平台 ID
+For this example, 6667 is the CNFansSP detail-page number and 7632511460 is the Weidian item ID. Copy the seller URL from the detail page and keep it next to your choice of color and size. The catalog price can help you compare options, while the seller and CSSBuy pages show the current order screen.|以示例为例，6667 是主站详情编号，7632511460 是微店商品 ID。从详情页复制卖家链接，和所选颜色尺码记在一起。表格价格用于比较，卖家与 CSSBuy 显示当前商品和订单信息。
+Check the agent view against the source|打开代理页后回对原链接
+Compare the variant name and quantity on CSSBuy with your shortlist. If the ordering view and source disagree, revisit the seller or leave a precise question on CSSBuy. This preview sends orders to CSSBuy and reads its catalog data from CNFansSP.|把 CSSBuy 中的规格名称和数量与清单对照。若下单页与原商品有出入，回查卖家页，或在 CSSBuy 留下具体问题。本站从 CNFansSP 读取商品目录，购买由 CSSBuy 处理。
+@@
+cssbuy-weidian-link|CSSBuy Weidian link converter|https://pandaback.cc/en/agents/cssbuy|https://m.cssbuy.com/buyforme
+CSSBuy Weidian Links: What type=micro Means|CSSBuy 微店购买链接：type=micro 是什么意思
+Convert the Weidian item ID without losing its marketplace.|转换微店商品时，保留商品 ID 和所属平台。
+Extract the item, not the shop|提取商品地址而不是店铺地址
+Open the seller listing and read its itemID value. In the Jersey-60 example, the source seller address contains itemID=7632511460. A short share link may need to be opened before the item identifier becomes visible. Keep the original seller address for comparison.|在卖家商品页读出 itemID。Jersey-60 的原地址包含 itemID=7632511460。短分享链接可能要先展开才看得到编号。请同时保存原卖家链接用于比对。
+Check the CSSBuy route|核对 CSSBuy 地址
+The desktop CSSBuy product route uses /shop/goodsDetail?type=micro&id=7632511460 for this example. The micro value marks the Weidian source. The mobile route can use a different path for the same ID, so match the marketplace and ID when checking a shared link.|示例的 CSSBuy 电脑端路径为 /shop/goodsDetail?type=micro&id=7632511460。micro 对应微店。移动端可能使用不同路径，因此核对分享链接时要同时看平台与 ID。
+Recover a link that fails to load|商品链接打开失败怎么处理
+If CSSBuy presents a browser check, follow the official prompt. If the item still does not appear, check the seller listing and paste the complete source URL in CSSBuy search. If import fails and the seller page is available, read CSSBuy’s Expert Buy instructions for the next step.|如果 CSSBuy 显示浏览器验证，请按官网提示操作。商品仍未显示时，先核对卖家页，再把原始完整链接粘贴到 CSSBuy 搜索。卖家页有效但导入失败时，参照官方 Expert Buy 指引。
+@@
+cssbuy-shipping-calculator|CSSBuy shipping calculator|https://www.cssbuy.com/?action=estimates&go=page|https://cssbuyhome.com/guides/
+CSSBuy Shipping Calculator: Compare Routes on the Same Inputs|CSSBuy 运费计算器：用同一组数据比较线路
+Capture the package dimensions and route rules before comparing quotes.|先整理包裹外尺寸和线路规则，再比较运费。
+Prepare the packed measurements|准备打包后的实际数据
+Write down the destination, packed scale weight and the three outer dimensions. If the warehouse has not packed the parcel, treat those measurements as estimates. Note any contents that could affect line eligibility and replace your estimate after packing.|记下目的地、打包实重和外箱三边。仓库还没有完成打包时，先标记为预估。记录可能影响线路资格的商品属性，打包后用实测值替换。
+Compare similar quotes|统一报价条件
+Enter the same inputs for each route. Compare the billed weight, available service, delivery estimate and any optional packaging or insurance under the same conditions. If two routes use different billing rules, use each quote’s stated rule instead of assuming that a light box will be cheap.|对每条线路使用相同输入，逐项对照计费重量、可选服务、时效估计及包装或保险。遇到计费规则不同的线路，用各自报价列明的规则判断，不能只看实重。
+Reconcile estimate and final freight|核对预付与最终运费
+CSSBuy’s official guide describes an estimated shipping deposit and a later calculation based on the measured package. Save the parcel reference, shown deposit and final quote. When the figures differ, compare the recorded dimensions, route and selected services to find the reason.|CSSBuy 官方指引区分预计运费预付额与按测量结果计算的最终运费。保存包裹号、预付额与最终报价。金额变化时对照尺寸、线路与所选项目。
+@@
+cssbuy-buy-for-me|how to order with CSSBuy Buy For Me|https://m.cssbuy.com/buyforme|https://cssbuy.co.uk/guide/
+How to Order With CSSBuy Buy For Me|CSSBuy Buy For Me 下单流程
+Follow one item through its purchase, warehouse receipt and parcel selection.|按购买、仓库收货和包裹提交逐步核对一件商品。
+Submit the correct item|提交准确的商品规格
+Paste the seller URL into the CSSBuy search field. Compare the resolved item with the seller listing, including variant, size and order quantity. Some 1688 sellers have a minimum quantity, so verify that the chosen option and order meet the seller’s terms.|在 CSSBuy 搜索栏粘贴卖家链接。把解析出的商品与卖家页对照，检查款式、尺码和数量。部分 1688 卖家有起订量，要核对所选规格与订单是否符合条件。
+Follow the purchase record|查看购买记录
+Read the item amount and domestic delivery amount before paying. As CSSBuy handles the purchase, use Add Note on the order for changes or missing information. Keep the order number with your original link so a variant question can be resolved against the same listing.|付款前查看商品金额与国内运费。CSSBuy 处理代购期间，遇到修改或信息缺失，可在订单中 Add Note。把订单号与原链接放在一起，方便核对规格。
+Review intake before choosing delivery|入库检查后选择发货
+When the warehouse item appears, review the available inspection photos before placing it in a parcel. Confirm your destination and compare eligible routes using the prepared package. The parcel is tracked independently of the seller’s domestic shipment.|仓库条目出现后，先查看可用质检照片，再把商品选进包裹。确认目的地，按准备好的包裹比较可用线路。国际包裹查询与卖家国内配送记录分开。
+@@
+cssbuy-expert-buy|CSSBuy Expert Buy|https://m.cssbuy.com/expertbuy|https://m.cssbuy.com/buyforme
+CSSBuy Expert Buy: What to Do When a Link Will Not Import|CSSBuy Expert Buy：商品链接导入失败怎么办
+Collect the seller URL, variant details and evidence CSSBuy needs to review the request.|整理卖家地址、规格与补充信息，便于 CSSBuy 核查代购请求。
+Rule out a broken or wrong seller URL|先排查链接失效或找错商品
+Check that you copied the item itself, not a shop home or an album index. Open the seller page and verify the desired variant is still shown. Retry CSSBuy with the original URL if the share link was shortened, and compare the product record if the import works.|确认复制的是商品页，不是店铺首页或相册列表。打开卖家页确认需要的规格仍在。分享链接被缩短时，改用原始完整地址重试，并核对成功导入的记录。
+Describe the exact request|把购买要求写清楚
+CSSBuy’s buying guide points to Expert Buy for cases the normal search cannot handle. Prepare the full seller URL, exact variant, quantity, current seller price and any domestic delivery shown. For a choice identifiable only by a picture, describe the color or markings so CSSBuy can identify the correct one.|CSSBuy 的买家指南将普通搜索查不到的商品引向 Expert Buy。准备完整卖家链接、准确规格、数量、当前卖家价格和页面显示的国内运费。若只能靠图片区分款式，补充颜色或图案特征。
+Check the agent’s response|核对代理反馈
+Review any CSSBuy request for clarification before accepting a different option or amount. If you already bought and shipped the item yourself, use the forwarding workflow and its warehouse instructions. Confirm which service matches your purchase before proceeding.|同意改规格或金额之前先看 CSSBuy 的确认信息。若已经自行买好并由卖家寄出，请走转运流程并按仓库指引登记。继续前先确认自己需要的服务。
+@@
+cssbuy-qc-photos|CSSBuy QC photos|https://m.cssbuy.com/buyforme|https://sheetcssbuy.com/qc-spreadsheet-guide
+CSSBuy QC Photos: What to Check Before International Shipping|CSSBuy QC 照片：国际发货前检查清单
+Use the inspection attached to your own warehouse item to make a shipment decision.|以自己仓库记录的质检为发货判断依据。
+Match the item to your order|先验款式，再验状态
+Open the order and warehouse inspection side by side. Compare label, color, visible details and the number of pieces with what you ordered. For a set, check each included piece. Keep seller images available as visual references and use the photos of your received goods for the decision.|并排打开订单和仓库质检，对照标签、颜色、可见细节及件数。套装要核对各组件。卖家图可做参照，最终判断以实收货物照片为准。
+Ask for a specific measurement|需要测量时写清位置和单位
+A useful photo request identifies the exact angle or measurement point. For a jersey, specify laid-flat chest width or shoulder-to-hem length in centimeters. Review what the warehouse can show and compare with the same measurement on a garment you own.|补拍请求应注明角度或测量点。以球衣为例，可请量平铺胸宽，或肩点至下摆的厘米数。用同一位置量手里的合身衣服再做比较。
+Resolve discrepancies on the order|从订单发起问题处理
+Keep the original option and photo showing the mismatch, then use Add Note in the applicable order. Describe the difference and ask for the eligible next step. Check the current after-sales terms before adding the item to an outbound parcel.|保留原选项及能看出差异的实拍，在对应订单里 Add Note，写清哪里不符并询问可用处理方式。加入国际包裹前先核对当前售后条件。
+@@
+cssbuy-ship-for-me|CSSBuy Ship For Me forwarding|https://www.cssbuy.com/shop/shipForMe|https://www.cssbuy.com/shop/helpCenter?id=143
+CSSBuy Ship For Me: Register a Parcel You Bought Yourself|CSSBuy Ship For Me：自行购买后怎么登记转运
+Use your account’s personalized warehouse details to match a seller shipment to your account.|使用账号分配的仓库资料，把卖家寄件归到自己的账户。
+Copy current personalized details|复制账号当前仓库资料
+Open Ship For Me and find the personalized address issued in your account. Give the seller the required warehouse contact and address fields in the format CSSBuy shows, including any account-specific identifier. Confirm the destination before letting the seller dispatch.|在 Ship For Me 查账号分配的专属仓库资料。按页面格式给卖家填写所需联系人、地址及账户识别信息。卖家发货前复核收货资料。
+Register incoming tracking|登记国内来件运单
+Once the seller has shipped, record the domestic carrier and tracking number and enter what the forwarding form asks for. Keep product quantity and seller details to hand. When domestic tracking says delivered, confirm the shipment is linked to the correct warehouse record.|卖家寄出后记录国内承运商和运单号，并按转运表单提示填写。保存商品数量与卖家信息。国内物流显示签收后，仍要核对是否关联到正确仓库记录。
+Select and compare outbound routes|选货并比较国际线路
+Review inspection and storage status for incoming items before consolidating. Use the measured parcel and actual destination to compare routes. Check the packed contents and account charges before confirming the international parcel.|合箱前先核对来件的质检和储存状态。以包裹实测数据及实际目的地比较物流线路。确认国际包裹前再次查看装箱内容和账户报价。
+@@
+cssbuy-warehouse-consolidation|CSSBuy warehouse storage and consolidation|https://www.cssbuy.com/shop/shipForMe|https://m.cssbuy.com/help-81-view.html
+CSSBuy Warehouse Consolidation: One Parcel or Several?|CSSBuy 仓库合箱：合成一票还是分票？
+Choose a packing plan using item deadlines, route restrictions and measured dimensions.|按商品仓储期限、线路限制和包裹实测数据决定怎么发。
+List ready items and check deadlines|先列出可发商品与期限
+Group products that have been received, inspected and cleared for shipment. Check the current deadline shown for each warehouse item, because they can arrive on different dates. Finish pending condition or return requests on the order before including those goods in a parcel.|把已收到、已质检且确认可发的货列在一起。不同商品可能不同日入库，逐件查看当前仓储截止日。还在处理质量或退货的商品先把订单问题解决。
+Compare combined and split quotes|比较合箱和分箱
+Build one combined estimate and one split option with the same destination and similar services. Check whether a special item rules out a route for the entire combined parcel. Use actual package measurements when available and include packaging choices in both estimates.|用同一目的地和相近服务分别估算合箱与分箱。核对某件特殊商品会不会影响整箱线路资格。能取得实测尺寸时使用实测值，并把包装方案计入两边。
+Check the packed result before submission|提交前复核装箱结果
+After the warehouse prepares the package, verify the item count and dimensions. Compare the latest international quote with your original estimate. If a box-size limit changes the plan, use the current account quote to decide whether to split the parcel.|仓库打包后核对件数与外箱尺寸，把最新国际报价和初次估算对照。若箱规限制改变原方案，以账号当前报价重新决定是否分箱。
+@@
+cssbuy-tracking|CSSBuy tracking not updating|https://m.cssbuy.com/buyforme|https://cssbuyindex.com/en/guide
+CSSBuy Tracking Not Updating? Check Order, Parcel and Carrier|CSSBuy 物流不更新？按订单、包裹和承运记录排查
+Locate the last recorded event before asking for help.|先定位最后一条有记录的事件，再找对应入口询问。
+Before dispatch, use the order record|国际发出前先查订单
+Open the purchase and warehouse records. A seller tracking update can show arrival at the warehouse while the outbound parcel is still awaiting item intake or packing. If an order is missing from the warehouse, ask through that order with the domestic tracking evidence.|打开购买与仓库记录。卖家国内物流显示到仓时，国际包裹可能仍在等待入库或打包。如果仓库找不到订单，用对应订单及国内单号记录向 CSSBuy 查询。
+After dispatch, open My Parcel|国际发出后查看 My Parcel
+In User Center, open My Parcel and save the parcel reference, carrier number, line and dispatch date. Read the last dated tracking event. A label-created entry can precede a carrier acceptance scan, so identify which event is present before interpreting a pause.|进入用户中心 My Parcel，保留包裹编号、承运单号、线路和发货日期。查看最后一条带日期的物流。生成面单与承运商揽收是不同事件，先搞清停在哪一步。
+Use Add Note on the right record|在对应记录使用 Add Note
+For an outbound parcel problem, include the last event, date and what you need checked in the parcel’s note. For a seller or warehouse-intake question, send the order identifier instead. This gives support the record needed to inspect the delay.|国际包裹问题，在包裹备注写清最后事件、时间和想查的事项。卖家或入库问题则提供对应订单编号。客服可据此定位需要核查的记录。
+@@
+cssbuy-fees|CSSBuy shipping cost and fees|https://m.cssbuy.com/buyforme|https://css-buy.org/cssbuy-spreadsheet
+CSSBuy Fees: From Item Checkout to the Final Parcel Cost|CSSBuy 费用明细：从商品付款到包裹最终成本
+Compare the purchase and shipping records for a complete cost picture.|把购买记录与运费记录放在一起算总成本。
+Record the purchase side|记录商品侧金额
+Keep the selected variant, quantity, item amount, domestic delivery and currency from your current CSSBuy checkout. The reference price on the spreadsheet is a comparison aid. Use the order amount when you calculate the cost of the goods that actually reach the warehouse.|从当前 CSSBuy 订单记下规格、件数、商品额、国内运费与币种。表格参考价用于比较。计算实际进仓货物的成本时使用订单金额。
+Record the parcel side separately|另记国际包裹费用
+On parcel submission, record the route, package measurements, estimated deposit and any extras you selected. Use the current account screen to confirm fees by line, rather than borrowing a per-kilogram figure from another buyer’s parcel. Check currency before adding parcel and item costs.|提交包裹时记录线路、包裹测量、预估预付额及所选增值项。以当前账号显示的收费明细为准。把商品和包裹金额相加前先核对币种。
+Reconcile the final statement|核对最终账单
+After the package has been measured and the parcel charge finalized, compare it with the earlier deposit and check account adjustments. Keep the order and parcel identifiers beside the matching payments so you can separate domestic charges, international freight and selected extras.|包裹测量并结算后，把最终金额与预付额对照，再查账户调整。把商品订单和包裹编号与付款对应，便于区分国内费用、国际运费和自选服务。
