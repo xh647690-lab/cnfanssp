@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cssbuyhaul.store/sitemap.xml
