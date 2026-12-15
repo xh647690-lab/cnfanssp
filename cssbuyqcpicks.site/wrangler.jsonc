@@ -4,6 +4,12 @@
   "compatibility_date": "2026-12-15",
   "workers_dev": false,
   "routes": [
-    { "pattern": "cssbuyqcpicks.site", "custom_domain": true }
-  ]
+    {
+      "pattern": "cssbuyqcpicks.site",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "GA4_MEASUREMENT_ID": "G-YYS1QR3374"
+  }
 }
