@@ -1,0 +1,29 @@
+---
+import Layout from '../../components/Layout.astro';
+import {buy} from '../../lib/catalog.mjs';
+import {guides, sources} from '../../lib/content.mjs';
+export function getStaticPaths() {
+  return guides.map(guide => ({params:{slug:guide.slug}, props:{guide}}));
+}
+const {guide} = Astro.props;
+---
+<Layout title={guide.title} zhTitle={guide.zhTitle} description={guide.summary}>
+  <article class="guide-article reading-width">
+    <header class="inside-head">
+      <a class="back-link" href="/guides/" data-t="allGuides">All guides</a>
+      <h1 data-en={guide.title} data-zh={guide.zhTitle}>{guide.title}</h1>
+      <p data-en={guide.summary} data-zh={guide.zhSummary}>{guide.summary}</p>
+    </header>
+    <div class="article-body">
+      {guide.sections.map(([heading, zhHeading, copy, zhCopy]) => <section>
+        <h2 data-en={heading} data-zh={zhHeading}>{heading}</h2>
+        <p data-en={copy} data-zh={zhCopy}>{copy}</p>
+        {heading === "Open the CSSBuy route" && <a class="button" href={buy} data-t="buy">Open in CSSBuy</a>}
+      </section>)}
+      <section class="article-sources">
+        <h2 data-en="Sources" data-zh="资料来源">Sources</h2>
+        <ul>{guide.refs.map(ref => <li><a href={sources[ref][1]} data-en={sources[ref][0]} data-zh={sources[ref][2]}>{sources[ref][0]}</a></li>)}</ul>
+      </section>
+    </div>
+  </article>
+</Layout>

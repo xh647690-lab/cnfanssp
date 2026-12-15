@@ -1,0 +1,52 @@
+---
+import {origin, brandLogo, favicon} from '../lib/catalog.mjs';
+const {title='CSSBuy Spreadsheet', zhTitle='CSSBuy 商品目录', description='Browse the CNFansSP catalog and CSSBuy buying guides.'} = Astro.props;
+const nav = [
+  ['/catalog/','catalogNav','Products'],
+  ['/categories/','categories','Categories'],
+  ['/faq/','faq','FAQ'],
+  ['/guides/','guides','Guides']
+];
+const pathname = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <script async is:inline src="https://www.googletagmanager.com/gtag/js?id=G-ZTT816JG4S"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-ZTT816JG4S');
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <meta name="description" content={description} />
+  <title data-en={title} data-zh={zhTitle}>{title}</title>
+  <link rel="icon" type="image/png" href={favicon} />
+  <link rel="stylesheet" href="/catalog.css" />
+</head>
+<body>
+  <header class="top"><div class="wrap bar">
+    <a href="/" class="brand" aria-label="CSSBUY"><img src={brandLogo} alt="" width="128" height="28" /><span>CSSBUY</span></a>
+    <nav class="main-nav" aria-label="Main navigation" data-en-label="Main navigation" data-zh-label="主导航">
+      {nav.map(([href, key, label]) => <a href={href} aria-current={pathname.startsWith(href) ? 'page' : undefined} data-t={key}>{label}</a>)}
+    </nav>
+    <div class="actions">
+      <label class="lang">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 010 18m0-18a15 15 0 000 18"/></svg>
+        <select id="language" aria-label="Language"><option value="en">English</option></select>
+      </label>
+      <a class="button signup" href="/register/" aria-current={pathname === '/register/' ? 'page' : undefined} data-t="register">Register</a>
+    </div>
+  </div></header>
+  <main class:list={['wrap', pathname === '/' ? 'home-main' : 'inside-main']}>
+    <slot />
+  </main>
+  <footer><div class="wrap foot"><a href="/" class="footer-brand">CSSBUY <span data-t="brand">Spreadsheet</span></a><a href={origin} data-t="source">Product listings and images from CNFansSP.</a></div></footer>
+  <script>
+    import "../scripts/catalog.js";
+  </script>
+</body>
+</html>

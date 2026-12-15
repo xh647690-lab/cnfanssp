@@ -1,0 +1,9 @@
+---
+import {search} from '../lib/catalog.mjs';
+---
+<form action={search} method="get" role="search" class="search-box" data-search>
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>
+  <input type="hidden" name="type" value="text" />
+  <input name="search" type="search" required maxlength="120" placeholder="Try jerseys, sneakers, or hoodies" aria-label="Search products" />
+  <button type="submit" class="button" data-t="search">Search</button>
+</form>

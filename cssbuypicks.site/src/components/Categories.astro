@@ -1,0 +1,18 @@
+---
+import {cssbuyOrigin, searchURL, categories} from '../lib/catalog.mjs';
+---
+      <div class="categories">
+      {categories.map(([key,label,query],index) => <a href={query ? searchURL(query) : cssbuyOrigin} class="category"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><use href={'#icon-' + index}></use></svg></span><span data-t={key}>{label}</span></a>)}
+      </div>
+  <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true">
+    <symbol id="icon-0"><path d="m4 18 6-2 4-7 4 6 9 3 2 6H4zm1 3h23m-9-6-3 3"/></symbol>
+    <symbol id="icon-1"><path d="M12 9c0-4 8-4 8 0l7 5 2 11h-6l-1-7v9H10v-9l-1 7H3l2-11zm0 0 4 5 4-5"/></symbol>
+    <symbol id="icon-2"><path d="M12 7c1 4 7 4 8 0l7 3 3 7-6 3-3-4v11H11V16l-3 4-6-3 3-7z"/></symbol>
+    <symbol id="icon-3"><path d="m12 6 4 4 4-4 7 5 2 15h-6l-1-10v11H10V16L9 26H3l2-15zm4 4v17m-3-10h2m2 0h2"/></symbol>
+    <symbol id="icon-4"><path d="M9 5h14l3 22h-8l-2-12-2 12H6zm0 5h14"/></symbol>
+    <symbol id="icon-5"><path d="M5 20v-4a10 10 0 0120 0v4zm0 0h20l5 4H5zm10-14v11"/></symbol>
+    <symbol id="icon-6"><path d="M7 11h18l3 15H4zm5 2V9a4 4 0 018 0v4"/></symbol>
+    <symbol id="icon-8"><rect x="5" y="6" width="22" height="16" rx="2"/><path d="M12 27h8m-4-5v5"/></symbol>
+    <symbol id="icon-9"><path d="M6 6h8v8H6zm12 0h8v8h-8zM6 18h8v8H6zm12 0h8v8h-8z"/></symbol>
+    <symbol id="icon-7"><path d="M11 7h10l7 4 2 7-6 2-2-4v11H10V16l-2 4-6-2 2-7zm1 0 4 5 4-5m-6 9h4m-4 4h4"/></symbol>
+  </svg>
