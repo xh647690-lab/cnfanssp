@@ -22,7 +22,7 @@ export const sources = {
 const faqRows = [
   ['What is the CSSBuy spreadsheet?', 'CSSBuy 商品目录是什么？', 'It is a browsing directory with CNFansSP listings. Review the source listing here, then use CSSBuy to manage any order.', '这是使用 CNFansSP 商品数据的浏览目录。先核对原始商品信息，再到 CSSBuy 管理订单。', 'catalog'],
   ["Where do CSSBuy search results open?", "CSSBuy 搜索结果在哪里打开？", "The search box opens CSSBuy’s keyword results with your query filled in. CSSBuy may require sign-in and acceptance of its search conditions to display listings.", "输入关键词后会跳到 CSSBuy 对应结果页。展示具体商品前，CSSBuy 可能要求登录并同意搜索服务条款。", "search"],
-  ["Where do category links go?", "分类链接跳到哪里？", "Categories such as Jerseys and Shoes open the corresponding keyword results on CSSBuy. The Other tile opens the platform’s home page for browsing.", "球衣、鞋类等分类会打开 CSSBuy 对应关键词的搜索结果。「其他」进入官网首页，可继续浏览。", "search"],
+  ["Where do category links go?", "分类链接跳到哪里？", "They open the matching category on CNFansSP. Use the main catalog when you want to browse across categories.", "分类链接打开 CNFansSP 的对应分类。跨分类浏览时可以进入主站的全部商品。", "catalog"],
   ['Where do product details open?', '商品详情在哪里打开？', 'The product name and detail button open the CNFansSP page. Find the original marketplace link beside the product ID.', '点击商品名或详情按钮会打开 CNFansSP。商品 ID 附近可以查看原始平台链接。', 'jersey'],
   ['Which ID identifies Jersey-60?', 'Jersey-60 的商品 ID 是什么？', 'The Weidian item ID is 7632511460. CNFansSP uses 6667 in its own detail URL.', '微店商品 ID 是 7632511460。CNFansSP 详情页地址使用编号 6667。', 'jersey'],
   ['Where can I register for CSSBuy?', '在哪里注册 CSSBuy？', 'Use the registration link on the official CSSBuy domain. The link on this preview carries no invite code.', '请在 CSSBuy 官网的注册页创建账号。此预览的注册链接没有邀请码。', 'register'],

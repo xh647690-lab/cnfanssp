@@ -217,7 +217,7 @@ function readProducts(html) {
     const img = card.querySelector('img');
     const image = mainURL(img?.getAttribute('data-src') || img?.getAttribute('data-original') || img?.getAttribute('src'));
     const name = (card.querySelector('h2,h3,h4,.product-title')?.textContent || img?.getAttribute('alt') || anchor.textContent).trim();
-    if (!name || /^(view details|check the details)$/i.test(name)) continue;
+    if (!image || !name || /^(view details|check the details)$/i.test(name)) continue;
     const priceText = card.querySelector('[class*="price"]')?.textContent ?? '';
     const price = priceText.match(/\d+(?:\.\d+)?/)?.[0];
     found.set(link.pathname, {href: link.href, name, image: image?.href, price});
@@ -258,14 +258,15 @@ function productElement(item) {
 }
 
 async function refreshCatalog() {
-  const products = document.querySelector('#products');
+  const products = document.querySelector('#products[data-live]');
   if (!products) return;
   try {
     const response = await fetch('/catalog-source');
     if (!response.ok) throw new Error('Catalog request failed');
     const items = readProducts(await response.text());
-    if (!items.length) throw new Error('Catalog returned no readable listings');
-    products.replaceChildren(...items.slice(0, Number(products.dataset.limit)).map(productElement));
+    const limit = Number(products.dataset.limit);
+    if (items.length < limit) throw new Error('Catalog returned too few readable listings');
+    products.replaceChildren(...items.slice(0, limit).map(productElement));
     status.hidden = true;
     const featured = items.find((item) => new URL(item.href).pathname === '/AllProducts/6667.html');
     const featureImage = document.querySelector('#feature-image');

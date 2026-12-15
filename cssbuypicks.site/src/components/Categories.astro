@@ -1,8 +1,8 @@
 ---
-import {cssbuyOrigin, searchURL, categories} from '../lib/catalog.mjs';
+import {origin, categories} from '../lib/catalog.mjs';
 ---
       <div class="categories">
-      {categories.map(([key,label,query],index) => <a href={query ? searchURL(query) : cssbuyOrigin} class="category"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><use href={'#icon-' + index}></use></svg></span><span data-t={key}>{label}</span></a>)}
+      {categories.map(([key,label,path],index) => <a href={origin + path} class="category"><span class="category-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><use href={'#icon-' + index}></use></svg></span><span data-t={key}>{label}</span></a>)}
       </div>
   <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true">
     <symbol id="icon-0"><path d="m4 18 6-2 4-7 4 6 9 3 2 6H4zm1 3h23m-9-6-3 3"/></symbol>

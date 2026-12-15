@@ -2,6 +2,7 @@
 import Layout from '../components/Layout.astro';
 import Categories from '../components/Categories.astro';
 import Search from '../components/Search.astro';
+import Products from '../components/Products.astro';
 import {catalog} from '../lib/catalog.mjs';
 ---
 <Layout title="CSSBuy categories" zhTitle="CSSBuy 商品分类">
@@ -12,6 +13,12 @@ import {catalog} from '../lib/catalog.mjs';
   </header>
   <section class="inside-section">
     <Categories />
-    <a class="button outlined inside-action" href={catalog} data-t="all">Browse all products</a>
+  </section>
+  <section class="inside-section" aria-labelledby="category-products-heading">
+    <div class="section-head">
+      <h2 id="category-products-heading" data-t="catalogNav">Products</h2>
+      <a class="button outlined" href={catalog} data-t="all">Browse all products</a>
+    </div>
+    <Products live={false} />
   </section>
 </Layout>
