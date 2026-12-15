@@ -1,0 +1,27 @@
+---
+import { labels, main, register } from '../content.mjs';
+import '../styles/site.css';
+const { title = 'CSSBuy Spreadsheet', description = 'Browse the CNFansSP catalog and open the original listings on CSSBuy.', current = 'home', titleKey = '', descriptionKey = 'intro' } = Astro.props;
+const navigation = [['home','/'],['categories','/categories/'],['catalog','/catalog/'],['faq','/faq/'],['guides','/guides/']];
+const defaults = { ...labels, categories:'Categories', catalog:'Catalog' };
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} /><meta name="description" content={description} data-t-content={descriptionKey} />
+<title data-page-title={titleKey}>{title}</title>
+<link rel="icon" href="/cssbuy-favicon.png" type="image/png" sizes="192x192" />
+<script>import '../catalog.js';</script>
+</head>
+<body data-title-key={titleKey}>
+<header class="bar"><div class="wrap top">
+<a class="brand" href="/" data-label="logo" aria-label="CSSBuy home"><img src="/cssbuy-logo.svg" width="132" height="36" alt="CSSBuy" /></a>
+<nav>{navigation.map(([key,href]) => <a href={href} data-t={key} aria-current={current===key?'page':undefined}>{defaults[key]}</a>)}</nav>
+<div class="tools"><select id="language" aria-label="Language"><option value="en">English</option></select>
+<a class="button small" href={register} data-t="register">Register</a></div>
+</div></header>
+<slot />
+<footer><div class="wrap"><a href="/" class="brand" data-label="logo" aria-label="CSSBuy home"><img src="/cssbuy-logo.svg" width="109" height="30" alt="CSSBuy" /></a><p data-t="footer">Independent catalog. Product data from CNFansSP.</p><a href={main+'/AllProducts/'}>CNFansSP</a></div></footer>
+</body>
+</html>

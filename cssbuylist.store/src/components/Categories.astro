@@ -1,0 +1,4 @@
+---
+import { categories, main } from '../content.mjs';
+---
+<div class="chips">{categories.map(([slug,label],i)=><a href={main+'/'+slug+'/'} data-category={i}>{label}</a>)}</div>

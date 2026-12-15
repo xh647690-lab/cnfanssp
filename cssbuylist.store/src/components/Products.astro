@@ -1,0 +1,7 @@
+---
+import { main } from '../content.mjs';
+const { limit = 10 } = Astro.props;
+---
+<p id="status" class="muted" aria-live="polite" data-t="loading">Loading catalog…</p>
+<div class="grid" id="products" data-limit={limit}></div>
+<noscript><a href={main+'/AllProducts/'}>CNFansSP</a></noscript>

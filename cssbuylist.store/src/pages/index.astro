@@ -1,0 +1,45 @@
+---
+import Site from '../layouts/Site.astro';
+import Search from '../components/Search.astro';
+import Categories from '../components/Categories.astro';
+import Products from '../components/Products.astro';
+import { item, buy, guides, faqs, labels } from '../content.mjs';
+const latestFaq = faqs.slice(-3).reverse();
+const latestGuides = guides.slice(-3).reverse();
+---
+<Site>
+<main class="wrap">
+<section class="hero">
+<div class="hero-copy">
+<h1>CSSBuy<br /><em data-t="sheet">Spreadsheet</em></h1>
+<p data-t="intro">Explore products from CNFansSP and open the listings that interest you.</p>
+<Search />
+<a class="outline" href="/catalog/" data-t="browse">Browse products</a>
+</div>
+<figure class="feature">
+<a href={item} class="feature-img" data-feature data-product-name="Jersey-60" aria-label="Jersey-60"><span class="image-fallback" data-product-name="Jersey-60">Jersey-60</span></a>
+<figcaption><div><strong data-product-name="Jersey-60">Jersey-60</strong><small>CNFansSP · 7632511460</small></div><a href={buy} class="button small" data-t="buy">Buy on CSSBuy</a></figcaption>
+</figure>
+</section>
+<section class="categories">
+<div class="section-top editorial-head"><h2 data-t="categories">Categories</h2><a class="outline" href="/categories/" data-t="categories">Categories</a></div>
+<Categories />
+</section>
+<section class="catalog">
+<div class="section-top"><div><h2 data-t="latest">Latest products</h2><p class="muted">CNFansSP</p></div><a class="outline" href="/catalog/" data-t="all">View all products</a></div>
+<Products limit={8} />
+</section>
+<section class="editorial">
+<div class="section-top editorial-head"><h2 data-t="popularQuestions">{labels.popularQuestions}</h2><a class="outline" href="/faq/" data-t="moreFaq">{labels.moreFaq}</a></div>
+<div class="editorial-grid">
+{latestFaq.map(([slug,question]) => <a class="editorial-card" href={'/faq/4/#'+slug}><h3 data-t={'q:'+slug}>{question}</h3></a>)}
+</div>
+</section>
+<section class="editorial">
+<div class="section-top editorial-head"><h2 data-t="latestGuides">{labels.latestGuides}</h2><a class="outline" href="/guides/" data-t="moreGuides">{labels.moreGuides}</a></div>
+<div class="editorial-grid">
+{latestGuides.map(([slug,title,description]) => <a class="editorial-card" href={'/guides/'+slug+'/'}><h3 data-t={'g:'+slug}>{title}</h3><p data-t={'d:'+slug}>{description}</p></a>)}
+</div>
+</section>
+</main>
+</Site>

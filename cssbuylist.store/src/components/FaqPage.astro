@@ -1,0 +1,23 @@
+---
+import Site from '../layouts/Site.astro';
+import { faqs, guides, labels } from '../content.mjs';
+const { page = 1 } = Astro.props;
+const pageSize = 6;
+const pages = Math.ceil(faqs.length / pageSize);
+---
+<Site title="FAQ | CSSBuy" current="faq" titleKey="faq" description={labels.faqIntro} descriptionKey="faqIntro">
+<main class="wrap inner">
+<h1 data-t="faq">FAQ</h1>
+<p class="lede" data-t="faqIntro">{labels.faqIntro}</p>
+<div class="faq-list">
+{faqs.slice((page-1)*pageSize,page*pageSize).map(([slug,question,answer,guide]) => <details id={slug}>
+  <summary data-t={'q:'+slug}>{question}</summary>
+  <p data-t={'a:'+slug}>{answer}</p>
+  <a href={'/guides/'+guides[guide][0]+'/'} data-t="read">{labels.read}</a>
+</details>)}
+</div>
+<nav class="pages">
+{Array.from({length:pages},(_,index)=>index+1).map(number=><a class="outline" href={number===1?'/faq/':'/faq/'+number+'/'} aria-current={number===page?'page':undefined}>{number}</a>)}
+</nav>
+</main>
+</Site>

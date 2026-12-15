@@ -1,0 +1,20 @@
+---
+import Site from '../../layouts/Site.astro';
+import { guides, labels } from '../../content.mjs';
+export function getStaticPaths() {
+  return guides.map(guide => ({params:{slug:guide[0]},props:{guide}}));
+}
+const { guide } = Astro.props;
+const [slug,title,description,sections,sources] = guide;
+---
+<Site title={title+' | CSSBuy'} current="guides" titleKey={'g:'+slug} description={description} descriptionKey={'d:'+slug}>
+<main class="wrap inner">
+<div class="crumbs"><a href="/guides/" data-t="guides">{labels.guides}</a></div>
+<article class="prose">
+<h1 data-t={'g:'+slug}>{title}</h1>
+<p class="lede" data-t={'d:'+slug}>{description}</p>
+{sections.map(([heading,body],index)=><section><h2 data-t={'h:'+slug+':'+index}>{heading}</h2><p data-t={'b:'+slug+':'+index}>{body}</p></section>)}
+<section><h2 data-t="sources">{labels.sources}</h2><ul class="sources">{sources.map(url => <li><a href={url}>{new URL(url).hostname}</a></li>)}</ul></section>
+</article>
+</main>
+</Site>

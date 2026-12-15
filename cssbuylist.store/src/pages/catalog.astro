@@ -1,0 +1,15 @@
+---
+import Site from '../layouts/Site.astro';
+import Products from '../components/Products.astro';
+import Search from '../components/Search.astro';
+import { labels, main } from '../content.mjs';
+---
+<Site title="Catalog | CSSBuy" current="catalog" titleKey="catalog" descriptionKey="catalogIntro">
+<main class="wrap inner compact">
+<h1 data-t="catalog">Catalog</h1>
+<p class="lede" data-t="catalogIntro">{labels.catalogIntro}</p>
+<Search />
+<Products limit={8} />
+<p><a class="outline" href={main+'/AllProducts/'} data-t="all">View all products</a></p>
+</main>
+</Site>

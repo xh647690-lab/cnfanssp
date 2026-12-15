@@ -1,0 +1,8 @@
+---
+import { main } from '../content.mjs';
+---
+<form action={main+'/search.html'} method="get" role="search">
+  <input type="hidden" name="channelid" value="2" />
+  <input name="keywords" type="search" required maxlength="120" data-placeholder="search" data-label="search" placeholder="Search" aria-label="Search" />
+  <button class="button" data-t="search">Search</button>
+</form>
