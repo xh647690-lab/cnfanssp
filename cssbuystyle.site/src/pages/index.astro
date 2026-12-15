@@ -1,0 +1,52 @@
+---
+import Layout from '../components/Layout.astro';
+import Search from '../components/Search.astro';
+import Categories from '../components/Categories.astro';
+import Products from '../components/Products.astro';
+import {catalog, buy, item, jerseyImage} from '../lib/catalog.mjs';
+import {faqs, guides} from '../lib/content.mjs';
+const latestFaqs = faqs.slice(-3).reverse();
+const latestGuides = guides.slice(-3).reverse();
+---
+<Layout>
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-copy">
+        <h1 id="headline"><span data-t="headline">Find your next</span><br /><em data-t="accent">CSSBuy find.</em></h1>
+        <p class="lead" data-t="lead">Browse the CNFansSP catalog, check the original listing, and open a Weidian item on CSSBuy.</p>
+        <Search />
+        <a class="browse" href={catalog} data-t="all">Browse all products</a>
+      </div>
+      <article class="feature" aria-labelledby="featured-name">
+        <div class="feature-top"><span data-t="featured">Featured listing</span><span data-t="marketplace">Weidian</span></div>
+        <a class="feature-media" href={item} aria-labelledby="featured-name featured-details"><img id="feature-image" src={jerseyImage} alt="" fetchpriority="high" /><span id="featured-details" data-t="details">View details</span></a>
+        <div class="feature-info"><div><h2 id="featured-name" data-product-name="Jersey-60">Jersey-60</h2><div class="item-id" data-en="Item ID 7632511460" data-zh="商品编号 7632511460">Item ID 7632511460</div></div><strong id="featured-price" hidden></strong></div>
+        <a class="button buy" href={buy} data-t="buy">Open in CSSBuy</a>
+      </article>
+    </section>
+    <section class="section" id="categories">
+      <div class="section-head"><h2 data-t="categories">Categories</h2><a href="/categories/" data-t="allCategories">All categories</a></div>
+      <Categories />
+    </section>
+    <section class="section listings" id="catalog">
+      <header class="section-head"><div><h2 data-t="latest">Latest products</h2><p data-t="source">Product listings and images from CNFansSP.</p></div><a class="button outlined" href="/catalog/" data-t="catalogNav">Products</a></header>
+      <Products limit={6} />
+    </section>
+    <div class="home-reading">
+      <section class="section">
+        <header class="section-head"><h2 data-t="faq">FAQ</h2><a href="/faq/" data-t="allFaq">All questions</a></header>
+        <div class="reading-cards">
+          {latestFaqs.map(entry => <a class="reading-card" href={'/faq/' + (entry.page > 1 ? entry.page + '/' : '') + '#' + entry.id}>
+            <h3 data-en={entry.q} data-zh={entry.zhQ}>{entry.q}</h3>
+          </a>)}
+        </div>
+      </section>
+      <section class="section">
+        <header class="section-head"><h2 data-t="guides">Guides</h2><a href="/guides/" data-t="allGuides">All guides</a></header>
+        <div class="reading-cards">
+          {latestGuides.map(entry => <a class="reading-card" href={'/guides/' + entry.slug + '/'}>
+            <h3 data-en={entry.title} data-zh={entry.zhTitle}>{entry.title}</h3>
+          </a>)}
+        </div>
+      </section>
+    </div>
+</Layout>

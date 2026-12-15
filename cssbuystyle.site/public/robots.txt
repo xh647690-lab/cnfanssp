@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /catalog-source
+Sitemap: https://cssbuystyle.site/sitemap.xml

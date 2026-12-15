@@ -1,0 +1,7 @@
+---
+import {catalog} from '../lib/catalog.mjs';
+const {limit = 12} = Astro.props;
+---
+<p id="catalog-status" aria-live="polite" hidden></p>
+<div class="products" id="products" data-limit={limit}></div>
+<noscript><a href={catalog}>CNFansSP</a></noscript>

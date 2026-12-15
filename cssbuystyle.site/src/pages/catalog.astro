@@ -1,0 +1,17 @@
+---
+import Layout from '../components/Layout.astro';
+import Search from '../components/Search.astro';
+import Products from '../components/Products.astro';
+import {catalog} from '../lib/catalog.mjs';
+---
+<Layout title="CSSBuy product catalog" zhTitle="CSSBuy 商品目录">
+  <header class="inside-head">
+    <h1 data-t="catalogNav">Products</h1>
+    <p data-t="source">Product listings and images from CNFansSP.</p>
+    <Search />
+  </header>
+  <section class="inside-section">
+    <header class="section-head"><h2 data-t="latest">Latest products</h2><a class="button outlined" href={catalog} data-t="all">Browse all products</a></header>
+    <Products />
+  </section>
+</Layout>
