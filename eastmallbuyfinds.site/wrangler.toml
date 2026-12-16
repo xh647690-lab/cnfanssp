@@ -1,0 +1,5 @@
+name = "eastmallbuyfinds-site"
+main = "dist/server/index.js"
+compatibility_date = "2026-12-16"
+workers_dev = true
+routes = [{pattern = "eastmallbuyfinds.site", custom_domain = true}]
