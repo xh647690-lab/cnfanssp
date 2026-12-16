@@ -1,0 +1,4 @@
+name = "eastmallbuyselect-store"
+main = "index.mjs"
+compatibility_date = "2026-12-16"
+workers_dev = true
