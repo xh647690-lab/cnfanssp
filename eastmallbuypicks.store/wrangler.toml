@@ -2,3 +2,6 @@ name = "eastmallbuypicks-store"
 main = "index.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
+
+[vars]
+GA4_ID = "G-XSX4HL4715"
