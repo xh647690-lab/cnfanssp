@@ -1,0 +1,4 @@
+name = "eastmallbuyguide-store"
+main = "worker/index.js"
+compatibility_date = "2026-12-16"
+workers_dev = true
