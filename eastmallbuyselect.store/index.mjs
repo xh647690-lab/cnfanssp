@@ -25,7 +25,7 @@ const origin='https://www.cnfanssp.com';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const abs=s=>new URL(s,origin).href;
 const register='https://eastmallbuy.com/index/user/register.html';
-const icon='https://eastmallbuy.com/favicon.jpg';
+const icon='https://eastmallbuy.com/web/favicon.jpg';
 const logo='https://cdn.eastmallbuy.com/img/20261113/ee025dd93561ffc214b528de006615c9.png';
 const official='https://eastmallbuy.com/';
 const homeNames=['Home','首页','Startseite','Inicio','Accueil','Home','Início','Start','Start','Hem','Startside','Etusivu','Domů','Acasă','Αρχική','Kezdőlap','Начало','Domov','Početna','Domov','ホーム','ホーム'];
