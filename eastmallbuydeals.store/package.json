@@ -1,0 +1,8 @@
+{
+  "name": "eastmallbuydeals-store",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node --check worker.mjs"
+  }
+}
