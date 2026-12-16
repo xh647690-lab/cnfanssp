@@ -1,0 +1,5 @@
+name = "eastmallbuydeals-site"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+routes = [{ pattern = "eastmallbuydeals.site", custom_domain = true }]

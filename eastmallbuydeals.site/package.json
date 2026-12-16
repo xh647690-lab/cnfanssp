@@ -1,0 +1,1 @@
+{"name":"eastmallbuydeals-site","private":true,"type":"module","scripts":{"build":"node --check index.js","deploy":"wrangler deploy"},"devDependencies":{"wrangler":"^4.0.0"}}
