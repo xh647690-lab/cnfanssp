@@ -1,0 +1,7 @@
+{
+  "name": "eastmallbuyqc-site",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-16",
+  "workers_dev": true,
+  "routes": [{"pattern":"eastmallbuyqc.site","custom_domain":true}]
+}
