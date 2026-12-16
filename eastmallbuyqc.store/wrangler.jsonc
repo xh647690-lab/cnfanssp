@@ -3,5 +3,13 @@
   "main": "dist/server/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
-  "routes": [{"pattern":"eastmallbuyqc.store","custom_domain":true}]
+  "routes": [
+    {
+      "pattern": "eastmallbuyqc.store",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "GA_MEASUREMENT_ID": "G-CNEND50NGB"
+  }
 }
