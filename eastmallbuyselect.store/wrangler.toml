@@ -2,3 +2,6 @@ name = "eastmallbuyselect-store"
 main = "index.mjs"
 compatibility_date = "2026-12-16"
 workers_dev = true
+
+# Preserve per-domain GA4 and ownership verification variables across deploys.
+keep_vars = true
