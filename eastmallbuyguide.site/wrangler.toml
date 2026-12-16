@@ -1,0 +1,7 @@
+name = "eastmallbuyguide-site"
+main = "dist/server/index.js"
+compatibility_date = "2026-12-16"
+workers_dev = true
+
+# Add only the independent property measurement ID in Worker environment variables:
+# GA_MEASUREMENT_ID = G-...
