@@ -1,1 +1,1 @@
-{"name":"eastmallbuyfinds-store","main":"dist/_worker.js","compatibility_date":"2026-12-16","workers_dev":true,"routes":[{"pattern":"eastmallbuyfinds.store","custom_domain":true}],"vars":{"GA4_ID":""}}
+{"name":"eastmallbuyfinds-store","main":"dist/_worker.js","compatibility_date":"2026-12-16","workers_dev":true,"routes":[{"pattern":"eastmallbuyfinds.store","custom_domain":true}],"vars":{"GA4_ID":"G-78QF34DHE2"}}
