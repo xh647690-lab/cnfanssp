@@ -4,5 +4,5 @@
   "compatibility_date": "2026-12-17",
   "workers_dev": true,
   "routes": [{"pattern": "itaobuycollections.site", "custom_domain": true}],
-  "vars": {"GA_MEASUREMENT_ID": ""}
+  "vars": {"GA_MEASUREMENT_ID": "G-XHTCS0FBJV"}
 }
