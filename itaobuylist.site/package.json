@@ -1,0 +1,1 @@
+{"name":"itaobuylist-site","private":true,"type":"module","scripts":{"deploy":"wrangler deploy","check":"node --check worker/index.js"},"devDependencies":{"wrangler":"^4.0.0"}}
