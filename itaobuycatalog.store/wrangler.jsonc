@@ -1,0 +1,11 @@
+{
+  "name": "itaobuycatalog-store",
+  "main": "index.js",
+  "compatibility_date": "2026-11-01",
+  "routes": [
+    {
+      "pattern": "itaobuycatalog.store",
+      "custom_domain": true
+    }
+  ]
+}
