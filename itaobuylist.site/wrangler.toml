@@ -2,3 +2,6 @@ name = "itaobuylist-site"
 main = "worker/index.js"
 compatibility_date = "2026-12-17"
 workers_dev = true
+
+[vars]
+GA4_ID = "G-CSQ708EJZZ"
