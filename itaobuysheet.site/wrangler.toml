@@ -6,3 +6,6 @@ workers_dev = true
 [[routes]]
 pattern = "itaobuysheet.site"
 custom_domain = true
+
+[vars]
+GA4_ID = "G-S98HW3W2D3"
