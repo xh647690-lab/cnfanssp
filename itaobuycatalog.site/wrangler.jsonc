@@ -1,0 +1,15 @@
+{
+  "name": "itaobuycatalog-site",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "itaobuycatalog.site",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "GA4_MEASUREMENT_ID": "G-RLN1D95YS3"
+  }
+}
