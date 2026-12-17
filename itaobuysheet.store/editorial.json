@@ -1,0 +1,362 @@
+{
+  "labels": [
+    "Home",
+    "Catalog",
+    "Categories",
+    "FAQ",
+    "Sign up",
+    "Find your next pick.",
+    "Discover products from CNFansSP and open the original listing.",
+    "Search products",
+    "Search",
+    "Browse catalog",
+    "Explore categories",
+    "Latest products",
+    "View details",
+    "View all",
+    "How it works",
+    "Find a product",
+    "Review the listing",
+    "Order through iTaoBuy",
+    "Independent shopping directory. Not the official iTaoBuy website.",
+    "Product feed unavailable. Open the source catalog.",
+    "Shoes",
+    "Sweatshirts",
+    "T-shirts",
+    "Jackets",
+    "Pants & shorts",
+    "Headwear",
+    "Accessories",
+    "Short sets",
+    "Electronics",
+    "Other",
+    "Jerseys",
+    "SEO guides",
+    "Latest FAQs",
+    "Latest guides",
+    "Read article",
+    "All guides",
+    "Previous",
+    "Next",
+    "Page",
+    "Official reference",
+    "Back to FAQ",
+    "Back to guides",
+    "Product prices are listed in CNY. Confirm the current quote with the agent.",
+    "Example purchase link",
+    "Language",
+    "Source catalog",
+    "Search the spreadsheet",
+    "Frequently asked questions",
+    "Buying guides",
+    "Product information is supplied by CNFansSP. Seller options, prices and stock can change.",
+    "Source",
+    "View the answer",
+    "Related guide"
+  ],
+  "faq": [
+    [
+      "What is an iTaoBuy spreadsheet?",
+      "An iTaoBuy spreadsheet is a product discovery directory for Chinese marketplace listings. This independent site reads CNFansSP and sends you to its original detail pages."
+    ],
+    [
+      "How do I search iTaoBuy products?",
+      "Enter an item name or type in the search box. The matching results open on CNFansSP. Try a broad term first and then refine your search."
+    ],
+    [
+      "Where do the product images and prices come from?",
+      "The catalog reads the current CNFansSP listings. This site does not maintain its own product database or create product photographs."
+    ],
+    [
+      "How do I create an iTaoBuy account?",
+      "Use the registration button to open the official iTaoBuy website. Complete the registration fields there; never share your password with the directory."
+    ],
+    [
+      "How do I order a Weidian item?",
+      "Open the CNFansSP detail, locate the original Weidian URL, then paste it into iTaoBuy. Review the listing, variant and current quote before ordering."
+    ],
+    [
+      "Can I buy Taobao or 1688 products?",
+      "Search the source catalog and copy the original marketplace URL. Test whether iTaoBuy can resolve the listing and use its manual purchase form if needed."
+    ],
+    [
+      "What is Fill & Buy?",
+      "The manual purchase form allows you to enter a product link, name, specifications, quantity, item price and domestic delivery information when automatic recognition is insufficient."
+    ],
+    [
+      "Is this the official iTaoBuy website?",
+      "No. This is an independent discovery directory. Purchases, payments, account information and support are handled by iTaoBuy or the original marketplace."
+    ],
+    [
+      "Are the displayed prices final?",
+      "No. The CNFansSP price is a reference in CNY. Confirm the seller variant, domestic delivery, agent charges, conversion and international shipping before payment."
+    ],
+    [
+      "How do I identify the correct product ID?",
+      "Distinguish the CNFansSP page number from the original marketplace item ID. For example, CNFansSP page 6667 corresponds to Weidian item 7632511460."
+    ],
+    [
+      "What are QC photos?",
+      "Quality-control photos are images taken during warehouse inspection. Use them to compare visible condition, color, quantity and requested specifications before dispatch."
+    ],
+    [
+      "Can QC photos prove authenticity?",
+      "No. Photos show selected visible details and cannot independently establish authenticity or hidden quality. Ask for specific measurements or further inspection when necessary."
+    ],
+    [
+      "What should I do if QC photos show a defect?",
+      "Keep the order number and relevant photos, identify the issue clearly, and ask iTaoBuy support about available inspection or return options before shipping."
+    ],
+    [
+      "How do I choose my size?",
+      "Read the seller's measurements rather than relying only on size letters. Compare the measurements with a similar item you own and confirm the selected option."
+    ],
+    [
+      "How is international shipping calculated?",
+      "The actual quote depends on the destination, parcel measurements, weight, route and restrictions. International shipping is calculated separately from purchase costs."
+    ],
+    [
+      "What is volumetric weight?",
+      "Some carriers calculate chargeable weight from parcel dimensions. Compare the actual weight with the route's dimensional-weight formula and applicable rounding rules."
+    ],
+    [
+      "Can I consolidate multiple orders?",
+      "Check which received items are eligible for consolidation in your warehouse account. Consider storage deadlines, restrictions and the packed dimensions before combining them."
+    ],
+    [
+      "How long can I store items?",
+      "Check the storage deadline displayed in your iTaoBuy account and current warehouse terms. Do not assume an old published storage period is still valid."
+    ],
+    [
+      "How do I track an iTaoBuy parcel?",
+      "Open your parcel record for the carrier and tracking number. Check the carrier's tracking page and the destination carrier after handover when available."
+    ],
+    [
+      "Can I cancel or return an item?",
+      "Review the available after-sales options and seller conditions for your specific order. Ask support promptly, especially before dispatch, and keep the relevant evidence."
+    ],
+    [
+      "What should I check before paying?",
+      "Confirm the seller link, product color, size, quantity, price, domestic delivery and applicable charges. Review the purchase notice for restrictions."
+    ],
+    [
+      "How can I compare iTaoBuy with other agents?",
+      "Compare current quotes for the same seller link and parcel assumptions, along with supported services, inspection options, delivery routes and support terms."
+    ],
+    [
+      "Do you guarantee stock or availability?",
+      "No. Stock and options can change at the seller. Open the original CNFansSP detail and confirm the current listing through iTaoBuy before purchasing."
+    ],
+    [
+      "Where can I get help with an order?",
+      "Use the official iTaoBuy help center or account support. Include your order or parcel number, original seller link and relevant photos or screenshots."
+    ]
+  ],
+  "guides": [
+    {
+      "slug": "how-to-use-itaobuy-spreadsheet",
+      "title": "How to use an iTaoBuy spreadsheet: from search to order",
+      "intro": "An iTaoBuy spreadsheet is most useful as a discovery and comparison tool, not as a checkout page. Start with the catalog, narrow the choices, and keep the original seller link with each candidate.",
+      "sections": [
+        [
+          "Find and compare products",
+          "Search by item type or name, or choose one of the categories. The search on this site opens CNFansSP's matching results. Compare the listed CNY price, product image and detail page, rather than judging a listing by its title alone."
+        ],
+        [
+          "Check the source before ordering",
+          "A CNFansSP page number and a marketplace item ID identify different things. Open the original product detail and locate its seller URL. For example, page 6667 points to Weidian item 7632511460. Use the marketplace URL when opening the item in iTaoBuy."
+        ],
+        [
+          "Prepare your order",
+          "Confirm the selected size, color, quantity and live seller price. Keep a screenshot of important specifications, then review the purchase quote. Once a warehouse inspection is available, compare the received item with your notes before making a shipping decision. Stock, prices and service terms may change."
+        ]
+      ]
+    },
+    {
+      "slug": "weidian-product-links",
+      "title": "How to buy Weidian products through iTaoBuy",
+      "intro": "Weidian links often contain a numeric item ID. The original marketplace link is the important connection between a spreadsheet listing and the product you intend to order.",
+      "sections": [
+        [
+          "Locate the original Weidian listing",
+          "Open an item on CNFansSP and look for its original marketplace link. Confirm the item ID, seller and product options on the destination. Avoid copying another agent's unrelated tracking parameters or relying on a screenshot alone."
+        ],
+        [
+          "Open iTaoBuy",
+          "Paste the original seller link into the iTaoBuy search field. If the item page appears, compare its title, image and option list with the original. The sample item 7632511460 uses the product-detail URL with the encoded Weidian link."
+        ],
+        [
+          "When automatic recognition fails",
+          "Use the official manual purchase form when the platform cannot display all the information. Provide the complete link, product name, specification, quantity and seller price. Include exact size or color details in the notes. Confirm the final quote and policies before placing the order."
+        ]
+      ]
+    },
+    {
+      "slug": "taobao-1688-ordering",
+      "title": "Taobao and 1688 ordering with iTaoBuy: a practical checklist",
+      "intro": "Taobao and 1688 listings can use different units, options and quantity tiers. Compare like-for-like products before submitting an agent order.",
+      "sections": [
+        [
+          "Understand the seller's unit price",
+          "Read whether the price applies to one item, a pack or a minimum quantity. A low listed price may refer to one option or a bulk tier. Check the quantity you need and calculate its total at the applicable price."
+        ],
+        [
+          "Match the variant",
+          "For clothing, review size measurements and fabric descriptions. For accessories, compare dimensions, materials and color. If the option shown in iTaoBuy differs from the seller page, add clear notes or ask support to confirm the intended item."
+        ],
+        [
+          "Review the quote",
+          "Domestic delivery to the warehouse is separate from international freight. The official manual purchase form has fields for seller price, domestic shipping and quantity. If you use that form, complete them from the live listing; avoid guessing a price or promising a delivery date."
+        ]
+      ]
+    },
+    {
+      "slug": "qc-photos-checklist",
+      "title": "iTaoBuy QC photos: what to check before shipping",
+      "intro": "QC photos help you inspect the received order before it leaves the warehouse. They cannot establish every quality attribute or certify authenticity.",
+      "sections": [
+        [
+          "Start with the order specification",
+          "Compare the product version, requested color, size labels and quantity against the original order. Look for obvious defects, missing components or mismatched details. Keep the original seller photos separate from warehouse inspection photographs."
+        ],
+        [
+          "Request useful evidence",
+          "For a garment, request specific measurements when the available photos do not answer your question. For shoes or accessories, ask for the relevant visible angle. State exactly which part you need rather than requesting a generic additional photo."
+        ],
+        [
+          "Resolve discrepancies before dispatch",
+          "Keep the order identifier and a short description of the mismatch. Contact official support about available options and deadlines. Do not approve a parcel merely because the first inspection image looks similar. Review the remaining visible details and decide after you have sufficient information."
+        ]
+      ]
+    },
+    {
+      "slug": "shipping-cost-estimate",
+      "title": "iTaoBuy shipping costs: how to estimate a parcel",
+      "intro": "A shipping estimate is not a final invoice. The same set of products may have different freight quotes depending on destination, dimensions, weight and available routes.",
+      "sections": [
+        [
+          "Collect the correct inputs",
+          "Use the destination country and the packed weight and dimensions when available. If the parcel is not yet packed, prepare a range of plausible dimensions. Do not treat the seller's product weight as the final shipment weight."
+        ],
+        [
+          "Compare route conditions",
+          "Some routes charge by actual weight, others may apply volumetric weight and rounding. Check the route's restrictions, delivery estimate and coverage. Compare options using the same parcel assumptions instead of comparing headline prices alone."
+        ],
+        [
+          "Review all costs",
+          "Include item price, domestic shipping and any applicable service charges in the purchase budget. International shipping is a separate cost according to the manual purchase form. Check the current final quote and any destination charges before authorizing dispatch."
+        ]
+      ]
+    },
+    {
+      "slug": "volumetric-weight",
+      "title": "Actual vs volumetric weight for an iTaoBuy haul",
+      "intro": "A lightweight but bulky box may cost more to ship than its scale weight suggests. Understanding chargeable weight is useful when planning a consolidated parcel.",
+      "sections": [
+        [
+          "Measure the packed box",
+          "Record the final outer length, width and height in centimeters and the scale weight in kilograms. Some routes divide the volume by a carrier-specific divisor to estimate dimensional weight. Use the divisor and rules shown for that route, not a universal value."
+        ],
+        [
+          "Work through an illustration",
+          "A 40 × 30 × 20 cm box has a volume of 24,000 cubic centimeters. If an example route uses a divisor of 6,000, its dimensional weight is 4 kg. If actual weight is 3 kg, that route may use 4 kg before rounding. This is an illustration, not an iTaoBuy freight quote."
+        ],
+        [
+          "Recheck after packing",
+          "Changes in packaging can affect several dimensions at once. Compare only eligible routes and ask for actual packed measurements before confirming your shipment."
+        ]
+      ]
+    },
+    {
+      "slug": "warehouse-consolidation",
+      "title": "iTaoBuy warehouse consolidation: when to combine orders",
+      "intro": "Consolidation can make it easier to send several purchases in one shipment, but combining everything is not always the most suitable option.",
+      "sections": [
+        [
+          "Review your warehouse inventory",
+          "List the items that have arrived, those awaiting inspection and those still in domestic transit. Check the current storage deadlines in your account. Do not include items with unresolved QC issues in a parcel request."
+        ],
+        [
+          "Compare one box with multiple boxes",
+          "A single parcel may reduce repeated handling or base charges, but a bulky component may increase dimensional weight or prevent certain routes from accepting the entire parcel. Compare packed-size estimates for both approaches."
+        ],
+        [
+          "Submit only eligible items",
+          "Confirm the destination details, available route restrictions and any shipment options. Check that quantities match your warehouse records. Once the parcel has been packed, use the actual measurements and official price to decide. Do not rely on a third-party guarantee of free storage."
+        ]
+      ]
+    },
+    {
+      "slug": "manual-purchase-fill-buy",
+      "title": "iTaoBuy Fill & Buy: how to use the manual purchase form",
+      "intro": "Automatic marketplace recognition is not always enough. The official manual purchase form provides a structured way to describe an item and its specifications.",
+      "sections": [
+        [
+          "Prepare the source information",
+          "Copy the seller's complete URL. Write a concise product name and identify the exact style, size or color. Include quantity and any necessary seller-specific notes. Use the current source listing rather than recreating it from memory."
+        ],
+        [
+          "Complete the form carefully",
+          "The public manual form asks for fields including product link, name, specification, remark, product image, product price in CNY, domestic shipping and quantity. Enter accurate information, and use a relevant image only when it is needed and you have permission to share it."
+        ],
+        [
+          "Review the order notice",
+          "Confirm the information and purchase terms before paying. The form separates international shipping from the purchase total. If the seller's price or specifications are uncertain, clarify them before submitting the request."
+        ]
+      ]
+    },
+    {
+      "slug": "returns-and-tracking",
+      "title": "iTaoBuy order tracking and returns: what to do when something changes",
+      "intro": "An order can pass through seller dispatch, warehouse intake and international delivery. Knowing which stage you are in makes support requests more effective.",
+      "sections": [
+        [
+          "Identify the order stage",
+          "Check the order or parcel record in your account. A seller's domestic shipment and your international tracking number are different records. After international dispatch, use the carrier's tracking information and the destination carrier when available."
+        ],
+        [
+          "Handle a mismatch promptly",
+          "If the received item differs from your requested variant, keep the order number, seller link, specification and inspection images. Ask support which return or exchange options apply. Eligibility and deadlines depend on the seller and current platform terms."
+        ],
+        [
+          "Keep a clear support record",
+          "Describe the issue in one sentence, provide the relevant evidence and state the requested outcome. Follow the official case rather than submitting duplicate tickets. Avoid interpreting an isolated tracking delay as proof of loss."
+        ]
+      ]
+    },
+    {
+      "slug": "compare-shopping-agents",
+      "title": "iTaoBuy vs other shopping agents: a fair comparison",
+      "intro": "A useful comparison examines the same item and destination across agents, rather than relying on marketing offers, old fee tables or a single anecdote.",
+      "sections": [
+        [
+          "Control the product assumptions",
+          "Use the same original seller URL and identical quantity and options for each quote. Compare product price, domestic delivery, any agent charges and the currency conversion actually shown at the time."
+        ],
+        [
+          "Compare warehouse and shipping services",
+          "Review inspection options, storage terms, consolidation, route restrictions and relevant after-sales conditions. Estimate international shipping with the same parcel weight and dimensions. Promotional credits may have restrictions, so compare the amount actually payable."
+        ],
+        [
+          "Evaluate reliability and support",
+          "Check whether the agent supports the marketplace link and your destination. Read the official terms and recent independent feedback without treating either marketing or anecdotes as conclusive. Consider starting with a small, ordinary purchase to learn the workflow."
+        ]
+      ]
+    }
+  ],
+  "references": [
+    "https://www.itaobuy.com/help/center",
+    "https://www.itaobuy.com/manual-input",
+    "https://www.itaobuy.com/",
+    "https://www.cnfanssp.com/AllProducts/"
+  ],
+  "research": [
+    "https://chinagrails.com/en/spreadsheet/agent/itaobuy",
+    "https://www.w2cfind.com/spreadsheet/itaobuy",
+    "https://itaobuy-spreadsheet.net/guides/how-to-use-itaobuy-spreadsheet/",
+    "https://itaobuy-spreadsheet.net/tools/",
+    "https://koipick.com/itaobuy/spreadsheet",
+    "https://gtbuy.tips/itaobuy-spreadsheet",
+    "https://kakobuypicklist.com/"
+  ]
+}
