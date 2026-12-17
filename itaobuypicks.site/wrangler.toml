@@ -1,3 +1,7 @@
 name = "itaobuypicks-site"
 main = "dist/server/index.js"
 compatibility_date = "2026-12-17"
+routes = [{ pattern = "itaobuypicks.site", custom_domain = true }]
+
+[vars]
+GA_MEASUREMENT_ID = "G-CHER1NBREN"
