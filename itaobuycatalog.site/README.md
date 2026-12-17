@@ -1,0 +1,2 @@
+# iTaoBuy Catalog — itaobuycatalog.site
+Standalone Cloudflare Worker. Live listing data from CNFansSP, no database. Twenty indexable site URLs, 22 locale packs, 24 FAQs and 10 shopping guides. GA4_MEASUREMENT_ID, GOOGLE_SITE_VERIFICATION and BING_SITE_VERIFICATION are optional site-specific Worker environment variables. No inherited tracking ID. Use a dedicated GA4 property and stream for this domain.
