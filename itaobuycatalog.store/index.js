@@ -1,3 +1,4 @@
+const GA_TAG="<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-BWDHFT2LWV\"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag(\"js\",new Date());gtag(\"config\",\"G-BWDHFT2LWV\");</script>";
 const BASE='https://cnfanssp.com';
 const AGENT='https://www.itaobuy.com';
 const categories=['shoes','hoodies-sweaters','t-shirts','jackets','pants-shorts','headwear','accessories','Jersey','electronics','other-stuff'];
@@ -102,7 +103,7 @@ if(path==='/'){
  const top='<header><div class="wrap"><div class="nav"><a class="brand" href="/"><img src="/logo.png" alt="iTaoBuy"><span>'+esc(t[2])+'</span></a><nav class="navlinks">'+nav.map(([h,s])=>link(h,s,(h==='/'?path==='/':path.startsWith(h))?'active':'')).join('')+'</nav><div class="actions"><select id="language" aria-label="'+esc(lang[locale][0])+'">'+options+'</select><a class="btn" href="'+AGENT+'/register" target="_blank" rel="noopener">'+esc(t[5])+'</a></div></div></div></header>';
  const footer='<footer><div class="wrap footer"><span>'+esc(t[15])+' · '+esc(L[19])+'</span>'+link(AGENT,L[24])+'</div></footer>';
  const config=JSON.stringify({locale,t,L,base:BASE,types:localizedTypes(t,typeExtra[locale]||typeExtra.en)}).replace(/</g,'\\u003c');
- return '<!doctype html><html lang="'+locale+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><link rel="canonical" href="https://itaobuycatalog.store'+esc(path)+'"><title>'+esc(title)+' | iTaoBuy '+esc(t[2])+'</title><meta name="description" content="'+esc(desc)+'"><link rel="icon" type="image/x-icon" href="/favicon.ico"><style>'+css+moreCSS+'</style></head><body><div id="content">'+top+'<main class="wrap">'+body+'</main>'+footer+'</div><script id="page-config" type="application/json">'+config+'</script><script>'+CLIENT+'</script></body></html>';
+ return '<!doctype html><html lang="'+locale+'"><head>'+GA_TAG+'<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><link rel="canonical" href="https://itaobuycatalog.store'+esc(path)+'"><title>'+esc(title)+' | iTaoBuy '+esc(t[2])+'</title><meta name="description" content="'+esc(desc)+'"><link rel="icon" type="image/x-icon" href="/favicon.ico"><style>'+css+moreCSS+'</style></head><body><div id="content">'+top+'<main class="wrap">'+body+'</main>'+footer+'</div><script id="page-config" type="application/json">'+config+'</script><script>'+CLIENT+'</script></body></html>';
 }
 const CLIENT=`
 let conf=JSON.parse(document.querySelector('#page-config').textContent),seq=0;
