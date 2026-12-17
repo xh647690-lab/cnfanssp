@@ -1,0 +1,2 @@
+# iTaoBuy Collections — itaobuycollections.site
+Independent catalog. All product details, photos, prices and search destinations use cnfanssp.com; 26 localizations, 24 FAQ entries and 10 articles. No database. Cloudflare Worker, scoped only to itaobuycollections.site. Sitemap includes 15 independent canonical pages. GA_MEASUREMENT_ID must be configured with this site's own GA4 stream, never a shared ID.
