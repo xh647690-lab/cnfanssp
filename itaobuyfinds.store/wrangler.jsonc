@@ -3,5 +3,13 @@
   "main": "index.mjs",
   "compatibility_date": "2026-12-17",
   "workers_dev": true,
-  "routes": [{"pattern":"itaobuyfinds.store","custom_domain":true}]
+  "routes": [
+    {
+      "pattern": "itaobuyfinds.store",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "GA_MEASUREMENT_ID": "G-2WFF32G9E2"
+  }
 }
