@@ -1,0 +1,8 @@
+name = "itaobuysheet-site"
+main = "index.js"
+compatibility_date = "2026-12-17"
+workers_dev = true
+
+[[routes]]
+pattern = "itaobuysheet.site"
+custom_domain = true

@@ -1,0 +1,11 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {gzipSync} from 'node:zlib';
+import {I18N,EXTRA,BASE,categories} from './locales.mjs';
+const content=JSON.parse(readFileSync('content.json','utf8')),translations=JSON.parse(readFileSync('translations.json','utf8')),labels=JSON.parse(readFileSync('language-labels.json','utf8'));
+for(const [lang,label] of Object.entries(labels))I18N[lang][3]=label[1];I18N.it[0]='Pagina iniziale';
+const config='const i18n='+JSON.stringify(I18N)+',extra='+JSON.stringify(EXTRA)+',base='+JSON.stringify(BASE)+',cats='+JSON.stringify(categories)+',content='+JSON.stringify(content)+',translations='+JSON.stringify(translations)+',labels='+JSON.stringify(labels)+';\n'+readFileSync('categories.js','utf8');
+const PAGE=readFileSync('page.html','utf8').replace('/*CONFIG*/',()=>config),LOGO=readFileSync('logo.png').toString('base64'),FAVICON=readFileSync('favicon.ico').toString('base64');
+const payload=gzipSync(JSON.stringify({PAGE,CONTENT:content,UI:I18N,UX:EXTRA,LABELS:labels,L10N:translations,LOGO,FAVICON}),{level:9}).toString('base64');
+const header=readFileSync('locales.mjs','utf8').split('const I18N=')[0];
+const source=readFileSync('worker.mjs','utf8').replace('async fetch(req,env){','async fetch(req,env){await hydrate();');
+writeFileSync('index.js',header+'\nconst DATA='+JSON.stringify(payload)+';\nlet PAGE,CONTENT,UI,UX,LABELS,L10N,LOGO,FAVICON,pending;\nasync function hydrate(){if(PAGE)return;if(!pending)pending=(async()=>{const bytes=Uint8Array.from(atob(DATA),c=>c.charCodeAt(0));const d=JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text());({PAGE,CONTENT,UI,UX,LABELS,L10N,LOGO,FAVICON}=d)})();return pending}\n'+source);

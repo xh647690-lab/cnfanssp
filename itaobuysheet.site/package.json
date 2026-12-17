@@ -1,0 +1,9 @@
+{
+  "name": "itaobuysheet-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node compact.mjs",
+    "test": "node --check index.js"
+  }
+}

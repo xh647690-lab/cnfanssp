@@ -1,0 +1,10 @@
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {I18N,EXTRA,BASE,categories} from './locales.mjs';
+const content=JSON.parse(readFileSync('content.json','utf8')),translations=JSON.parse(readFileSync('translations.json','utf8'));
+const labels=JSON.parse(readFileSync('language-labels.json','utf8'));for (const [lang,label] of Object.entries(labels)) I18N[lang][3]=label[1];I18N.it[0]="Pagina iniziale";
+const config='const i18n='+JSON.stringify(I18N)+',extra='+JSON.stringify(EXTRA)+',base='+JSON.stringify(BASE)+',cats='+JSON.stringify(categories)+',content='+JSON.stringify(content)+',translations='+JSON.stringify(translations)+',labels='+JSON.stringify(labels)+';\n'+readFileSync('categories.js','utf8');
+const page=readFileSync('page.html','utf8').replace('/*CONFIG*/',()=>config);
+const source=readFileSync('locales.mjs','utf8').split('const I18N=')[0];
+const logo=readFileSync('logo.png').toString('base64'),favicon=readFileSync('favicon.ico').toString('base64');
+const worker=source+'\nconst PAGE='+JSON.stringify(page)+';\nconst CONTENT='+JSON.stringify(content)+';\nconst UI='+JSON.stringify(I18N)+',UX='+JSON.stringify(EXTRA)+',LABELS='+JSON.stringify(labels)+',L10N='+JSON.stringify(translations)+';\nconst LOGO='+JSON.stringify(logo)+',FAVICON='+JSON.stringify(favicon)+';\n'+readFileSync('worker.mjs','utf8');
+mkdirSync('dist/server',{recursive:true});writeFileSync('dist/server/index.js',worker);
