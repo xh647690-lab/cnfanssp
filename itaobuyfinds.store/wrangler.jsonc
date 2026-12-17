@@ -1,0 +1,7 @@
+{
+  "name": "itaobuyfinds-store",
+  "main": "index.mjs",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "routes": [{"pattern":"itaobuyfinds.store","custom_domain":true}]
+}
