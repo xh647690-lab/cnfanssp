@@ -3,7 +3,12 @@
   "main": "src/index.js",
   "compatibility_date": "2026-12-18",
   "routes": [
-    {"pattern": "ootdbuyqc.store", "custom_domain": true}
+    {
+      "pattern": "ootdbuyqc.store",
+      "custom_domain": true
+    }
   ],
-  "vars": {}
+  "vars": {
+    "GA4_MEASUREMENT_ID": "G-XDEHBY44GF"
+  }
 }
