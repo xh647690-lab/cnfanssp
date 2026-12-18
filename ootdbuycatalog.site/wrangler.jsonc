@@ -1,0 +1,6 @@
+{
+  "name": "ootdbuycatalog-site",
+  "main": "index.js",
+  "compatibility_date": "2026-12-18",
+  "routes": [{"pattern":"ootdbuycatalog.site","custom_domain":true}]
+}
