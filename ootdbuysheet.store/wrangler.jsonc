@@ -1,0 +1,6 @@
+{
+  "name": "ootdbuysheet-store",
+  "main": "index.js",
+  "compatibility_date": "2026-12-18",
+  "routes": [{"pattern": "ootdbuysheet.store", "custom_domain": true}]
+}
