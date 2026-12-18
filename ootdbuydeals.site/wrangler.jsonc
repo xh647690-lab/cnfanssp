@@ -1,0 +1,6 @@
+{
+  "name": "ootdbuydeals-site",
+  "main": "worker.mjs",
+  "compatibility_date": "2025-12-01",
+  "routes": [{"pattern": "ootdbuydeals.site", "custom_domain": true}]
+}
