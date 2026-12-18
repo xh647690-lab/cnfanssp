@@ -1,0 +1,12 @@
+{
+  "name": "ootdbuylist-store",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-18",
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "ootdbuylist.store",
+      "custom_domain": true
+    }
+  ]
+}
