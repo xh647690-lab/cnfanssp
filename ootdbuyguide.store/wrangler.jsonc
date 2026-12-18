@@ -3,5 +3,15 @@
   "main": "index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
-  "routes": [{"pattern":"ootdbuyguide.store","custom_domain":true}]
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "ootdbuyguide.store",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "GA4_ID": "G-CF37P3KCW3",
+    "BING_VERIFICATION": "A966D427AFCEEEC4068828D9F541400A"
+  }
 }
