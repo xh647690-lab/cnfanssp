@@ -3,5 +3,13 @@
   "main": "worker.mjs",
   "compatibility_date": "2026-12-18",
   "workers_dev": true,
-  "routes": [{"pattern":"ootdbuycollections.site","custom_domain":true}]
+  "routes": [
+    {
+      "pattern": "ootdbuycollections.site",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "GA_MEASUREMENT_ID": "G-QHMVCYF40G"
+  }
 }
