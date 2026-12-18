@@ -1,6 +1,6 @@
 const BASE='https://cnfanssp.com';
 const SITE='https://ootdbuydeals.store';
-const GA_ID='';
+const GA_ID='G-PKFECXQV9N';
 const langs={
 en:['English','Home|Catalog|Categories|Guide|Search products|Search|Explore the catalog|Find your next outfit.|Browse products from CNFansSP and open the original listing.|Shop by category|Latest products|View details|View all products|Register on OOTDBuy|Product source|Independent discovery site|Unable to load products. Open the source catalog.|Shoes|Hoodies & sweaters|T-shirts|Jackets|Pants & shorts|Headwear|Accessories|Jerseys|Electronics|Other|How to shop|Search for an item|Review details on CNFansSP|Purchase through OOTDBuy|Open sample item'],
 zh:['简体中文','首页|商品目录|分类|指南|搜索商品|搜索|浏览商品目录|寻找下一套穿搭。|浏览 CNFansSP 商品并打开原始商品页面。|按分类浏览|最新商品|查看详情|查看全部商品|注册 OOTDBuy|商品来源|独立商品发现站|暂时无法加载商品，请打开主站目录。|鞋类|卫衣与毛衣|T恤|外套|裤子与短裤|帽子|配饰|球衣|电子产品|其他|购物流程|搜索商品|在 CNFansSP 查看详情|通过 OOTDBuy 购买|打开示例商品'],
