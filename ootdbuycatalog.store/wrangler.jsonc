@@ -2,6 +2,13 @@
   "name": "ootdbuycatalog-store",
   "main": "dist/server/index.js",
   "compatibility_date": "2026-12-18",
-  "routes": [{ "pattern": "ootdbuycatalog.store", "custom_domain": true }],
-  "vars": {}
+  "routes": [
+    {
+      "pattern": "ootdbuycatalog.store",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "GA4_ID": "G-9QFEYLK8YL"
+  }
 }
