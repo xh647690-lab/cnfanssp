@@ -1,0 +1,2 @@
+# OOTDBuy Collections
+Independent deployment of the approved preview, with 24 languages, 23 FAQs and 10 articles. All product data and links originate from cnfanssp.com. The site has a canonical host and an indexable 16-URL sitemap. Set the dedicated GA4 stream ID as the Worker variable GA_MEASUREMENT_ID. Never reuse another website's measurement ID. Cloudflare Worker custom domain: ootdbuycollections.site.
