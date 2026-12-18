@@ -1,0 +1,1 @@
+{"name":"ootdbuypicks-site","main":"worker/index.js","compatibility_date":"2026-12-18","routes":[{"pattern":"ootdbuypicks.site","custom_domain":true}],"workers_dev":true}
