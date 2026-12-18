@@ -1,0 +1,7 @@
+{
+  "name": "ootdbuycollections-site",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-18",
+  "workers_dev": true,
+  "routes": [{"pattern":"ootdbuycollections.site","custom_domain":true}]
+}
