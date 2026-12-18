@@ -1,0 +1,1 @@
+{"name":"ootdbuyhaul-site","private":true,"type":"module","scripts":{"build":"node scripts/build-pages.mjs","test":"node scripts/test-preview.mjs"}}
