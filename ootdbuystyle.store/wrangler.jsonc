@@ -4,5 +4,5 @@
   "main": "dist/server/index.js",
   "compatibility_date": "2026-12-18",
   "routes": [{ "pattern": "ootdbuystyle.store", "custom_domain": true }],
-  "vars": { "SITE_ORIGIN": "https://ootdbuystyle.store" }
+  "vars": { "SITE_ORIGIN": "https://ootdbuystyle.store", "GA4_MEASUREMENT_ID": "G-J257091SYY" }
 }
