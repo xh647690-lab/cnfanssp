@@ -1,0 +1,1 @@
+{"name":"fansbuyspreadsheet-store","version":"1.0.0","type":"module","private":true,"scripts":{"build":"python build.py","test":"node test.mjs && node test-switch.mjs"}}
