@@ -2,5 +2,12 @@
   "name": "fansbuyfinds-site",
   "main": "index.js",
   "compatibility_date": "2026-12-19",
-  "workers_dev": true
+  "workers_dev": true,
+  "keep_vars": true,
+  "routes": [
+    {
+      "pattern": "fansbuyfinds.site",
+      "custom_domain": true
+    }
+  ]
 }
