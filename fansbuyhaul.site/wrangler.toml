@@ -3,3 +3,6 @@ main = "dist/server/index.js"
 compatibility_date = "2026-12-19"
 [build]
 command = "npm run build"
+
+[vars]
+GA4_MEASUREMENT_ID = "G-HR9K257ZNE"
