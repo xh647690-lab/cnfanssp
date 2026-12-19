@@ -3,5 +3,14 @@
   "main": "index.js",
   "compatibility_date": "2026-12-19",
   "workers_dev": true,
-  "routes": [{"pattern":"fansbuyselect.site","custom_domain":true}]
+  "routes": [
+    {
+      "pattern": "fansbuyselect.site",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "GA4_ID": "G-GYEV48ZNQK",
+    "BING_VERIFICATION": "A966D427AFCEEEC4068828D9F541400A"
+  }
 }
