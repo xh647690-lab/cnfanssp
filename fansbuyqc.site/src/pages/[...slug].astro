@@ -1,0 +1,8 @@
+---
+import worker from '../../worker/index.js';
+import routes from '../../routes.json';
+export function getStaticPaths(){return routes.map(path=>({params:{slug:path==='/'?undefined:path.slice(1)}}))}
+const res=await worker.fetch(new Request(Astro.url.href));
+const html=await res.text();
+---
+<Fragment set:html={html} />

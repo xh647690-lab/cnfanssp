@@ -1,0 +1,1 @@
+{"name":"fansbuyqc-site","version":"1.0.0","private":true,"type":"module","scripts":{"build":"astro build && node scripts/prepare-pages.mjs","check":"node scripts/check.mjs","deploy":"wrangler deploy"},"dependencies":{"astro":"^5.0.0"},"devDependencies":{"wrangler":"^4.0.0"}}
