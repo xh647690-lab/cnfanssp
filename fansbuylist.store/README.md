@@ -1,0 +1,2 @@
+# fansbuylist.store
+Standalone Astro project with a Worker entry for Cloudflare. Product, category, image and price data are requested live from CNFansSP (no database). The public pages, FAQ and guide language bundles are maintained in this domain's own directory. Use the separate deployment name fansbuylist-store. Sitemap: https://fansbuylist.store/sitemap.xml. GA4 must be added only after creating a dedicated property and web data stream.
