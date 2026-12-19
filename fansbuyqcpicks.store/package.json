@@ -1,0 +1,1 @@
+{"name":"fansbuyqcpicks-store","private":true,"type":"module","scripts":{"build":"node src/build.mjs","deploy":"npm run build && wrangler deploy"},"devDependencies":{"wrangler":"^4.0.0"}}

@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+const rows=Object.fromEntries(fs.readFileSync('src/languages.txt','utf8').trim().split('\n').map(line=>{const [lang,...labels]=line.split('|');if(labels.length!==28)throw Error(lang+' '+labels.length);return [lang,labels]}));
+const snapshot=[];
+const editorial=JSON.parse(fs.readFileSync('src/editorial.json','utf8'));
+for(const lang of Object.keys(rows))if(editorial[lang]?.length!==99)throw Error('Editorial translation missing '+lang);
+const ui=fs.readFileSync('src/editorial-ui.js','utf8').replace('__EDITORIAL__',JSON.stringify(editorial).replaceAll('<','\\u003c'));
+const page=fs.readFileSync('src/index.html','utf8').replace('__LANGUAGES__',JSON.stringify(rows)).replace('__PRODUCTS__',JSON.stringify(snapshot)).replace('__EDITORIAL_UI__',ui).replace('__LOCALE_UI__',fs.readFileSync('src/locale-ui.js','utf8'));
+const logo=fs.readFileSync('src/brand.svg','utf8'),icon=fs.readFileSync('src/favicon.ico').toString('base64');
+const runtime=fs.readFileSync('src/worker.mjs','utf8');
+fs.mkdirSync('dist/server',{recursive:true});fs.writeFileSync('dist/server/index.js','const PAGE='+JSON.stringify(page)+';\nconst CONTENT='+JSON.stringify(editorial.en)+';\nconst LOGO='+JSON.stringify(logo)+';\nconst ICON='+JSON.stringify(icon)+';\n'+runtime);
