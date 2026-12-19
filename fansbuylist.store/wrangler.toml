@@ -3,3 +3,6 @@ main = "worker/index.js"
 compatibility_date = "2026-12-19"
 workers_dev = false
 routes = [{ pattern = "fansbuylist.store", custom_domain = true }]
+
+[vars]
+GA4_MEASUREMENT_ID = "G-DY207ZWE7J"
