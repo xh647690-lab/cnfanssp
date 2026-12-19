@@ -5,3 +5,5 @@ workers_dev = true
 routes = [{ pattern = "fansbuypicks.store", custom_domain = true }]
 [build]
 command = "python3 build.py"
+[vars]
+GA4_MEASUREMENT_ID = "G-9JQFH0JSXV"
