@@ -24,7 +24,10 @@ export default {async fetch(req){
 const u=new URL(req.url);
 const routes=['/','/catalog','/categories','/guide','/faq','/articles',...SLUGS.map(s=>'/articles/'+s)];
 if(u.pathname==='/robots.txt')return new Response('User-agent: *\nAllow: /\nSitemap: '+SITE+'/sitemap.xml\n',{headers:{'Content-Type':'text/plain; charset=utf-8'}});
-if(u.pathname==='/sitemap.xml')return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.map(p=>'<url><loc>'+SITE+p+'</loc></url>').join('')+'</urlset>',{headers:{'Content-Type':'application/xml; charset=utf-8'}});
+if(u.pathname==='/sitemap.xml'||u.pathname==='/sitemap-pages.xml'){
+const xml=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',...routes.map(p=>'  <url><loc>'+SITE+p+'</loc></url>'),'</urlset>',''].join('\n');
+return new Response(xml,{headers:{'Content-Type':'application/xml; charset=UTF-8','Cache-Control':'public, max-age=300','X-Content-Type-Options':'nosniff'}});
+}
 
 if(u.pathname==='/official-logo.png'||u.pathname==='/favicon.ico'){const b=u.pathname==='/official-logo.png'?LOGO:FAVICON;return new Response(Uint8Array.from(atob(b),c=>c.charCodeAt(0)),{headers:{'Content-Type':'image/png','Cache-Control':'public,max-age=86400'}});}
 if(u.pathname.startsWith('/i18n/')){const code=u.pathname.slice(6,-5);return Object.hasOwn(I18N,code)?Response.json(I18N[code],{headers:{'Cache-Control':'public,max-age=3600'}}):new Response('Not found',{status:404});}
