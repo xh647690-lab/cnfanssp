@@ -1,0 +1,7 @@
+name = "fansbuypicks-store"
+main = "dist/server/index.js"
+compatibility_date = "2026-12-19"
+workers_dev = true
+routes = [{ pattern = "fansbuypicks.store", custom_domain = true }]
+[build]
+command = "python3 build.py"
