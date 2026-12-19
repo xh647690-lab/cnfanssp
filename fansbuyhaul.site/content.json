@@ -1,0 +1,316 @@
+{
+  "labels": [
+    "Guides",
+    "Latest questions",
+    "Latest guides",
+    "View all questions",
+    "Read all guides",
+    "Read guide",
+    "Previous",
+    "Next",
+    "Page",
+    "Official reference",
+    "Back to guides",
+    "More about the spreadsheet"
+  ],
+  "faq": [
+    [
+      "What is a FansBuy spreadsheet?",
+      "A FansBuy spreadsheet is an independent directory used to discover seller listings before shopping. This directory retrieves the actual product names, photos, listed amounts and links from cnfanssp.com."
+    ],
+    [
+      "How do I search for products?",
+      "Enter a product name or category in the search box. The results open on cnfanssp.com, where you can inspect the matching listings."
+    ],
+    [
+      "How do I find FansBuy shoes or clothing?",
+      "Choose a category such as shoes, hoodies, T-shirts or jackets. Each category card opens the relevant cnfanssp.com listing page."
+    ],
+    [
+      "Where do the product images come from?",
+      "All product photos are supplied by cnfanssp.com. Images can change when the original listing is updated; no generated product photos are used here."
+    ],
+    [
+      "Can I buy directly on this directory?",
+      "No. This independent directory helps you find products. Open the source listing, inspect its marketplace link, and decide whether to use FansBuy or another shopping service."
+    ],
+    [
+      "What is FansBuy?",
+      "FansBuy is a China shopping and forwarding agent. Its official website describes purchasing, inspection, storage and international delivery services."
+    ],
+    [
+      "Which Chinese marketplaces does FansBuy support?",
+      "The official service refers to Taobao, 1688, Weidian and other marketplaces. Check the specific item link before ordering, since availability varies by listing."
+    ],
+    [
+      "How do I place an order with FansBuy?",
+      "Follow the official beginner guide: paste the original item URL, verify the product, select available options and submit the purchase request. Confirm the total before payment."
+    ],
+    [
+      "How can I use a Weidian link?",
+      "Copy the complete seller URL rather than a screenshot or just a product title. Paste it into the official purchasing service and compare the returned item with the original listing."
+    ],
+    [
+      "Do listed prices include shipping?",
+      "Do not assume so. The directory displays the amount reported by the source. Seller shipping, agent fees, international postage and other charges may be separate."
+    ],
+    [
+      "How do I compare product prices?",
+      "Check that the currency, selected variant, quantity and included services are the same. Compare final costs using the original seller and agent pages rather than the displayed amount alone."
+    ],
+    [
+      "What are QC photos?",
+      "Quality inspection photos show an item received at a warehouse. They can help you check visible details, but do not guarantee authenticity, durability or perfect condition."
+    ],
+    [
+      "Where can I find QC images for an item?",
+      "Open its cnfanssp.com product detail page and look for any available QC references. For your own purchase, check the official FansBuy order and inspection area."
+    ],
+    [
+      "How should I check a size chart?",
+      "Read the seller's measurements, compare them with a garment that fits you and confirm the selected option. Do not rely solely on size labels such as M or L."
+    ],
+    [
+      "What if a product has no QC photos?",
+      "Treat the missing photos as uncertainty, not proof of good or bad quality. Review the seller information and decide whether to request more evidence or skip that listing."
+    ],
+    [
+      "How can I estimate international shipping costs?",
+      "Use the official FansBuy cost calculator. Enter the final destination and accurate parcel information; the eventual carrier quote may change with weight, dimensions and service."
+    ],
+    [
+      "What is parcel consolidation?",
+      "Consolidation means combining eligible warehouse items into one parcel. Before selecting it, check the agent's packaging options, final size and shipping estimate."
+    ],
+    [
+      "How long does delivery take?",
+      "Delivery depends on seller handling, warehouse processing, destination, carrier and customs. Refer to current estimates on the official service rather than treating a past delivery time as a promise."
+    ],
+    [
+      "Can I return or exchange a product?",
+      "Return and exchange eligibility depends on the item, seller, timing and agent rules. Review the current official return policy before confirming an order or dispatch."
+    ],
+    [
+      "How do I find the original product page?",
+      "Select View details on any product card. It opens the corresponding cnfanssp.com source page, where the available listing information and outgoing links can be checked."
+    ],
+    [
+      "Why might a listing be unavailable?",
+      "Seller listings can expire, change stock or move. If a source link fails, search again on cnfanssp.com instead of relying on an old cached link."
+    ],
+    [
+      "Can I change the directory language?",
+      "Yes. Select a language in the header to update the interface, product labels, FAQs and guides on the same page. Original product identifiers, images, prices and links remain unchanged."
+    ],
+    [
+      "Is FansBuy Discovery the official FansBuy website?",
+      "No. This is an independent discovery directory powered by cnfanssp.com. Use fansbuy.com for official account, order, payment and shipping services."
+    ],
+    [
+      "How can I avoid an unsuitable listing?",
+      "Check the original seller URL, item variant, size, available photos, price and restrictions before purchasing. If information is missing or inconsistent, do not rush to order."
+    ]
+  ],
+  "articles": [
+    {
+      "slug": "fansbuy-spreadsheet-guide",
+      "title": "FansBuy Spreadsheet: How to Find and Compare Products",
+      "lead": "Use a product directory as a research tool, not an order confirmation. Learn how to move from an initial search to a shortlist with enough information to make a decision.",
+      "sections": [
+        [
+          "Start with a precise search",
+          "Search for the item type first, then narrow by a useful attribute such as shoe style, garment type or material. The search on this directory takes you to the relevant cnfanssp.com results, where the original title and available images can be inspected."
+        ],
+        [
+          "Compare equivalent listings",
+          "Open the source detail pages for two or three options. Compare the listed amount, selected size or color, photos and seller information. Two similar-looking photos may refer to different variants or quantities, so check the original listing before comparing price."
+        ],
+        [
+          "Keep a shortlist",
+          "Save only the full links for items you understand. Note any unanswered questions and confirm current stock, currency and options on the seller page. A spreadsheet is a route to the original product, not a guarantee of quality."
+        ]
+      ],
+      "source": "https://fansbuy.com/beginnerGuide"
+    },
+    {
+      "slug": "how-to-buy-with-fansbuy",
+      "title": "How to Buy with FansBuy: A Beginner's Ordering Guide",
+      "lead": "FansBuy's official beginner guide explains two ways to start: submit a marketplace product link or search by the product name.",
+      "sections": [
+        [
+          "Find the original URL",
+          "Discover an item through the directory and open its cnfanssp.com detail page. Locate the original seller link if available. Keep the complete URL so that seller and item information are not lost."
+        ],
+        [
+          "Confirm the order details",
+          "Open the official FansBuy site and paste the link. Check the item returned by the service, choose the correct variant and quantity, and review the displayed amount and relevant terms before submitting a purchase request."
+        ],
+        [
+          "Follow the warehouse process",
+          "Use your official account to follow purchase and warehouse status. When inspection photographs are available, compare them with your selected variant. Review the current shipping quote and any restrictions before dispatching a parcel."
+        ]
+      ],
+      "source": "https://fansbuy.com/beginnerGuide"
+    },
+    {
+      "slug": "fansbuy-qc-photos",
+      "title": "FansBuy QC Photos: What to Check Before Shipping",
+      "lead": "Warehouse inspection photos provide visual information about an item. They are useful for comparison, but cannot establish everything about its performance or authenticity.",
+      "sections": [
+        [
+          "Match the selected item",
+          "Compare the warehouse item's color, pattern and visible design against the exact seller option you selected. Product photos and QC images are not always of the same unit, so identify which photos belong to your own order."
+        ],
+        [
+          "Inspect visible details",
+          "Look for differences in shape, stitching, seams, obvious marks and visible accessories. For clothing, compare any measurable dimensions with the seller's chart; a photo without a ruler is not a reliable measurement."
+        ],
+        [
+          "Resolve concerns before dispatch",
+          "If a detail is unclear, check what additional inspection options are available. Review the official policy and order status before requesting an exchange or return. Do not treat historical QC photos or a successful previous purchase as a guarantee."
+        ]
+      ],
+      "source": "https://fansbuy.com/helpCenter?id=1432&type=detail"
+    },
+    {
+      "slug": "fansbuy-shipping-cost",
+      "title": "FansBuy Shipping Cost: Estimate the Total Before Ordering",
+      "lead": "A low product price does not necessarily mean a low delivered cost. Plan for seller charges, any service fees and international transportation.",
+      "sections": [
+        [
+          "Separate the item amount",
+          "Start with the exact listing and confirm its currency, variant and quantity. The price displayed by the directory is a source amount, not an all-inclusive shipping quote."
+        ],
+        [
+          "Estimate the parcel",
+          "Use the official FansBuy shipping cost calculator with the destination and the most accurate weight and package dimensions available. Compare service options, restrictions and the calculation basis, not just the cheapest initial number."
+        ],
+        [
+          "Review after warehouse arrival",
+          "Once parcel information is known, check the updated shipping estimate before submitting delivery. Customs requirements, insurance and carrier restrictions can affect the total. Treat estimates as planning figures rather than guaranteed final prices."
+        ]
+      ],
+      "source": "https://fansbuy.com/"
+    },
+    {
+      "slug": "weidian-taobao-1688-links",
+      "title": "Weidian, Taobao and 1688 Links: A FansBuy Product Guide",
+      "lead": "Original marketplace URLs carry more useful information than a product screenshot. They let you confirm the item, seller, options and current listing status.",
+      "sections": [
+        [
+          "Identify the original marketplace",
+          "Open the source product detail and look for a seller link pointing to the original marketplace. Confirm that the URL is complete and belongs to the item you intended to research."
+        ],
+        [
+          "Verify before submitting",
+          "Paste the link into the official shopping service and compare the result against the original seller page. Select the right size, color and quantity. If the item cannot be retrieved, avoid guessing the link structure."
+        ],
+        [
+          "Keep purchase records",
+          "Retain the seller URL, selected options and any relevant measurements. These records help you compare QC images later and clarify what you expected to receive if the listing changes or becomes unavailable."
+        ]
+      ],
+      "source": "https://fansbuy.com/beginnerGuide"
+    },
+    {
+      "slug": "fansbuy-shoes-finds",
+      "title": "FansBuy Shoes Finds: Sizing, Photos and Seller Links",
+      "lead": "A shoe directory makes discovery easier, but the decision should depend on sizing evidence, product information and the original listing.",
+      "sections": [
+        [
+          "Browse the shoe category",
+          "Open the shoes category on cnfanssp.com or search for a specific style. Compare the available images, product title, seller link and listed amount instead of deciding from a single thumbnail."
+        ],
+        [
+          "Check sizing carefully",
+          "Look for the seller's size conversion and measurements. Compare those measurements with footwear that fits you. If there is no reliable size information, note the uncertainty and ask for clarification before purchasing."
+        ],
+        [
+          "Inspect what you can see",
+          "When your order has warehouse photos, compare the selected color and visible condition. Check for obvious mismatches and review any packaging choice. Final fit and comfort cannot be determined from photos alone."
+        ]
+      ],
+      "source": "https://fansbuy.com/beginnerGuide"
+    },
+    {
+      "slug": "fansbuy-hoodies-clothing",
+      "title": "FansBuy Hoodies and Clothing: How to Compare Size and Fit",
+      "lead": "Clothing listings often use different sizing systems. The best comparison is based on actual measurements and the exact option, not letter sizes alone.",
+      "sections": [
+        [
+          "Find comparable items",
+          "Browse hoodies, T-shirts or jackets on cnfanssp.com. Open individual listings and read the available information about style, material and sizing. Do not infer a fabric or thickness from a photograph."
+        ],
+        [
+          "Measure a garment you own",
+          "Compare chest width, length and sleeve measurements with a well-fitting garment. Check how the seller defines each measurement and whether the chart applies to the chosen variant."
+        ],
+        [
+          "Check after arrival",
+          "Use warehouse inspection evidence to confirm the selected color and visible design. If a measured value or visible detail is inconsistent, consult the agent about available options before international delivery."
+        ]
+      ],
+      "source": "https://fansbuy.com/helpCenter?id=1432&type=detail"
+    },
+    {
+      "slug": "fansbuy-warehouse-consolidation",
+      "title": "FansBuy Warehouse and Parcel Consolidation Explained",
+      "lead": "Buying multiple items introduces a second decision: how to package and ship them after they reach the warehouse.",
+      "sections": [
+        [
+          "Track items individually",
+          "Check the official account for each item's purchase and arrival status. Keep track of size, color and any outstanding inspection concerns. Do not assume that all items have arrived just because one order is ready."
+        ],
+        [
+          "Compare packaging options",
+          "Consolidation may be appropriate for eligible goods, but cost depends on the finished parcel, shipping route and restrictions. Ask whether packaging adjustments are available and whether they could change dimensions or protection."
+        ],
+        [
+          "Review before dispatch",
+          "Confirm the selected items, destination, carrier and current shipping estimate. Review restrictions and applicable customs requirements; do not rely on a historical haul as evidence that a specific parcel will be accepted."
+        ]
+      ],
+      "source": "https://fansbuy.com/"
+    },
+    {
+      "slug": "fansbuy-returns-guide",
+      "title": "FansBuy Returns and Exchanges: What to Check First",
+      "lead": "Resolve possible mismatches early. Eligibility for a return or exchange depends on seller rules, timing, product type and the agent's current policies.",
+      "sections": [
+        [
+          "Prepare clear evidence",
+          "Compare your selected order details with inspection photographs. Document specific differences such as the wrong color, visible damage or incorrect size. Include the original listing and order information when seeking assistance."
+        ],
+        [
+          "Read the current policy",
+          "Consult the official FansBuy help center for the applicable return and exchange rules. Some goods or order statuses may have limitations, and service or seller charges may apply. Do not assume all purchases are refundable."
+        ],
+        [
+          "Decide before dispatch",
+          "If you are dissatisfied, check the options while the parcel is still at the warehouse. International delivery can complicate the process. Wait for the official service to confirm the permitted next steps."
+        ]
+      ],
+      "source": "https://fansbuy.com/helpCenter?id=1432&type=detail"
+    },
+    {
+      "slug": "fansbuy-spreadsheet-vs-agent",
+      "title": "FansBuy Spreadsheet vs. Shopping Agent: What Is the Difference?",
+      "lead": "A discovery directory and a shopping agent serve different roles. Understanding the distinction can prevent confusion about who manages payment, inspection and parcel delivery.",
+      "sections": [
+        [
+          "Directory is for discovery",
+          "This independent site reads product names, images, listed amounts and source URLs from cnfanssp.com. It helps you compare and open listings, but does not accept orders, hold inventory or process payments."
+        ],
+        [
+          "Agent is for fulfillment",
+          "The official FansBuy website handles its own purchase requests, warehouse inspection, storage and shipping services according to its current terms. Use the official account and help center for questions about an actual order."
+        ],
+        [
+          "Keep each step verifiable",
+          "Open the original seller page, confirm the item and submit only through the official service you choose. Review the final costs and restrictions. Directory links may change, so check the seller's live information at the time of purchase."
+        ]
+      ],
+      "source": "https://fansbuy.com/"
+    }
+  ]
+}
