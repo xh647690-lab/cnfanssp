@@ -1,1 +1,14 @@
-{"name":"fansbuystyle-site","main":"index.js","compatibility_date":"2026-12-19","routes":[{"pattern":"fansbuystyle.site","custom_domain":true}]}
+{
+  "name": "fansbuystyle-site",
+  "main": "index.js",
+  "compatibility_date": "2026-12-19",
+  "routes": [
+    {
+      "pattern": "fansbuystyle.site",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "GA_MEASUREMENT_ID": "G-0ZB8HK1LEH"
+  }
+}
