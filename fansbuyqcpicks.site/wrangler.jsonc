@@ -1,0 +1,7 @@
+{
+  "name":"fansbuyqcpicks-site",
+  "main":"index.js",
+  "compatibility_date":"2026-12-19",
+  "workers_dev":true,
+  "routes":[{"pattern":"fansbuyqcpicks.site","custom_domain":true}]
+}
