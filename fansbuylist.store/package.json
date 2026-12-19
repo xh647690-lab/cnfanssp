@@ -1,0 +1,1 @@
+{"name":"fansbuylist-store","type":"module","private":true,"scripts":{"build":"astro build","dev":"astro dev","deploy":"wrangler deploy"},"dependencies":{"astro":"^5.0.0","@astrojs/cloudflare":"^12.0.0"},"devDependencies":{"wrangler":"^4.0.0"}}
