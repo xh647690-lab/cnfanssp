@@ -1,0 +1,2 @@
+# fansbuyselect.store
+Independent FansBuy directory. Live CNFansSP listings only; no database. 24 languages, 24 FAQs, 10 guides. The self-contained Worker is deployed with `npx wrangler deploy` using this directory. Configure GA4_ID as a dedicated measurement ID for this domain. Sitemap: https://fansbuyselect.store/sitemap.xml (16 canonical URLs).
