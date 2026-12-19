@@ -1,3 +1,4 @@
+# Dedicated production configuration for fansbuypicks.store
 name = "fansbuypicks-store"
 main = "dist/server/index.js"
 compatibility_date = "2026-12-19"
