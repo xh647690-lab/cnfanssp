@@ -1,5 +1,5 @@
 const SITE='https://fansbuyspreadsheet.store';
-const MAIN='https://cnfanssp.com', REG='https://www.fansbuy.com/register', GUIDE='https://fansbuy.com/beginnerGuide', LOGO='/brand.svg';
+const MAIN='https://cnfanssp.com', REG='https://www.fansbuy.com/register', GUIDE='https://fansbuy.com/beginnerGuide', LOGO='/brand.svg?v=20261219-2';
 const cats=['shoes','hoodies-sweaters','t-shirts','jackets','pants-shorts','headwear','accessories','Jersey','electronics','other-stuff'];
 const articlesSources=[['spreadsheet','competitor','guide'],['qc','inspection'],['guide','qc'],['guide','warehouse'],['guide','spreadsheet'],['guide','warehouse'],['warehouse','qc'],['returns','inspection'],['guide'],['spreadsheet','qc','reference']];
 const faqSources=['spreadsheet','spreadsheet','guide','spreadsheet','guide','guide','qc','qc','guide','guide','guide','warehouse','warehouse','warehouse','warehouse','qc','returns','returns','guide','inspection','guide','guide'];
