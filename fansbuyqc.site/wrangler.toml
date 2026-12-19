@@ -2,3 +2,7 @@ name = "fansbuyqc-site"
 main = "worker/index.js"
 compatibility_date = "2026-12-19"
 workers_dev = true
+
+[[routes]]
+pattern = "fansbuyqc.site"
+custom_domain = true
