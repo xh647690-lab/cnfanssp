@@ -8,7 +8,7 @@ const attrs=s=>Object.fromEntries(Array.from(s.matchAll(/([\w-]+)="([^"]*)"/g),m
 function mock(a){return {dataset:Object.fromEntries(Object.entries(a).filter(([k])=>k.startsWith('data-')).map(([k,v])=>[k.slice(5).replace(/-([a-z])/g,(_,c)=>c.toUpperCase()),v])),attrs:a,textContent:'',alt:a.alt||'',setAttribute(k,v){this.attrs[k]=v},getAttribute(k){return this.attrs[k]},addEventListener(k,f){this[k]=f}}}
 const routes=['/','/catalog/','/categories/','/guide/','/faq/?page=2','/articles/?page=2',...ed.en.articles.map(a=>'/articles/'+a.slug+'/')];
 for(const route of routes){
- const u=new URL(route,base),h=await (await worker.fetch(new Request(u))).text(),script=h.match(/<script>([\s\S]*?)<\/script>/)[1];
+ const u=new URL(route,base),h=await (await worker.fetch(new Request(u))).text(),script=Array.from(h.matchAll(/<script>([\s\S]*?)<\/script>/g),m=>m[1]).find(s=>s.includes('const strs='));
  const payload=JSON.parse(script.match(/const strs=(.*?);const lang=/s)[1]),group={};
  for(const key of ['key','placeholder','product','img-product'])group['[data-'+key+']']=Array.from(h.matchAll(new RegExp('<[^>]+data-'+key+'="[^"]+"[^>]*>','g')),m=>mock(attrs(m[0])));
  group['a[href]']=Array.from(h.matchAll(/<a [^>]*href="[^"]+"[^>]*>/g),m=>mock(attrs(m[0])));
