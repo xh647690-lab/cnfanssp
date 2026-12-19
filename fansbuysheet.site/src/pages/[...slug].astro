@@ -1,0 +1,11 @@
+---
+import worker from '../../generated-worker.mjs';
+import meta from '../../content-meta.json';
+export async function getStaticPaths() {
+ const paths=['','catalog','categories','guide','faq','articles',...meta.articles.map(a=>'articles/'+a.slug)];
+ return paths.map(slug=>({params:{slug:slug||undefined}}));
+}
+const uri=new URL(Astro.url.pathname,'https://fansbuysheet.site');
+const html=await (await worker.fetch(new Request(uri))).text();
+---
+<Fragment set:html={html}/>
