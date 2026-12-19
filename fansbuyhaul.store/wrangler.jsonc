@@ -1,0 +1,1 @@
+{"name":"fansbuyhaul-store","main":"dist/server/index.js","compatibility_date":"2026-12-19","routes":[{"pattern":"fansbuyhaul.store","custom_domain":true}]}
