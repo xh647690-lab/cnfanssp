@@ -1,0 +1,1 @@
+{"name":"fansbuystyle-store","private":true,"type":"module","scripts":{"build":"node unpack.mjs && node validate-locales.mjs && node build.mjs","deploy":"wrangler deploy"}}
