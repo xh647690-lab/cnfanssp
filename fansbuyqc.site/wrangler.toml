@@ -6,3 +6,6 @@ workers_dev = true
 [[routes]]
 pattern = "fansbuyqc.site"
 custom_domain = true
+
+[vars]
+BING_VERIFICATION = "A966D427AFCEEEC4068828D9F541400A"
