@@ -1,0 +1,5 @@
+name = "fansbuylist-store"
+main = "worker/index.js"
+compatibility_date = "2026-12-19"
+workers_dev = false
+routes = [{ pattern = "fansbuylist.store", custom_domain = true }]
