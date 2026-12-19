@@ -1,0 +1,11 @@
+Research, 2026-12-19 (search-result topics, not asserted volume):
+- FansBuy spreadsheet / finds / product search / categories / QC / sizing: https://fansbuy.ca/ and https://kakobuypicklist.com/
+- FansBuy registration and buy guide, Weidian Taobao 1688: https://www.fansbuy.com/beginnerGuide
+- Shipping calculator: https://www.fansbuy.com/estimates
+- Fees: https://fansbuy.com/helpCenter?id=956&type=detail
+- Warehouse storage: https://fansbuy.com/helpCenter?id=1008&t=1&type=detail
+- Returns: https://fansbuy.com/helpCenter?id=736&type=detail
+- Order and QC timing: https://fansbuy.com/helpCenter?id=804&t=1&type=detail
+- Consolidation: https://fansbuy.com/helpCenter?id=1054&type=detail
+- Warehouse value-added services: https://fansbuy.com/helpCenter?id=848&type=detail
+- Independent comparative guide (no unsupported ranking or savings claim): CNFans, Kakobuy, FansBuy official sites.
