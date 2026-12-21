@@ -2,3 +2,9 @@ name = "kakobuypicks-store"
 main = "index.js"
 compatibility_date = "2026-12-21"
 workers_dev = true
+routes = [{ pattern = "kakobuypicks.store", custom_domain = true }]
+keep_vars = true
+
+[vars]
+GA4_ID = "G-5WCDVP2BRK"
+BING_VERIFICATION = "A966D427AFCEEEC4068828D9F541400A"
