@@ -9,3 +9,4 @@ routes = [{ pattern = "kakobuyhaul.store", custom_domain = true }]
 SITE_ORIGIN = "https://kakobuyhaul.store"
 
 GA_MEASUREMENT_ID = "G-8BZ9TNL3SN"
+BING_VERIFICATION = "A966D427AFCEEEC4068828D9F541400A"
