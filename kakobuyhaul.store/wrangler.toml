@@ -1,0 +1,9 @@
+name = "kakobuyhaul-store"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+SITE_ORIGIN = "https://kakobuyhaul.store"
+
+GA_MEASUREMENT_ID = "G-8BZ9TNL3SN"
