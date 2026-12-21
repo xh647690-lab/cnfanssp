@@ -2,3 +2,6 @@ name = "kakobuylist-site"
 main = "index.js"
 compatibility_date = "2025-12-01"
 workers_dev = true
+
+[vars]
+GA4_ID = "G-36CPEEJ4DV"
