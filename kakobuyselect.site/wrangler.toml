@@ -1,0 +1,9 @@
+name = "kakobuyselect-site"
+main = "worker.js"
+compatibility_date = "2026-12-21"
+workers_dev = true
+[vars]
+SITE_DOMAIN = "kakobuyselect.site"
+GA4_MEASUREMENT_ID = ""
+GOOGLE_SITE_VERIFICATION = ""
+BING_SITE_VERIFICATION = ""
