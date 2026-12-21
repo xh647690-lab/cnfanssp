@@ -1,0 +1,5 @@
+name = "kakobuylist-store"
+main = "index.js"
+compatibility_date = "2026-12-21"
+workers_dev = false
+routes = [{ pattern = "kakobuylist.store", custom_domain = true }]
