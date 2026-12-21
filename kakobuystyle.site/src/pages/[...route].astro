@@ -1,0 +1,6 @@
+---
+import {routes,render} from '../render.mjs';
+export function getStaticPaths(){return routes.map(route=>({params:{route:route||undefined},props:{route}}))}
+const {route}=Astro.props;
+---
+<Fragment set:html={render(route)} />

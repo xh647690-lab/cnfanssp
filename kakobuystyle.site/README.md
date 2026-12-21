@@ -1,0 +1,2 @@
+# kakobuystyle.site
+Standalone Astro static site with Cloudflare Worker for live CNFansSP catalog requests. Product data/images originate on CNFansSP; no separate database. 26 inline locale packs, 24 FAQ and 10 articles. Build with npm install && npm run build, deploy with npx wrangler deploy. Site-specific optional Worker variables GA4_MEASUREMENT_ID, GSC_VERIFICATION and BING_VERIFICATION. Sitemap contains 16 canonical routes.
