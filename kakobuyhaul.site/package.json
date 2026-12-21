@@ -1,0 +1,1 @@
+{"name":"kakobuyhaul-site","private":true,"type":"module","scripts":{"build":"python3 src/build.py","check":"node --check dist/server/index.js","dev":"node src/dev.mjs"}}
