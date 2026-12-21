@@ -6,3 +6,6 @@ workers_dev = true
 [[routes]]
 pattern = "kakobuyguide.store"
 custom_domain = true
+
+[vars]
+GA4_ID = "G-KPG8BW2P7Y"
