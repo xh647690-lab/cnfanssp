@@ -19,3 +19,5 @@ Build: npm run build.
 
 ## Language behavior
 All 27 UI dictionaries are applied on server render from a first-party language cookie and also synchronously on selector change without navigation. The chosen language persists in both first-party cookie and localStorage. Generic source titles such as “Short Sets-3” are localized with the original number. Arbitrary source names that cannot be reliably translated offline use a translated source category/listing label and the real CNFansSP listing ID; the actual source title and detail link are retained, not guessed or sent to external translation services. The English option preserves the original title.
+
+Production deployment: independent Cloudflare Worker configured for kakobuyfashion.site; production branch deploy-kakobuyfashion-site.
