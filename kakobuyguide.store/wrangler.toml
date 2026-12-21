@@ -1,0 +1,8 @@
+name = "kakobuyguide-store"
+main = "index.js"
+compatibility_date = "2026-12-20"
+workers_dev = true
+
+[[routes]]
+pattern = "kakobuyguide.store"
+custom_domain = true
