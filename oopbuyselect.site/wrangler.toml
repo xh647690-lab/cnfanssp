@@ -3,5 +3,7 @@ main = "worker/index.js"
 compatibility_date = "2026-12-22"
 workers_dev = true
 
+routes = [{ pattern = "oopbuyselect.site", custom_domain = true }]
+
 [vars]
 GA4_ID = "G-Z91T6R53BL"
