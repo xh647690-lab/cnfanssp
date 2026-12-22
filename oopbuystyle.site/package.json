@@ -1,0 +1,1 @@
+{"name":"oopbuystyle-site","private":true,"type":"module","scripts":{"deploy":"wrangler deploy","check":"node --check index.js"}}
