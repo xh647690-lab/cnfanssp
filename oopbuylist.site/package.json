@@ -1,0 +1,1 @@
+{"name":"oopbuylist-site","version":"1.0.0","private":true,"type":"module","scripts":{"check":"node --check worker/index.js","deploy":"wrangler deploy"}}
