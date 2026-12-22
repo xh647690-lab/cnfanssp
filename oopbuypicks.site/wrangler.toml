@@ -1,0 +1,4 @@
+name = "oopbuypicks-site"
+main = "index.js"
+compatibility_date = "2026-12-22"
+workers_dev = true
