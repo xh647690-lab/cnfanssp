@@ -2,3 +2,9 @@ name = "oopbuylist-site"
 main = "worker/index.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
+
+account_id = "9dceae8f993500eef2970af8750456ec"
+routes = [{ pattern = "oopbuylist.site", custom_domain = true }]
+
+[vars]
+GA_MEASUREMENT_ID = "G-40V1FQRW6H"
