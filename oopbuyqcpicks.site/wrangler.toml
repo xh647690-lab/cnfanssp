@@ -1,3 +1,6 @@
 name = "oopbuyqcpicks-site"
 main = "production.mjs"
 compatibility_date = "2026-12-22"
+
+[vars]
+GA_MEASUREMENT_ID = "G-Z2DCW8PTCW"
