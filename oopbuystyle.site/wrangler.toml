@@ -2,3 +2,6 @@ name = "oopbuystyle-site"
 main = "index.js"
 compatibility_date = "2026-12-22"
 workers_dev = true
+
+[vars]
+GA_MEASUREMENT_ID = "G-BRJMD2SFDG"
