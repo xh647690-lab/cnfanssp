@@ -3,3 +3,6 @@ main = "src/index.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
 routes = [{ pattern = "oopbuypicklist.site", custom_domain = true }]
+
+[vars]
+GA4_ID = "G-S9B9GQ4BZZ"
