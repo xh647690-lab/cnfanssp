@@ -3,3 +3,7 @@ main = "worker.js"
 compatibility_date = "2026-12-22"
 workers_dev = true
 routes = [{ pattern = "oopbuylist.store", custom_domain = true }]
+
+[vars]
+GA4_ID = "G-S4YQZWG3D9"
+BING_VERIFY = "A966D427AFCEEEC4068828D9F541400A"
