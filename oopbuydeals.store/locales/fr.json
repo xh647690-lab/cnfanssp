@@ -1,0 +1,344 @@
+{
+  "ui": {
+    "home": "Accueil",
+    "sheet": "Feuille de calcul",
+    "categories": "Catégories",
+    "guide": "Comment acheter",
+    "official": "Site OopBuy",
+    "eyebrow": "Découvrez votre prochaine trouvaille",
+    "hero": "La feuille de calcul OopBuy",
+    "sub": "Parcourez les listes de produits réels, comparez les photos et les prix et ouvrez les détails directement sur le CNFansSP.",
+    "placeholder": "Rechercher des chaussures, des sweats à capuche, des accessoires…",
+    "search": "Rechercher",
+    "all": "Voir tout",
+    "latest": "Dernières trouvailles",
+    "source": "Données du CNFansSP",
+    "detail": "Afficher les détails",
+    "step1": "Trouver un produit",
+    "desc1": "Recherchez ou explorez les catégories.",
+    "step2": "Consultez la liste",
+    "desc2": "Ouvrez les détails du produit et vérifiez les photos disponibles.",
+    "step3": "Acheter via OopBuy",
+    "desc3": "Choisissez le lien OopBuy sur la page de détail.",
+    "q1": "D'où viennent les données ?",
+    "a1": "Tous les enregistrements et images de produits sont récupérés du CNFansSP.",
+    "q2": "Les prix sont-ils définitifs ?",
+    "a2": "Vérifiez le prix actuel et les options avant de commander.",
+    "q3": "Puis-je acheter ici ?",
+    "a3": "Non. Cet annuaire renvoie au CNFansSP et à l'agent commercial.",
+    "disclaimer": "Annuaire indépendant, et non le site officiel de OopBuy.",
+    "unavailable": "Catalogue en direct indisponible. Ouvrez CNFansSP pour parcourir.",
+    "loading": "Chargement des produits en direct…",
+    "Shoes": "Chaussures",
+    "Sweatshirts": "Sweat-shirts",
+    "T-Shirts": "Maillots à manches courtes",
+    "Jackets": "Vestes",
+    "Pants/Shorts": "Pantalons et shorts",
+    "Headwear": "Chapeaux",
+    "Accessories": "Accessoires",
+    "Short Sets": "Ensembles courts",
+    "Electronics": "Électronique",
+    "Other Stuff": "Autres articles",
+    "Jersey": "Maillots",
+    "articles": "Guides et articles",
+    "recentFaq": "Questions fréquentes récentes",
+    "recentArticles": "Derniers guides",
+    "read": "Lire le guide",
+    "allFaq": "Toutes les questions",
+    "allArticles": "Tous les guides",
+    "back": "Retour aux guides",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "register": "S'inscrire",
+    "sources": "Références",
+    "page": "Pages",
+    "more": "Parcourez tous les produits sur CNFansSP",
+    "updated": "Mis à jour en décembre 2026",
+    "faq": "Questions fréquentes",
+    "productSource": "Les titres des produits du vendeur restent tels que fournis par le CNFansSP.",
+    "independent": "Annuaire indépendant",
+    "product": "Produit",
+    "language": "Langue",
+    "Shorts": "Pantalons courts"
+  },
+  "faq": [
+    [
+      "Par où commencer avec OopBuy ?",
+      "Parcourez un produit sur CNFansSP, ouvrez ses détails, puis sélectionnez le lien d'achat OopBuy. Confirmez l'article et les options actuels sur le site Web de l'agent officiel."
+    ],
+    [
+      "Qu'est-ce qu'une feuille de calcul OopBuy ?",
+      "Il s'agit d'un répertoire de liens de produits, répertoriant des photos, des catégories et des prix enregistrés pour aider les acheteurs à localiser les articles originaux du marché."
+    ],
+    [
+      "Est-ce le site officiel de OopBuy ?",
+      "Non. Cet annuaire indépendant vous oriente vers le CNFansSP et OopBuy ; il n'accepte ni commandes ni paiements."
+    ],
+    [
+      "D'où proviennent les produits et les images ?",
+      "Les enregistrements et images des produits sont lus directement depuis le CNFansSP. Aucune base de données de catalogue distincte n'est maintenue."
+    ],
+    [
+      "Comment rechercher des produits ?",
+      "Entrez un nom d'article, une catégorie ou un mot-clé dans la zone de recherche. Vous verrez les résultats de recherche correspondants sur le CNFansSP."
+    ],
+    [
+      "Comment parcourir une catégorie ?",
+      "Sélectionnez une fiche de catégorie ou la page de catégorie pour ouvrir les listes CNFansSP correspondantes."
+    ],
+    [
+      "Comment ouvrir un produit ?",
+      "Sélectionnez n'importe quelle fiche produit pour afficher sa page de détail originale du CNFansSP, où sont fournis les liens d'achat et les photos disponibles."
+    ],
+    [
+      "Comment puis-je m'inscrire sur OopBuy ?",
+      "Ouvrez la page d'inscription officielle et suivez les instructions actuelles de création de compte. Ne partagez jamais les informations de connexion avec un annuaire tiers."
+    ],
+    [
+      "Puis-je utiliser les liens Taobao ?",
+      "Oui, le guide d'achat officiel décrit l'importation de liens originaux du marché chinois dans OopBuy. Vérifiez le vendeur et la variante récupérés."
+    ],
+    [
+      "Puis-je utiliser les liens Weidian ?",
+      "OopBuy prend en charge les achats chez Weidian. Si l'importation automatique échoue, le guide officiel décrit un formulaire d'achat manuel."
+    ],
+    [
+      "Qu’en est-il des 1688 annonces ?",
+      "1688 annonces peuvent avoir des quantités minimales de commande ou des prix par niveaux. Vérifiez la quantité et les conditions d’option du vendeur avant de passer une commande."
+    ],
+    [
+      "Que sont les photos QC ?",
+      "Les photos d’inspection de la qualité de l’entrepôt peuvent vous aider à évaluer les caractéristiques visibles de l’article qui a atteint l’agent. Ils ne constituent pas une garantie d’authenticité ou de performance."
+    ],
+    [
+      "Comment comparer les images du vendeur et du QC ?",
+      "Comparez la même variante, taille, couleur et construction visible. Les photos de référence d'autres commandes n'établissent pas l'état de votre propre article."
+    ],
+    [
+      "Comment choisir une taille de vêtement ?",
+      "Mesurez un vêtement qui vous convient, comparez-le avec le tableau des tailles du vendeur et vérifiez si les mesures correspondent aux dimensions du corps ou du vêtement."
+    ],
+    [
+      "Les prix des feuilles de calcul sont-ils actuels ?",
+      "Les prix enregistrés peuvent changer ou varier selon l'option. Confirmez le montant réel et la devise sur les pages du vendeur et de l'agent avant de payer."
+    ],
+    [
+      "Le prix de l'article inclut-il l'expédition internationale ?",
+      "Pas nécessairement. Le centre d'aide officiel sépare le coût du produit, l'expédition nationale, le fret international et les services optionnels."
+    ],
+    [
+      "Comment est estimé le fret international ?",
+      "Les itinéraires peuvent utiliser le poids, les dimensions et la destination du colis. Utilisez l'estimateur officiel et vérifiez les limites spécifiques à l'itinéraire avant de commander."
+    ],
+    [
+      "Puis-je expédier plusieurs produits ensemble ?",
+      "Le flux de travail documenté de l'agent permet de sélectionner les articles de l'entrepôt pour un colis. Vérifiez les délais de stockage et les restrictions d’emballage."
+    ],
+    [
+      "Puis-je demander des images QC supplémentaires ?",
+      "Vérifiez l'interface actuelle de l'entrepôt pour connaître les services photo supplémentaires, les frais applicables et si la vue demandée est prise en charge."
+    ],
+    [
+      "Puis-je modifier ou annuler une commande ?",
+      "Demandez des modifications via l’agent dès que possible. La disponibilité dépend du stade de la commande et de la politique du vendeur ; l’approbation n’est pas garantie."
+    ],
+    [
+      "Que dois-je vérifier avant de soumettre un colis ?",
+      "Confirmez les détails du destinataire, l'éligibilité des articles, les choix d'emballage, le contenu déclaré, les restrictions d'itinéraire et les frais estimés."
+    ],
+    [
+      "Comment suivre un colis OopBuy ?",
+      "Après l'expédition, ouvrez la section colis de votre compte officiel et utilisez les informations de suivi qui y sont fournies."
+    ],
+    [
+      "Les coupons sont-ils garantis ?",
+      "Non. Les promotions varient selon le compte, l'heure, l'itinéraire et les conditions. Confirmez l’éligibilité actuelle et l’expiration sur le site officiel."
+    ],
+    [
+      "Que se passe-t-il si un lien produit cesse de fonctionner ?",
+      "Revenez à la recherche CNFansSP et vérifiez les autres inscriptions actuelles. Une annonce manquante peut indiquer un retrait, des changements de stock ou une URL expirée."
+    ]
+  ],
+  "articles": [
+    {
+      "title": "Feuille de calcul OopBuy : un guide pratique du débutant",
+      "intro": "Une feuille de calcul est un point de départ pour la découverte d'un produit, pas un paiement ou une promesse de disponibilité. Utilisez l'annuaire pour passer d'une catégorie large à une liste de vendeurs originale sans considérer les photos et les prix enregistrés comme définitifs.",
+      "sections": [
+        [
+          "Rechercher avec un objectif précis",
+          "Commencez par un type d’article plutôt qu’une longue phrase de marque. Affinez votre recherche en utilisant des détails tels que le matériau, la forme ou l'utilisation prévue. Sur CNFansSP, comparez plusieurs résultats pertinents et enregistrez les liens détaillés d'origine."
+        ],
+        [
+          "Vérifiez l'annonce avant d'ouvrir OopBuy",
+          "Ouvrez la page de détail, vérifiez ce que le vendeur propose réellement et comparez les options sélectionnées. Si une photo semble représenter une variante différente, demandez des éclaircissements à l’agent plutôt que de vous fier à une vignette."
+        ],
+        [
+          "Planifiez toute la commande",
+          "Séparez le prix du produit enregistré du prix réel du vendeur, du fret national et de l’expédition internationale. Une fois que l'agent a reçu votre commande, examinez vos propres informations d'inspection d'entrepôt avant d'organiser la livraison. Gardez une note de la liste et des options sélectionnées pour référence ultérieure."
+        ]
+      ]
+    },
+    {
+      "title": "Comment acheter avec OopBuy : du lien au colis",
+      "intro": "OopBuy documente un service d'achat destiné aux acheteurs étrangers qui ont besoin d'aide pour commander sur les marchés chinois. Le processus comporte deux étapes principales : l'achat du produit et l'organisation de la livraison internationale.",
+      "sections": [
+        [
+          "Ouvrez le lien du produit d'origine",
+          "Trouvez un produit via CNFansSP et suivez son lien OopBuy. Vérifiez que l'agent a récupéré l'article du vendeur prévu. Choisissez la taille, la couleur et la quantité réelles ; ne présumez pas que la première sélection est correcte."
+        ],
+        [
+          "Soumettre et suivre l'achat",
+          "Vérifiez la répartition des prix, puis suivez le processus de paiement officiel. Attendez que le vendeur envoie l'article à l'entrepôt de l'agent. Si la variante demandée n'est pas disponible, consultez le message de l'agent et décidez de le modifier ou de l'annuler."
+        ],
+        [
+          "Inspecter et envoyer",
+          "Examinez le contrôle de qualité de l'entrepôt et l'estimation du colis avant de choisir l'expédition. Les choix d’emballage et les restrictions d’itinéraire peuvent modifier le coût. Utilisez la section colis du compte pour suivre la livraison et confirmez la réception uniquement une fois le colis arrivé."
+        ]
+      ]
+    },
+    {
+      "title": "Photos OopBuy QC : ce qu'il faut vérifier avant l'expédition",
+      "intro": "Les photos d’inspection qualité sont plus utiles lorsqu’elles montrent votre propre article d’entrepôt. Les images historiques et les galeries de vendeurs peuvent guider la comparaison, mais ne constituent pas une preuve de ce que vous recevrez.",
+      "sections": [
+        [
+          "Correspond à l'article exact",
+          "Comparez la variante demandée, la couleur visible, la forme et les composants inclus avec le dossier de commande. L'éclairage photo peut modifier l'apparence des couleurs, évitez donc de tirer des conclusions à partir d'une seule image."
+        ],
+        [
+          "Recherchez les problèmes observables",
+          "Pour les vêtements, inspectez les coutures, les fermetures, les mesures et les marques évidentes. Pour les accessoires, regardez les dimensions, les fixations et si les pièces attendues sont visibles. Demandez un angle supplémentaire s’il manque une zone pertinente."
+        ],
+        [
+          "Résoudre les problèmes avant l'expédition",
+          "Contactez l'agent si la photo montre une anomalie évidente. Vérifiez les règles de retour ou d'échange du vendeur et la fenêtre de réponse disponible. Une photo ne peut pas établir de matériaux cachés, de sécurité, de durabilité ou d'authenticité ; utilisez la documentation du vendeur appropriée pour ces questions."
+        ]
+      ]
+    },
+    {
+      "title": "Frais de port OopBuy : estimer le budget total de la commande",
+      "intro": "Le prix du produit affiché dans un annuaire ne représente qu'une partie du total. Le centre d'aide de OopBuy identifie les frais distincts de livraison nationale, de fret international, d'emballage et de service facultatif.",
+      "sections": [
+        [
+          "Construire une ventilation des coûts",
+          "Enregistrez le prix réel pour chaque variante choisie, le fret intérieur, les frais d'agent s'ils sont indiqués et les choix de service de colis. Conservez la devise attachée à chaque montant. Vérifiez séparément la conversion des paiements ou les frais supplémentaires."
+        ],
+        [
+          "Comparez les itinéraires adaptés",
+          "Utilisez l’estimation officielle de l’expédition une fois que vous connaissez la destination, le poids et les dimensions approximatives. Un colis de grande taille ou de forme inhabituelle peut être facturé en fonction du poids volumétrique. Vérifiez l’éligibilité de l’itinéraire plutôt que de sélectionner uniquement le prix le plus bas."
+        ],
+        [
+          "Confirmez avant de payer",
+          "Les emballages d’entrepôt peuvent changer de dimensions et de poids. Recalculez le moment où le colis est préparé et envisagez les éventuelles taxes ou droits de destination. Un devis ne constitue pas une facturation finale contraignante ; vérifiez les informations dans la caisse officielle."
+        ]
+      ]
+    },
+    {
+      "title": "Taobao, Weidian et 1688 liens pour OopBuy",
+      "intro": "Les places de marché chinoises organisent les listings différemment. La clé est de conserver l’URL du vendeur et l’option d’article correctes lors de l’ouverture d’une annonce via un agent.",
+      "sections": [
+        [
+          "Taobao : vérifier les variantes",
+          "Certains liens de produits contiennent des options avec des prix différents. Examinez le style, la taille et la quantité sélectionnés, et vérifiez que l'annonce importée correspond au marché d'origine."
+        ],
+        [
+          "Weidian : conserver l'URL de l'article",
+          "Utilisez le lien du produit original lorsqu'il est disponible au lieu de copier uniquement une brève description. S'il n'est pas importé automatiquement, suivez les instructions officielles de commande manuelle et saisissez les coordonnées du vendeur avec précision."
+        ],
+        [
+          "1688 : vérifier les règles de quantité",
+          "Les annonces de vente en gros peuvent exiger une commande minimale ou afficher des prix pour différentes quantités. Vérifiez si le prix indiqué est par pièce ou par ensemble et demandez à l'agent lorsque les conditions ne sont pas claires. Évitez de soumettre une commande manuelle jusqu'à ce que vous connaissiez la variante exacte souhaitée."
+        ]
+      ]
+    },
+    {
+      "title": "Guide des tailles de vêtements OopBuy : comparez les tableaux et les mesures",
+      "intro": "Une étiquette de taille à elle seule donne rarement suffisamment d’informations pour choisir des vêtements auprès d’un vendeur inconnu. Différentes coupes et conventions de mesure peuvent faire en sorte qu'une même taille nominale s'adapte différemment.",
+      "sections": [
+        [
+          "Mesurez quelque chose qui vous convient",
+          "Mesurez un vêtement comparable sur une surface plane, y compris la largeur de la poitrine, la largeur des épaules, la longueur des manches et la longueur totale, le cas échéant. Pour les pantalons, vérifiez la taille, la taille, la largeur des cuisses et l'entrejambe."
+        ],
+        [
+          "Lire le tableau du vendeur",
+          "Confirmez les unités et si le tableau décrit les mesures du corps ou des vêtements. Une largeur à plat ne correspond pas nécessairement à la circonférence complète. Comparez les chiffres réels et considérez le degré de facilité souhaité."
+        ],
+        [
+          "Vérifier l'article de l'entrepôt",
+          "Si l'ajustement dépend d'une mesure particulière, renseignez-vous sur les services d'inspection supplémentaires lorsque le produit arrive à l'entrepôt. Tenir compte d’une variation raisonnable des mesures. En cas de divergence majeure, contactez l'agent avant d'organiser l'expédition internationale."
+        ]
+      ]
+    },
+    {
+      "title": "Liste de contrôle d'inscription et de compte OopBuy",
+      "intro": "Utilisez la page d'inscription officielle de OopBuy pour la création de compte. Les annuaires indépendants peuvent vous aider à trouver des produits, mais ne doivent pas collecter votre mot de passe ou vos informations de paiement.",
+      "sections": [
+        [
+          "Vérifier le site Web",
+          "Suivez un domaine OopBuy officiel et vérifiez que vous êtes sur la bonne page d'enregistrement. Lisez les conditions actuelles, l'avis de confidentialité et les exigences de vérification du compte."
+        ],
+        [
+          "Préparez votre première commande",
+          "Avant de soumettre une commande, confirmez le lien du vendeur et les options sélectionnées et vérifiez le prix actuel. Ne présumez pas qu’une promotion annoncée est disponible pour votre compte."
+        ],
+        [
+          "Gardez les informations de commande organisées",
+          "Enregistrez le lien de détail du produit et la référence de commande. Consultez les messages des agents, les notifications de l'entrepôt et le suivi des colis via votre compte officiel, et non via des liens non sollicités. Pour des problèmes de paiement ou de compte, contactez le support officiel."
+        ]
+      ]
+    },
+    {
+      "title": "Planification du transport OopBuy : liste de contrôle de l'entrepôt et des colis",
+      "intro": "La planification d'une parcelle combinée commence avant l'achat. Pensez à la compatibilité des articles, au poids estimé du colis et aux exigences d'importation de votre destination.",
+      "sections": [
+        [
+          "Faites une liste restreinte réaliste",
+          "Comparez les listes de produits pertinentes et choisissez les articles en fonction des besoins réels. Gardez une liste simple des URL des vendeurs, des variantes et des prix. Évitez de commander plus que ce que vous pouvez vous permettre d’expédier."
+        ],
+        [
+          "Vérifier les arrivées à l'entrepôt",
+          "Les articles de différents vendeurs peuvent arriver à des moments différents. Vérifiez l'état de la commande et la durée de stockage disponible. Examinez le contrôle de qualité pour chaque article séparément, plutôt que de supposer qu'une photo de colis confirme tout."
+        ],
+        [
+          "Préparer l'envoi",
+          "Vérifiez l'adresse de destination, le contenu du colis, les besoins d'emballage et les restrictions d'itinéraire applicables. Sélectionnez les articles éligibles et comparez les estimations d’expédition actuelles. Vérifiez les règles douanières locales et déclarez le contenu avec précision. Suivez le colis et signalez les problèmes de livraison en utilisant les canaux officiels."
+        ]
+      ]
+    },
+    {
+      "title": "Statut de la commande OopBuy, annulation et retours",
+      "intro": "Les modifications de commande sont plus faciles à traiter tôt. Le guide officiel décrit l'achat et l'expédition ultérieure comme des étapes distinctes ; les choix disponibles dépendent des conditions du vendeur et de l'agent.",
+      "sections": [
+        [
+          "Vérifier l'étape de la commande",
+          "Si une option est erronée, contactez l'agent rapidement. Une demande avant l'achat diffère d'une demande après l'expédition du vendeur ou le récépissé d'entrepôt. Ne présumez pas que l’annulation est automatique."
+        ],
+        [
+          "Divergences dans les documents",
+          "Enregistrez la liste originale, l'option sélectionnée et toutes les photos d'inspection d'entrepôt pertinentes. Décrivez clairement l'inadéquation spécifique et demandez quelle procédure de retour ou d'échange s'applique."
+        ],
+        [
+          "Vérifier les tarifs et les délais",
+          "Le vendeur peut imposer des conditions et des frais de transport ou de service nationaux peuvent s'appliquer. Confirmez les options disponibles dans l'interface de commande officielle avant d'envoyer l'article à l'international. Conservez la correspondance d’assistance jusqu’à ce que le problème soit résolu."
+        ]
+      ]
+    },
+    {
+      "title": "OopBuy vs d'autres agents commerciaux : comment comparer",
+      "intro": "La comparaison d'agents concerne le service dont vous avez besoin pour un article et une destination particuliers, et non un classement universel non pris en charge. Le CNFansSP propose des liens produits sur plusieurs plateformes d'achat.",
+      "sections": [
+        [
+          "Comparez le même produit et la même destination",
+          "Utilisez des URL de vendeur et des variantes identiques. Enregistrez le coût du produit indiqué, le fret national, les éventuels frais de service de l'agent et le coût prévu du colis international avec la même destination."
+        ],
+        [
+          "Évaluer le flux de travail",
+          "Vérifiez les méthodes de paiement, les messages de commande, les options d'inspection de l'entrepôt, les limites de stockage et les canaux d'assistance. Assurez-vous que l'agent peut gérer votre catégorie d'article et votre itinéraire d'expédition selon les règles en vigueur."
+        ],
+        [
+          "Lisez les conditions actuelles avant de choisir",
+          "Les promotions, la disponibilité des itinéraires et les frais changent. Consultez les pages d'aide principales plutôt que de vous fier aux anciennes demandes de réduction. Un devis d'article bas à lui seul peut ne pas représenter le total final ; choisir après avoir comparé les coûts totaux et le processus disponible pour résoudre les problèmes."
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+name = "oopbuydeals-store"
+main = "dist/server/index.js"
+compatibility_date = "2026-12-01"
+
+[build]
+command = "npm run build"
