@@ -1,0 +1,2 @@
+# oopbuycollections.site
+Independent OopBuy directory. Live catalog from CNFansSP; 26 languages, 24 FAQ and 10 articles. The standalone Cloudflare Worker builds with node build.mjs. Deploy only the Worker named oopbuycollections-site. The custom domain is oopbuycollections.site; sitemap contains 16 canonical paths. Set only this Worker's GA4_MEASUREMENT_ID to its own measurement ID, and optional GSC_VERIFICATION / BING_VERIFICATION variables for verification. No shared analytics or credentials. Source directory is independent of prior websites.
