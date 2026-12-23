@@ -1,4 +1,5 @@
 name = "oopbuycatalog-site"
+account_id = "9dceae8f993500eef2970af8750456ec"
 main = "dist/server/index.js"
 compatibility_date = "2026-06-01"
 workers_dev = true
@@ -6,3 +7,6 @@ routes = [{ pattern = "oopbuycatalog.site", custom_domain = true }]
 
 [build]
 command = "node build.mjs"
+
+[vars]
+GA4_ID = "G-Q498TES3ZH"
