@@ -1,0 +1,8 @@
+name = "oopbuycatalog-site"
+main = "dist/server/index.js"
+compatibility_date = "2026-06-01"
+workers_dev = true
+routes = [{ pattern = "oopbuycatalog.site", custom_domain = true }]
+
+[build]
+command = "node build.mjs"
