@@ -1,0 +1,458 @@
+{
+  "ui": {
+    "articles": "Guides & articles",
+    "recentFaq": "Latest FAQ",
+    "recentArticles": "Latest guides",
+    "read": "Read guide",
+    "allFaq": "All questions",
+    "allArticles": "All guides",
+    "back": "Back to guides",
+    "prev": "Previous",
+    "next": "Next",
+    "register": "Register",
+    "sources": "Sources",
+    "page": "Page",
+    "more": "Browse all products on CNFansSP",
+    "updated": "Updated December 2026",
+    "faq": "FAQ",
+    "productSource": "Seller product titles remain as supplied by CNFansSP.",
+    "independent": "Independent directory"
+  },
+  "faq": [
+    [
+      "Where do I start with OopBuy?",
+      "Browse a product on CNFansSP, open its details, then select the OopBuy buying link. Confirm the current item and options on the official agent website."
+    ],
+    [
+      "What is a OopBuy spreadsheet?",
+      "It is a directory of product links, listing photos, categories and recorded prices to help buyers locate original marketplace items."
+    ],
+    [
+      "Is this the official OopBuy site?",
+      "No. This independent directory directs you to CNFansSP and OopBuy; it does not accept orders or payments."
+    ],
+    [
+      "Where are the products and images sourced?",
+      "Product records and images are read directly from CNFansSP. No separate catalog database is maintained."
+    ],
+    [
+      "How do I search for products?",
+      "Enter an item name, category or keyword in the search box. You will see the corresponding search results on CNFansSP."
+    ],
+    [
+      "How do I browse a category?",
+      "Select a category card or the category page to open the matching CNFansSP listings."
+    ],
+    [
+      "How do I open a product?",
+      "Select any product card to view its original CNFansSP detail page, where purchasing links and available photos are provided."
+    ],
+    [
+      "How do I register with OopBuy?",
+      "Open the official registration page and follow the current account creation instructions. Never share login details with a third-party directory."
+    ],
+    [
+      "Can I use Taobao links?",
+      "Yes, the official shopping guide describes importing original Chinese marketplace links into OopBuy. Verify the retrieved seller and variant."
+    ],
+    [
+      "Can I use Weidian links?",
+      "OopBuy supports purchasing from Weidian. If automatic importing fails, the official guide describes a manual purchasing form."
+    ],
+    [
+      "What about 1688 listings?",
+      "1688 listings can have minimum order quantities or tier prices. Check the seller's quantity and option terms before placing an order."
+    ],
+    [
+      "What are QC photos?",
+      "Warehouse quality inspection photos can help you assess visible features of the item that reached the agent. They are not a guarantee of authenticity or performance."
+    ],
+    [
+      "How do I compare seller and QC images?",
+      "Compare the same variant, size, color and visible construction. Reference photos from other orders do not establish the condition of your own item."
+    ],
+    [
+      "How should I choose a clothing size?",
+      "Measure a garment that fits, compare it with the seller's size chart and check whether measurements are body or garment dimensions."
+    ],
+    [
+      "Are spreadsheet prices current?",
+      "Recorded prices can change or vary by option. Confirm the actual amount and currency on the seller and agent pages before paying."
+    ],
+    [
+      "Does the item price include international shipping?",
+      "Not necessarily. The official help center separates product cost, domestic shipping, international freight and optional services."
+    ],
+    [
+      "How is international freight estimated?",
+      "Routes may use parcel weight, dimensions and destination. Use the official estimator and check route-specific limits before ordering."
+    ],
+    [
+      "Can I ship several products together?",
+      "The agent's documented workflow allows warehouse items to be selected for a parcel. Check storage deadlines and packaging restrictions."
+    ],
+    [
+      "Can I request additional QC images?",
+      "Check the current warehouse interface for extra photo services, applicable charges and whether the requested view is supported."
+    ],
+    [
+      "Can I change or cancel an order?",
+      "Request changes through the agent as soon as possible. Availability depends on the order stage and seller policy; approval is not guaranteed."
+    ],
+    [
+      "What should I check before submitting a parcel?",
+      "Confirm recipient details, item eligibility, packaging choices, declared contents, route restrictions and estimated charges."
+    ],
+    [
+      "How do I track a OopBuy parcel?",
+      "After dispatch, open the parcel section of your official account and use the tracking details supplied there."
+    ],
+    [
+      "Are coupons guaranteed?",
+      "No. Promotions vary by account, time, route and terms. Confirm current eligibility and expiration on the official site."
+    ],
+    [
+      "What if a product link stops working?",
+      "Return to CNFansSP search and check other current listings. A missing listing can indicate withdrawal, stock changes or an expired URL."
+    ]
+  ],
+  "articles": [
+    {
+      "slug": "oopbuy-spreadsheet-guide",
+      "title": "OopBuy spreadsheet: a practical beginner’s guide",
+      "intro": "A spreadsheet is a starting point for product discovery, not a checkout or a promise of availability. Use the directory to move from a broad category to an original seller listing without treating recorded photos and prices as final.",
+      "sections": [
+        [
+          "Search with a specific goal",
+          "Start with an item type rather than a long brand phrase. Narrow your search using details such as material, shape or intended use. On CNFansSP, compare several relevant results and save the original detail links."
+        ],
+        [
+          "Verify the listing before opening OopBuy",
+          "Open the detail page, check what the seller actually offers, and compare the selected options. If a photo appears to represent a different variant, ask the agent for clarification rather than relying on a thumbnail."
+        ],
+        [
+          "Plan the whole order",
+          "Separate the recorded product price from the actual seller price, domestic freight and international shipping. After the agent receives your order, review your own warehouse inspection information before arranging delivery. Keep a note of the listing and selected options for later reference."
+        ]
+      ],
+      "source": [
+        6,
+        3,
+        4,
+        7,
+        16,
+        18
+      ],
+      "relatedFaq": [
+        1,
+        3,
+        4
+      ],
+      "keywordResearch": "oopbuy spreadsheet; oopbuy finds; oopbuy links"
+    },
+    {
+      "slug": "how-to-buy-oopbuy",
+      "title": "How to buy with OopBuy: from link to parcel",
+      "intro": "OopBuy documents a purchasing service for overseas shoppers who need help ordering from Chinese marketplaces. The process has two major stages: purchasing the product and arranging international delivery.",
+      "sections": [
+        [
+          "Open the original product link",
+          "Find a product through CNFansSP and follow its OopBuy link. Verify that the agent has retrieved the intended seller item. Choose the actual size, color and quantity; do not assume that the first selection is correct."
+        ],
+        [
+          "Submit and monitor the purchase",
+          "Check the price breakdown, then follow the official checkout process. Wait for the seller to send the item to the agent warehouse. If the requested variant is unavailable, review the agent's message and decide whether to change or cancel it."
+        ],
+        [
+          "Inspect and send",
+          "Review warehouse QC and the parcel estimate before choosing shipping. Packaging choices and route restrictions can change the cost. Use the account's parcel section to track delivery, and confirm receipt only once the parcel arrives."
+        ]
+      ],
+      "source": [
+        0,
+        1,
+        10,
+        15,
+        8
+      ],
+      "relatedFaq": [
+        0,
+        6,
+        23
+      ],
+      "keywordResearch": "how to buy on oopbuy; oopbuy tutorial"
+    },
+    {
+      "slug": "oopbuy-qc-photos",
+      "title": "OopBuy QC photos: what to check before shipping",
+      "intro": "Quality inspection photos are most useful when they show your own warehouse item. Historical images and seller galleries can guide comparison, but are not proof of what you will receive.",
+      "sections": [
+        [
+          "Match the exact item",
+          "Compare the requested variant, visible color, shape and included components with the order record. Photo lighting can change color appearance, so avoid drawing conclusions from a single image."
+        ],
+        [
+          "Look for observable issues",
+          "For clothing, inspect seams, closures, measurements and obvious marks. For accessories, look at dimensions, fasteners and whether the expected parts are visible. Ask for a supplementary angle if a relevant area is missing."
+        ],
+        [
+          "Resolve concerns before shipment",
+          "Contact the agent if the photo shows a clear discrepancy. Check the seller's return or exchange rules and available response window. A photo cannot establish hidden materials, safety, durability or authenticity; use appropriate seller documentation for those questions."
+        ]
+      ],
+      "source": [
+        2,
+        12,
+        3,
+        8,
+        16
+      ],
+      "relatedFaq": [
+        11,
+        12,
+        18
+      ],
+      "keywordResearch": "oopbuy qc photos; oopbuy quality inspection"
+    },
+    {
+      "slug": "oopbuy-shipping-cost",
+      "title": "OopBuy shipping cost: estimate the full order budget",
+      "intro": "The product price displayed in a directory is only one part of the total. OopBuy's help center identifies separate domestic delivery, international freight, packaging and optional service charges.",
+      "sections": [
+        [
+          "Build a cost breakdown",
+          "Record the actual price for each chosen variant, domestic freight, agent fees if shown and parcel service choices. Keep the currency attached to each amount. Check payment conversion or additional charges separately."
+        ],
+        [
+          "Compare suitable routes",
+          "Use the official shipping estimate once you know the destination, weight and approximate dimensions. A large or unusually shaped package may be charged by volumetric weight. Check route eligibility rather than selecting the lowest price alone."
+        ],
+        [
+          "Confirm before paying",
+          "Warehouse packaging can change dimensions and weight. Recalculate when the parcel is prepared and consider possible destination taxes or duties. An estimate is not a binding final charge; verify the information in the official checkout."
+        ]
+      ],
+      "source": [
+        1,
+        11,
+        4,
+        7,
+        16,
+        8
+      ],
+      "relatedFaq": [
+        14,
+        15,
+        16
+      ],
+      "keywordResearch": "oopbuy shipping calculator; oopbuy shipping cost"
+    },
+    {
+      "slug": "taobao-weidian-1688-links",
+      "title": "Taobao, Weidian and 1688 links for OopBuy",
+      "intro": "Chinese marketplaces organize listings differently. The key is preserving the correct seller URL and item option when opening a listing through an agent.",
+      "sections": [
+        [
+          "Taobao: check variants",
+          "Some product links contain options with different prices. Look at the selected style, size and quantity, and check that the imported listing matches the original marketplace."
+        ],
+        [
+          "Weidian: preserve the item URL",
+          "Use the original product link when available instead of copying a short description alone. If it is not imported automatically, follow the official manual order instructions and enter the seller details accurately."
+        ],
+        [
+          "1688: check quantity rules",
+          "Wholesale listings may require a minimum order or display prices for different quantities. Check whether the listed price is per piece or set and ask the agent when terms are unclear. Avoid submitting a manual order until you know the exact intended variant."
+        ]
+      ],
+      "source": [
+        9,
+        1,
+        3,
+        15,
+        8
+      ],
+      "relatedFaq": [
+        8,
+        9,
+        10
+      ],
+      "keywordResearch": "oopbuy weidian links; oopbuy taobao; oopbuy 1688"
+    },
+    {
+      "slug": "oopbuy-size-guide",
+      "title": "OopBuy clothing size guide: compare charts and measurements",
+      "intro": "A size label alone rarely gives enough information to choose clothing from an unfamiliar seller. Different cuts and measurement conventions can make the same nominal size fit differently.",
+      "sections": [
+        [
+          "Measure something that fits",
+          "Measure a comparable garment on a flat surface, including chest width, shoulder width, sleeve length and total length where relevant. For trousers, check waist, rise, thigh width and inseam."
+        ],
+        [
+          "Read the seller’s chart",
+          "Confirm units and whether the chart describes body or garment measurements. A flat width is not necessarily the full circumference. Compare actual numbers and consider the desired amount of ease."
+        ],
+        [
+          "Review the warehouse item",
+          "If fit depends on a particular measurement, ask about extra inspection services when the product arrives at the warehouse. Account for reasonable measurement variation. If a major discrepancy occurs, contact the agent before arranging international shipping."
+        ]
+      ],
+      "source": [
+        3,
+        8,
+        7
+      ],
+      "relatedFaq": [
+        13,
+        12
+      ],
+      "keywordResearch": "oopbuy size chart; oopbuy clothing size guide"
+    },
+    {
+      "slug": "oopbuy-account-registration",
+      "title": "OopBuy registration and account checklist",
+      "intro": "Use the official OopBuy registration page for account creation. Independent directories may help find products, but should not collect your password or payment credentials.",
+      "sections": [
+        [
+          "Verify the website",
+          "Follow an official OopBuy domain and check that you are on the correct registration page. Read the current terms, privacy notice and account verification requirements."
+        ],
+        [
+          "Prepare your first order",
+          "Before submitting an order, confirm the seller link and selected options and review the current price. Do not assume that any advertised promotion is available to your account."
+        ],
+        [
+          "Keep order information organized",
+          "Save the product detail link and order reference. Review agent messages, warehouse notifications and parcel tracking through your official account, not through unsolicited links. For payment or account problems, contact official support."
+        ]
+      ],
+      "source": [
+        5,
+        0,
+        2
+      ],
+      "relatedFaq": [
+        7,
+        2
+      ],
+      "keywordResearch": "oopbuy register; oopbuy invite code"
+    },
+    {
+      "slug": "oopbuy-haul-planning",
+      "title": "OopBuy haul planning: warehouse and parcel checklist",
+      "intro": "Planning a combined parcel starts before purchasing. Think about item compatibility, estimated package weight and your destination's import requirements.",
+      "sections": [
+        [
+          "Make a realistic shortlist",
+          "Compare relevant product listings and choose items for actual needs. Keep a simple list of seller URLs, variants and prices. Avoid ordering more than you can afford to ship."
+        ],
+        [
+          "Review warehouse arrivals",
+          "Items from different sellers may arrive at different times. Check the order status and available storage duration. Review QC for each item separately, rather than assuming one parcel photo confirms everything."
+        ],
+        [
+          "Prepare the shipment",
+          "Verify the destination address, parcel contents, packaging needs and applicable route restrictions. Select eligible items and compare current shipping estimates. Check local customs rules and declare contents accurately. Track the parcel and report delivery issues using official channels."
+        ]
+      ],
+      "source": [
+        0,
+        11,
+        12,
+        14,
+        16,
+        8
+      ],
+      "relatedFaq": [
+        17,
+        20,
+        21
+      ],
+      "keywordResearch": "oopbuy haul; oopbuy warehouse; oopbuy shipping"
+    },
+    {
+      "slug": "oopbuy-order-returns",
+      "title": "OopBuy order status, cancellation and returns",
+      "intro": "Order changes are easiest to address early. The official guide describes purchasing and later shipping as separate stages; the available choices depend on seller and agent conditions.",
+      "sections": [
+        [
+          "Check the order stage",
+          "If an option is wrong, contact the agent promptly. A request before purchasing differs from one after seller dispatch or warehouse receipt. Do not assume cancellation is automatic."
+        ],
+        [
+          "Document discrepancies",
+          "Save the original listing, selected option and any relevant warehouse inspection photos. Describe the specific mismatch clearly and ask which return or exchange procedure applies."
+        ],
+        [
+          "Check charges and deadlines",
+          "The seller may impose conditions, and domestic freight or service charges may apply. Confirm the available options in the official order interface before sending the item internationally. Keep support correspondence until the issue is resolved."
+        ]
+      ],
+      "source": [
+        13,
+        1,
+        12,
+        16
+      ],
+      "relatedFaq": [
+        19,
+        23
+      ],
+      "keywordResearch": "oopbuy refund; oopbuy returns; oopbuy order status"
+    },
+    {
+      "slug": "compare-oopbuy-shopping-agents",
+      "title": "OopBuy vs other shopping agents: how to compare",
+      "intro": "Comparing agents is about the service you need for a particular item and destination, not an unsupported universal ranking. CNFansSP offers product links across several purchasing platforms.",
+      "sections": [
+        [
+          "Compare the same product and destination",
+          "Use identical seller URLs and variants. Record the quoted product cost, domestic freight, possible agent service charges and the expected international parcel cost with the same destination."
+        ],
+        [
+          "Assess the workflow",
+          "Check payment methods, order messages, warehouse inspection options, storage limits and support channels. Make sure the agent can handle your item category and shipping route under current rules."
+        ],
+        [
+          "Read current terms before choosing",
+          "Promotions, route availability and fees change. Check primary help pages rather than relying on old discount claims. A low item quote alone may not represent the final total; choose after comparing full costs and the available process for resolving problems."
+        ]
+      ],
+      "source": [
+        4,
+        7,
+        2,
+        11,
+        16,
+        18
+      ],
+      "relatedFaq": [
+        14,
+        16,
+        22
+      ],
+      "keywordResearch": "oopbuy vs other agents; oopbuy fees"
+    }
+  ],
+  "sourceUrls": [
+    "https://oopbuy.com/notice/1740653409764216834",
+    "https://oopbuy.com/notice/details?id=1739829963819945985",
+    "https://oopbuy.com/",
+    "https://ssfinds.com/oopbuy-spreadsheet",
+    "https://koipick.com/oopbuy/spreadsheet",
+    "https://oopbuy.com/register",
+    "https://www.cnfanssp.com/AllProducts/",
+    "https://oopbuyvip.org/en/articles/oopbuy-spreadsheet-guide",
+    "https://oopbuyrep.com/guide/",
+    "https://oopbuy.com/diy-order",
+    "https://www.oopbuy.pl/news_detail/oopbuy-how-to-use",
+    "https://oopbuy.com/estimation",
+    "https://oopbuy.com/pages/transport/index",
+    "https://oopbuy.com/notice/1740667069341470722",
+    "https://oopbuybestsheet.net/",
+    "https://www.cnfanssp.com/AllProducts/6667.html",
+    "https://ooopbuy.co/",
+    "https://ogoopbuy.com/",
+    "https://kakobuypicklist.com/"
+  ]
+}

@@ -1,0 +1,1 @@
+{"name":"oopbuycollections-store","version":"1.0.0","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node test-locales.mjs","deploy":"npm run build && wrangler deploy"},"devDependencies":{"wrangler":"^4.0.0"}}
