@@ -1,0 +1,9 @@
+name = "litbuydeals-site"
+main = "dist/server/index.js"
+compatibility_date = "2026-12-24"
+workers_dev = true
+routes = [{pattern="litbuydeals.site",custom_domain=true}]
+[build]
+command = "node build.mjs"
+[vars]
+GA4_MEASUREMENT_ID = "G-NP0DL8NH2E"
