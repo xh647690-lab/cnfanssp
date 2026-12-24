@@ -1,0 +1,8 @@
+{
+  "name": "litbuylist-store",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-12-24",
+  "account_id": "9dceae8f993500eef2970af8750456ec",
+  "workers_dev": false,
+  "routes": [{"pattern": "litbuylist.store", "custom_domain": true}]
+}
