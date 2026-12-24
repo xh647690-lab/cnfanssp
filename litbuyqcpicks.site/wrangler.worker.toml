@@ -6,3 +6,6 @@ workers_dev = true
 routes = [{ pattern = "litbuyqcpicks.site", custom_domain = true }]
 [build]
 command = "npm run build"
+
+[vars]
+GA4_ID = "G-CNPNB9VXBR"
