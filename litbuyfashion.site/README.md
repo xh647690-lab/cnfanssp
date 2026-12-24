@@ -8,3 +8,5 @@ Test: node test-locales.mjs
 
 Official brand files: https://litbuy.com/static/logo.png and https://litbuy.com/favicon-new.ico (the latter is served as PNG by LitBuy). Unmodified file bytes; only these two identity assets are stored locally, all product/category photos come from CNFansSP.
 Keyword evidence: content.json per-article keywordEvidence and keywordMethodology record checked competing pages and primary LitBuy help pages, not invented search volumes.
+
+Pages Git build: root directory litbuyfashion.site, production branch deploy-litbuyfashion-site, command node build.mjs, output dist/pages. For standalone Workers fallback, use npx wrangler deploy --config wrangler.worker.jsonc.
