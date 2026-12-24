@@ -1,0 +1,7 @@
+name = "litbuypicklist-site"
+main = "dist/server/index.js"
+compatibility_date = "2026-12-24"
+workers_dev = true
+routes = [{ pattern = "litbuypicklist.site", custom_domain = true }]
+[build]
+command = "node build.mjs"
