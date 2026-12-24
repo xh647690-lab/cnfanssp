@@ -1,1 +1,12 @@
-{"name":"litbuyqcpicks-site","version":"1.0.0","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node test-locales.mjs","deploy":"npm run build && npx wrangler deploy"}}
+{
+  "name": "litbuyqcpicks-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test-locales.mjs",
+    "deploy": "npm run build && npx wrangler deploy --config wrangler.worker.toml",
+    "build:pages": "node build.mjs && node pages-build.mjs"
+  }
+}
