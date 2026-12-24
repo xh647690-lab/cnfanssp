@@ -1,0 +1,16 @@
+{
+  "name": "litbuyfashion-site",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-12-24",
+  "account_id": "9dceae8f993500eef2970af8750456ec",
+  "build": {
+    "command": "node build.mjs"
+  },
+  "routes": [
+    {
+      "pattern": "litbuyfashion.site",
+      "custom_domain": true
+    }
+  ],
+  "workers_dev": false
+}
