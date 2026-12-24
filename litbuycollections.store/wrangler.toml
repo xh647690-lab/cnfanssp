@@ -1,0 +1,4 @@
+name = "litbuycollections-store"
+main = "dist/server/index.js"
+compatibility_date = "2026-12-24"
+routes = [{ pattern = "litbuycollections.store", custom_domain = true }]
