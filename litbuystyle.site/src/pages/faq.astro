@@ -1,0 +1,17 @@
+---
+import Layout from '../components/Layout.astro';
+import { faq } from '../editorial.mjs';
+---
+<Layout title="LitBuy Spreadsheet FAQ" description="Answers about CNFansSP search, LitBuy registration, product links, warehouse QC and parcel tracking.">
+ <div class="reading"><h1>LitBuy FAQ</h1>
+ {faq.map(([question, answer], i) => <details id={`faq-${i + 1}`} name="litbuy-faq"><summary>{question}</summary><p>{answer}</p></details>)}
+ </div>
+</Layout>
+<script>
+ function reveal() {
+  const element = document.getElementById(location.hash.slice(1));
+  if (element instanceof HTMLDetailsElement) element.open = true;
+ }
+ reveal();
+ window.addEventListener('hashchange', reveal);
+</script>

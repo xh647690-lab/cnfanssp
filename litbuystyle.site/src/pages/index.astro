@@ -1,0 +1,19 @@
+---
+import Layout from '../components/Layout.astro';
+import Categories from '../components/Categories.astro';
+import Catalog from '../components/Catalog.astro';
+import { origin, featured } from '../catalog.mjs';
+import { faq, guides } from '../editorial.mjs';
+---
+<Layout>
+<section class="hero">
+<div><p class="source">CNFANSSP CATALOG</p><h1>LitBuy<br/><em>Spreadsheet</em></h1><p data-i="intro">Browse products from CNFansSP, open the original listing, or continue to LitBuy to shop.</p>
+<form method="get" action={origin + '/search.html'}><input name="keywords" required aria-label="Product search" placeholder="Search for a product…" /><button data-i="search">Search</button></form>
+<a class="subtle" href={origin + '/AllProducts/'} data-i="browse">Browse all products</a></div>
+{featured && <figure><a href={origin + featured.path}><img src={origin + featured.image} alt={featured.name}/></a><figcaption><strong>{featured.name}</strong><span>¥{featured.price}</span></figcaption><a class="buy" href="https://litbuy.com/product/2/7632511460" data-i="buy">Open in LitBuy</a></figure>}
+</section>
+<Categories/>
+<Catalog/>
+<section class="section"><div class="section-head"><h2 data-i="faq">FAQ</h2><a href="/faq/">View all</a></div><div class="story-grid">{faq.slice(0,3).map(([question], i) => <a class="story" href={`/faq/#faq-${i+1}`}>{question}</a>)}</div></section>
+<section class="section"><div class="section-head"><h2 data-i="articles">Articles</h2><a href="/articles/">View all</a></div><div class="story-grid">{guides.slice(0,3).map(item => <a class="story" href={`/articles/${item.slug}/`}><strong>{item.title}</strong><p>{item.summary}</p></a>)}</div></section>
+</Layout>
