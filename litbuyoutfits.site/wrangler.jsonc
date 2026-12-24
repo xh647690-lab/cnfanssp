@@ -1,0 +1,8 @@
+{
+  "name": "litbuyoutfits-site-worker",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-12-24",
+  "workers_dev": true,
+  "routes": [{"pattern": "litbuyoutfits.site", "custom_domain": true}],
+  "build": {"command":"node build.mjs"}
+}
