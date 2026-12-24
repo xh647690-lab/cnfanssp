@@ -2,3 +2,8 @@ name = "litbuyoutfits-store"
 main = "dist/server/index.js"
 compatibility_date = "2026-12-24"
 workers_dev = true
+account_id = "9dceae8f993500eef2970af8750456ec"
+routes = [{ pattern = "litbuyoutfits.store", custom_domain = true }]
+
+[vars]
+GA4_MEASUREMENT_ID = "G-5YY17CVGK8"
