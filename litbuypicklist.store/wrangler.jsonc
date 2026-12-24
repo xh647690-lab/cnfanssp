@@ -1,1 +1,8 @@
-{"name":"litbuypicklist-store","main":"worker/index.js","compatibility_date":"2025-12-01","vars":{}}
+{
+  "name": "litbuypicklist-store",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-12-01",
+  "vars": {
+    "GA4_MEASUREMENT_ID": "G-GTG42VC284"
+  }
+}
