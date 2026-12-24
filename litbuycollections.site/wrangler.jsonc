@@ -1,1 +1,15 @@
-{"name":"litbuycollections-site","main":"index.js","compatibility_date":"2026-12-24","workers_dev":true,"routes":[{"pattern":"litbuycollections.site","custom_domain":true}]}
+{
+  "name": "litbuycollections-site",
+  "main": "index.js",
+  "compatibility_date": "2026-12-24",
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "litbuycollections.site",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "GA_MEASUREMENT_ID": "G-JZD0C7WMG4"
+  }
+}
