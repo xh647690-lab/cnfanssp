@@ -3,9 +3,12 @@ const { title = 'LitBuy Spreadsheet | Catalog Preview', description = 'Browse CN
 ---
 <!doctype html>
 <html lang="en">
-<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content={description}/><link rel="icon" href="/brand/favicon.png" type="image/png"/><title>{title}</title></head>
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content={description}/><link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href}/><link rel="icon" href="https://litbuy.com/static/favicon/favicon-new.ico"/><title>{title}</title>
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-Z1YK6C6Z2Y"></script>
+<script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-Z1YK6C6Z2Y');</script>
+</head>
 <body>
-<header><div class="nav shell"><a class="brand" href="/"><img src="/brand/litbuy.png" alt="" width="38" height="38"/> LitBuy <small>Spreadsheet</small></a><nav><a href="/catalog/" data-i="catalog">Catalog</a><a href="/categories/" data-i="categories">Categories</a><a href="/faq/" data-i="faq">FAQ</a><a href="/articles/" data-i="articles">Articles</a></nav><select id="language" aria-label="Language"><option value="en">English · EN</option><option value="de">Deutsch · DE</option><option value="es">Español · ES</option><option value="fr">Français · FR</option><option value="zh">中文 · ZH</option></select><a class="register" href="https://litbuy.com/register" data-i="register">Register</a></div></header>
+<header><div class="nav shell"><a class="brand" href="/"><img src="https://litbuy.com/logo-new.png" alt="LitBuy" width="38" height="38"/> LitBuy <small>Spreadsheet</small></a><nav><a href="/catalog/" data-i="catalog">Catalog</a><a href="/categories/" data-i="categories">Categories</a><a href="/faq/" data-i="faq">FAQ</a><a href="/articles/" data-i="articles">Articles</a></nav><select id="language" aria-label="Language"><option value="en">English · EN</option><option value="de">Deutsch · DE</option><option value="es">Español · ES</option><option value="fr">Français · FR</option><option value="zh">中文 · ZH</option></select><a class="register" href="https://litbuy.com/register" data-i="register">Register</a></div></header>
 <main class="shell"><slot/></main>
 <footer class="shell"><span data-i="footer">Independent catalog preview</span><a href="https://www.cnfanssp.com/">CNFansSP</a></footer>
 <script>
