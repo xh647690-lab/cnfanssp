@@ -5,3 +5,6 @@ workers_dev = true
 routes = [{ pattern = "litbuypicklist.site", custom_domain = true }]
 [build]
 command = "node build.mjs"
+
+[vars]
+GA4_MEASUREMENT_ID = "G-2E3PFQ1EZJ"
