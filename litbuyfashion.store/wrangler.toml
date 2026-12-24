@@ -6,3 +6,6 @@ workers_dev = true
 routes = [{ pattern = "litbuyfashion.store", custom_domain = true }]
 [build]
 command = "node build.mjs"
+
+[vars]
+GA4_MEASUREMENT_ID = "G-MFRP4V80M9"
