@@ -1,0 +1,6 @@
+{
+  "name": "usfansoutfits-store",
+  "type": "module",
+  "private": true,
+  "scripts": {"build":"node --check index.js"}
+}
