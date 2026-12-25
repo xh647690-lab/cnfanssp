@@ -1,8 +1,21 @@
 import fs from 'node:fs';
+import { gzipSync } from 'node:zlib';
 const dict=JSON.parse(fs.readFileSync('locales.json','utf8'));
 const meta=JSON.parse(fs.readFileSync('editorial-meta.json','utf8'));
 const localization=fs.readFileSync('localization.mjs','utf8');
-const html=fs.readFileSync('index.html','utf8').replace('__LOCALIZATION__',()=>localization).replace('__LOCALES__',()=>JSON.stringify(dict).replaceAll('<','\\u003c')).replace('__ARTICLES__',()=>JSON.stringify(meta));
+const template=fs.readFileSync('index.html','utf8').replace('__LOCALIZATION__',()=>localization).replace('__ARTICLES__',()=>JSON.stringify(meta));
 const logo=fs.readFileSync('brand/logo.webp').toString('base64');
+const packed=gzipSync(JSON.stringify(dict),{level:9}).toString('base64');
+const parts=packed.match(/.{1,120}/g);
+const loader=`let DICT,HTML;
+async function initAssets(){
+ if(DICT && HTML)return;
+ const bytes=Uint8Array.from(atob(PACKED),c=>c.charCodeAt(0));
+ const json=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+ const dictionary=JSON.parse(json);
+ const html=TEMPLATE.replace('__LOCALES__',()=>JSON.stringify(dictionary).replaceAll('<','\\\\u003c'));
+ DICT=dictionary;HTML=html;
+}`;
+let worker=fs.readFileSync('worker.mjs','utf8').replace('let html=initialHTML(u,path,index);','await initAssets();let html=initialHTML(u,path,index);');
 fs.mkdirSync('dist/server',{recursive:true});
-fs.writeFileSync('dist/server/index.js','const HTML = '+JSON.stringify(html)+';\nconst DICT = '+JSON.stringify(dict)+';\nconst META = '+JSON.stringify(meta)+';\nconst LOGO = '+JSON.stringify(logo)+';\n'+localization+'\n'+fs.readFileSync('worker.mjs','utf8'));
+fs.writeFileSync('dist/server/index.js','const TEMPLATE = '+JSON.stringify(template)+';\nconst PACKED = [\n'+parts.map(JSON.stringify).join(',\n')+'\n].join("");\nconst META = '+JSON.stringify(meta)+';\nconst LOGO = '+JSON.stringify(logo)+';\n'+loader+'\n'+localization+'\n'+worker);
