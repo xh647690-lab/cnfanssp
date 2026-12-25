@@ -8,7 +8,7 @@ for(const path of paths){
  const response=await worker.fetch(new Request('https://test.example'+path));
  assert.equal(response.status,200);
  const html=await response.text(); const js=html.match(/<script>([\s\S]+)<\/script>/)[1];
- const initial=JSON.parse(js.slice('window.SITE='.length,js.indexOf(';(function ui')));
+ const initial=JSON.parse(js.slice(js.indexOf('window.SITE=')+'window.SITE='.length,js.indexOf(';(function ui')));
  let codes=Object.keys(initial.packs);assert.equal(codes.length,26);
  for(const lang of codes){
   const els=new Map(), get=s=>els.get(s)|| (els.set(s,{innerHTML:'',textContent:'',setAttribute(){}}),els.get(s));
