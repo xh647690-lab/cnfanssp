@@ -124,5 +124,5 @@ const p=page(path,products);
 const ga=String(env.GA4_ID||"");
 const analytics=/^G-[A-Z0-9]+$/.test(ga)?'<script async src="https://www.googletagmanager.com/gtag/js?id='+ga+'"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","'+ga+'");</script>':"";
 const meta=p.known?'<link rel="canonical" href="'+DOMAIN+path+'"><meta name="robots" content="index,follow">':'<meta name="robots" content="noindex,follow">';
-return new Response(p.html.replace("</head>",meta+analytics+"</head>"),{status:p.known?200:404,headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store"}})
+return new Response(p.html.replace("</head>",meta+'<meta name="msvalidate.01" content="A966D427AFCEEEC4068828D9F541400A">'+analytics+"</head>"),{status:p.known?200:404,headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store"}})
 }};
