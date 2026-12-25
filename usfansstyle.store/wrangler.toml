@@ -1,0 +1,5 @@
+name = "usfansstyle-store"
+main = "worker.bundle.js"
+compatibility_date = "2026-12-25"
+workers_dev = false
+routes = [{ pattern = "usfansstyle.store", custom_domain = true }]
