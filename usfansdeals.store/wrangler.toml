@@ -6,3 +6,7 @@ workers_dev = false
 routes = [{ pattern = "usfansdeals.store", custom_domain = true }]
 [build]
 command = "node build.mjs"
+
+[vars]
+GA4_ID = "G-VKR68DY1PF"
+BING_VERIFY = "A966D427AFCEEEC4068828D9F541400A"
