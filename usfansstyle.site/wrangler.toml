@@ -1,0 +1,6 @@
+name = "usfansstyle-site"
+main = "dist/server/index.js"
+compatibility_date = "2026-12-25"
+workers_dev = true
+[build]
+command = "node build.mjs"
