@@ -28,7 +28,7 @@ function initialHTML(url,path,index){
  return html;
 }
 function logo(){return new Response(Uint8Array.from(atob(LOGO),c=>c.charCodeAt(0)),{headers:{'content-type':'image/webp','cache-control':'public,max-age=86400'}})}
-export default {async fetch(req){let u=new URL(req.url);if(u.pathname==='/brand/logo.webp')return logo();if(u.pathname==='/brand/favicon.png'){try{const res=await fetch('https://usfans.com/favicon.png',{signal:AbortSignal.timeout(4000)});if(res.ok&&res.headers.get('content-type')?.startsWith('image/'))return new Response(res.body,{headers:{'content-type':res.headers.get('content-type'),'cache-control':'public,max-age=86400','x-brand-icon':'official'}})}catch{}let fallback=logo();let h=new Headers(fallback.headers);h.set('x-brand-icon','logo-fallback');return new Response(fallback.body,{headers:h})}
+export default {async fetch(req,env={}){await init();let u=new URL(req.url);if(u.pathname==='/brand/logo.webp')return logo();if(u.pathname==='/brand/favicon.png'){try{const res=await fetch('https://usfans.com/favicon.png',{signal:AbortSignal.timeout(4000)});if(res.ok&&res.headers.get('content-type')?.startsWith('image/'))return new Response(res.body,{headers:{'content-type':res.headers.get('content-type'),'cache-control':'public,max-age=86400','x-brand-icon':'official'}})}catch{}let fallback=logo();let h=new Headers(fallback.headers);h.set('x-brand-icon','logo-fallback');return new Response(fallback.body,{headers:h})}
 if(u.pathname==='/api/catalog'){const [home,all]=await Promise.allSettled([read('/'),read('/AllProducts/')]);const h=home.status==='fulfilled'?home.value:{products:[],categories:{}},a=all.status==='fulfilled'?all.value:{products:[],categories:{}};const data={products:a.products.length?a.products:h.products,categories:{...h.categories,...a.categories}};return Response.json(data,{headers:{'cache-control':'no-store'}})}
 if(u.pathname==='/robots.txt')return new Response('User-agent: *\nAllow: /\nSitemap: '+ORIGIN+'/sitemap.xml\n',{headers:{'content-type':'text/plain'}});
 if(u.pathname==='/sitemap.xml'){
@@ -37,4 +37,7 @@ if(u.pathname==='/sitemap.xml'){
 }
 const path=u.pathname.replace(/\/$/,'')||'/',index=META.findIndex(a=>path==='/articles/'+a.slug);
 if(index<0&&!['/','/spreadsheet','/categories','/guide','/faq','/articles'].includes(path))return new Response('Not found',{status:404});
-return new Response(initialHTML(u,path,index),{headers:{'content-type':'text/html; charset=utf-8','x-robots-tag':'index, follow'}})}};
+let html=initialHTML(u,path,index);
+const ga=String(env.GA4_ID||'');if(/^G-[A-Z0-9]+$/.test(ga)){html=html.replace('</head>','<script async src="https://www.googletagmanager.com/gtag/js?id='+ga+'"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","'+ga+'");</script></head>')}
+for(const [name,value] of [['google-site-verification',env.GSC_VERIFY],['msvalidate.01',env.BING_VERIFY]])if(value&&/^[A-Za-z0-9_-]+$/.test(value))html=html.replace('</head>','<meta name="'+name+'" content="'+esc(value)+'"></head>');
+return new Response(html,{headers:{'content-type':'text/html; charset=utf-8','x-robots-tag':'index, follow'}})}};

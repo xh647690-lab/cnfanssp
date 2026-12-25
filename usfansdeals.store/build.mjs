@@ -1,8 +1,11 @@
 import fs from 'node:fs';
+import {gzipSync} from 'node:zlib';
 const dict=JSON.parse(fs.readFileSync('locales.json','utf8'));
 const meta=JSON.parse(fs.readFileSync('editorial-meta.json','utf8'));
 const localization=fs.readFileSync('localization.mjs','utf8');
-const html=fs.readFileSync('index.html','utf8').replace('__LOCALIZATION__',()=>localization).replace('__LOCALES__',()=>JSON.stringify(dict).replaceAll('<','\\u003c')).replace('__ARTICLES__',()=>JSON.stringify(meta));
+const html=fs.readFileSync('index.html','utf8').replace('__LOCALIZATION__',()=>localization).replace('__ARTICLES__',()=>JSON.stringify(meta));
 const logo=fs.readFileSync('brand/logo.webp').toString('base64');
 fs.mkdirSync('dist/server',{recursive:true});
-fs.writeFileSync('dist/server/index.js','const HTML = '+JSON.stringify(html)+';\nconst DICT = '+JSON.stringify(dict)+';\nconst META = '+JSON.stringify(meta)+';\nconst LOGO = '+JSON.stringify(logo)+';\n'+localization+'\n'+fs.readFileSync('worker.mjs','utf8'));
+const packed=gzipSync(Buffer.from(JSON.stringify(dict))).toString('base64');
+const startup='const RAW_HTML = '+JSON.stringify(html)+';\nconst DICT_B64 = '+JSON.stringify(packed)+';\nlet DICT, HTML, startup;\nasync function init(){return startup??=(async()=>{const bytes=Uint8Array.from(atob(DICT_B64),c=>c.charCodeAt(0));const json=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text();DICT=JSON.parse(json);HTML=RAW_HTML.replace("__LOCALES__",()=>JSON.stringify(DICT).replaceAll("<","\\\\u003c"));})();}\n';
+fs.writeFileSync('dist/server/index.js',startup+'const META = '+JSON.stringify(meta)+';\nconst LOGO = '+JSON.stringify(logo)+';\n'+localization+'\n'+fs.readFileSync('worker.mjs','utf8'));
