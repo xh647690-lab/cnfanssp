@@ -1,0 +1,12 @@
+{
+  "name": "usfansoutfits-site",
+  "main": "worker.js",
+  "compatibility_date": "2025-12-01",
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "usfansoutfits.site",
+      "custom_domain": true
+    }
+  ]
+}
