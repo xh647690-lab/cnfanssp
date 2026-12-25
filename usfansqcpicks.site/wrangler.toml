@@ -1,0 +1,5 @@
+name = "usfansqcpicks-site"
+main = "worker/index.js"
+compatibility_date = "2026-12-25"
+workers_dev = true
+routes = [{pattern = "usfansqcpicks.site", custom_domain = true}]

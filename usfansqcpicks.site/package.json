@@ -1,0 +1,1 @@
+{"name":"usfansqcpicks-site","private":true,"type":"module","scripts":{"test":"node scripts/test-pages.mjs && node scripts/test-language-complete.mjs","deploy":"wrangler deploy"},"devDependencies":{"wrangler":"^4.0.0"}}
