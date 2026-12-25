@@ -6,3 +6,6 @@ routes = [{ pattern = "usfanscollections.store", custom_domain = true }]
 
 [build]
 command = "npm run build"
+
+[vars]
+GA4_MEASUREMENT_ID = "G-9WN3WVKYBJ"
