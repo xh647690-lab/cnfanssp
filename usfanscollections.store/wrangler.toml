@@ -1,0 +1,8 @@
+name = "usfanscollections-store"
+main = "dist/server/index.js"
+compatibility_date = "2026-12-25"
+workers_dev = true
+routes = [{ pattern = "usfanscollections.store", custom_domain = true }]
+
+[build]
+command = "npm run build"
