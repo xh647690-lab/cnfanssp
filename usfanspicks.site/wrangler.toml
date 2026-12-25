@@ -6,3 +6,6 @@ workers_dev = false
 routes = [{ pattern = "usfanspicks.site", custom_domain = true }]
 [build]
 command = "node build.mjs"
+
+[vars]
+GA4_MEASUREMENT_ID = "G-9EQKST8W9K"
