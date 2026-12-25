@@ -1,0 +1,1 @@
+{"name":"usfansselect-store","private":true,"type":"module","scripts":{"build":"node scripts/build.mjs","test":"node scripts/test-locales.mjs && node scripts/test-production.mjs","deploy":"wrangler deploy"},"devDependencies":{"wrangler":"^4.0.0"}}
