@@ -1,0 +1,14 @@
+{
+  "name": "usfanspicklist-site",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2025-11-01",
+  "routes": [
+    {
+      "pattern": "usfanspicklist.site",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "GA4_MEASUREMENT_ID": "G-RMY47TQ1FV"
+  }
+}
