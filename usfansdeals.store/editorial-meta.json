@@ -1,0 +1,89 @@
+[
+  {
+    "slug": "usfans-spreadsheet-guide",
+    "sources": [
+      "https://www.cnfanssp.com/",
+      "https://www.usfans.com/faq"
+    ],
+    "keywords": "USFans spreadsheet, USFans finds, product links"
+  },
+  {
+    "slug": "how-to-order-usfans",
+    "sources": [
+      "https://www.usfans.com/faq",
+      "https://www.usfans.com/help/HCON_STATIC_027",
+      "https://usfans.com/beginner-guide"
+    ],
+    "keywords": "how to order with USFans, USFans buying guide"
+  },
+  {
+    "slug": "usfans-qc-photos",
+    "sources": [
+      "https://www.usfans.com/faq",
+      "https://www.usfans.com/help/HCON_STATIC_027",
+      "https://usfans.com/beginner-guide"
+    ],
+    "keywords": "USFans QC photos, quality check, warehouse inspection"
+  },
+  {
+    "slug": "usfans-shipping-calculator",
+    "sources": [
+      "https://www.usfans.com/estimation",
+      "https://www.usfans.com/help/HCON_STATIC_045",
+      "https://www.usfans.com/help/HCON_STATIC_027",
+      "https://usfans.com/beginner-guide"
+    ],
+    "keywords": "USFans shipping calculator, shipping cost, billing weight"
+  },
+  {
+    "slug": "usfans-product-links",
+    "sources": [
+      "https://www.usfans.com/faq",
+      "https://www.cnfanssp.com/AllProducts/6667.html"
+    ],
+    "keywords": "USFans Weidian links, Taobao, 1688, product ID"
+  },
+  {
+    "slug": "usfans-size-guide",
+    "sources": [
+      "https://www.usfans.com/faq",
+      "https://www.usfans.com/help/HCON_STATIC_027"
+    ],
+    "keywords": "USFans sizing guide, size chart, measurements"
+  },
+  {
+    "slug": "usfans-registration",
+    "sources": [
+      "https://www.usfans.com/register",
+      "https://www.usfans.com/faq"
+    ],
+    "keywords": "USFans registration, USFans signup, USFans account"
+  },
+  {
+    "slug": "usfans-haul-planning",
+    "sources": [
+      "https://www.usfans.com/faq",
+      "https://www.usfans.com/help/HCON_STATIC_045",
+      "https://usfans.com/beginner-guide"
+    ],
+    "keywords": "USFans haul, warehouse, parcel consolidation"
+  },
+  {
+    "slug": "usfans-returns-order-status",
+    "sources": [
+      "https://www.usfans.com/help/HCON_STATIC_027",
+      "https://www.usfans.com/help/HCON_STATIC_045",
+      "https://usfans.com/beginner-guide"
+    ],
+    "keywords": "USFans order status, returns, cancellation, tracking"
+  },
+  {
+    "slug": "usfans-agent-comparison",
+    "sources": [
+      "https://www.usfans.com/help/HCON_STATIC_027",
+      "https://www.usfans.com/help/HCON_STATIC_045",
+      "https://www.cnfanssp.com/"
+    ],
+    "keywords": "USFans agent comparison, shopping agent, shipping estimate"
+  }
+]
