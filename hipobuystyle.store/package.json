@@ -1,0 +1,1 @@
+{"name":"hipobuystyle-store","private":true,"type":"module","scripts":{"build":"node --check src/index.js","deploy":"wrangler deploy"},"devDependencies":{"wrangler":"^4.0.0"}}
