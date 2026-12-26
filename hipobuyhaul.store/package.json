@@ -1,0 +1,1 @@
+{"name":"hipobuyhaul-store","private":true,"type":"module","scripts":{"build:worker":"node build-runtime.mjs","build":"node build-runtime.mjs && astro build","deploy":"npm run build && wrangler deploy","test":"node tests/verify.mjs"},"dependencies":{"astro":"^7.4.13"},"devDependencies":{"wrangler":"^4.0.0"}}

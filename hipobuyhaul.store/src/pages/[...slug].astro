@@ -1,0 +1,11 @@
+---
+import runtime from '../runtime.mjs';
+import topics from '../../topics.json';
+export function getStaticPaths(){
+ return [undefined,'spreadsheet','categories','guide','faq','articles',...topics.map(t=>'articles/'+t.slug)].map(slug=>({params:{slug}}));
+}
+const path=Astro.params.slug?'/'+Astro.params.slug:'/';
+const res=await runtime.fetch(new Request('https://hipobuyhaul.store'+path));
+const html=(await res.text()).replace(/^<!doctype html>/i,'');
+---
+<!doctype html><Fragment set:html={html}/>
