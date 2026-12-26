@@ -1,0 +1,2 @@
+# hipobuyhaul.site — site 454
+Isolated Worker build matching the approved preview. No database. Product records/images from CNFansSP only. Build: node build.mjs. Production deployment: wrangler deploy. Bind only hipobuyhaul.site using the custom domain in wrangler.toml. Set GA_MEASUREMENT_ID to this site's independent GA4 web stream ID when verified; no other domain's tracking code may be reused. Sitemap: https://hipobuyhaul.site/sitemap.xml (16 URLs). 
