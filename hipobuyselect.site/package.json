@@ -1,0 +1,1 @@
+{"name":"hipobuyselect-site","type":"module","private":true,"scripts":{"test":"node scripts/check-locales.mjs","deploy":"wrangler deploy"}}
