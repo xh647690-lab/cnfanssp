@@ -3,3 +3,6 @@ main = "src/runtime.mjs"
 compatibility_date = "2026-12-26"
 workers_dev = false
 routes = [{pattern = "hipobuyhaul.store", custom_domain = true}]
+
+[vars]
+GA_MEASUREMENT_ID = "G-9PR1V39GFG"
