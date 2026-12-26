@@ -1,0 +1,5 @@
+name = "hipobuypicklist-store"
+main = "src/index.js"
+compatibility_date = "2026-12-26"
+workers_dev = false
+routes = [{ pattern = "hipobuypicklist.store", custom_domain = true }]
