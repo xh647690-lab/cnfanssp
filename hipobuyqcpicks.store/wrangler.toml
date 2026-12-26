@@ -2,5 +2,6 @@ name = "hipobuyqcpicks-store"
 main = "dist/server/index.js"
 compatibility_date = "2025-01-01"
 workers_dev = true
+routes = [{ pattern = "hipobuyqcpicks.store", custom_domain = true }]
 [build]
 command = "node build.mjs"
