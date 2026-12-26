@@ -1,0 +1,4 @@
+name = "hipobuylist-store"
+main = "dist/server/index.js"
+compatibility_date = "2026-01-01"
+routes = [{ pattern = "hipobuylist.store", custom_domain = true }]
