@@ -1,0 +1,11 @@
+name = "hipobuyfashion-site"
+main = "dist/server/index.js"
+compatibility_date = "2026-12-26"
+workers_dev = false
+
+[[routes]]
+pattern = "hipobuyfashion.site"
+custom_domain = true
+
+[vars]
+GA_MEASUREMENT_ID = ""

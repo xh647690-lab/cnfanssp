@@ -1,0 +1,143 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><title>HipoBuy Finds</title><link rel="icon" type="image/png" href="/brand/icon.png"><style>
+:root{--ink:#17263b;--muted:#526378;--accent:#2847bb;--deep:#172f8b;--soft:#e8edff;--paper:#f2f4f8;--surface:#fff;--line:#d9e0ea;--price:#2546ac;--radius:8px;--rail:228px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;display:grid;grid-template-columns:var(--rail) minmax(0,1fr);grid-template-rows:1fr auto;min-height:100vh;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}button,a,select{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #8298ed;outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{width:min(calc(100% - 56px),1330px);margin-inline:auto;min-width:0}
+header{grid-area:1/1/3/2;position:sticky;top:0;height:100vh;align-self:start;background:#fff;border-right:1px solid var(--line);z-index:4}
+header .wrap{width:100%;padding:30px 20px 24px}
+.nav{display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.brand{display:inline-flex;align-items:center;width:max-content;max-width:100%}.brand-logo{display:block;width:142px;max-width:100%;height:auto}
+header .brand{margin:2px 10px 29px}
+nav{display:flex;flex-direction:column;gap:4px;min-width:0}
+nav a{font-size:15px;font-weight:650;padding:13px 12px;border-radius:7px;color:#526378;line-height:1.25;overflow-wrap:anywhere;display:flex;align-items:center;gap:9px}
+nav a:before{content:"";width:8px;height:8px;border:1px solid currentColor;border-radius:2px;flex:0 0 8px}
+nav a.active,nav a:hover{background:var(--soft);color:var(--accent)}
+nav a.active:before{background:var(--accent)}
+.lang-control{display:grid;gap:6px;margin-top:22px;padding:18px 2px 0;border-top:1px solid var(--line)}
+.lang-control label{font-size:14px;font-weight:650;color:var(--muted)}
+select{width:100%;max-width:100%;min-width:0;padding:10px 26px 10px 10px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:7px;cursor:pointer;font-size:14px}
+.button{background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:7px;display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:11px 18px;font-weight:700;cursor:pointer;text-align:center;overflow-wrap:anywhere}
+.button:hover{background:var(--deep);border-color:var(--deep)}
+main.wrap{grid-area:1/2;max-width:1330px;padding:26px 0 30px}
+.hero{background:#fff;border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:12px;padding:32px 34px 24px;margin-bottom:28px}
+.hero-copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.82fr);grid-template-areas:"source search" "title search" "desc search";column-gap:35px;align-items:center}
+.source{grid-area:source;font-size:14px;font-weight:750;color:var(--accent)}
+.hero h1{grid-area:title;font:700 clamp(34px,4vw,62px)/1.02 Georgia,"Times New Roman",serif;letter-spacing:-.055em;margin:10px 0 14px;overflow-wrap:anywhere}
+.hero p{grid-area:desc;color:var(--muted);margin:0;font-size:16px;max-width:620px}
+.searchbox{grid-area:search;display:flex;align-items:center;gap:6px;border:1px solid #c8d1e5;border-radius:9px;padding:6px;background:#f6f8fd;width:100%;min-width:0}
+.searchbox input:not([type=hidden]){width:100%;min-width:0;flex:1;background:transparent;border:0;outline:0;padding:10px;color:var(--ink);font-size:16px}
+.searchbox .button{flex:0 0 auto;max-width:45%}.searchbox:focus-within{border-color:var(--accent)}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.picks:empty{display:none}
+.picks a{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;gap:12px;min-width:0;min-height:96px;border:1px solid var(--line);background:#f7f8fb;border-radius:8px;overflow:hidden;padding:8px}
+.picks a:hover{border-color:var(--accent)}
+.picks img{display:block;width:88px;height:80px;object-fit:contain;background:#fff;border-radius:4px}
+.picks span{font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.page-title{margin:0 0 23px;font:700 clamp(32px,4vw,54px)/1.12 Georgia,serif;letter-spacing:-.045em;overflow-wrap:anywhere;border-bottom:1px solid var(--line);padding:6px 0 19px}
+section{min-width:0;margin:24px 0}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:14px}
+.heading h2{font-size:23px;line-height:1.2;margin:0;font-weight:770;letter-spacing:-.025em;overflow-wrap:anywhere}
+.heading a{font-size:14px;font-weight:700;color:var(--accent);text-align:right;max-width:47%;flex-shrink:0;overflow-wrap:anywhere}
+.heading a:hover,.step a:hover,.detail:hover,.back:hover{text-decoration:underline}
+.catalog-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:23px}
+.catalog-layout section{margin:0}
+.catalog-layout:not(:has(section:not([hidden]))){display:none}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cat{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:10px;padding:10px;background:#fff;border:1px solid var(--line);border-radius:6px;min-height:76px;color:var(--ink);min-width:0}
+.cat:hover{border-color:var(--accent);background:var(--soft);color:var(--accent)}
+.cat img{width:52px;height:52px;object-fit:contain;background:white;border-radius:4px}
+.cat span{font-size:14px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.cat span:only-child{grid-column:1/-1}
+body[data-page="categories"] .cats{grid-template-columns:repeat(3,minmax(0,1fr))}
+body[data-page="categories"] .cat{grid-template-columns:82px minmax(0,1fr);min-height:110px}
+body[data-page="categories"] .cat img{height:80px;width:82px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.product{display:grid;grid-template-columns:122px minmax(0,1fr);gap:15px;padding:12px;background:white;border:1px solid var(--line);border-radius:9px;margin-bottom:12px;min-width:0;align-items:center;min-height:140px}
+.product:hover{border-color:var(--accent);box-shadow:0 3px 10px #172f8b12}
+.product img{display:block;width:122px;height:116px;object-fit:contain;border-radius:5px;background:#f8f9fc}
+.info{display:flex;flex-direction:column;align-self:stretch;justify-content:center;min-width:0;gap:7px}
+.product h3{font-size:16px;line-height:1.25;margin:0;overflow-wrap:anywhere}
+.price{color:var(--price);font-size:17px;font-weight:750}
+.detail{display:inline-flex;align-items:center;width:fit-content;padding:6px 9px;border-radius:4px;background:var(--soft);color:var(--accent);font-size:13px;font-weight:700;margin-top:3px;overflow-wrap:anywhere}
+.empty{grid-column:1/-1;background:white;border:1px dashed var(--line);padding:22px;border-radius:8px;color:var(--muted)}
+.sheet-search{margin-bottom:20px;max-width:680px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.step{border:1px solid var(--line);border-bottom:3px solid var(--accent);border-radius:8px;padding:19px;background:white;min-width:0}
+.step h3{font-size:18px;line-height:1.25;margin:0 0 9px;overflow-wrap:anywhere}
+.step p{font-size:15px;color:var(--muted);margin:0 0 9px}
+.step a{font-size:14px;font-weight:700;color:var(--accent)}
+.learn-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px}
+.learn-grid:not(:has(#faq:not([hidden]))),.learn-grid:not(:has(#articles:not([hidden]))){display:block}
+.learn-grid:not(:has(section:not([hidden]))){display:none}
+.learn-grid section{margin:8px 0 0}
+details{background:#fff;border:1px solid var(--line);border-radius:7px;margin:0 0 8px;padding:14px 16px}
+summary{cursor:pointer;font-weight:650;line-height:1.4;overflow-wrap:anywhere}
+summary::marker{color:var(--accent)}
+details p{margin:9px 0 0;color:var(--muted);overflow-wrap:anywhere}
+.articles-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+body[data-page="home"] .articles-grid{grid-template-columns:1fr}
+.article-card{display:flex;flex-direction:column;gap:7px;padding:16px;background:white;border:1px solid var(--line);border-radius:8px;min-width:0}
+.article-card:hover{border-color:var(--accent)}
+.article-card h3{font-size:17px;line-height:1.3;margin:0;overflow-wrap:anywhere}
+.article-card p{font-size:14px;color:var(--muted);margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.article-card .read{color:var(--accent);font-size:14px;font-weight:700;margin-top:auto}
+.article-body{max-width:850px;background:white;border:1px solid var(--line);border-radius:10px;padding:30px;margin:auto}
+.article-body h1{font:700 clamp(30px,4vw,48px)/1.13 Georgia,serif;letter-spacing:-.035em;margin:14px 0;overflow-wrap:anywhere}
+.article-body h2{font-size:23px;line-height:1.25;margin:20px 0 9px;overflow-wrap:anywhere}
+.article-body p{line-height:1.6;margin:0 0 14px}
+.article-body a{color:var(--accent);font-weight:650;overflow-wrap:anywhere}
+.article-body details a{display:block;margin:7px 0;font-size:14px}
+.back{font-size:14px}
+.pager{display:flex;align-items:center;justify-content:center;gap:10px;margin:15px 0;flex-wrap:wrap}
+.pager:empty{display:none}
+.pager button{border:1px solid var(--accent);background:white;color:var(--accent);border-radius:6px;padding:8px 13px;font-weight:700;cursor:pointer}
+.pager button:disabled{color:var(--muted);border-color:var(--line);opacity:.6;cursor:default}
+footer{grid-area:2/2;background:#e6eaf2;border-top:1px solid var(--line);color:var(--muted);padding:18px 0;font-size:14px}
+footer .brand-logo{width:110px}footer p{margin:7px 0}footer a{color:var(--accent);font-weight:650}
+@media(max-width:1100px){:root{--rail:196px}header .wrap{padding:23px 14px}.wrap{width:calc(100% - 36px)}.hero{padding:24px}.hero-copy{grid-template-columns:minmax(0,1fr);grid-template-areas:"source" "title" "desc" "search";gap:6px}.hero h1{font-size:46px;margin:6px 0}.hero p{margin-bottom:9px}.picks{margin-top:16px}.picks a{grid-template-columns:60px minmax(0,1fr);padding:6px;gap:6px}.picks img{width:60px;height:60px}.cats{grid-template-columns:repeat(3,minmax(0,1fr))}.product{grid-template-columns:95px minmax(0,1fr);gap:10px}.product img{width:95px;height:98px}.product{min-height:118px}}
+@media(max-width:760px){body{display:block}.wrap{width:calc(100% - 26px)}header{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}header .wrap{padding:10px 13px 0;display:grid;grid-template-columns:minmax(75px,1fr) minmax(82px,116px) minmax(65px,111px);gap:8px;align-items:center}header .brand{margin:0;grid-column:1;grid-row:1}.brand-logo{width:109px}header .lang-control{margin:0;grid-column:2;grid-row:1;display:block;padding:0;border:0}.lang-control label{display:none}.lang-control select{padding:8px 6px;font-size:12px}.nav>.button{grid-column:3;grid-row:1;padding:8px 5px;font-size:13px;min-height:37px}.nav nav{grid-column:1/-1;grid-row:2;flex-direction:row;overflow-x:auto;gap:5px;padding:0 0 7px;scrollbar-width:thin}.nav nav a{font-size:13px;white-space:nowrap;padding:9px 10px}.nav nav a:before{display:none}main.wrap{padding:15px 0 22px}.hero{padding:19px 15px;margin-bottom:19px;border-radius:8px}.hero h1{font-size:36px;line-height:1.06}.hero .source{font-size:13px}.hero p{font-size:15px;margin:3px 0 8px}.searchbox input:not([type=hidden]){padding:9px 5px;font-size:15px}.searchbox .button{font-size:14px;padding:8px 11px;min-height:38px}.picks{display:none}.catalog-layout{gap:18px}.heading{gap:8px;margin-bottom:11px}.heading h2{font-size:21px}.heading a{font-size:13px}.cats{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:7px;padding-bottom:5px}.cat{flex:0 0 93px;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:6px;gap:4px;min-height:92px}.cat img{width:50px;height:47px}.cat span{font-size:12px}body[data-page="categories"] .cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}body[data-page="categories"] .cat{min-height:105px}body[data-page="categories"] .cat img{width:58px;height:58px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product{display:flex;flex-direction:column;align-items:stretch;gap:7px;min-height:0;padding:8px;margin:0}.product img{width:100%;height:110px}.product h3{font-size:14px}.product .info{gap:5px;flex:1;justify-content:space-between}.detail{font-size:12px;padding:5px 7px}.price{font-size:15px}body[data-page="home"] .product:nth-child(n+5){display:none}.steps{grid-template-columns:1fr;gap:7px}.step{padding:13px;border-bottom-width:1px;border-left:3px solid var(--accent)}.step h3{font-size:17px;margin-bottom:5px}.step p{font-size:14px;margin-bottom:5px}section{margin:19px 0}.learn-grid{display:block}.learn-grid section{margin:18px 0}.articles-grid{grid-template-columns:1fr}.article-card{padding:12px;gap:5px}.article-card h3{font-size:16px}.article-card p{font-size:14px}details{padding:11px 13px}summary{font-size:15px}.page-title{font-size:32px;margin:0 0 16px;padding:5px 0 13px}.article-body{padding:16px}.article-body h1{font-size:29px}.article-body h2{font-size:19px;margin:16px 0 5px}.article-body p{font-size:16px}.pager{gap:8px}.pager button{padding:7px 10px}footer{padding:15px 0}}
+@media(max-width:360px){header .wrap{grid-template-columns:minmax(70px,1fr) minmax(80px,95px) minmax(55px,93px)}.hero h1{font-size:31px}.product img{height:86px}.heading h2{font-size:19px}}
+</style></head><body><header><div class="wrap nav"><a class="brand" href="/" aria-label="HipoBuy"><img class="brand-logo" src="/brand/logo.png" alt="HipoBuy"></a><nav><a href="/" data-t="home"></a><a href="/spreadsheet" data-t="sheet"></a><a href="/categories" data-t="categories"></a><a href="/guide" data-t="guide"></a><a href="/faq" data-t="faq"></a><a href="/articles" data-t="articles"></a></nav><div class="lang-control"><label for="lang" data-t="language"></label><select id="lang"></select></div><a class="button" href="https://hipobuy.com/register" data-t="register"></a></div></header><main class="wrap"><div class="hero" id="hero"><div class="hero-copy"><div class="source" data-t="source"></div><h1 data-t="hero"></h1><p data-t="sub"></p><form class="searchbox" action="https://www.cnfanssp.com/search.html" method="get"><input name="keywords" id="query" data-p="placeholder" required><input type="hidden" name="channelid" value="2"><button class="button" data-t="search"></button></form></div><div id="picks" class="picks"></div></div><h1 id="pageTitle" class="page-title" hidden></h1><div class="catalog-layout"><section id="categories"><div class="heading"><h2 data-t="categories"></h2><a href="/categories" data-t="all"></a></div><div id="cats" class="cats"></div></section><section id="spreadsheet"><div class="heading"><h2 data-t="latest"></h2><a href="https://www.cnfanssp.com/AllProducts/" data-t="all"></a></div><form id="sheetSearch" class="searchbox sheet-search" action="https://www.cnfanssp.com/search.html" method="get" hidden><input name="keywords" data-p="placeholder" required><input name="channelid" type="hidden" value="2"><button data-t="search" class="button"></button></form><div class="grid" id="products"></div><div class="pager" id="productPager"></div><p data-t="externalLanguage" style="color:var(--muted);font-size:13px"></p></section></div><section id="guide"><div class="heading"><h2 data-t="guide"></h2></div><div class="steps"><div class="step"><h3 data-t="step1"></h3><p data-t="desc1"></p><a href="https://www.cnfanssp.com/AllProducts/" data-t="sheet"></a></div><div class="step"><h3 data-t="step2"></h3><p data-t="desc2"></p><a href="https://www.cnfanssp.com/AllProducts/6667.html" data-t="detail"></a></div><div class="step"><h3 data-t="step3"></h3><p data-t="desc3"></p><a href="https://hipobuy.com/goods/details?channel=WEIDIAN&amp;id=7632511460" data-t="official"></a></div></div></section><div class="learn-grid"><section id="faq"><div class="heading"><h2 data-t="recentFaq"></h2><a href="/faq" data-t="allFaq"></a></div><div id="faqList"></div><div id="faqPager" class="pager"></div></section><section id="articles"><div class="heading"><h2 data-t="recentArticles"></h2><a href="/articles" data-t="allArticles"></a></div><div class="articles-grid" id="articleList"></div><div class="pager" id="articlePager"></div></section></div><section id="articleDetail" hidden><article class="article-body" id="articleBody"></article></section></main><footer><div class="wrap"><div class="brand"><img class="brand-logo" src="/brand/logo.png" alt="HipoBuy"></div><p data-t="disclaimer"></p><a href="https://www.cnfanssp.com/" data-t="source"></a> · <a href="https://hipobuy.com/" data-t="official"></a></div></footer><script>
+const DATA=__LOCALES__, CATS=__CATEGORIES__, TOPICS=__TOPICS__;let catalog=null,failed=false;
+let lang=__INITIAL_LANG__;try{let saved=localStorage.getItem('hipobuyfashion-site-lang');if(DATA.packs[saved]&&!new URLSearchParams(location.search).has('lang'))lang=saved}catch{}if(!DATA.packs[lang])lang='en';
+const path=location.pathname.replace(/\/$/,'')||'/';const section=path.slice(1);const articleIndex=TOPICS.findIndex(a=>path==='/articles/'+a.slug);
+const pageKeys={categories:'categories',spreadsheet:'sheet',guide:'guide',faq:'faq',articles:'articles'};
+const t=k=>DATA.packs[lang].ui[k]||'';const pack=()=>DATA.packs[lang];const q=id=>document.getElementById(id);
+const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n};
+let faqPage=0,articlePage=0,productPage=0;
+const sel=q('lang');
+const aliases={'shoes':'Shoes','shoe':'Shoes','sweatshirts':'Sweatshirts','sweatshirt':'Sweatshirts','hoodie':'Sweatshirts','hoodies':'Sweatshirts','t-shirts':'T-Shirts','t-shirt':'T-Shirts','tshirts':'T-Shirts','jackets':'Jackets','jacket':'Jackets','pants/shorts':'Pants/Shorts','pants':'Pants/Shorts','shorts':'Shorts','headwear':'Headwear','accessories':'Accessories','short sets':'Short Sets','electronics':'Electronics','other stuff':'Other Stuff','jersey':'Jersey','jerseys':'Jersey'};
+function displayName(p){const name=String(p.name||'').trim(), m=name.match(/^(.+?)\s*[-–]\s*(\d+)$/);if(m){const key=aliases[m[1].trim().toLowerCase()];if(key)return t(key)+' · '+new Intl.NumberFormat(lang,{useGrouping:false}).format(Number(m[2]))}return name||t('product')}
+function formatPrice(p){const val=Number(p.price);try{if(Number.isFinite(val)&&p.currency)return new Intl.NumberFormat(lang,{style:'currency',currency:p.currency,currencyDisplay:'code'}).format(val)}catch{}return String(p.currency||'')+' '+String(p.price??'')}
+function renderLang(){sel.replaceChildren();let names;try{names=new Intl.DisplayNames([lang],{type:'language'})}catch{}for(const [id,name] of Object.entries(DATA.names)){const o=el('option','',(names?.of(id)||name)+' · '+id.toUpperCase());o.value=id;sel.append(o)}sel.value=lang;sel.setAttribute('aria-label',t('language'))}
+function link(label,url,cls){let a=el('a',cls,label);a.href=url;return a}
+function image(p){const i=el('img');i.src=p.image;i.alt=displayName(p);i.loading='lazy';i.onerror=()=>i.remove();return i}
+function pager(id,page,total,size,cb){const n=q(id);n.replaceChildren();let count=Math.ceil(total/size);if(count<=1)return;const prev=el('button','',t('prev')),next=el('button','',t('next'));prev.disabled=page===0;next.disabled=page>=count-1;prev.onclick=()=>cb(page-1);next.onclick=()=>cb(page+1);const num=new Intl.NumberFormat(lang);n.append(prev,el('span','',t('page')+' '+num.format(page+1)+' / '+num.format(count)),next)}
+function renderEditorial(keepOpen=false){
+ const f=q('faqList');const openIndex=keepOpen?Array.from(f.querySelectorAll('details')).findIndex(d=>d.open):-1;const openSources=keepOpen&&!!q('articleBody').querySelector('details[open]');f.replaceChildren();const items=pack().faq;const count=path==='/'?3:6;const start=path==='/'?0:faqPage*count;
+ for(const [i,[question,answer]] of items.slice(start,start+count).entries()){let d=el('details');d.name='faq-items';if(i===openIndex)d.open=true;d.append(el('summary','',question),el('p','',answer));f.append(d)}
+ if(path==='/faq')pager('faqPager',faqPage,items.length,count,n=>{faqPage=n;renderEditorial();q('faq').scrollIntoView({block:'start'})});else q('faqPager').replaceChildren();
+ const a=q('articleList');a.replaceChildren();const size=path==='/'?3:4;let from=path==='/'?0:articlePage*size;
+ pack().articles.slice(from,from+size).forEach((item,i)=>{const c=link('', '/articles/'+TOPICS[from+i].slug,'article-card');c.append(el('h3','',item.title),el('p','',item.intro),el('span','read',t('read')));a.append(c)});
+ if(path==='/articles')pager('articlePager',articlePage,pack().articles.length,size,n=>{articlePage=n;renderEditorial();q('articles').scrollIntoView({block:'start'})});else q('articlePager').replaceChildren();
+ if(articleIndex>=0){const obj=pack().articles[articleIndex];const n=q('articleBody');n.replaceChildren(link(t('back'),'/articles','back'),el('h1','',obj.title),el('p','',obj.intro));for(const [h,p] of obj.sections)n.append(el('h2','',h),el('p','',p));const source=el('details');source.open=openSources;source.append(el('summary','',t('sources')));for(const url of TOPICS[articleIndex].sources){const a=link(new URL(url).hostname+' · '+t('sources'),url);a.target='_blank';a.rel='noopener';source.append(a)}n.append(source)}
+}
+function renderCatalog(){const cats=q('cats');cats.replaceChildren();for(const [key,p] of Object.entries(CATS)){let a=link('', 'https://www.cnfanssp.com'+p,'cat');let item=catalog?.categories[key];if(item)a.append(image(item));a.append(el('span','',t(key)));cats.append(a)}
+ const grid=q('products');grid.replaceChildren();const picks=q('picks');picks.replaceChildren();if(!catalog?.products.length){grid.append(link(failed||catalog?t('unavailable'):t('loading'),'https://www.cnfanssp.com/AllProducts/','empty'));return}
+ const size=path==='/'?8:6;const start=path==='/'?0:productPage*size;for(const p of catalog.products.slice(start,start+size)){let a=link('',p.url,'product');a.append(image(p));const info=el('div','info');info.append(el('h3','',displayName(p)));if(p.price!=null)info.append(el('span','price',formatPrice(p)));info.append(el('span','detail',t('detail')));a.append(info);grid.append(a)}
+ if(path==='/spreadsheet')pager('productPager',productPage,catalog.products.length,size,n=>{productPage=n;renderCatalog();q('spreadsheet').scrollIntoView({block:'start'})});else q('productPager').replaceChildren();
+ for(const p of catalog.products.slice(0,3)){let a=link('',p.url);a.append(image(p),el('span','',displayName(p)));picks.append(a)}}
+function render(keepOpen=false){document.documentElement.lang=lang;document.body.dataset.page=path==='/'?'home':articleIndex>=0?'article':section;document.title=(articleIndex>=0?pack().articles[articleIndex].title:t(pageKeys[section]||'hero'))+' | HipoBuy';const meta=document.querySelector('meta[name=description]');if(meta)meta.content=articleIndex>=0?pack().articles[articleIndex].intro:t('sub');document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll('[data-p]').forEach(e=>{e.placeholder=t(e.dataset.p);e.setAttribute('aria-label',t('search'))});renderLang();
+ q('hero').hidden=path!=='/';q('pageTitle').hidden=path==='/'||articleIndex>=0;q('pageTitle').textContent=t(pageKeys[section]||'hero');q('sheetSearch').hidden=path!=='/spreadsheet';q('articleDetail').hidden=articleIndex<0;
+ for(const x of ['categories','spreadsheet','guide','faq','articles'])q(x).hidden=path!=='/'&&x!==section;
+ if(path==='/faq')q('faq').querySelector('.heading').hidden=true
+ if(path==='/articles')q('articles').querySelector('.heading').hidden=true
+ if(path==='/guide')q('guide').querySelector('.heading').hidden=true;if(path==='/categories')q('categories').querySelector('.heading').hidden=true;
+ document.querySelectorAll('nav a').forEach(a=>{const active=a.getAttribute('href')===path||(articleIndex>=0&&a.getAttribute('href')==='/articles');a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ renderEditorial(keepOpen);renderCatalog()}
+sel.onchange=()=>{lang=sel.value;try{localStorage.setItem('hipobuyfashion-site-lang',lang);document.cookie='hipo_lang='+encodeURIComponent(lang)+'; Path=/; SameSite=Lax; Max-Age=31536000';const u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.set('lang',lang);history.replaceState(null,'',u)}}catch{}render(true)};render();
+if(['/','/spreadsheet','/categories'].includes(path)){fetch('/api/catalog').then(r=>{if(!r.ok)throw Error('source');return r.json()}).then(d=>{catalog=d;renderCatalog()}).catch(()=>{failed=true;renderCatalog()})}
+</script></body></html>
