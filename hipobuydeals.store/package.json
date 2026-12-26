@@ -1,0 +1,1 @@
+{"name":"hipobuydeals-store","private":true,"type":"module","scripts":{"prebuild":"node scripts/prepare.mjs","build":"astro build","dev":"astro dev","preview":"astro preview"},"dependencies":{"astro":"^5.0.0"}}

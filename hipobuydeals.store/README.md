@@ -1,0 +1,2 @@
+# hipobuydeals.store
+Independent Astro static site with real CNFansSP catalogue references, 26 locale dictionaries, 24 FAQ and 10 guides. Run npm install and npm run build. Cloudflare Pages: root is this directory, command npm run build, output dist. Advanced-mode worker serves live /api/catalog; static page fallback uses CNFansSP-sourced references. Workers alternative: use the included wrangler.toml. No own product DB. GA4 must be configured only after a dedicated measurement ID is issued.

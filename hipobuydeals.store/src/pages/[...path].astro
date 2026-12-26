@@ -1,0 +1,6 @@
+---
+import pages from '../data/generated-pages.json';
+export function getStaticPaths(){return Object.keys(pages).map(route=>({params:{path:route==='/'?undefined:route.slice(1)},props:{html:pages[route]}}));}
+const {html}=Astro.props;
+---
+<Fragment set:html={html}/>
