@@ -1,0 +1,26 @@
+const SITE='https://hipobuyselect.space';
+const BASE='https://www.cnfanssp.com';const absolute=v=>{const u=new URL(v,BASE);if(!['https://www.cnfanssp.com','https://cnfanssp.com'].includes(u.origin))throw Error('Unexpected origin');return u.href};
+async function catalog(){const r=await fetch(BASE+'/AllProducts/',{headers:{Accept:'text/html'},signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('upstream');for(const m of (await r.text()).matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)){try{const d=JSON.parse(m[1]);if(d['@type']==='ItemList')return d.itemListElement.flatMap(x=>{try{return [{name:x.item.name,url:absolute(x.url),image:absolute(x.item.image)}]}catch{return []}})}catch{}}throw Error('No catalog')}
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const pages={'/':'hero','/spreadsheet':'sheet','/categories':'categories','/guide':'guide','/faq':'faq','/articles':'articles'};
+function prerender(path,lang,index){
+ const t=LOCALES.ui[lang],ed=LOCALES.editorial[lang],a=ed.articles[index];let title=a?a.title:t[pages[path]],desc=a?a.intro:t.sub;
+ let h=HTML.replace('</head>', '<link rel="canonical" href="'+SITE+esc(path)+'"></head>').replace('<body data-page="/">','<body data-page="'+esc(path)+'">').replace('<html lang="en">','<html lang="'+esc(lang)+'">').replace('<title>HipoBuy Finds</title>','<title>'+esc(title)+' | HipoBuy</title><meta name="description" content="'+esc(desc)+'">');
+ h=h.replace(/(<([a-z][\w-]*)\b[^>]*data-t="([^"]+)"[^>]*>)(<\/\2>)/gi,(_all,open,tag,key,close)=>open+esc(t[key])+close);
+ const faqItems=path==='/'?ed.faq.slice(0,3):path==='/faq'?ed.faq.slice(0,8):[];
+ const articleItems=path==='/'?ed.articles.slice(0,3):path==='/articles'?ed.articles.slice(0,5):[];
+ h=h.replace('__SSR_FAQ__',()=>faqItems.map(([q,b])=>'<details class="faq-card" name="faq"><summary>'+esc(q)+'</summary><p>'+esc(b)+'</p></details>').join(''));
+ h=h.replace('__SSR_ARTICLES__',()=>articleItems.map((b,i)=>'<a class="articleCard" href="/articles/'+META[i].slug+'?lang='+esc(lang)+'"><h3>'+esc(b.title)+'</h3><p>'+esc(b.intro)+'</p><span class="view">'+esc(t.read)+'</span></a>').join(''));
+ h=h.replace('__SSR_BODY__',()=>a?'<a href="/articles?lang='+esc(lang)+'">'+esc(t.back)+'</a><h1>'+esc(a.title)+'</h1><p>'+esc(a.intro)+'</p>'+a.sections.map(([heading,body])=>'<h2>'+esc(heading)+'</h2><p>'+esc(body)+'</p>').join('')+'<details class="sourceLinks"><summary>'+esc(t.sources)+'</summary>'+META[index].sources.map(u=>'<a href="'+esc(u)+'">'+esc(u)+'</a>').join('')+'</details>':'');
+ if(path!=='/'){
+ h=h.replace('class="hero" id="hero"','class="hero hidden" id="hero"');
+ const visible={'/spreadsheet':'productSection','/categories':'catSection','/guide':'guideSection','/faq':'faqSection','/articles':'articleSection'}[path];
+ for(const id of ['catSection','productSection','guideSection','faqSection','articleSection'])if(id!==visible)h=h.replace('class="section" id="'+id+'"','class="section hidden" id="'+id+'"');
+ if(a)h=h.replace('class="section hidden" id="articleDetail"','class="section" id="articleDetail"');
+ else h=h.replace('id="pageHead" class="hidden"','id="pageHead"').replace('<h1 id="pageTitle" class="pageTitle"></h1>','<h1 id="pageTitle" class="pageTitle">'+esc(title)+'</h1>');
+ }
+ const schema=a?{'@context':'https://schema.org','@type':'Article',headline:a.title,description:a.intro,inLanguage:lang,articleBody:a.sections.map(z=>z.join(' ')).join(' '),citation:META[index].sources}:path==='/faq'?{'@context':'https://schema.org','@type':'FAQPage',inLanguage:lang,mainEntity:ed.faq.map(([q,b])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:b}}))}:null;
+ if(schema)h=h.replace('</head>',()=>'<script type="application/ld+json">'+JSON.stringify(schema).replaceAll('<','\\u003c')+'</script></head>');
+ return h;
+}
+export default {async fetch(req){const url=new URL(req.url);const path=url.pathname.replace(/\/$/,'')||'/';if(path==='/api/catalog'){try{return Response.json(await catalog(),{headers:{'Cache-Control':'no-store'}})}catch{return Response.json({error:'CNFansSP unavailable'},{status:502})}}if(path==='/brand/logo.png'||path==='/brand/icon.png'){return new Response(Uint8Array.from(atob(path.includes('logo')?LOGO:ICON),c=>c.charCodeAt(0)),{headers:{'Content-Type':'image/png'}})}if(path==='/robots.txt')return new Response('User-agent: *\nAllow: /\nSitemap: https://hipobuyselect.space/sitemap.xml\n');if(path==='/sitemap.xml'){let routes=[...Object.keys(pages),...META.map(a=>'/articles/'+a.slug)];return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.map(p=>'<url><loc>'+SITE+p+'</loc></url>').join('')+'</urlset>',{headers:{'Content-Type':'application/xml; charset=utf-8'}})}let index=META.findIndex(a=>path==='/articles/'+a.slug);if(!(path in pages)&&index<0)return new Response('Not found',{status:404});let lang=url.searchParams.get('lang')||'en';if(!Object.hasOwn(LOCALES.ui,lang))lang='en';return new Response(prerender(path,lang,index),{headers:{'Content-Type':'text/html; charset=utf-8','Content-Language':lang,'X-Robots-Tag':'index, follow'}})}}
