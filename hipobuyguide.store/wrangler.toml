@@ -1,0 +1,5 @@
+name = "hipobuyguide-store"
+main = "src/index.js"
+compatibility_date = "2026-12-26"
+workers_dev = true
+routes = [{ pattern = "hipobuyguide.store", custom_domain = true }]
