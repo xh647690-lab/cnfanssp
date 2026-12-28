@@ -1,0 +1,5 @@
+name = "superbuyselect-site"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+routes = [{ pattern = "superbuyselect.site", custom_domain = true }]
