@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://superbuyguide.site/sitemap.xml
