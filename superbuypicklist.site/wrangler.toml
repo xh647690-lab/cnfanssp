@@ -1,0 +1,8 @@
+name = "superbuypicklist-site"
+main = "index.js"
+account_id = "9dceae8f993500eef2970af8750456ec"
+compatibility_date = "2026-12-28"
+workers_dev = true
+# Custom domain bound separately after verification of the site zone.
+[vars]
+GA4_MEASUREMENT_ID = ""
