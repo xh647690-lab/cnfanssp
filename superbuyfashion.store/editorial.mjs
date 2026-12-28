@@ -1,0 +1,36 @@
+export const articles=[
+["clothing-spreadsheet","How to use a Superbuy clothing spreadsheet","Start from a clothing category, then compare the original seller listing rather than deciding from one thumbnail. Confirm the title, measurements and available colour before opening the agent's ordering page.","A spreadsheet is a discovery tool, not an inventory or a guarantee of price. Recheck the current listing and estimate local delivery, service charges and international shipping before you place an order."],
+["sneaker-sizing","How to compare sneaker sizing for Superbuy orders","Use the seller's actual foot-length chart in centimetres, not a label alone. Compare it with the measurements of a pair you already find comfortable. Sizing can differ between sellers and models.","If a chart is missing or ambiguous, ask the seller or agent for confirmation. When warehouse photographs arrive, check that the size label and selected colour match your order before approving shipment."],
+["hoodie-fit","How to choose hoodie and sweatshirt fit","Compare chest width, length, shoulder width and sleeve length with a hoodie that fits you well. Allow extra room if you intend to layer it with a shirt or jacket.","Review the material and stated weight, and do not infer fabric quality from a product photograph. Use the original listing and seller details for the measurements."],
+["jacket-layering","Choosing jackets for everyday layering","Identify whether you need a light layer, a wind-resistant outer layer or a warm coat. Compare dimensions, closure, lining and fabric description to the conditions where you plan to wear it.","Before you order, consider parcel bulk as well as item price. Shipping estimates may depend on dimensions or weight, so confirm the final quote with the agent."],
+["t-shirt-checklist","A T-shirt shopping checklist","Use the original product chart to compare length and width. Look at neck opening, seams, fabric composition and washing guidance when those details are provided.","If print placement or colour matters, warehouse photos can help identify visible differences, but cannot prove durability or exact colour. Confirm the listing before placing an order."],
+["pants-measurements","How to read pants and shorts measurements","Measure a pair of trousers laid flat: waistband, rise, inseam and leg opening. Compare these values with the actual seller chart rather than relying on standard size conversions.","Check whether a waist measurement is flat or around the body, and whether the garment has stretch. Ask for clarification if the chart does not specify how measurements were taken."],
+["qc-photos","How to review Superbuy quality-check photos","When photos are available, compare the received item to the seller listing for colour, size label, quantity and visible damage. A warehouse photo is useful evidence of appearance, not certification of authenticity or durability.","If the photos show a mismatch, contact the service before international shipment and check the seller's applicable return terms. Only the platform can confirm available inspection and return options."],
+["shipping-budget","Planning a clothing parcel budget","Item price is only one part of an international order. Factor in domestic delivery, agent charges where applicable, packaging, international freight, and any applicable import taxes.","Use the official shipping calculator and confirm restrictions for your destination. Do not treat a catalogue's displayed price as an all-in delivered price."],
+["seller-links","Using seller links with Superbuy","Open the original product detail from the catalogue, verify the seller and selected options, and use the buying link shown by the source or the agent's official link-entry page.","A catalogue ID is not necessarily the seller's product ID. For example, source item 7632511460 is identified on the CNFansSP detail page; always check the seller URL before ordering."],
+["wardrobe-planning","Plan a versatile streetwear wardrobe","Choose a small set of pieces that work together: select a comfortable base layer, a midlayer and trousers, then choose footwear that matches the intended activity.","List colour, fit and measurement requirements before browsing. Compare the original seller listings rather than creating a shopping list based on photographs alone. Prioritize lawful, genuine products and purchases you can verify."]
+];
+export const faqs=[
+["What is this site?","An independent fashion discovery guide using CNFansSP product information, not the official Superbuy website."],
+["Where do product images come from?","Product pictures are linked from CNFansSP. We do not upload substitute product photos."],
+["Do you sell clothing?","No. The site has no checkout, inventory or warehouse."],
+["Are prices final?","No. Confirm the current price and all shipping and service costs on the original listing and agent."],
+["How do I search?","Use the search box to open the corresponding CNFansSP search results."],
+["Can I search by product ID?","For known IDs, check the product detail and seller URL; source IDs and marketplace item IDs may differ."],
+["How do categories work?","A category link opens the matching CNFansSP product directory."],
+["How do I open a product?","Select its original details link to view the source listing."],
+["How do I register?","Use the Superbuy registration link; account creation takes place on Superbuy itself."],
+["How do I buy an item?","Confirm the original seller listing and paste the seller URL into Superbuy, or use its verified purchase link."],
+["What does QC mean?","Quality check refers to the warehouse inspection or photos provided by the agent when available."],
+["Are QC pictures always available?","No. Check the product and order details; availability depends on the service and order."],
+["Do photos prove authenticity?","No. An image is not proof of authenticity. Choose lawful products and verify the seller."],
+["How should I choose a size?","Compare seller measurements with a well-fitting item you own."],
+["What if my measurements differ?","Ask the seller or agent for clarification before ordering."],
+["How much does shipping cost?","Use the official shipping calculator and confirm the final quote before shipment."],
+["Can I return an item?","Check the original seller and Superbuy rules before ordering, since conditions vary."],
+["Does the site store payment details?","No. Payments and account information are handled by the external service."],
+["What if the catalogue is unavailable?","The last verified source listings may be shown with a notice. Confirm details on the source."],
+["How do I change language?","Select a language in the header. The catalogue interface updates without navigation."],
+["How can I check import restrictions?","Consult the service and your destination customs guidance before shipping."],
+["Can I use Superbuy from my country?","Confirm supported destinations and available routes on the official Superbuy website."]
+];
