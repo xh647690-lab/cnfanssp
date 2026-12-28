@@ -2,3 +2,6 @@ name = "superbuyoutfits-store"
 main = "index.js"
 compatibility_date = "2026-12-28"
 workers_dev = true
+
+[vars]
+GA_MEASUREMENT_ID = "G-EW85E5BLLR"
