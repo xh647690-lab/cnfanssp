@@ -26,6 +26,7 @@ const localeData=JSON.stringify(labels);
 <script is:inline src="/ui-extra.js"></script>
 <script is:inline src="/editorial-ui.js"></script>
 <script is:inline src="/editorial-zh.js"></script>
+<script is:inline src="/editorial-batch1.js"></script>
 <script is:inline src="/editorial-runtime.js"></script>
 <script define:vars={{localeData}}>
 const labels=JSON.parse(localeData);const extra=window.sgExtra;const sel=document.getElementById('lang');let lang=localStorage.getItem('superbuy-guide-lang')||'en';if(!labels[lang])lang='en';sel.value=lang;
