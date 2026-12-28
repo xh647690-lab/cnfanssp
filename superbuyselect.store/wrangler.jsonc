@@ -9,5 +9,8 @@
       "pattern": "superbuyselect.store",
       "custom_domain": true
     }
-  ]
+  ],
+  "vars": {
+    "GA4_ID": "G-GTJWJNG1PG"
+  }
 }
