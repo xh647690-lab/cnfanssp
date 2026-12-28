@@ -1,2 +1,14 @@
 # superbuydeals.store
-Independent Superbuy guide. All product data and images are read live from CNFansSP; no database. Astro generates 16 public, canonical routes. The Cloudflare Worker exposes the read-only catalogue and verified brand assets and serves the Astro output. Build: npm ci && npm run build. Deploy with an authorized existing Wrangler session: npx wrangler deploy. Do not modify any other site or account. No shared GA4 ID is embedded; add a new dedicated property's measurement ID only after verification. UI locale dictionary includes 26 languages; long-form editorial content and original catalogue titles currently remain in English/source language.
+Independent Superbuy shopping guide. Product data and images are read live from CNFansSP; no database. Astro generates 16 public canonical routes.
+
+## Build and deploy
+```sh
+npm ci
+npm run build
+npx wrangler deploy
+```
+Use only authorized Cloudflare account 1 and this site's Worker/domain. If Wrangler authentication is unavailable, `node scripts/bundle-dashboard.mjs` creates a standalone dashboard-worker.mjs for this site's Worker editor. Do not modify other sites or tokens.
+
+## Analytics and localization
+Dedicated GA4 measurement ID: G-NKNHRZ0T9R, guarded by exact hostname superbuydeals.store.
+26 UI/category locale dictionaries. English and Simplified Chinese editorial text are present; the other 24 locales fall back to English for article and FAQ bodies. Live product titles remain in the source language.
