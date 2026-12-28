@@ -59,7 +59,24 @@ hi:'कूपन|सामान्य प्रश्न|खरीदारी 
 };
 const paths=['/shoes/','/hoodies-sweaters/','/t-shirts/','/jackets/','/pants-shorts/','/headwear/','/accessories/','/Jersey/','/electronics/','/other-stuff/'];const cats=keys.slice(14),byCat=p=>cats[paths.indexOf(p)];const all=window.PRODUCTS||[];const base='https://cnfanssp.com';const langs=document.getElementById('language');let locale=localStorage.getItem('superbuydeals-site-lang')||'en',filter='';if(!rows[locale])locale='en';for(const [code,[name]] of Object.entries(rows))langs.add(new Option(name,code));langs.value=locale;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function render(){const dict=Object.fromEntries(keys.map((k,i)=>[k,rows[locale][1].split('|')[i]]));Object.assign(dict,Object.fromEntries(['coupons','faq','offers','cost','officialCoupons','questions'].map((k,i)=>[k,extra[locale].split('|')[i]])));document.documentElement.lang=locale;document.documentElement.dir=locale==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(el=>{if(dict[el.dataset.t])el.textContent=dict[el.dataset.t]});document.querySelectorAll('[data-ph]').forEach(el=>{el.placeholder=dict[el.dataset.ph];el.setAttribute('aria-label',el.placeholder)});if(!document.getElementById('productGrid'))return;const first=paths.map(p=>all.find(i=>i.category===p)).filter(Boolean);
+const contentL10n=window.SITE_TEXT_L10N||{source:[],languages:{}};
+const sourceIndex=new Map(contentL10n.source.map((s,i)=>[s,i+1]));
+const contentNodes=[];
+for(const root of document.querySelectorAll('.article,.info')){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ let node;while(node=walker.nextNode()){
+  if(node.parentElement.closest('[data-t],script,style'))continue;
+  const raw=node.nodeValue, id=sourceIndex.get(raw.trim());
+  if(id)contentNodes.push({node,raw,id});
+ }
+}
+function applyContentTranslations(dict){
+ for(const {node,raw,id} of contentNodes){
+  const translated=locale==='en'?null:(id>=3&&id<=12?dict[cats[id-3]]:contentL10n.languages[locale]?.[id]);
+  node.nodeValue=translated?raw.replace(raw.trim(),()=>translated):raw;
+ }
+}
+function render(){const dict=Object.fromEntries(keys.map((k,i)=>[k,rows[locale][1].split('|')[i]]));Object.assign(dict,Object.fromEntries(['coupons','faq','offers','cost','officialCoupons','questions'].map((k,i)=>[k,extra[locale].split('|')[i]])));document.documentElement.lang=locale;document.documentElement.dir=locale==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(el=>{if(dict[el.dataset.t])el.textContent=dict[el.dataset.t]});document.querySelectorAll('[data-ph]').forEach(el=>{el.placeholder=dict[el.dataset.ph];el.setAttribute('aria-label',el.placeholder)});applyContentTranslations(dict);if(!document.getElementById('productGrid'))return;const first=paths.map(p=>all.find(i=>i.category===p)).filter(Boolean);
 const pic=i=>'<img loading="lazy" referrerpolicy="no-referrer" src="'+esc(i.image)+'" alt="'+esc(i.name)+'">';
 document.getElementById('heroPhotos').innerHTML=[first[0],first[1],first[3],first[6]].filter(Boolean).map(i=>'<a href="'+esc(i.url)+'">'+pic(i)+'</a>').join('');
 document.getElementById('categoryList').innerHTML=first.map(i=>'<a class="cat" href="'+base+i.category+'">'+pic(i)+'<span>'+dict[byCat(i.category)]+'</span></a>').join('');
