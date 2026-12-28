@@ -1,1 +1,1 @@
-{"type":"module","scripts":{"build":"python3 editorial/assemble.py","test":"node editorial/test.mjs && node editorial/switch-test.mjs"}}
+{"name":"superbuyoutfits-site","private":true,"type":"module","scripts":{"deploy":"wrangler deploy"},"devDependencies":{"wrangler":"^4.0.0"}}
