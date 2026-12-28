@@ -5,4 +5,4 @@ compatibility_date = "2026-12-28"
 workers_dev = true
 # Custom domain bound separately after verification of the site zone.
 [vars]
-GA4_MEASUREMENT_ID = ""
+GA4_MEASUREMENT_ID = "G-J1TYVRSW96"
