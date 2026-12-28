@@ -1,0 +1,1 @@
+import {mkdir,copyFile} from 'node:fs/promises'; await mkdir('dist/server',{recursive:true}); for(const f of ['index.js','languages.js','brand.js','editorial-data.js']) await copyFile('src/'+f,'dist/server/'+f);
