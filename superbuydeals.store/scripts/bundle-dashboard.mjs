@@ -39,7 +39,7 @@ async function staticAssets(request){
  if(!staticPromise)staticPromise=new Response(new Blob([Uint8Array.from(atob(packed),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
  const {entries,common}=await staticPromise;
  let p=url.pathname;
- if(!Object.hasOwn(entries,p)&&Object.hasOwn(entries,p+'/'))return Response.redirect(new URL(p+'/'+url.search,url.origin),308);
+ if(!Object.hasOwn(entries,p)&&Object.hasOwn(entries,p+'/'))return Response.redirect(new URL(p+'/'+url.search,url.origin).href,308);
  const body=entries[p];if(body===undefined)return new Response('Not found',{status:404});
  const type=p.endsWith('.xml')?'application/xml':p.endsWith('.txt')?'text/plain':p.endsWith('.css')?'text/css':'text/html';
  const data=body.replace(/<!--BUNDLE-COMMON-([012])-->/g,(_,n)=>common[n]);
