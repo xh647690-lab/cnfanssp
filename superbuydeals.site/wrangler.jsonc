@@ -1,0 +1,7 @@
+{
+  "name": "superbuydeals-site",
+  "compatibility_date": "2026-12-28",
+  "account_id": "9dceae8f993500eef2970af8750456ec",
+  "assets": {"directory": "./dist"},
+  "routes": [{"pattern":"superbuydeals.site","custom_domain":true}]
+}
