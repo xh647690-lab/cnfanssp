@@ -1,0 +1,2 @@
+# superbuyguide.site
+Independent Superbuy shopping guide with 16 canonical pages, 24 FAQs, 10 educational articles and a live CNFansSP catalog endpoint. Official Superbuy logo and favicon from the public official site. No database. Astro build: npm install && npm run build. Cloudflare Pages: project root superbuyguide.site; build npm run build; output dist. The functions/catalog.js endpoint loads current public CNFansSP listing records. Localized catalog controls are available in 26 languages; full editorial translations remain pending. 
