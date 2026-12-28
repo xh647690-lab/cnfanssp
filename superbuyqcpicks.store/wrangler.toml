@@ -1,0 +1,8 @@
+name = "superbuyqcpicks-store"
+main = "index.js"
+compatibility_date = "2026-12-28"
+account_id = "9dceae8f993500eef2970af8750456ec"
+workers_dev = true
+[[routes]]
+pattern = "superbuyqcpicks.store"
+custom_domain = true
