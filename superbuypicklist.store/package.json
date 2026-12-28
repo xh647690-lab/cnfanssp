@@ -1,0 +1,7 @@
+{
+  "name": "superbuypicklist-store",
+  "private": true,
+  "scripts": {
+    "build": "node -e \"console.log('Static dist ready')\""
+  }
+}
