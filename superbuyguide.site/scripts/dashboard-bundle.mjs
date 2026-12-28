@@ -9,7 +9,7 @@ const source=fs.readFileSync('functions/catalog.js','utf8').replace('export asyn
 const worker=source+'\nconst PACKED='+JSON.stringify(packed)+';\n'+`
 let cache;
 async function assets(){if(!cache){const bytes=Uint8Array.from(atob(PACKED),c=>c.charCodeAt(0));cache=new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json()}return cache}
-export default {async fetch(request){const url=new URL(request.url);if(url.pathname==='/catalog')return onRequestGet();const files=await assets();const exact=files[url.pathname];const normalized=files[url.pathname+'/'];if(!exact&&normalized)return Response.redirect(new URL(url.pathname+'/'+url.search,url),301);if(!exact)return new Response('Not found',{status:404});return new Response(request.method==='HEAD'?null:exact[1],{headers:{'Content-Type':exact[0],'Cache-Control':'public, max-age=300'}})}};
+export default {async fetch(request){const url=new URL(request.url);if(url.pathname==='/catalog')return onRequestGet();const files=await assets();const exact=files[url.pathname];const normalized=files[url.pathname+'/'];if(!exact&&normalized)return Response.redirect(new URL(url.pathname+'/'+url.search,url).href,301);if(!exact)return new Response('Not found',{status:404});return new Response(request.method==='HEAD'?null:exact[1],{headers:{'Content-Type':exact[0],'Cache-Control':'public, max-age=300'}})}};
 `;
 fs.writeFileSync('dashboard-worker.mjs',worker);
 console.log(Object.keys(pages).length+' files, '+Buffer.byteLength(worker)+' bytes');
