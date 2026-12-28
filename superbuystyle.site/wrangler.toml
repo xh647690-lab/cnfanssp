@@ -5,4 +5,4 @@ workers_dev = true
 routes = [{ pattern = "superbuystyle.site", custom_domain = true }]
 
 [vars]
-GA4_MEASUREMENT_ID = ""
+GA4_MEASUREMENT_ID = "G-TGZZF9K3GX"
