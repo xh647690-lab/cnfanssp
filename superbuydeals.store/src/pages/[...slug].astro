@@ -13,7 +13,17 @@ const isList=!slug||slug==='spreadsheet';
 ---
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} | Superbuy Deals</title><meta name="description" content={title+'. Independent product catalogue and practical shopping guidance; product data from CNFansSP.'}><link rel="canonical" href={canonical}><link rel="icon" href="/brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="/brand/favicon.png" type="image/png" sizes="32x32"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} | Superbuy Deals</title><meta name="description" content={title+'. Independent product catalogue and practical shopping guidance; product data from CNFansSP.'}><link rel="canonical" href={canonical}><link rel="icon" href="/brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="/brand/favicon.png" type="image/png" sizes="32x32"><script is:inline>
+if (location.hostname === "superbuydeals.store") {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){window.dataLayer.push(arguments)};
+  const tag=document.createElement('script');
+  tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id=G-NKNHRZ0T9R';
+  document.head.append(tag);
+  window.gtag('js',new Date());
+  window.gtag('config','G-NKNHRZ0T9R');
+}
+</script></head>
 <body>
 <header><div class="head">
 <a href="/" class="brand"><img class="dino" src={dino} alt=""><span><img class="wordmark" src={logo} alt="Superbuy"><small data-i="14">Independent shopping guide</small></span></a>
