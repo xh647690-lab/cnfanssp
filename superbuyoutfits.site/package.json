@@ -1,0 +1,1 @@
+{"type":"module","scripts":{"build":"python3 editorial/assemble.py","test":"node editorial/test.mjs && node editorial/switch-test.mjs"}}
