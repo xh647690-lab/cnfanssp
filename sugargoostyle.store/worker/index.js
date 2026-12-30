@@ -1,3 +1,4 @@
+import {editorialTranslations} from "./editorial-translations.js";
 import {categoryLabels,labels,editorialZh} from "./locales.js";
 import {articles,moreFaq} from "./editorial.js";
 const ORIGIN="https://sugargoostyle.store";
@@ -37,22 +38,53 @@ ga:['Gaeilge','Baile','Catalóg','Catagóirí','Treoir','Ceisteanna','Cláraigh'
 mt:['Malti','Bidu','Katalgu','Kategoriji','Gwida','Mistoqsijiet','Irreġistra','Skopri s-sejba li jmiss.','Ibbrawżja CNFansSP u iftaħ id-dettalji oriġinali.','Fittex prodott jew ID','Fittex','Prodotti ġodda','Ara kollox','Dettalji','Id-data temporanjament mhix disponibbli.','Iftaħ il-katalgu sors','Katalgu indipendenti','Ma jsirx xiri hawn.'],
 ja:['日本語','ホーム','商品一覧','カテゴリー','ガイド','よくある質問','登録','次のお気に入りを見つけよう。','CNFansSP の商品を閲覧し、元の商品詳細を確認できます。','商品名または商品IDを検索','検索','新着商品','すべて見る','詳細を見る','商品データを一時的に取得できません。','元の商品一覧を開く','独立した商品案内サイト','当サイトでの決済はありません。']
 };
-async function getProducts(){
- const r=await fetch(CATALOG,{signal:AbortSignal.timeout(12000),headers:{'User-Agent':'Mozilla/5.0','Accept':'text/html,application/xhtml+xml','Accept-Language':'en-US,en;q=0.9'}});
- if(!r.ok)throw Error('source '+r.status);
- const html=await r.text(),result=[];
- const attr=(tag,key)=>tag?.match(new RegExp('(?:^|\\s)'+key+'\\s*=\\s*["\']([^"\']+)["\']','i'))?.[1];
- for(const block of html.split(/<[^>]+class=["'][^"']*\bproduct-card\b[^"']*["'][^>]*>/i).slice(1)){
-  const a=block.match(/<a\b[^>]*class=["'][^"']*\bproduct-image\b[^"']*["'][^>]*>/i)?.[0];
-  const tag=block.match(/<img\b[^>]*>/i)?.[0];
-  const url=abs(attr(a,'href')||block.match(/\/AllProducts\/\d+\.html/i)?.[0]);
-  const img=abs(attr(tag,'data-src')||attr(tag,'data-original')||attr(tag,'src'));
-  const name=clean(block.match(/class=["'][^"']*\bproduct-name\b[^"']*["'][^>]*>([\s\S]*?)<\/(?:a|div|h[1-6]|span|p)>/i)?.[1]||attr(tag,'alt')||block.match(/<h[2-5]\b[^>]*>([\s\S]*?)<\/h[2-5]>/i)?.[1]||'');
-  const price=clean(block.match(/class=["'][^"']*\bproduct-price\b[^"']*["'][^>]*>([\s\S]*?)<\/(?:div|span|p)>/i)?.[1]||'');
-  if(url&&img&&name&&/\/AllProducts\/\d+\.html/i.test(url))result.push({url,img,name,price});
+// Product data is fetched only from CNFansSP. Every image URL comes from
+// the actual source markup (including an image CDN explicitly referenced there).
+function parseProducts(html,base){
+ const result=new Map();
+ const attr=(tag,key)=>tag?.match(new RegExp(`(?:^|\\s)${key}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`,'i'))?.slice(1).find(v=>v!==undefined);
+ const decode=x=>String(x??'').replaceAll('&amp;','&').replaceAll('&#38;','&').replaceAll('&#x26;','&');
+ const sourceUrl=x=>{try{const u=new URL(decode(x),base);return ['https:','http:'].includes(u.protocol)&&['www.cnfanssp.com','cnfanssp.com'].includes(u.hostname)&&/\/AllProducts\/\d+\.html$/i.test(u.pathname)?u.href.replace(/^http:/,'https:'):''}catch{return ''}};
+ const imageUrl=x=>{try{if(!x||/^data:|^javascript:/i.test(x))return '';const u=new URL(decode(x),base);return u.protocol==='https:'?u.href:''}catch{return ''}};
+ const imageFrom=tag=>imageUrl(attr(tag,'data-src')||attr(tag,'data-original')||attr(tag,'data-lazy-src')||attr(tag,'src')||attr(tag,'srcset')?.split(/[ ,]/)[0]);
+ const add=(url,img,name,price)=>{url=sourceUrl(url);img=imageUrl(img);name=clean(String(name??''));price=clean(String(price??''));if(url&&img&&name&&!result.has(url))result.set(url,{url,img,name,price})};
+ const blockParse=block=>{
+  const anchors=[...block.matchAll(/<a\b[^>]*>/gi)].map(m=>m[0]);
+  const a=anchors.find(x=>sourceUrl(attr(x,'href')));const tag=block.match(/<img\b[^>]*>/i)?.[0];
+  const url=attr(a,'href')||block.match(/\/AllProducts\/\d+\.html/i)?.[0];
+  const img=imageFrom(tag);
+  const name=clean(block.match(/class=["'][^"']*\b(?:product-name|product-title)\b[^"']*["'][^>]*>([\s\S]*?)<\/(?:a|div|h[1-6]|span|p)>/i)?.[1]||attr(tag,'alt')||attr(a,'title')||block.match(/<h[2-5]\b[^>]*>([\s\S]*?)<\/h[2-5]>/i)?.[1]||'');
+  const price=clean(block.match(/class=["'][^"']*\b(?:product-price|price)\b[^"']*["'][^>]*>([\s\S]*?)<\/(?:div|span|p)>/i)?.[1]||'');
+  add(url,img,name,price);
+ };
+ for(const block of html.split(/<[^>]+class=["'][^"']*\b(?:product-card|product-item|goods-card|goods-item)\b[^"']*["'][^>]*>/i).slice(1))blockParse(block);
+ // If markup differs, consume anchors with source listing URLs, never arbitrary hyperlinks.
+ for(const m of html.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/gi)){
+  const opening=m[0].match(/^<a\b[^>]*>/i)?.[0];const href=attr(opening,'href');if(!sourceUrl(href))continue;
+  const img=m[0].match(/<img\b[^>]*>/i)?.[0];add(href,imageFrom(img),attr(img,'alt')||attr(opening,'title')||clean(m[0]),'');
  }
- if(!result.length){for(const m of html.matchAll(/<a href="([^"]+)" class="product-image">\s*<img[^>]+data-src="([^"]+)" alt="([^"]+)".*?<div class="product-price">([^<]+)/gs)){const url=abs(m[1]),img=abs(m[2]);if(url&&img&&/\/AllProducts\/\d+\.html/i.test(url))result.push({url,img,name:clean(m[3]),price:clean(m[4])})}}
- return [...new Map(result.map(p=>[p.url,p])).values()].slice(0,12);
+ // Also accept explicit Product entities if the source exposes structured metadata.
+ const walk=obj=>{if(!obj||typeof obj!=='object')return;if(Array.isArray(obj)){obj.forEach(walk);return;}if([obj['@type']].flat().includes('Product')){const img=Array.isArray(obj.image)?obj.image[0]:obj.image;add(obj.url||obj.offers?.url,typeof img==='string'?img:img?.url,obj.name,obj.offers?.price);}for(const v of Object.values(obj))if(v&&typeof v==='object')walk(v)};
+ for(const m of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)){try{walk(JSON.parse(m[1]))}catch{}}
+ return [...result.values()].slice(0,12);
+}
+const SOURCES=['https://www.cnfanssp.com/AllProducts/','https://cnfanssp.com/AllProducts/','https://www.cnfanssp.com/','https://cnfanssp.com/'];
+async function getProducts(){
+ const errors=[];
+ const get=async url=>{
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
+  try{
+   const r=await fetch(url,{signal:controller.signal,headers:{'Accept':'text/html,application/xhtml+xml','Accept-Language':'en-US,en;q=0.9'}});
+   if(!r.ok)throw Error('HTTP '+r.status);
+   const items=parseProducts(await r.text(),r.url||url);
+   if(!items.length)throw Error('No product records in source response');
+   return items;
+  }catch(e){errors.push(new URL(url).hostname+new URL(url).pathname+': '+(e?.name==='AbortError'?'Timeout':String(e.message||e)));throw e}
+  finally{clearTimeout(timer)}
+ };
+ try{return await Promise.any(SOURCES.slice(0,2).map(get))}catch{}
+ try{return await Promise.any(SOURCES.slice(2).map(get))}catch{}
+ throw Error(errors.join('; '));
 }
 const css=`
 :root{--ink:#211f20;--paper:#faf9f6;--red:#c93d2d;--line:#d9d6cf;--serif:Georgia,"Times New Roman",serif}
@@ -64,9 +96,18 @@ const catGrid=()=>'<div class="categories">'+cats.map((c,i)=>'<a data-cat="'+i+'
 const search=()=>'<form class="search" action="/search" method="get"><input name="q" type="search" required placeholder="'+esc(langs.en[9])+'" aria-label="'+esc(langs.en[9])+'" data-placeholder="9"><button data-i="10">Search</button></form>';
 const official='https://www.sugargoo.com/';
 const guide='https://blog.sugargoo.com/how-does-ordering-from-sugargoo-work-learn-how-to-buy-from-china-step-by-step/';
-function shell(content,title,path="/",env={}){return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow"><link rel="canonical" href="'+ORIGIN+path+'"><link rel="icon" type="image/png" sizes="45x40" href="/favicon.png?v=3"><link rel="shortcut icon" href="/favicon.ico?v=3"><link rel="apple-touch-icon" href="/favicon.png?v=3"><title>'+esc(title)+' · Sugargoo Style</title><style>'+css+'</style>'+(/^(G-[A-Z0-9]+)$/.test(env.GA4_ID||'')?'<script async src="https://www.googletagmanager.com/gtag/js?id='+env.GA4_ID+'"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","'+env.GA4_ID+'");</script>':'')+'</head><body><header class="top"><div class="wrap bar"><a class="brand" href="/" aria-label="Sugargoo Style — independent directory"><img src="/assets/sugargoo-logo.png" alt="SUGARGOO" class="brand-logo" width="480" height="148"><span class="brand-style">STYLE<small>CNFansSP directory</small></span></a><nav class="nav">'+nav('/',1)+nav('/catalog/',2)+nav('/categories/',3)+nav('/guide/',4)+nav('/faq/',5)+'</nav><div class="tools"><select id="lang" aria-label="Language">'+Object.entries(langs).map(([k,v])=>'<option value="'+k+'">'+esc(v[0])+'</option>').join('')+'</select><a class="btn" href="'+official+'" data-i="6">Sign up</a></div></div></header><main class="wrap">'+content+'</main><footer><div class="wrap foot"><span>Sugargoo Style · '+label(16)+'</span><span>'+label(17)+' · <a href="'+SOURCE+'">CNFansSP</a></span></div></footer><script>const langs='+JSON.stringify(langs).replaceAll('<','\\u003c')+';const categoryLabels='+JSON.stringify(categoryLabels).replaceAll('<','\\u003c')+';const labels='+JSON.stringify(labels).replaceAll('<','\\u003c')+';const editorialZh='+JSON.stringify(editorialZh).replaceAll('<','\\u003c')+';const originals=new Map();const menu=document.querySelector("#lang");function apply(k){if(!langs[k])k="en";document.documentElement.lang=k;menu.value=k;for(const el of document.querySelectorAll("[data-editorial]")){if(!originals.has(el))originals.set(el,el.textContent);const [type,i,field]=el.dataset.editorial.split(":");el.textContent=k==="zh"?(type==="prose"?editorialZh.prose[Number(i)]:editorialZh[type][Number(i)][Number(field)]):originals.get(el)}for(const el of document.querySelectorAll("[data-cat]"))el.textContent=categoryLabels[k].split("|")[Number(el.dataset.cat)];for(const el of document.querySelectorAll("[data-label]"))el.textContent=labels[k].split("|")[Number(el.dataset.label)];for(const el of document.querySelectorAll("[data-i]"))el.textContent=langs[k][Number(el.dataset.i)];for(const el of document.querySelectorAll("[data-placeholder]")){el.placeholder=langs[k][Number(el.dataset.placeholder)];el.setAttribute("aria-label",el.placeholder)}try{localStorage.setItem("lang",k)}catch{}}let k="en";try{k=localStorage.getItem("lang")||"en"}catch{}apply(k);menu.addEventListener("change",()=>apply(menu.value));</script></body></html>',{headers:{'Content-Type':'text/html; charset=utf-8','X-Robots-Tag':'index, follow'}})}
+function shell(content,title,path="/",env={}){
+ const translations={zh:editorialZh,...editorialTranslations};
+ const localEditorial={};
+ for(const m of content.matchAll(/data-editorial="([^"]+)"/g)){
+  const key=m[1],[type,i,field]=key.split(":");
+  for(const [locale,dict] of Object.entries(translations)){
+   (localEditorial[locale]??={})[key]=type==="prose"?dict.prose[Number(i)]:dict[type][Number(i)][Number(field)];
+  }
+ }
+ return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow"><link rel="canonical" href="'+ORIGIN+path+'"><link rel="icon" type="image/png" sizes="45x40" href="/favicon.png?v=3"><link rel="shortcut icon" href="/favicon.ico?v=3"><link rel="apple-touch-icon" href="/favicon.png?v=3"><title>'+esc(title)+' · Sugargoo Style</title><style>'+css+'</style>'+(/^(G-[A-Z0-9]+)$/.test(env.GA4_ID||'')?'<script async src="https://www.googletagmanager.com/gtag/js?id='+env.GA4_ID+'"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","'+env.GA4_ID+'");</script>':'')+'</head><body><header class="top"><div class="wrap bar"><a class="brand" href="/" aria-label="Sugargoo Style — independent directory"><img src="/assets/sugargoo-logo.png" alt="SUGARGOO" class="brand-logo" width="480" height="148"><span class="brand-style">STYLE<small data-i="16">Independent directory</small></span></a><nav class="nav">'+nav('/',1)+nav('/catalog/',2)+nav('/categories/',3)+nav('/guide/',4)+nav('/faq/',5)+'</nav><div class="tools"><select id="lang" aria-label="Language">'+Object.entries(langs).map(([k,v])=>'<option value="'+k+'">'+esc(v[0])+'</option>').join('')+'</select><a class="btn" href="'+official+'" data-i="6">Sign up</a></div></div></header><main class="wrap">'+content+'</main><footer><div class="wrap foot"><span>Sugargoo Style · '+label(16)+'</span><span>'+label(17)+' · <a href="'+SOURCE+'">CNFansSP</a></span></div></footer><script>const langs='+JSON.stringify(langs).replaceAll('<','\\u003c')+';const categoryLabels='+JSON.stringify(categoryLabels).replaceAll('<','\\u003c')+';const labels='+JSON.stringify(labels).replaceAll('<','\\u003c')+';const editorialTranslations='+JSON.stringify(localEditorial).replaceAll('<','\\u003c')+';const originals=new Map();const menu=document.querySelector("#lang");function apply(k){if(!langs[k])k="en";document.documentElement.lang=k;menu.value=k;for(const el of document.querySelectorAll("[data-editorial]")){if(!originals.has(el))originals.set(el,el.textContent);el.textContent=editorialTranslations[k]?.[el.dataset.editorial]??originals.get(el)}for(const el of document.querySelectorAll("[data-cat]"))el.textContent=categoryLabels[k].split("|")[Number(el.dataset.cat)];for(const el of document.querySelectorAll("[data-label]"))el.textContent=labels[k].split("|")[Number(el.dataset.label)];for(const el of document.querySelectorAll("[data-i]"))el.textContent=langs[k][Number(el.dataset.i)];for(const el of document.querySelectorAll("[data-placeholder]")){el.placeholder=langs[k][Number(el.dataset.placeholder)];el.setAttribute("aria-label",el.placeholder)}const heading=document.querySelector("main h1,main h2");if(heading)document.title=heading.textContent+" · Sugargoo Style";try{localStorage.setItem("lang",k)}catch{}}let k="en";try{k=localStorage.getItem("lang")||"en"}catch{}apply(k);menu.addEventListener("change",()=>apply(menu.value));</script></body></html>',{headers:{'Content-Type':'text/html; charset=utf-8','X-Robots-Tag':'index, follow'}})}
 function card(p){return '<article class="card"><a href="'+esc(p.url)+'"><img loading="lazy" src="'+esc(p.img)+'" alt="'+esc(p.name)+'"></a><div class="info"><h3><a href="'+esc(p.url)+'">'+esc(p.name)+'</a></h3><div class="head"><span class="price">'+(p.price?'¥'+esc(p.price):'')+'</span><a class="detail" href="'+esc(p.url)+'" data-i="13">View details</a></div></div></article>'}
-function list(items){return items.length?'<div class="grid">'+items.map(card).join('')+'</div>':'<div class="empty"><p data-i="14">'+langs.en[14]+'</p><a class="btn" href="'+CATALOG+'" data-i="15">'+langs.en[15]+'</a></div>'}
+function list(items,sourceStatus="ok"){return items.length?'<div class="grid">'+items.map(card).join('')+'</div>':'<div class="empty" data-source-status="'+esc(sourceStatus)+'"><p data-i="14">'+langs.en[14]+'</p><a class="btn" href="'+CATALOG+'" data-i="15">'+langs.en[15]+'</a></div>'}
 export default {async fetch(req,env={}){
  const u=new URL(req.url),p=u.pathname;
  if(p==='/assets/sugargoo-logo.png'||p==='/favicon.png'||p==='/favicon.ico'){const encoded=p==='/assets/sugargoo-logo.png'?LOGO_PNG:ICON_PNG;const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));return new Response(bytes,{headers:{'Content-Type':'image/png','Cache-Control':'public, max-age=604800','X-Content-Type-Options':'nosniff'}})}
@@ -82,8 +123,8 @@ export default {async fetch(req,env={}){
  if(p==='/guide/')return page('<section class="reading"><h1 data-i="4">Guide</h1><h2 data-label="6">Find and compare</h2><p data-editorial="prose:0">Search CNFansSP and open an original listing to check its available images, options and current price.</p><h2 data-label="7">Order through Sugargoo</h2><p data-editorial="prose:1">Copy the original marketplace URL from the listing, then paste it into the search box on the official Sugargoo website. Confirm size, color and final price before ordering.</p><p><a class="btn" href="'+guide+'" data-label="8">Official shopping guide</a></p><h2 data-label="9">Example item ID 7632511460</h2><p><a class="detail" href="'+SOURCE+'/AllProducts/6667.html" data-label="10">CNFansSP product details</a></p><p><a class="detail" href="https://www.sugargoo.com/#/home/productDetail?productLink='+encodeURIComponent('https://weidian.com/item.html?itemID=7632511460')+'" data-label="11">Open in Sugargoo</a></p><h2 data-label="5">Shopping and style guides</h2><ul>'+articleLinks+'</ul></section>','Guide');
  if(p==='/faq/')return page('<section class="reading"><h1 data-i="5">FAQ</h1>'+[['Where does the catalog come from?','All listing images and prices are requested from CNFansSP.'],['Can I purchase here?','No. This independent directory links to the original catalog and official shopping service.'],['Are prices final?','Check the original listing for updated prices, availability, shipping and fees.'],['Where can I see QC photos?','Open the original product details on CNFansSP to review available QC images.'],...moreFaq].map(([q,a],i)=>'<details><summary data-editorial="faq:'+i+':0">'+esc(q)+'</summary><p data-editorial="faq:'+i+':1">'+esc(a)+'</p></details>').join('')+'</section>','FAQ');
  if(p!=='/'&&p!=='/catalog/')return new Response('Not found',{status:404});
- let items=[];try{items=await getProducts()}catch{}
- if(p==='/catalog/')return page('<section class="section"><div class="head"><h2 data-i="2">Catalog</h2>'+nav('/categories/',3)+'</div>'+list(items)+'</section>','Catalog');
- const hero=items.length?items.slice(0,3).map((item,i)=>'<a class="hero-tile" href="'+esc(item.url)+'"><img src="'+esc(item.img)+'" alt="'+esc(item.name)+'">'+(i===0?'<span class="tag">'+esc(item.name)+'</span>':'')+'</a>').join(''):'<div class="type">Style<br>edit.</div>';
- return page('<div class="mast"><p class="mast-name">Sugargoo<i>Style</i></p><span data-i="16">'+langs.en[16]+'</span></div><div class="layout"><aside class="rail"><h2 data-i="3">Categories</h2>'+catGrid()+'</aside><div class="main-content"><section class="hero"><div class="hero-copy"><h1 data-i="7">'+langs.en[7]+'</h1><p data-i="8">'+langs.en[8]+'</p>'+search()+'</div><div class="hero-display'+(!items.length?' empty-hero':'')+'">'+hero+'</div></section><section class="section"><div class="head"><h2 data-i="11">Latest listings</h2><a href="'+CATALOG+'" data-i="12">View all</a></div>'+list(items)+'</section><section class="reading"><h2 data-label="0">Latest guides</h2><ul>'+articles.slice(0,3).map((a,i)=>'<li><a data-editorial="article:'+i+':0" href="/guide/'+a[0]+'/">'+esc(a[1])+'</a></li>').join('')+'</ul><p><a href="/faq/">FAQ</a> · <a href="/about/" data-label="1">About this directory</a></p></section></div></div>','Fashion finds & spreadsheet');
+ let items=[],sourceStatus="ok";try{items=await getProducts()}catch(e){sourceStatus=e.message;console.warn("CNFansSP product source:",e.message)}
+ if(p==='/catalog/')return page('<section class="section"><div class="head"><h2 data-i="2">Catalog</h2>'+nav('/categories/',3)+'</div>'+list(items,sourceStatus)+'</section>','Catalog');
+ const hero=items.length?items.slice(0,3).map((item,i)=>'<a class="hero-tile" href="'+esc(item.url)+'"><img src="'+esc(item.img)+'" alt="'+esc(item.name)+'">'+(i===0?'<span class="tag">'+esc(item.name)+'</span>':'')+'</a>').join(''):'<div class="type" data-i="7">Find your own style.</div>';
+ return page('<div class="mast"><p class="mast-name">Sugargoo<i>Style</i></p><span data-i="16">'+langs.en[16]+'</span></div><div class="layout"><aside class="rail"><h2 data-i="3">Categories</h2>'+catGrid()+'</aside><div class="main-content"><section class="hero"><div class="hero-copy"><h1 data-i="7">'+langs.en[7]+'</h1><p data-i="8">'+langs.en[8]+'</p>'+search()+'</div><div class="hero-display'+(!items.length?' empty-hero':'')+'">'+hero+'</div></section><section class="section"><div class="head"><h2 data-i="11">Latest listings</h2><a href="'+CATALOG+'" data-i="12">View all</a></div>'+list(items,sourceStatus)+'</section><section class="reading"><h2 data-label="0">Latest guides</h2><ul>'+articles.slice(0,3).map((a,i)=>'<li><a data-editorial="article:'+i+':0" href="/guide/'+a[0]+'/">'+esc(a[1])+'</a></li>').join('')+'</ul><p><a href="/faq/" data-i="5">FAQ</a> · <a href="/about/" data-label="1">About this directory</a></p></section></div></div>','Fashion finds & spreadsheet');
 }};
