@@ -1,0 +1,6 @@
+name = "sugargoostyle-store"
+main = "worker/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+# Only bind custom domain manually after confirming the exact zone and no existing conflicting Worker.
+# GA4_ID must be set only to the dedicated property's verified measurement ID.

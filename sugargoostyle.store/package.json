@@ -1,0 +1,1 @@
+{"name":"sugargoostyle-store","private":true,"type":"module","scripts":{"check":"node --check worker/index.js","deploy":"wrangler deploy"}}
