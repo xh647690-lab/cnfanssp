@@ -1,0 +1,1 @@
+import {mkdirSync,copyFileSync,cpSync} from 'node:fs';mkdirSync('dist',{recursive:true});copyFileSync('worker.js','dist/_worker.js');copyFileSync('editorial.js','dist/editorial.js');copyFileSync('categories.js','dist/categories.js');cpSync('public','dist',{recursive:true});

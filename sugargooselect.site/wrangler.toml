@@ -1,0 +1,9 @@
+name = "sugargooselect-site"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+account_id = "b633f1d7c85da94decff41d6af1a53f0"
+routes = [{ pattern = "sugargooselect.site", custom_domain = true }]
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
