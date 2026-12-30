@@ -1,0 +1,29 @@
+name: Deploy sugargooselect.store only
+on:
+  push:
+    branches: [deploy-sugargooselect-store]
+    paths: ['.github/workflows/deploy-sugargooselect-store.yml']
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: sugargooselect-store-temporary-deploy
+    defaults:
+      run:
+        working-directory: sugargooselect.store
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node build.mjs
+          test "$(grep -o '<loc>' dist/sitemap.xml | wc -l)" -eq 16
+      - name: Verify existing Pages project and deploy
+        env:
+          CLOUDFLARE_ACCOUNT_ID: b633f1d7c85da94decff41d6af1a53f0
+          CLOUDFLARE_API_TOKEN: ${{ secrets.SUGARGOOSELECT_STORE_TEMP_CF_TOKEN }}
+        run: |
+          curl --fail --silent --show-error "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/sugargooselect-store" -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" -o /dev/null
+          npx --yes wrangler@4 pages deploy dist --project-name=sugargooselect-store --branch=main
