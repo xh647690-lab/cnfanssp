@@ -72,7 +72,7 @@ const SOURCES=['https://www.cnfanssp.com/AllProducts/','https://cnfanssp.com/All
 async function getProducts(){
  const errors=[];
  const get=async url=>{
-  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),5500);
   try{
    const r=await fetch(url,{signal:controller.signal,headers:{'Accept':'text/html,application/xhtml+xml','Accept-Language':'en-US,en;q=0.9'}});
    if(!r.ok)throw Error('HTTP '+r.status);
@@ -82,8 +82,7 @@ async function getProducts(){
   }catch(e){errors.push(new URL(url).hostname+new URL(url).pathname+': '+(e?.name==='AbortError'?'Timeout':String(e.message||e)));throw e}
   finally{clearTimeout(timer)}
  };
- try{return await Promise.any(SOURCES.slice(0,2).map(get))}catch{}
- try{return await Promise.any(SOURCES.slice(2).map(get))}catch{}
+ try{return await Promise.any(SOURCES.map(get))}catch{}
  throw Error(errors.join('; '));
 }
 const css=`
