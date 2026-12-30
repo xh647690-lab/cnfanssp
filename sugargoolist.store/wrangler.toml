@@ -1,0 +1,5 @@
+name = "sugargoolist-store"
+main = "index.js"
+compatibility_date = "2026-12-30"
+workers_dev = false
+routes = [{ pattern = "sugargoolist.store", custom_domain = true }]
