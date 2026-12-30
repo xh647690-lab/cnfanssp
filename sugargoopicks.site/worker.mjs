@@ -16,12 +16,13 @@ summary{font-weight:700;cursor:pointer;padding:12px 0}details{border-bottom:1px 
 const header=(t,lang,path)=>'<header><div class="wrap mast"><a class="brand" href="/" aria-label="Sugargoo Picks"><img src="https://www.sugargoo.com/assets/logo-2-black-59f3c1ae.png" width="480" height="148" alt="SUGARGOO"><span>Picks</span></a><nav class="navlinks">'+[['/',1],['/catalog/',2],['/categories/',3],['/faq/',18],['/articles/',19],['/guide/',21]].map(([p,k])=>'<a class="'+(p===path?'active':'')+'" href="'+p+'">'+esc(t[k])+'</a>').join('')+'</nav><div class="tools"><select aria-label="'+esc(t[0])+'" id="lang">'+Object.entries(ui.data).map(([k,v])=>'<option value="'+k+'" '+(k===lang?'selected':'')+'>'+esc(v[0])+'</option>').join('')+'</select><a class="button" href="'+official+'">'+esc(t[4])+'</a></div></div></header>';
 const domain='https://sugargoopicks.site';
 const routesList=['/','/catalog/','/categories/','/faq/','/articles/','/guide/',...entries.map(x=>'/articles/'+x[0]+'/')];
-const localEntries=t=>t===ui.data.zh?entries.map((e,i)=>[e[0],...zhArticles[i],e[4]]):entries;
-const localQuestions=t=>t===ui.data.zh?zhQuestions:questions;
+const editorialLocales=new Map([[ui.data.zh,[zhArticles,zhQuestions]],[ui.data.es,[esArticles,esQuestions]],[ui.data.de,[deArticles,deQuestions]],[ui.data.fr,[frArticles,frQuestions]],[ui.data.it,[itArticles,itQuestions]]]);
+const localEntries=t=>editorialLocales.has(t)?entries.map((e,i)=>[e[0],...editorialLocales.get(t)[0][i],e[4]]):entries;
+const localQuestions=t=>editorialLocales.get(t)?.[1]||questions;
 const editorialList=(t)=>'<div class="rowlist">'+localEntries(t).map(x=>'<article class="panel"><h3><a href="/articles/'+x[0]+'/">'+esc(x[1])+'</a></h3><a href="/articles/'+x[0]+'/">'+esc(t[21])+'</a></article>').join('')+'</div>';
 function editorialBody(t,path){
  const article=localEntries(t).find(x=>'/articles/'+x[0]+'/'===path);
- const note='<p>'+esc(t[28])+'</p>';
+ const note=editorialLocales.has(t)||t===ui.data.en?'':'<p>'+esc(t[28])+'</p>';
  if(path==='/faq/')return '<section class="panel"><h1>'+esc(t[18])+'</h1>'+note+localQuestions(t).map(x=>'<details><summary>'+esc(x[0])+'</summary><p>'+esc(x[1])+'</p></details>').join('')+'<p><a href="https://blog.sugargoo.com/shipping-services/">'+esc(t[22])+'</a> · <a href="https://blog.sugargoo.com/sugargoo-qc-service-quality-check-guide/">QC</a></p></section>';
  if(path==='/articles/')return '<section class="panel"><h1>'+esc(t[19])+'</h1>'+note+editorialList(t)+'</section>';
  if(path==='/guide/')return '<section class="panel"><h1>'+esc(t[21])+'</h1><p>'+esc(t[6])+'</p><p><a class="button" href="/catalog/">'+esc(t[2])+'</a> <a class="button" href="/faq/">'+esc(t[18])+'</a></p><p><a href="https://blog.sugargoo.com/shipping-services/">'+esc(t[4])+'</a></p>'+editorialList(t)+'</section>';
