@@ -7,3 +7,6 @@ routes = [{ pattern = "sugargooselect.site", custom_domain = true }]
 directory = "./public"
 binding = "ASSETS"
 run_worker_first = true
+
+[vars]
+GA4_MEASUREMENT_ID = "G-25WWBVNBJQ"
