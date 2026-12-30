@@ -1,0 +1,1 @@
+{"name":"sugargooqcpicks-site","private":true,"type":"module","scripts":{"build":"node --check worker.mjs","deploy":"wrangler deploy"}}
