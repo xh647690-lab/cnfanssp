@@ -1,0 +1,66 @@
+{
+  "official_sources": {
+    "order": "https://blog.sugargoo.com/global-buying-guide/",
+    "qc": "https://blog.sugargoo.com/sugargoo-qc-service-quality-check-guide/",
+    "refund": "https://blog.sugargoo.com/sugargoo-returns-refunds-guide/",
+    "ship": "https://blog.sugargoo.com/shipping-services/",
+    "calc": "https://blog.sugargoo.com/sugargoo-superbuy-mulebuy-kakobuy-shipping-calculator/",
+    "rehearsal": "https://blog.sugargoo.com/sugargoo-pre-shipment-package-simulation-guide/",
+    "merge": "https://blog.sugargoo.com/how-does-package-consolidation-work-at-sugargoo/",
+    "competitor": "https://sugargoo-bestsheet.com/how-to-use-sugargoo-spreadsheet/"
+  },
+  "article_keywords": [
+    {
+      "path": "shoes",
+      "title": "Sugargoo sneaker finds: size, QC and shipping checklist",
+      "keyword_targets": "sugargoo shoes spreadsheet, sneaker QC, shoe size chart"
+    },
+    {
+      "path": "hoodies-sweaters",
+      "title": "Sugargoo hoodie and sweater finds: fit and fabric guide",
+      "keyword_targets": "sugargoo hoodie spreadsheet, sweatshirt sizing, knitwear QC"
+    },
+    {
+      "path": "t-shirts",
+      "title": "Sugargoo T-shirt finds: size chart, print and fabric checks",
+      "keyword_targets": "sugargoo t shirt finds, oversized t shirt sizing, shirt QC"
+    },
+    {
+      "path": "jackets",
+      "title": "Sugargoo jacket finds: layering, zipper and parcel size",
+      "keyword_targets": "sugargoo jacket spreadsheet, jacket sizing, coat shipping"
+    },
+    {
+      "path": "pants-shorts",
+      "title": "Sugargoo pants and shorts: waist, inseam and fit",
+      "keyword_targets": "sugargoo pants spreadsheet, shorts finds, waist inseam size guide"
+    },
+    {
+      "path": "headwear",
+      "title": "Sugargoo cap and hat finds: head fit and protection",
+      "keyword_targets": "sugargoo hat finds, cap sizing, hat shipping protection"
+    },
+    {
+      "path": "accessories",
+      "title": "Sugargoo accessories spreadsheet: measurements, materials and QC",
+      "keyword_targets": "sugargoo accessories spreadsheet, bag size QC, accessories finds"
+    },
+    {
+      "path": "jerseys",
+      "title": "Sugargoo jersey finds: measurements, print layout and QC",
+      "keyword_targets": "sugargoo jersey spreadsheet, jersey sizing, sports shirt QC"
+    },
+    {
+      "path": "electronics",
+      "title": "Sugargoo electronics finds: compatibility and shipping restrictions",
+      "keyword_targets": "sugargoo electronics finds, battery shipping restrictions, plug compatibility"
+    },
+    {
+      "path": "other",
+      "title": "Sugargoo miscellaneous finds: listing checks and landed cost",
+      "keyword_targets": "sugargoo finds spreadsheet, product links, total delivered cost"
+    }
+  ],
+  "faq_count": 24,
+  "rank_note": "Observed organic search results, not verified Google rank or search volume."
+}
