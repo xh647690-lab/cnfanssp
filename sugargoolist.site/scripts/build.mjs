@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const content=path.join(root,'content');
+const locales=Object.fromEntries(fs.readdirSync(content).filter(v=>v.endsWith('.json')).sort().map(v=>[v.slice(0,-5),JSON.parse(fs.readFileSync(path.join(content,v),'utf8'))]));
+if(Object.keys(locales).length!==26)throw new Error('Expected 26 complete locales');
+const keys=Object.keys(locales.en).sort().join('|');
+for(const [locale,d] of Object.entries(locales))if(Object.keys(d).sort().join('|')!==keys||Object.values(d).some(v=>typeof v!=='string'||!v.trim()))throw new Error('Invalid locale: '+locale);
+const asset=p=>fs.readFileSync(path.join(root,p)).toString('base64');
+const code='const LOCALES='+JSON.stringify(locales)+';\nconst LOGO='+JSON.stringify(asset('assets/logo.png'))+';\nconst FAVICON='+JSON.stringify(asset('assets/favicon.png'))+';\n'+fs.readFileSync(path.join(root,'worker/index.js'),'utf8');
+fs.mkdirSync(path.join(root,'dist/server'),{recursive:true});
+fs.writeFileSync(path.join(root,'dist/server/index.js'),code);
+console.log('Built portable Worker with 26 locales.');
