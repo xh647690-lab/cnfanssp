@@ -1,0 +1,2 @@
+# sugargooguide.store
+Dedicated standalone Cloudflare Worker for the Sugargoo Guide. Product data and images are retrieved live from CNFansSP; no database is created. Deployment root: `sugargooguide.store/`. Build: `npm run build`. Worker entry point: `worker/index.js`. Set a separate GA4 Measurement ID in the Worker variable `GA4_ID` only after creating the domain-specific data stream. Production sitemap: https://sugargooguide.store/sitemap.xml (16 URLs).

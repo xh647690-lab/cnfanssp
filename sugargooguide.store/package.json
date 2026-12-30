@@ -1,0 +1,1 @@
+{"name":"sugargooguide-store","version":"1.0.0","private":true,"type":"module","scripts":{"build":"node --check worker/index.js","check":"node --check worker/index.js","deploy":"wrangler deploy"}}
