@@ -1,0 +1,2 @@
+# joyagoopicklist.site
+Cloudflare Pages deployment: root directory joyagoopicklist.site, build command npm run build, output dist. 50 guides, 26 full locales, 56 sitemap URLs. Static translation files are decompressed during the build, not stored in a database. Product data is fetched from CNFansSP. Each locale is stored independently to keep the Worker bundle below the free plan limit. No credentials in this repository.
