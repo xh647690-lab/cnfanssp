@@ -1,0 +1,2 @@
+# joyagoolist.store
+Standalone Cloudflare Worker. No database. Catalog is fetched from CNFansSP. 50 English long articles; 50 Simplified Chinese, 50 Spanish and 3 German full translations. Other article translations are explicitly marked pending and served as English originals with noindex. The sitemap contains exactly 56 canonical paths. GA4 uses a site-specific GA_MEASUREMENT_ID environment variable; no existing GA4 property is reused.
