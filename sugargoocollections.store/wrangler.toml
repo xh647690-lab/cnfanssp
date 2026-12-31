@@ -4,3 +4,6 @@ compatibility_date = "2026-12-30"
 account_id = "b633f1d7c85da94decff41d6af1a53f0"
 workers_dev = false
 routes = [{ pattern = "sugargoocollections.store", custom_domain = true }]
+
+[vars]
+GA4_MEASUREMENT_ID = "G-726N5M0E63"
