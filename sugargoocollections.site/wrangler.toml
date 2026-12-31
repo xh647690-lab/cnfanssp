@@ -1,0 +1,6 @@
+name = "sugargoocollections-site"
+main = "worker.js"
+compatibility_date = "2026-12-30"
+account_id = "b633f1d7c85da94decff41d6af1a53f0"
+workers_dev = true
+routes = [{ pattern = "sugargoocollections.site", custom_domain = true }]
