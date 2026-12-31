@@ -1,0 +1,1 @@
+{"name":"joyagoostyle-store","private":true,"type":"module","scripts":{"build":"node data/compile.cjs","deploy":"npm run build && npx wrangler deploy"}}

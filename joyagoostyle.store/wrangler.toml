@@ -1,0 +1,5 @@
+name = "joyagoostyle-store"
+main = "worker/index.js"
+compatibility_date = "2026-12-30"
+workers_dev = true
+routes = [{ pattern = "joyagoostyle.store", custom_domain = true }]
