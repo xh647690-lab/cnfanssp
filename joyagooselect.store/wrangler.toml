@@ -6,3 +6,6 @@ workers_dev = false
 [[routes]]
 pattern = "joyagooselect.store"
 custom_domain = true
+
+[vars]
+GA_MEASUREMENT_ID = "G-LB7317607V"
