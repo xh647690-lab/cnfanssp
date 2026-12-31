@@ -4,3 +4,6 @@ account_id = "b633f1d7c85da94decff41d6af1a53f0"
 compatibility_date = "2026-12-30"
 workers_dev = false
 routes = [{ pattern = "sugargoodeals.site", custom_domain = true }]
+
+[vars]
+GA4_ID = "G-291ELGFVFE"
