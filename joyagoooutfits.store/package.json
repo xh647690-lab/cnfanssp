@@ -1,0 +1,1 @@
+{"name":"joyagoooutfits-store","private":true,"type":"module","scripts":{"build":"python3 scripts/compile.py","deploy":"wrangler deploy"},"devDependencies":{"wrangler":"^4.0.0"}}
