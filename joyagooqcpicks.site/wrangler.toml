@@ -1,0 +1,5 @@
+name = "joyagooqcpicks-site"
+main = "worker.mjs"
+compatibility_date = "2026-12-31"
+workers_dev = false
+routes = [{ pattern = "joyagooqcpicks.site", custom_domain = true }]
