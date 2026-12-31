@@ -1,0 +1,5 @@
+name = "joyagoopicklist-store"
+main = "index.mjs"
+compatibility_date = "2026-12-31"
+workers_dev = false
+routes = [{ pattern = "joyagoopicklist.store", custom_domain = true }]
