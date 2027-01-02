@@ -1,0 +1,330 @@
+{
+  "english_articles": 50,
+  "total_english_body_words": 63067,
+  "min_english_body_words": 1157,
+  "max_english_body_words": 1536,
+  "missing_english": [],
+  "non_english_full_drafts": 216,
+  "non_english_required": 1250,
+  "translations_by_article": {
+    "link-converter": [
+      "bg",
+      "cs",
+      "da",
+      "de",
+      "el",
+      "es",
+      "et",
+      "fi",
+      "fr",
+      "ga",
+      "hr",
+      "hu",
+      "it",
+      "ja",
+      "lt",
+      "lv",
+      "mt",
+      "nl",
+      "pl",
+      "pt",
+      "ro",
+      "sk",
+      "sl",
+      "sv",
+      "zh"
+    ],
+    "qc-photos": [
+      "bg",
+      "cs",
+      "da",
+      "de",
+      "el",
+      "es",
+      "et",
+      "fi",
+      "fr",
+      "ga",
+      "hr",
+      "hu",
+      "it",
+      "ja",
+      "lt",
+      "lv",
+      "mt",
+      "nl",
+      "pl",
+      "pt",
+      "ro",
+      "sk",
+      "sl",
+      "sv",
+      "zh"
+    ],
+    "shipping-calculator": [
+      "bg",
+      "cs",
+      "da",
+      "de",
+      "el",
+      "es",
+      "et",
+      "fi",
+      "fr",
+      "ga",
+      "hr",
+      "hu",
+      "it",
+      "ja",
+      "lt",
+      "lv",
+      "mt",
+      "nl",
+      "pl",
+      "pt",
+      "ro",
+      "sk",
+      "sl",
+      "sv",
+      "zh"
+    ],
+    "how-to-order": [
+      "bg",
+      "cs",
+      "da",
+      "de",
+      "el",
+      "es",
+      "et",
+      "fi",
+      "fr",
+      "ga",
+      "hr",
+      "hu",
+      "it",
+      "ja",
+      "lt",
+      "lv",
+      "mt",
+      "nl",
+      "pl",
+      "pt",
+      "ro",
+      "sk",
+      "sl",
+      "sv",
+      "zh"
+    ],
+    "warehouse-storage": [
+      "es",
+      "zh"
+    ],
+    "returns": [
+      "es",
+      "zh"
+    ],
+    "parcel-consolidation": [
+      "es",
+      "zh"
+    ],
+    "tracking": [
+      "es",
+      "zh"
+    ],
+    "jersey-size-guide": [
+      "es",
+      "zh"
+    ],
+    "fees": [
+      "es",
+      "zh"
+    ],
+    "joyagoo-product-list": [
+      "es",
+      "zh"
+    ],
+    "compare-listings": [
+      "es",
+      "zh"
+    ],
+    "seller-link-checklist": [
+      "es",
+      "zh"
+    ],
+    "taobao-shopping": [
+      "es",
+      "zh"
+    ],
+    "1688-shopping": [
+      "de",
+      "es",
+      "zh"
+    ],
+    "weidian-shopping": [
+      "es",
+      "zh"
+    ],
+    "search-by-image": [
+      "es",
+      "zh"
+    ],
+    "diy-orders": [
+      "es",
+      "zh"
+    ],
+    "checkout-before-paying": [
+      "bg",
+      "cs",
+      "da",
+      "de",
+      "el",
+      "es",
+      "et",
+      "fi",
+      "fr",
+      "ga",
+      "hr",
+      "hu",
+      "it",
+      "ja",
+      "lt",
+      "lv",
+      "mt",
+      "nl",
+      "pl",
+      "pt",
+      "ro",
+      "sk",
+      "sl",
+      "sv",
+      "zh"
+    ],
+    "budget-find-planning": [
+      "es",
+      "zh"
+    ],
+    "order-status-guide": [
+      "es",
+      "zh"
+    ],
+    "purchased-not-shipped": [
+      "es",
+      "zh"
+    ],
+    "confirmation-pending": [
+      "es",
+      "zh"
+    ],
+    "clear-balance": [
+      "es",
+      "zh"
+    ],
+    "extra-qc-photos": [
+      "es",
+      "zh"
+    ],
+    "qc-color-differences": [
+      "es",
+      "zh"
+    ],
+    "qc-visible-defects": [
+      "es",
+      "zh"
+    ],
+    "qc-electronics": [
+      "es",
+      "zh"
+    ],
+    "tshirt-measurement": [
+      "es",
+      "zh"
+    ],
+    "hoodie-measurement": [
+      "es",
+      "zh"
+    ],
+    "shoe-fit-checklist": [
+      "es",
+      "zh"
+    ],
+    "rehearsal-packing": [
+      "es",
+      "zh"
+    ],
+    "volumetric-weight": [
+      "es",
+      "zh"
+    ],
+    "shipping-fee-adjustments": [
+      "es",
+      "zh"
+    ],
+    "shipping-route-eligibility": [
+      "es",
+      "zh"
+    ],
+    "parcel-packaging": [
+      "es",
+      "zh"
+    ],
+    "parcel-photo": [
+      "es",
+      "zh"
+    ],
+    "warehouse-expiry-checklist": [
+      "es",
+      "zh"
+    ],
+    "shipping-address-checklist": [
+      "es",
+      "zh"
+    ],
+    "international-delivery-stages": [
+      "es",
+      "zh"
+    ],
+    "shipping-delay-troubleshooting": [
+      "es",
+      "zh"
+    ],
+    "parcel-insurance": [
+      "es",
+      "zh"
+    ],
+    "uninsured-parcel-claims": [
+      "es",
+      "zh"
+    ],
+    "damaged-parcel": [
+      "es",
+      "zh"
+    ],
+    "missing-item-in-parcel": [
+      "es",
+      "zh"
+    ],
+    "shipping-restrictions": [
+      "es",
+      "zh"
+    ],
+    "customs-and-declarations": [
+      "es",
+      "zh"
+    ],
+    "top-up-payment-options": [
+      "es",
+      "zh"
+    ],
+    "refund-to-balance": [
+      "es",
+      "zh"
+    ],
+    "coupon-verification": [
+      "es",
+      "zh"
+    ]
+  },
+  "errors": [],
+  "release_ready": false,
+  "note": "Mechanical completeness checks are not a substitute for editorial review by a fluent speaker."
+}
