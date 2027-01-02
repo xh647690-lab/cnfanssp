@@ -10,7 +10,7 @@ const escapeHTML=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':
 const decode=s=>s.replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').trim();
 function parse(html){return [...html.matchAll(/<a href="(\/AllProducts\/\d+\.html)" class="product-image">\s*<img[^>]*data-src="([^"]+)"[^>]*alt="([^"]+)"/g)].slice(0,24).map(m=>({url:origin+m[1],image:new URL(decode(m[2]),origin).href,name:decode(m[3])})).filter(x=>x.image.startsWith(origin+'/'))}
 export default {async fetch(request,env){const u=new URL(request.url),p=u.pathname;
- if(p==='/live-catalog'){try{let g=Number(u.searchParams.get('group')||0);if(!Number.isInteger(g)||!paths[g])return Response.json({error:'Unknown category'},{status:400});let response=await fetch(origin+paths[g]);if(!response.ok)throw Error(response.status);let products=parse(await response.text());if(!products.length)throw Error('Empty catalog');return Response.json({products},{headers:{'Cache-Control':'no-store'}})}catch(e){return Response.json({error:'CNFansSP unavailable'},{status:502})}}
+ if(p==='/live-catalog'){try{let g=Number(u.searchParams.get('group')||0);if(!Number.isInteger(g)||!paths[g])return Response.json({error:'Unknown category'},{status:400});let response=await fetch(origin+paths[g]);if(!response.ok)throw Error(String(response.status));let products=parse(await response.text());if(!products.length)throw Error('Empty catalog');return Response.json({products},{headers:{'Cache-Control':'no-store'}})}catch(e){return Response.json({error:'CNFansSP unavailable'},{status:502})}}
  if(p==='/logo.svg')return new Response(LOGO,{headers:{'Content-Type':'image/svg+xml'}});
  if(p==='/icon.png')return new Response(Uint8Array.from(atob(ICON),c=>c.charCodeAt(0)),{headers:{'Content-Type':'image/png'}});
  if(p==='/robots.txt')return new Response(u.origin===domain?'User-agent: *\nAllow: /\nDisallow: /live-catalog\nSitemap: '+domain+'/sitemap.xml':'User-agent: *\nDisallow: /',{headers:{'Content-Type':'text/plain'}});
@@ -20,9 +20,12 @@ export default {async fetch(request,env){const u=new URL(request.url),p=u.pathna
  const slug=p.startsWith('/guides/')?p.split('/')[2]:null;
  let article=null;
  if(slug&&SLUGS.includes(slug)){
-   const asset=await env.ASSETS.fetch(new Request(new URL('/article-data/'+slug+'.json',u)));
-   if(!asset.ok)return new Response('Article unavailable',{status:503});
-   article=await asset.json();
+   try {
+     const asset=env?.ASSETS ? await env.ASSETS.fetch(new Request(new URL('/article-data/'+slug+'.json',u))) : await fetch('https://raw.githubusercontent.com/xh647690-lab/cnfanssp/9a662dfcb69e6525daafc8efc5e02468de87dc23/joyagoooutfits.store/public/article-data/'+slug+'.json',{redirect:'error',cf:{cacheEverything:true,cacheTtl:86400}});
+     if(!asset.ok)throw new Error('Article asset unavailable');
+     article=await asset.json();
+     if(Object.keys(article).length!==26 || !Object.keys(ARTICLE_TITLES).every(l=>article[l]?.title===ARTICLE_TITLES[l][slug] && typeof article[l].html==='string' && article[l].html.length>1000 && article[l].description))throw new Error('Incomplete article asset');
+   } catch(e) { return new Response('Article temporarily unavailable. Please retry.',{status:503,headers:{'Retry-After':'60'}}); }
  } const lang=u.searchParams.get('lang')||'en';const a=article?(article[lang]||article.en):null;
  const safeJSON=JSON.stringify(article||{}).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026');
  const robots=u.origin===domain?'index,follow':'noindex,nofollow';
